@@ -147,7 +147,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: 'Płatność',
-    text: 'Do wyboru są BLIK, karta, szybki przelew i przelew tradycyjny. Instytucje publiczne i urzędy mogą zapłacić fakturą z odroczonym terminem płatności 14 dni — taka faktura nie wstrzymuje produkcji.',
+    text: 'Płatność przyjmujemy przelewem tradycyjnym na podstawie faktury proforma z danymi do przelewu. Instytucje publiczne i urzędy mogą zapłacić fakturą z odroczonym terminem płatności 14 dni — taka faktura nie wstrzymuje produkcji.',
   },
   {
     name: 'Akceptacja wizualizacji i wysyłka',
@@ -904,7 +904,7 @@ export default function PersonalizedEnvelopesPage() {
                 <tr>
                   <th scope="row">Rozliczenie</th>
                   <td>
-                    Płatność online lub odroczony termin 14 dni dla instytucji publicznych
+                    Przelew na podstawie proformy lub odroczony termin 14 dni dla instytucji publicznych
                     i urzędów
                   </td>
                 </tr>
@@ -1085,7 +1085,7 @@ export default function PersonalizedEnvelopesPage() {
             <div className="card">
               <h3 style={{ fontSize: 20 }}>Rozliczenie i odroczony termin</h3>
               <ul className="small" style={{ paddingLeft: 'var(--space-5)', lineHeight: 1.8 }}>
-                <li>Płatność online (BLIK, karta, szybki przelew) z automatyczną fakturą do zamówienia.</li>
+                <li>Przelew na podstawie faktury proforma i faktura VAT do każdego zamówienia.</li>
                 <li>
                   Faktura z odroczonym terminem płatności 14 dni jest dostępna dla instytucji
                   publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty.

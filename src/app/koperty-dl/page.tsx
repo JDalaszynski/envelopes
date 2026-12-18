@@ -152,7 +152,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: 'Płatność',
-    text: 'Do wyboru są BLIK, karta, szybki przelew i przelew tradycyjny. Instytucje publiczne i urzędy mogą zapłacić fakturą z odroczonym terminem płatności 14 dni — taka faktura nie wstrzymuje wysyłki.',
+    text: 'Płatność przyjmujemy przelewem tradycyjnym na podstawie faktury proforma z danymi do przelewu. Instytucje publiczne i urzędy mogą zapłacić fakturą z odroczonym terminem płatności 14 dni — taka faktura nie wstrzymuje wysyłki.',
   },
   {
     name: 'Wysyłka kurierem',

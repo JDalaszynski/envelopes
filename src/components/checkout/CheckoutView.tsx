@@ -58,7 +58,7 @@ export function CheckoutView() {
   const { user, loading, login, register, loginWithGoogle, getToken } = useAuth();
 
   const [customer, setCustomer] = useState<CustomerData>(EMPTY_CUSTOMER);
-  const [payment, setPayment] = useState<PaymentMethod>('p24');
+  const [payment, setPayment] = useState<PaymentMethod>('przelew');
 
   const [showLogin, setShowLogin] = useState(false);
   const [loginPassword, setLoginPassword] = useState('');
@@ -260,10 +260,6 @@ export function CheckoutView() {
 
       clear();
 
-      if (json.redirectUrl) {
-        window.location.href = json.redirectUrl; // przekierowanie do bramki Przelewy24
-        return;
-      }
       router.push(`/zamowienie/potwierdzenie/${json.order.number}`);
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Wystąpił błąd.');
@@ -271,25 +267,13 @@ export function CheckoutView() {
     }
   }
 
-  /* Logotypy operatorów przy dwóch pierwszych opcjach — kupujący rozpoznaje
-     bramkę po znaku szybciej niż po nazwie. Pozostałe dwie dostają ikonę,
-     żeby wiersze w sekcji zachowały wspólny rytm. */
+  /* Płatności online (Przelewy24, BLIK) są wycofane — zostają przelew
+     tradycyjny i faktura z odroczonym terminem. */
   const paymentOptions: {
     id: PaymentMethod;
     note: string;
-    logo?: { src: string; alt: string; width: number; height: number };
-    icon?: 'transfer' | 'invoice';
+    icon: 'transfer' | 'invoice';
   }[] = [
-      {
-        id: 'p24',
-        note: 'Karta płatnicza lub szybki przelew. Potwierdzenie natychmiastowe.',
-        logo: { src: '/images/Przelewy24_logo.webp', alt: 'Przelewy24', width: 256, height: 90 },
-      },
-      {
-        id: 'blik',
-        note: 'Kod z aplikacji bankowej. Potwierdzenie natychmiastowe.',
-        logo: { src: '/images/BLIK-LOGO-RGB.png', alt: 'BLIK', width: 910, height: 427 },
-      },
       {
         id: 'przelew',
         note: 'Faktura proforma z danymi do przelewu. Druk rusza po zaksięgowaniu wpłaty.',
@@ -646,16 +630,7 @@ export function CheckoutView() {
                   onClick={() => setPayment(option.id)}
                 >
                   <span className="payment-mark" aria-hidden="true">
-                    {option.logo ? (
-                      <img
-                        src={option.logo.src}
-                        alt=""
-                        width={option.logo.width}
-                        height={option.logo.height}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : option.icon === 'transfer' ? (
+                    {option.icon === 'transfer' ? (
                       <TransferIcon />
                     ) : (
                       <InvoiceIcon />
@@ -824,20 +799,8 @@ export function CheckoutView() {
             </button>
           </section>
 
-          {/* Logotypy banków i kart obsługiwanych przez bramkę — dowód, że
-              płatność da się dokończyć znaną klientowi metodą. */}
-          <img
-            className="payment-methods-strip"
-            src="/images/metody-platnosci-przelewy24.webp"
-            alt="Metody płatności obsługiwane przez Przelewy24: Apple Pay, Google Pay, BLIK, Visa, Mastercard oraz przelewy z banków mBank, Idea, Crédit Agricole, iPKO, Millennium, Alior Bank, Santander, Bank Pekao, ING, BNP Paribas i T-Mobile Usługi Bankowe."
-            width={780}
-            height={180}
-            loading="lazy"
-            decoding="async"
-          />
-
           <ul className="checkout-trust">
-            <li>Płatność szyfrowana — Przelewy24</li>
+            <li>Przelew na rachunek firmowy sprzedawcy</li>
             <li>Faktura VAT do każdego zamówienia</li>
             <li>Kontrola jakości przed wysyłką</li>
           </ul>

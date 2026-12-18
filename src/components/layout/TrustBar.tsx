@@ -16,7 +16,7 @@ export function TrustBar() {
           <Check /> Koperty Najwyższej Jakości
         </span>
         <span>
-          <Check /> Bezpieczne płatności Przelewy24
+          <Check /> Faktura VAT do każdego zamówienia
         </span>
         <span>
           <Check /> Wysyłka od 2 dni roboczych

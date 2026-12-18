@@ -63,16 +63,20 @@ export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
 };
 
 /**
- * Metody chwilowo wyłączone w zamówieniu. Pusta lista oznacza, że wszystkie
- * metody z PAYMENT_METHOD_LABEL są aktywne.
+ * Metody, które Klient może dziś wybrać w zamówieniu. Przelewy24 i BLIK
+ * (obsługiwany przez tę samą bramkę) są wycofane: zostają w typie i etykietach
+ * tylko dlatego, że noszą je zamówienia złożone wcześniej.
  */
-export const UNAVAILABLE_PAYMENT_METHODS: readonly PaymentMethod[] = [];
+export const AVAILABLE_PAYMENT_METHODS: readonly PaymentMethod[] = [
+  'przelew',
+  'faktura_odroczona',
+];
 
 export function isPaymentMethodAvailable(method: PaymentMethod): boolean {
-  return !UNAVAILABLE_PAYMENT_METHODS.includes(method);
+  return AVAILABLE_PAYMENT_METHODS.includes(method);
 }
 
-/** Metody rozliczane natychmiast przez bramkę (pkt 1.12 ścieżka A) */
+/** Metody rozliczane przez wycofaną bramkę — dotyczy już tylko starszych zamówień */
 export function isGatewayPayment(method: PaymentMethod): boolean {
   return method === 'p24' || method === 'blik';
 }
@@ -101,55 +105,65 @@ export function generateApprovalToken(): string {
 }
 
 /**
- * Zamówienie w kształcie dla klienta. Dane transakcji z bramki i stan
- * wystawiania faktury służą wyłącznie księgowości sklepu.
+ * Zamówienie w kształcie dla klienta. Starsze dokumenty w bazie niosą jeszcze
+ * dane transakcji z wycofanej bramki Przelewy24 i faktur z inFakt — służyły
+ * wyłącznie księgowości sklepu, więc nie wychodzą do klienta.
  */
 export function customerView(order: Order): Order {
-  const { p24: _p24, invoiceTask: _invoiceTask, ...rest } = order;
-  return rest;
+  const {
+    p24: _p24,
+    invoice: _invoice,
+    invoiceTask: _invoiceTask,
+    ...rest
+  } = order as Order & Record<'p24' | 'invoice' | 'invoiceTask', unknown>;
+  return rest as Order;
 }
 
 /* ── Dane do przelewu tradycyjnego (pkt 1.12 ścieżka B) ─────── */
 
 export const BANK_TRANSFER_DETAILS = {
-  odbiorca: 'Jakub Dalaszyński',
-  adres: 'ul. Geodetów 41, 64-100 Trzebiny',
-  konto: 'PL 64 1020 3088 0000 8002 0171 3445',
-  bank: 'PKO Bank Polski',
+  odbiorca: 'COM2NET sp. z o.o.',
+  adres: 'ul. Malwowa 36, 60-175 Poznań',
+  konto: 'PL 67 1090 1346 0000 0001 4812 5370',
+  bank: 'Santander Bank Polska S.A.',
 };
 
 /**
  * Dane rejestrowe i kontaktowe Sprzedawcy — jedno źródło prawdy dla stopki,
- * strony kontaktu, dokumentów prawnych, faktur PDF, e-maili i JSON-LD.
+ * strony kontaktu, dokumentów prawnych, proformy PDF, e-maili i JSON-LD.
  *
- * Działalność jednoosobowa wpisana do CEIDG: nie ma numeru KRS, więc nigdzie
- * go nie prezentujemy.
+ * Spółka z o.o. wpisana do KRS — na stronie i w korespondencji muszą stać
+ * firma spółki, siedziba i adres, sąd rejestrowy z numerem KRS, NIP
+ * i wysokość kapitału zakładowego (art. 206 § 1 KSH).
  */
 export const CONTACT_DETAILS = {
-  phone: '+48 695 527 166',
-  phoneHref: '+48695527166',
+  phone: '+48 500 702 201',
+  phoneHref: '+48500702201',
   email: 'kontakt@envelopes.pl',
   ordersEmail: 'kontakt@envelopes.pl',
   hours: 'pon.–pt. 8:00–16:00',
-  /** Imię i nazwisko przedsiębiorcy — jak we wpisie do CEIDG */
-  company: 'Jakub Dalaszyński',
+  /** Firma spółki — w skrócie, do stopki, nagłówków i dokumentów */
+  company: 'COM2NET sp. z o.o.',
+  /** Pełna firma spółki — jak w KRS */
+  companyFull: 'COM2NET spółka z ograniczoną odpowiedzialnością',
   /** Nazwa handlowa sklepu */
   brand: 'Envelopes',
-  street: 'ul. Geodetów 41',
-  postalCode: '64-100',
-  city: 'Trzebiny',
-  address: 'ul. Geodetów 41, 64-100 Trzebiny',
-  nip: '6972414844',
-  regon: '544772342',
+  street: 'ul. Malwowa 36',
+  postalCode: '60-175',
+  city: 'Poznań',
+  address: 'ul. Malwowa 36, 60-175 Poznań',
+  krs: '0000903680',
+  registryCourt:
+    'Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy Krajowego Rejestru Sądowego',
+  shareCapital: '5 000,00 zł',
+  nip: '7792527139',
+  regon: '389044964',
   /**
    * Adres, pod który Klient odsyła towar przy odstąpieniu od umowy i przy
    * reklamacji. Trafia wprost do Regulaminu (§12 i §13) oraz do formularza
    * odstąpienia w PDF.
-   *
-   * TODO: podmienić na adres magazynu/drukarni — dziś zwroty kierujemy na
-   * adres rejestrowy, co jest poprawne, ale niekoniecznie wygodne.
    */
-  returnAddress: 'ul. Geodetów 41, 64-100 Trzebiny',
+  returnAddress: 'ul. Malwowa 36, 60-175 Poznań',
 };
 
 /**

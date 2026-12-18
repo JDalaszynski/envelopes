@@ -104,7 +104,8 @@ function shell(title: string, body: string): string {
 <h1 style="font-size:24px;line-height:1.25;margin:0 0 16px">${title}</h1>
 <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1f2430">${body}</div>
 <p style="margin:32px 0 0;font-family:Arial,sans-serif;font-size:12px;color:#575e6e">
-${CONTACT_DETAILS.company}, ${CONTACT_DETAILS.address} · NIP ${CONTACT_DETAILS.nip}<br>
+${CONTACT_DETAILS.companyFull}, ${CONTACT_DETAILS.address}<br>
+${CONTACT_DETAILS.registryCourt}, KRS ${CONTACT_DETAILS.krs} · NIP ${CONTACT_DETAILS.nip} · kapitał zakładowy ${CONTACT_DETAILS.shareCapital}<br>
 ${CONTACT_DETAILS.email} · ${CONTACT_DETAILS.phone}<br>
 Wiadomość dotyczy zamówienia złożonego w serwisie envelopes.pl.</p>
 </td></tr></table></td></tr></table></body></html>`;

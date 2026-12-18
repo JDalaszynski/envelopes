@@ -12,8 +12,6 @@ import { NextResponse, type NextRequest } from 'next/server';
  * Bez zmian działają:
  * - panel administracyjny `/admin` z wywołaniami API, z których korzysta
  *   (role sprawdza każda trasa API, nie ten plik),
- * - webhook Przelewy24 — płatności rozpoczęte przed przerwą muszą się
- *   zaksięgować w zamówieniach,
  * - zapytania GET do API (dokumenty PDF i pliki z linków w mailach),
  * - pliki statyczne: `_next`, `public/`, robots.txt, sitemap.xml.
  * Każda inna operacja zapisu w API (nowe zamówienie, formularz kontaktowy,
@@ -23,7 +21,7 @@ import { NextResponse, type NextRequest } from 'next/server';
  * Tryb obejmuje tylko domenę sklepu: lokalny `next dev` i wdrożenia Preview
  * działają normalnie, więc da się na nich sprawdzać poprawki w trakcie przerwy.
  */
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 
 const PUBLIC_HOSTS = new Set(['envelopes.pl', 'www.envelopes.pl']);
 
@@ -33,9 +31,8 @@ const RETRY_AFTER = '3600';
 const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 const ALLOWED_API_WRITES = [
-  /^\/api\/platnosci\/p24\/webhook\/?$/,
-  // Panel admina: status, usunięcie, faktura i wizualizacja zamówienia
-  /^\/api\/orders\/[^/]+(?:\/(?:faktura|wizualizacja))?\/?$/,
+  // Panel admina: status, usunięcie i wizualizacja zamówienia
+  /^\/api\/orders\/[^/]+(?:\/wizualizacja)?\/?$/,
 ];
 
 const MAINTENANCE_PAGE = `<!doctype html>

@@ -136,7 +136,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: 'Płatność',
-    text: 'Do wyboru są BLIK, karta, szybki przelew i przelew tradycyjny. Instytucje publiczne i urzędy mogą zapłacić fakturą z odroczonym terminem płatności 14 dni — taka faktura nie wstrzymuje realizacji zamówienia.',
+    text: 'Płatność przyjmujemy przelewem tradycyjnym na podstawie faktury proforma z danymi do przelewu. Instytucje publiczne i urzędy mogą zapłacić fakturą z odroczonym terminem płatności 14 dni — taka faktura nie wstrzymuje realizacji zamówienia.',
   },
   {
     name: 'Akceptacja wizualizacji',
@@ -1256,10 +1256,10 @@ export default function HomePage() {
                     Faktura z odroczonym terminem płatności 14 dni jest dostępna dla instytucji
                     publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty. Taka
                     płatność nie wstrzymuje realizacji — zamówienie rusza bez oczekiwania na wpłatę.
-                    Pozostali klienci płacą z góry: BLIK-iem, kartą lub przelewem.
+                    Pozostali klienci płacą z góry przelewem na podstawie faktury proforma.
                   </p>
                   <ul className="ledger-list">
-                    <li>Wygodne metody płatności: BLIK, szybki przelew lub karta.</li>
+                    <li>Przelew na podstawie faktury proforma — dane do przelewu od razu po zamówieniu.</li>
                     <li>Odroczony termin płatności 14 dni dla jednostek publicznych.</li>
                     <li>
                       Stała cena jednostkowa — {formatPrice(plain.unitTotal)} brutto za kopertę DL

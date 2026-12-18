@@ -24,6 +24,10 @@
  * i `updated`, więc nie ma czego tu powielać.
  */
 export const PAGE_UPDATED: Record<string, string> = {
+  /* 18 grudnia 2026: płatność wyłącznie przelewem (bez BLIK i Przelewy24)
+     i nowy Sprzedawca — COM2NET sp. z o.o. Zmieniły się opisy płatności na
+     `/`, filarach, `/koperty-na-vouchery` i `/o-nas` oraz dane rejestrowe
+     na `/kontakt`. */
   /* 12 października 2026: minimalna ilość kopert gładkich wzrosła z 1 do
      10 sztuk (`moqWithoutPrint`). Każda strona, która podaje minimum —
      w pasku faktów, tabeli specyfikacji, FAQ albo w zdaniu nad przyciskiem —
@@ -38,7 +42,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu; dziesiąta pozycja rejestru branż
      (poz. 50 — salony fryzjerskie) */
-  '/': '2026-10-12',
+  '/': '2026-12-18',
   /* Karta „Hotele, resorty i pensjonaty" w sekcji „Dla kogo" dostała odnośnik
      do poz. 18; czwarta karta w sekcji „Poradniki" i odnośnik pod tabelą
      specyfikacji prowadzą do poz. 46; karta „Kliniki medycyny estetycznej
@@ -50,7 +54,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      „Poradniki” (siatka 3 + 2) oraz odnośnik w sekcji rozliczenia — poz. 45.
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu */
-  '/koperty-z-nadrukiem': '2026-10-12',
+  '/koperty-z-nadrukiem': '2026-12-18',
   /* Karta „Hotele, resorty i pensjonaty" w sekcji „Dla kogo" dostała odnośnik
      do poz. 18; pod cennikiem doszedł odnośnik do poz. 46 — ten sam próg
      obowiązuje przy adresowaniu; karta „Kliniki, gabinety i salony SPA" —
@@ -62,7 +66,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      sekcji i odnośnik w karcie „Wedding plannerzy i pary młode" — poz. 43.
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu */
-  '/koperty-personalizowane': '2026-10-12',
+  '/koperty-personalizowane': '2026-12-18',
   /* Sekcja „Poradniki" i odnośnik pod tabelą dopasowań — treść wspierająca
      z poz. 11 planu. 14 września karta „Biura rachunkowe i doradztwo
      podatkowe" w sekcji „Dla kogo" dostała odnośnik do poz. 21. 15 września
@@ -72,13 +76,13 @@ export const PAGE_UPDATED: Record<string, string> = {
      o rozkładzie gramatur. 8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu;
      `koperty bez okienka` wyszła z `keywords` (właściciel: poz. 13) */
-  '/koperty-dl': '2026-10-12',
+  '/koperty-dl': '2026-12-18',
   /* Karty „Hotele, resorty i pensjonaty butikowe" oraz „Salony SPA i kliniki
      medycyny estetycznej" w sekcji „Dla kogo" dostały odnośniki do poz. 18
      i poz. 22. 8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu; karta „Salony fryzjerskie i barber
      shopy" — odnośnik do poz. 50 */
-  '/koperty-na-vouchery': '2026-10-12',
+  '/koperty-na-vouchery': '2026-12-18',
   /* Doszły wpisy o personalizowanej kopercie na pieniądze (poz. 40),
      o kopertach na zaproszenia (poz. 41) i o personalizowanych kopertach
      ślubnych (poz. 43). 25 września: wpis o gramaturze papieru na koperty
@@ -86,9 +90,9 @@ export const PAGE_UPDATED: Record<string, string> = {
      8 października: wpis o kopertach na pieniądze na ślub (poz. 44) */
   '/blog': '2026-10-08',
   /* Odnośnik do strony „O nas" w karcie danych rejestrowych */
-  '/kontakt': '2026-08-17',
+  '/kontakt': '2026-12-18',
   /* Publikacja strony „O nas" */
-  '/o-nas': '2026-08-17',
+  '/o-nas': '2026-12-18',
   /* Poz. 30–32 planu — druga partia stron kolorów. Karta „Hotele, pensjonaty
      i domy gościnne" dostała odnośnik do poz. 18, a karta „Biura, które nie
      chcą bieli" — do poz. 21 */
@@ -151,7 +155,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   /* Wpisy wspierające filar K1 — poz. 9 i 16 planu. Poz. 9 dostała przy
      publikacji poz. 16 akapit odsyłający do poradnika o terminach. */
   '/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia': '2026-08-26',
-  '/blog/szybka-realizacja-kopert-terminy-i-ekspres': '2026-08-26',
+  '/blog/szybka-realizacja-kopert-terminy-i-ekspres': '2026-12-18',
   /* Poz. 19 planu — pierwsza LP branżowa Fazy 2, filar F4 */
   '/koperty-dla-salonow-spa': '2026-10-12',
   /* Poz. 23 planu — druga LP branżowa Fazy 2, filar F4 */

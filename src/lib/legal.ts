@@ -65,25 +65,32 @@ export interface LegalDocument {
 
 const SELLER = `${CONTACT_DETAILS.company}, ${CONTACT_DETAILS.address}`;
 const SELLER_FULL =
-  `${CONTACT_DETAILS.company}, prowadzący działalność gospodarczą pod adresem ` +
-  `${CONTACT_DETAILS.address}, wpisany do Centralnej Ewidencji i Informacji o Działalności ` +
-  `Gospodarczej (CEIDG), NIP ${CONTACT_DETAILS.nip}, REGON ${CONTACT_DETAILS.regon}`;
+  `${CONTACT_DETAILS.companyFull} z siedzibą w Poznaniu, ${CONTACT_DETAILS.address}, ` +
+  `wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego prowadzonego przez ` +
+  `${CONTACT_DETAILS.registryCourt} pod numerem KRS ${CONTACT_DETAILS.krs}, ` +
+  `NIP ${CONTACT_DETAILS.nip}, REGON ${CONTACT_DETAILS.regon}, ` +
+  `kapitał zakładowy ${CONTACT_DETAILS.shareCapital}`;
 
 const PRINT_EXT_LABEL = PRINT_FILE_EXTENSIONS.filter((ext) => ext !== 'jpeg')
   .map((ext) => ext.toUpperCase())
   .join(', ');
 
-/** Data ostatniej aktualizacji polityki prywatności i polityki cookies. */
-const UPDATED = '2026-08-11';
+/**
+ * Data ostatniej aktualizacji polityki prywatności i polityki cookies.
+ * 18 grudnia 2026: administratorem danych jest COM2NET sp. z o.o., bez
+ * operatora płatności Przelewy24 wśród odbiorców danych.
+ */
+const UPDATED = '2026-12-18';
 
 /**
  * Data ostatniej aktualizacji regulaminu. Osobna od `UPDATED`, bo §5 podaje
  * minimalne ilości wprost z `DEFAULT_PRICING` — zmiana `moqWithPrint` albo
  * `moqWithoutPrint` jest zmianą treści regulaminu (inaczej niż zmiana ceny,
  * którą §1 wyłącza) i wymaga podbicia tej daty. 12 października 2026:
- * minimum dla kopert gładkich 1 → 10 sztuk.
+ * minimum dla kopert gładkich 1 → 10 sztuk. 18 grudnia 2026: Sprzedawcą jest
+ * COM2NET sp. z o.o., płatności wyłącznie przelewem (bez Przelewy24 i BLIK).
  */
-const TERMS_UPDATED = '2026-10-12';
+const TERMS_UPDATED = '2026-12-18';
 
 /* ── Regulamin ──────────────────────────────────────────────── */
 
@@ -100,7 +107,7 @@ export const TERMS: LegalDocument = {
       heading: '§1. Postanowienia ogólne i dane Sprzedawcy',
       clauses: [
         {
-          text: `Sklep internetowy dostępny pod adresem envelopes.pl prowadzi ${SELLER_FULL}, zwany dalej „Sprzedawcą”.`,
+          text: `Sklep internetowy dostępny pod adresem envelopes.pl prowadzi ${SELLER_FULL}, zwana dalej „Sprzedawcą”.`,
         },
         {
           text: 'Sprzedawca jest czynnym podatnikiem podatku od towarów i usług (VAT).',
@@ -415,14 +422,9 @@ export const TERMS: LegalDocument = {
         {
           text: 'Sprzedawca udostępnia następujące metody płatności:',
           points: [
-            'Przelewy24 — karta płatnicza albo szybki przelew; potwierdzenie natychmiastowe,',
-            'BLIK — kod z aplikacji bankowej; potwierdzenie natychmiastowe,',
             'przelew tradycyjny — na podstawie faktury proforma; realizacja rozpoczyna się po zaksięgowaniu wpłaty,',
             'faktura z odroczonym terminem płatności — 14 dni od daty wystawienia; realizacja Zamówienia rozpoczyna się bez oczekiwania na wpłatę.',
           ],
-        },
-        {
-          text: 'Płatności elektroniczne obsługuje PayPro S.A. (Przelewy24) z siedzibą w Poznaniu, będący krajową instytucją płatniczą nadzorowaną przez Komisję Nadzoru Finansowego. Sprzedawca nie ma dostępu do danych karty płatniczej Klienta.',
         },
         {
           text: 'Faktura z odroczonym terminem płatności adresowana jest przede wszystkim do firm, instytucji i jednostek budżetowych, których obieg zakupowy nie przewiduje przedpłaty. Sprzedawca może uzależnić jej udostępnienie od weryfikacji Klienta albo odmówić jej w indywidualnym przypadku, informując o tym przed rozpoczęciem realizacji.',
@@ -754,7 +756,7 @@ export const PRIVACY: LegalDocument = {
       heading: '1. Administrator danych',
       clauses: [
         {
-          text: `Administratorem danych osobowych jest ${SELLER_FULL} — prowadzący sklep internetowy pod adresem envelopes.pl.`,
+          text: `Administratorem danych osobowych jest ${SELLER_FULL} — prowadząca sklep internetowy pod adresem envelopes.pl.`,
         },
         {
           text: `We wszystkich sprawach dotyczących ochrony danych osobowych prosimy o kontakt na adres ${CONTACT_DETAILS.email} albo korespondencyjnie na adres ${CONTACT_DETAILS.address}.`,
@@ -855,7 +857,7 @@ export const PRIVACY: LegalDocument = {
         'Dane osobowe przekazujemy wyłącznie podmiotom, których udział jest niezbędny do prowadzenia sklepu i wykonania umowy. Są to:',
       ],
       list: [
-        'operator płatności — PayPro S.A. (Przelewy24), w zakresie danych niezbędnych do rozliczenia transakcji;',
+        'bank prowadzący rachunek Sprzedawcy — w zakresie danych z polecenia przelewu (imię i nazwisko lub nazwa wpłacającego, rachunek, tytuł przelewu);',
         'firma kurierska realizująca dostawę — w zakresie danych adresowych i kontaktowych potrzebnych do doręczenia przesyłki;',
         'dostawcy infrastruktury informatycznej — hosting aplikacji, chmurowa baza danych oraz magazyn plików, w których przechowywane są zamówienia i pliki klientów;',
         'dostawca usługi wysyłki wiadomości e-mail — w zakresie adresu e-mail i treści wiadomości transakcyjnych;',

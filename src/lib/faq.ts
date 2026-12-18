@@ -78,7 +78,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Czy wystawiacie faktury VAT i fakturę z odroczonym terminem?',
     answer:
-      'Do każdego zamówienia wystawiamy fakturę VAT, także przy zakupie bez numeru NIP. Płatność fakturą z odroczonym terminem 14 dni jest dostępna dla instytucji publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty — produkcja rusza wtedy bez oczekiwania na wpłatę. Pozostali klienci płacą z góry: BLIK-iem, kartą lub przelewem.',
+      'Do każdego zamówienia wystawiamy fakturę VAT, także przy zakupie bez numeru NIP. Płatność fakturą z odroczonym terminem 14 dni jest dostępna dla instytucji publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty — produkcja rusza wtedy bez oczekiwania na wpłatę. Pozostali klienci płacą z góry przelewem na podstawie faktury proforma.',
   },
   {
     question: 'Mam zamówienie na dużą ilość — jak je wycenić?',

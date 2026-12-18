@@ -780,7 +780,7 @@ export default function VoucherEnvelopesPage() {
             <div className="card">
               <h3 style={{ fontSize: 20 }}>Rozliczenie i odroczony termin</h3>
               <ul className="small" style={{ paddingLeft: 'var(--space-5)', lineHeight: 1.8 }}>
-                <li>Wygodne płatności online (BLIK, karta, przelew) z automatyczną fakturą do zamówienia.</li>
+                <li>Przelew na podstawie faktury proforma i faktura VAT do każdego zamówienia.</li>
                 <li>
                   Faktura z odroczonym terminem płatności 14 dni jest dostępna dla instytucji
                   publicznych i urzędów i nie wstrzymuje produkcji.

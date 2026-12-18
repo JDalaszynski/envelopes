@@ -8,8 +8,7 @@ import type { CartItem } from '@/lib/types';
 /**
  * Zdarzenie `purchase` na ekranie potwierdzenia zamówienia.
  *
- * Ekran potwierdzenia jest zwykłym adresem: klient wraca na niego z bramki
- * Przelewy24, odświeża go, wraca do niego z historii przeglądarki i otwiera
+ * Ekran potwierdzenia jest zwykłym adresem: klient odświeża go, wraca do niego z historii przeglądarki i otwiera
  * z linku w mailu. Każde takie wejście renderuje stronę od nowa, więc bez
  * zabezpieczenia jedno zamówienie policzyłoby się wielokrotnie — a przychód
  * w GA4 rozjechałby się z rzeczywistym w sposób trudny do wychwycenia,

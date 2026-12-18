@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { verifyRequest } from '@/lib/firebase/admin';
 import { deleteOrder, getOrder, updateOrder } from '@/lib/store';
 import { paymentConfirmedEmail, sendEmail } from '@/lib/brevo';
-import { isValidDay, warsawDay } from '@/lib/accounting';
+import { isValidDay, warsawDay } from '@/lib/dates';
 import { customerView } from '@/lib/orders';
 import type { Order } from '@/lib/types';
 
@@ -69,7 +69,7 @@ export async function PATCH(
   if (body.paymentStatus && body.paymentStatus !== order.paymentStatus) {
     patch.paymentStatus = body.paymentStatus;
     /* Dzień wpływu podaje Admin, bo przelew potwierdza się nieraz dzień po
-       zaksięgowaniu, a ewidencja sprzedaży ma się zgadzać z wyciągiem.
+       zaksięgowaniu, a data zapłaty ma się zgadzać z wyciągiem.
        Południe UTC wypada w Polsce zawsze tego samego dnia kalendarzowego. */
     const today = warsawDay(new Date());
     const paidDay = body.paidDay && isValidDay(body.paidDay) && body.paidDay <= today ? body.paidDay : today;
@@ -125,17 +125,6 @@ export async function DELETE(
 
   if (!user || user.role !== 'admin') {
     return NextResponse.json({ error: 'Wymagane uprawnienia administratora.' }, { status: 403 });
-  }
-
-  // Faktura bez zamówienia zostałaby w ewidencji sprzedaży jako sprzedaż bez pokrycia
-  const order = await getOrder(numer);
-  if (order?.invoice) {
-    return NextResponse.json(
-      {
-        error: `Zamówienie ma fakturę ${order.invoice.number}. Najpierw odłącz fakturę w szczegółach zamówienia.`,
-      },
-      { status: 409 }
-    );
   }
 
   const deleted = await deleteOrder(numer);

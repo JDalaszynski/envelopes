@@ -216,7 +216,7 @@ Kontakt: ${CONTACT_DETAILS.email}, tel. ${CONTACT_DETAILS.phone} (${CONTACT_DETA
 
 ## Płatność i dokumenty
 
-- Metody płatności: BLIK, karta płatnicza, przelew (Przelewy24).
+- Metody płatności: przelew tradycyjny na podstawie faktury proforma; faktura z odroczonym terminem 14 dni dla instytucji publicznych.
 - Faktura VAT wystawiana jest do każdego zamówienia, także przy zakupie bez numeru NIP.
 - Faktura z odroczonym terminem 14 dni jest dostępna dla instytucji publicznych i urzędów; produkcja rusza wtedy bez oczekiwania na wpłatę.
 

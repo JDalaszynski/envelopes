@@ -4,13 +4,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { AdminInvoiceCard } from '@/components/admin/AdminInvoiceCard';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
 import { PrintSidesDetail } from '@/components/ui/PrintSidesDetail';
 import { PaymentPill } from '@/components/ui/StatusPill';
 import { formatBytes } from '@/components/ui/FileDropzone';
 import { useAuth } from '@/components/providers/AuthProvider';
-import { formatDay, orderPaidDay, warsawDay } from '@/lib/accounting';
+import { formatDay, orderPaidDay, warsawDay } from '@/lib/dates';
 import { personalizationScope } from '@/lib/catalog';
 import { PAYMENT_METHOD_LABEL, isGatewayPayment } from '@/lib/orders';
 import { formatDate, formatDateTime, formatPrice } from '@/lib/pricing';
@@ -185,12 +184,12 @@ export function AdminOrderDetail({ number }: { number: string }) {
                     </button>
                   </div>
                   <span className="field-hint">
-                    Dzień z wyciągu — pod tą datą wpłata trafi do ewidencji sprzedaży.
+                    Dzień z wyciągu — pod tą datą wpłata zostanie zapisana w zamówieniu.
                   </span>
                 </div>
                 <p className="small muted" style={{ marginTop: 'var(--space-2)' }}>
                   {isGatewayPayment(order.paymentMethod)
-                    ? 'Płatności bramkowe potwierdzają się automatycznie — ręczne oznaczenie stosujemy tylko przy problemach z notyfikacją.'
+                    ? 'Zamówienie złożone przez wycofaną bramkę Przelewy24 — wpłatę sprawdź w panelu Przelewy24 przed oznaczeniem.'
                     : 'Ręczne potwierdzenie wpłaty na konto firmowe — system nie otrzymuje callbacku dla przelewów tradycyjnych.'}
                 </p>
               </>
@@ -200,8 +199,6 @@ export function AdminOrderDetail({ number }: { number: string }) {
               </p>
             )}
           </div>
-
-          <AdminInvoiceCard order={order} getToken={getToken} onOrderChange={setOrder} />
 
           {/* Przesyłka */}
           <div className="card">

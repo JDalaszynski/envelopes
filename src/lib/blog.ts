@@ -1286,7 +1286,7 @@ const POSTS: BlogPost[] = [
        o minimalnym nakładzie (poz. 46). 23 września: dopłata za nadruk
        na zamknięciu w pierwszej sekcji */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    updated: '2026-12-18',
     readingMinutes: 6,
     colorId: 'eko',
     format: 'DL',
@@ -1395,7 +1395,7 @@ const POSTS: BlogPost[] = [
         heading: 'Którą kwotę wpisać do budżetu: netto czy brutto',
         paragraphs: [
           `Do budżetu wchodzi kwota netto, jeżeli Państwa firma odlicza VAT. Sto kopert DL z nadrukiem to ${formatPrice(REFERENCE_ORDER.net)} netto, dostawa — ${formatPrice(DELIVERY_NET)} netto. Ceny w cenniku i w konfiguratorze podajemy brutto, ze stawką ${VAT_PERCENT} procent, a podsumowanie zamówienia pokazuje obie kwoty.`,
-          'Fakturę VAT wystawiamy do każdego zamówienia, również przy zakupie bez numeru NIP. Płatność z odroczonym terminem 14 dni jest dostępna dla instytucji publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty. Pozostali klienci, w tym firmy komercyjne, płacą z góry — BLIK-iem, kartą albo przelewem.',
+          'Fakturę VAT wystawiamy do każdego zamówienia, również przy zakupie bez numeru NIP. Płatność z odroczonym terminem 14 dni jest dostępna dla instytucji publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty. Pozostali klienci, w tym firmy komercyjne, płacą z góry przelewem na podstawie faktury proforma.',
           'Przy przelewie tradycyjnym warto doliczyć czas księgowania. Termin realizacji zaczynamy liczyć od zaksięgowania wpłaty, a przy nadruku dodatkowo od akceptacji wizualizacji — oba warunki muszą być spełnione łącznie.',
         ],
       },
@@ -2389,8 +2389,9 @@ const POSTS: BlogPost[] = [
     lead: `Szybka realizacja kopert zaczyna się nie w dniu zamówienia, tylko po zaksięgowaniu wpłaty i akceptacji wizualizacji. Kiedy ekspres w ${DEFAULT_PRICING.leadDaysExpress} dni się zwraca.`,
     category: 'Poradniki',
     date: '2026-08-26',
-    /* Akapit rozgraniczający dwa kalendarze — odsyła do LP poz. 25 */
-    updated: '2026-09-15',
+    /* Akapit rozgraniczający dwa kalendarze — odsyła do LP poz. 25.
+       18 grudnia 2026: płatność wyłącznie przelewem (bez BLIK i karty). */
+    updated: '2026-12-18',
     readingMinutes: 7,
     colorId: 'granatowy',
     format: 'DL',
@@ -2415,7 +2416,7 @@ const POSTS: BlogPost[] = [
         heading: 'Od kiedy liczymy dni realizacji',
         paragraphs: [
           'Licznik startuje w dniu, w którym spełniony jest późniejszy z dwóch warunków: wpłata jest zaksięgowana, a wizualizacja zaakceptowana. Dzień złożenia zamówienia nie jest jeszcze pierwszym dniem realizacji. Przy kopertach gładkich drugi warunek odpada, bo taka partia nie przechodzi przez produkcję ani przez akceptację projektu.',
-          'Rozróżnienie jest praktyczne, a nie formalne. Zamówienie opłacone BLIK-iem w poniedziałek, ale zaakceptowane dopiero w czwartek, zaczyna bieg w czwartek. Odwrotnie działa to przy przelewie tradycyjnym: projekt zatwierdzony od razu nic nie da, dopóki wpłata nie wejdzie na rachunek.',
+          'Rozróżnienie jest praktyczne, a nie formalne. Zamówienie, którego wpłata wpłynęła w poniedziałek, ale zaakceptowane dopiero w czwartek, zaczyna bieg w czwartek. Odwrotnie też: projekt zatwierdzony od razu nic nie da, dopóki wpłata nie wejdzie na rachunek — dlatego warto zlecić przelew zaraz po złożeniu zamówienia.',
           'Instytucje publiczne i urzędy płacące fakturą z odroczonym terminem 14 dni mają pierwszy warunek spełniony z chwilą przyjęcia zamówienia do realizacji — produkcja nie czeka wtedy na wpłatę. Regułę biegu terminu zapisaliśmy w [regulaminie](/regulamin#realizacja), w paragrafie o realizacji zamówienia.',
         ],
         table: {
@@ -2424,7 +2425,7 @@ const POSTS: BlogPost[] = [
           rows: [
             [
               'Zaksięgowana wpłata',
-              'BLIK i karta — potwierdzenie natychmiastowe. Przelew tradycyjny — dzień wpływu na rachunek',
+              'Przelew na podstawie faktury proforma — dzień wpływu na rachunek',
               'Klient',
             ],
             [
@@ -2524,7 +2525,7 @@ const POSTS: BlogPost[] = [
             [
               'Księgowanie płatności',
               'Nie',
-              'BLIK albo karta — potwierdzenie jest natychmiastowe',
+              'Przelew zlecony zaraz po złożeniu zamówienia',
             ],
             [
               'Oczekiwanie na akceptację wizualizacji',
@@ -2568,7 +2569,7 @@ const POSTS: BlogPost[] = [
           'Droga kuriera — zwykle 1–2 dni robocze, doliczane do terminu realizacji',
           `Produkcja: ${DEFAULT_PRICING.leadDaysStandard} dni roboczych w standardzie albo ${DEFAULT_PRICING.leadDaysExpress} dni robocze w ekspresie`,
           'Akceptacja wizualizacji — odcinek, którego długość zależy wyłącznie od Państwa',
-          'Płatność: natychmiastowa przy BLIK-u i karcie, kilkudniowa przy przelewie tradycyjnym',
+          'Płatność: przelew księguje się zwykle w ciągu 1–2 dni roboczych',
           'Dni ustawowo wolne w liczonym okresie — termin biegnie wyłącznie w dni robocze',
         ],
       },
@@ -4013,10 +4014,10 @@ const POSTS: BlogPost[] = [
        - brak eksponowania faktury VAT jako zalety: faktura VAT to formalny
          standard prawny w B2B, a nie hasło reklamowe (knowledge-base.md pkt 3);
          oś wpisu to odroczony termin 14 dni bez przedpłaty;
-       - zgodność z UNAVAILABLE_PAYMENT_METHODS: opis metod płatności w sklepie
+       - zgodność z AVAILABLE_PAYMENT_METHODS: opis metod płatności w sklepie
          precyzuje metody aktywne (faktura odroczona dla jednostek budżetowych,
-         BLIK, Przelewy24 i przelew tradycyjny proforma dla firm komercyjnych)
-         oraz metody niedostępne (brak pobrania / COD i brak gotówki);
+         przelew tradycyjny proforma dla pozostałych klientów) oraz metody
+         niedostępne (płatności online, pobranie / COD, gotówka);
        - wobec poz. 16 (terminy i ekspres): wpis o szybkiej realizacji tłumaczy
          ogólną arytmetykę kalendarza; ten wpis wyjaśnia specyfikę trybu
          odroczonego — termin biegnie wyłącznie od akceptacji wizualizacji,
@@ -4026,8 +4027,9 @@ const POSTS: BlogPost[] = [
     lead: 'Instytucje publiczne i jednostki budżetowe zamawiają koperty z odroczonym terminem płatności 14 dni. Produkcja rusza bez przedpłaty, a rozliczenie następuje przelewem po dostawie.',
     category: 'Poradniki',
     date: '2026-09-26',
-    /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października).
+       18 grudnia 2026: bez BLIK i Przelewy24 — pozostali klienci płacą przelewem. */
+    updated: '2026-12-18',
     readingMinutes: 6,
     colorId: 'granatowy',
     format: 'DL',
@@ -4120,9 +4122,8 @@ const POSTS: BlogPost[] = [
         heading: 'Metody płatności w Envelopes — jednostki publiczne a pozostali klienci',
         paragraphs: [
           'Układ płatności w naszym sklepie opiera się na jednoznacznym podziale: odroczony termin 14 dni dedykowany jest jednostkom sektora publicznego, natomiast podmioty komercyjne, kancelarie prawne i klienci indywidualni opłacają zamówienia z góry.',
-          'Dla pozostałych klientów udostępniamy trzy standardowe metody płatności:',
-          'BLIK — szybka płatność kodem z aplikacji mobilnej banku, z natychmiastowym potwierdzeniem wpłaty. Przelewy24 — płatność kartą płatniczą (Visa, Mastercard) lub szybkim e-przelewem z większości polskich banków. Przelew tradycyjny (proforma) — dla firm preferujących przelew na podstawie faktury proforma; w tym wariancie produkcja lub wysyłka kopert startuje po zaksięgowaniu środków na naszym rachunku.',
-          'Metody niedostępne w Envelopes: sklep nie prowadzi wysyłek za pobraniem (płatność gotówką lub kartą u kuriera) ani sprzedaży z odbiorem osobistym. Koperty z nadrukiem i personalizacją są produktem wykonywanym na indywidualne zamówienie klienta, a dystrybucja prowadzona jest wyłącznie wysyłkowo na terenie całego kraju.',
+          'Pozostali klienci płacą przelewem tradycyjnym na podstawie faktury proforma, którą otrzymują zaraz po złożeniu zamówienia. Produkcja lub wysyłka kopert startuje po zaksięgowaniu środków na naszym rachunku.',
+          'Metody niedostępne w Envelopes: sklep nie przyjmuje płatności online (BLIK, karta płatnicza, bramka płatnicza), nie prowadzi wysyłek za pobraniem (płatność gotówką lub kartą u kuriera) ani sprzedaży z odbiorem osobistym. Koperty z nadrukiem i personalizacją są produktem wykonywanym na indywidualne zamówienie klienta, a dystrybucja prowadzona jest wyłącznie wysyłkowo na terenie całego kraju.',
         ],
         table: {
           caption:
@@ -4136,22 +4137,16 @@ const POSTS: BlogPost[] = [
               'Druk rusza od razu po akceptacji wizualizacji (bez przedpłaty)',
             ],
             [
-              'BLIK',
-              'Firmy komercyjne, kancelarie, klienci indywidualni',
-              'W trakcie składania zamówienia (kod BLIK)',
-              'Druk rusza po akceptacji wizualizacji (wpłata księguje się od razu)',
-            ],
-            [
-              'Przelewy24 (karta lub e-przelew)',
-              'Firmy komercyjne, kancelarie, klienci indywidualni',
-              'W trakcie składania zamówienia (bramka płatnicza)',
-              'Druk rusza po akceptacji wizualizacji (wpłata księguje się od razu)',
-            ],
-            [
               'Przelew tradycyjny (proforma)',
-              'Firmy komercyjne rozliczające się tradycyjnym przelewem',
+              'Firmy komercyjne, kancelarie, klienci indywidualni',
               'Przed realizacją (na podstawie faktury proforma)',
               'Druk rusza po zaksięgowaniu wpłaty na koncie i akceptacji wizualizacji',
+            ],
+            [
+              'BLIK, karta, bramka płatnicza',
+              'Niedostępne w całym sklepie',
+              '—',
+              'Brak płatności online — pozostali klienci płacą przelewem na podstawie proformy',
             ],
             [
               'Płatność za pobraniem (COD)',

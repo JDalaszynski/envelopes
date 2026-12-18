@@ -14,12 +14,10 @@ import {
   customerView,
   generateApprovalToken,
   isDeferredInvoice,
-  isGatewayPayment,
+  isPaymentMethodAvailable,
   requiresVisualization,
 } from '@/lib/orders';
 import { adminNewOrderEmail, orderConfirmationEmail, sendEmail } from '@/lib/brevo';
-import { isP24Configured, registerTransaction } from '@/lib/p24';
-import { SITE_URL } from '@/lib/seo';
 import type { CartItem, EnvelopeConfig, Order, PaymentMethod } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -111,6 +109,12 @@ async function createOrder(request: Request) {
   if (!body.customer?.email) {
     return NextResponse.json({ error: 'Brak adresu e-mail zamawiającego.' }, { status: 400 });
   }
+  if (!isPaymentMethodAvailable(body.paymentMethod)) {
+    return NextResponse.json(
+      { error: 'Wybrana metoda płatności jest niedostępna. Wybierz przelew tradycyjny.' },
+      { status: 400 }
+    );
+  }
 
   const pricing = await getPricing();
 
@@ -190,7 +194,6 @@ async function createOrder(request: Request) {
     },
     paymentMethod: body.paymentMethod,
     paymentStatus: 'oczekuje',
-    p24Reference: null,
     paymentDueDate: isDeferredInvoice(body.paymentMethod) ? dueDate.toISOString() : null,
     requiresVisualization: needsVisualization,
     visualizationStatus: 'brak',
@@ -205,37 +208,6 @@ async function createOrder(request: Request) {
     marketingConsent: Boolean(body.marketingConsent),
     history: [{ at: now.toISOString(), by: 'system', action: 'Zamówienie złożone' }],
   };
-
-  let redirectUrl: string | null = null;
-
-  if (isGatewayPayment(order.paymentMethod)) {
-    const result = await registerTransaction(
-      order,
-      `${SITE_URL}/zamowienie/potwierdzenie/${order.number}`,
-      `${SITE_URL}/api/platnosci/p24/webhook`
-    );
-
-    if (result.simulated) {
-      // Brak konfiguracji bramki — potwierdzamy płatność lokalnie, żeby
-      // ścieżka zakupowa pozostała przejezdna od końca do końca.
-      order.paymentStatus = 'oplacone';
-      order.paidAt = now.toISOString();
-      order.p24Reference = `SYMULACJA-${order.number}`;
-      order.history.push({
-        at: now.toISOString(),
-        by: 'Przelewy24',
-        action: 'Płatność potwierdzona (symulacja — brak kluczy bramki)',
-      });
-    } else if (result.ok) {
-      redirectUrl = result.redirectUrl;
-      order.p24Reference = result.token ?? null;
-    } else {
-      return NextResponse.json(
-        { error: `Nie udało się rozpocząć płatności: ${result.reason ?? 'błąd bramki'}` },
-        { status: 502 }
-      );
-    }
-  }
 
   await saveOrder(order);
 
@@ -254,24 +226,17 @@ async function createOrder(request: Request) {
   });
 
   // E-mail potwierdzający — treść zależna od metody płatności (pkt 1.12).
-  // Przy płatności bramką wysyłamy go dopiero po potwierdzeniu transakcji.
-  if (!isGatewayPayment(order.paymentMethod) || order.paymentStatus === 'oplacone') {
-    const confirmationResult = await sendEmail(orderConfirmationEmail(order));
-    order.history.push({
-      at: new Date().toISOString(),
-      by: 'system',
-      action: confirmationResult.sent
-        ? 'Wysłano e-mail z potwierdzeniem zamówienia do klienta'
-        : 'Błąd wysyłki e-maila z potwierdzeniem zamówienia do klienta',
-      ...(confirmationResult.reason ? { detail: confirmationResult.reason } : {}),
-    });
-  }
+  const confirmationResult = await sendEmail(orderConfirmationEmail(order));
+  order.history.push({
+    at: new Date().toISOString(),
+    by: 'system',
+    action: confirmationResult.sent
+      ? 'Wysłano e-mail z potwierdzeniem zamówienia do klienta'
+      : 'Błąd wysyłki e-maila z potwierdzeniem zamówienia do klienta',
+    ...(confirmationResult.reason ? { detail: confirmationResult.reason } : {}),
+  });
 
   await saveOrder(order);
 
-  return NextResponse.json({
-    order,
-    redirectUrl,
-    gatewayConfigured: isP24Configured,
-  });
+  return NextResponse.json({ order });
 }

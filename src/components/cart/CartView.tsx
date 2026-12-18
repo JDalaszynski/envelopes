@@ -367,7 +367,7 @@ function CartInner() {
           )}
 
           <ul className="small muted" style={{ listStyle: 'none', padding: 0, marginTop: 'var(--space-4)' }}>
-            <li>Bezpieczne płatności Przelewy24 i BLIK</li>
+            <li>Płatność przelewem na podstawie faktury proforma</li>
             <li>Faktura VAT do każdego zamówienia</li>
             <li>Kontrola jakości przed wysyłką</li>
           </ul>

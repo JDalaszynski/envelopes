@@ -7,8 +7,7 @@ import type { Order } from './types';
 
 /**
  * Faktura proforma (pkt 1.12) — wezwanie do zapłaty przy przelewie
- * tradycyjnym. Fakturę VAT wystawia wyłącznie inFakt (`infakt.ts`); sklep nie
- * składa jej sam, żeby do jednej sprzedaży nie istniały dwa dokumenty.
+ * tradycyjnym. Fakturę VAT Sprzedawca wystawia poza sklepem.
  */
 export function buildProformaPdf(order: Order): Buffer {
   const buyer = order.customer.isCompany
@@ -28,6 +27,12 @@ export function buildProformaPdf(order: Order): Buffer {
     { text: CONTACT_DETAILS.company, size: 10 },
     { text: CONTACT_DETAILS.address, size: 10 },
     { text: `NIP ${CONTACT_DETAILS.nip} · REGON ${CONTACT_DETAILS.regon}`, size: 10 },
+    {
+      text: `KRS ${CONTACT_DETAILS.krs} · kapitał zakładowy ${CONTACT_DETAILS.shareCapital}`,
+      size: 9,
+    },
+    { text: 'Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu,', size: 9 },
+    { text: 'VIII Wydział Gospodarczy Krajowego Rejestru Sądowego', size: 9 },
 
     { text: 'Nabywca', size: 11, bold: true, spaceBefore: 14 },
     ...buyer.filter(Boolean).map((text) => ({ text, size: 10 })),

@@ -37,8 +37,6 @@ export function Footer() {
               Dostarczamy estetyczne, gotowe koperty premium, które pomagają budować w pełni profesjonalny wizerunek Twojej marki.
             </p>
             <div className="pay-badges" style={{ marginTop: 'var(--space-4)' }}>
-              <span className="pay-badge">Przelewy24</span>
-              <span className="pay-badge">BLIK</span>
               <span className="pay-badge">Przelew</span>
               <span className="pay-badge">Faktura 14 dni</span>
             </div>
@@ -100,7 +98,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} <a href="https://jdalaszynski.pl/" target="_blank" rel="noopener noreferrer">Jakub Dalaszyński</a>. Wszelkie prawa zastrzeżone.
+            © {new Date().getFullYear()} {CONTACT_DETAILS.company}. Wszelkie prawa zastrzeżone.
           </span>
         </div>
       </div>

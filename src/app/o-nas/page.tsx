@@ -66,7 +66,7 @@ const BENEFITS: { heading: string; text: string }[] = [
   },
   {
     heading: 'Zakup przygotowany pod firmę',
-    text: 'Wygodne płatności online lub przelewem, szybka wysyłka kurierem w całej Polsce. Instytucje publiczne, które nie mogą płacić z góry, rozliczamy z odroczonym terminem 14 dni.',
+    text: 'Płatność przelewem na podstawie faktury proforma, szybka wysyłka kurierem w całej Polsce. Instytucje publiczne, które nie mogą płacić z góry, rozliczamy z odroczonym terminem 14 dni.',
   },
   {
     heading: 'Jeden rozmówca od pytania do paczki',

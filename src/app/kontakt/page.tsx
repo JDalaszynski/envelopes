@@ -79,15 +79,15 @@ export default function ContactPage() {
             <div className="card">
               <h2 style={{ fontSize: 20, marginBottom: 'var(--space-3)' }}>Dane rejestrowe</h2>
               <p className="small muted" style={{ margin: 0 }}>
-                {CONTACT_DETAILS.company}
+                {CONTACT_DETAILS.companyFull}
                 <br />
                 {CONTACT_DETAILS.address}
                 <br />
-                NIP {CONTACT_DETAILS.nip}
+                KRS {CONTACT_DETAILS.krs}, {CONTACT_DETAILS.registryCourt}
                 <br />
-                REGON {CONTACT_DETAILS.regon}
+                NIP {CONTACT_DETAILS.nip}, REGON {CONTACT_DETAILS.regon}
                 <br />
-                Działalność wpisana do CEIDG
+                Kapitał zakładowy {CONTACT_DETAILS.shareCapital}
               </p>
               <p className="small" style={{ marginTop: 'var(--space-4)', marginBottom: 0 }}>
                 Więcej o marce Envelopes i o tym, jak pracujemy, znajdą Państwo na stronie{' '}

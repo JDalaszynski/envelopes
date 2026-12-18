@@ -20,19 +20,18 @@ import type { BlogPost } from './blog';
 
 /**
  * Adres kanoniczny serwisu. Zasila sitemapę, robots.txt, wszystkie JSON-LD
- * i adresy zwrotne Przelewy24.
+ * i linki w e-mailach.
  *
  * Fallback wskazuje na produkcję świadomie: brak zmiennej na hostingu nie
  * może skutkować sitemapą i danymi strukturalnymi wskazującymi na localhost.
  * Do pracy lokalnej ustaw `NEXT_PUBLIC_SITE_URL=http://localhost:3000`
- * w `.env.local` — inaczej webhook P24 pojedzie na produkcję.
+ * w `.env.local` — inaczej linki w e-mailach z lokalnych testów wskażą produkcję.
  */
 /*
  * Końcowy ukośnik jest ucinany, bo **każde** użycie tej stałej ma postać
  * `${SITE_URL}/ścieżka`. Wartość `https://envelopes.pl/` dawała adresy
  * z podwójnym ukośnikiem (`https://envelopes.pl//koperty-dl`) w sitemapie,
- * w `robots.host`, w `image` danych strukturalnych, w linkach e-mail
- * i w adresach powrotnych Przelewy24. Dla wyszukiwarki to inny adres niż
+ * w `robots.host`, w `image` danych strukturalnych i w linkach e-mail. Dla wyszukiwarki to inny adres niż
  * kanoniczny, więc normalizujemy w jednym miejscu zamiast pilnować zapisu
  * zmiennej na każdym środowisku osobno.
  */
@@ -121,7 +120,7 @@ export function organizationJsonLd() {
     '@type': ['Organization', 'OnlineStore'],
     '@id': ORGANIZATION_ID,
     name: 'Envelopes',
-    legalName: CONTACT_DETAILS.company,
+    legalName: CONTACT_DETAILS.companyFull,
     url: SITE_URL,
     sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
     description:
@@ -143,7 +142,7 @@ export function organizationJsonLd() {
     brand: brandRef,
     areaServed: { '@type': 'Country', name: 'Polska' },
     currenciesAccepted: 'PLN',
-    paymentAccepted: 'BLIK, karta płatnicza, przelew, faktura z odroczonym terminem płatności',
+    paymentAccepted: 'przelew, faktura z odroczonym terminem płatności',
     address: {
       '@type': 'PostalAddress',
       streetAddress: CONTACT_DETAILS.street,
