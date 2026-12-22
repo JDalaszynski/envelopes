@@ -119,7 +119,7 @@ Nadruk na samym przodzie to „z nadrukiem"; zamknięcie dopisujemy: „z nadruk
 albo „z nadrukiem na przodzie i zamknięciu".
 
 **Cennik** — DL 2,58 zł, C6 2,12 zł, K4 2,15 zł brutto za sztukę; nadruk na przodzie +1,99 zł,
-nadruk na zamknięciu (klapka z tyłu) +1,99 zł, personalizacja +2,99 zł, ekspres +1,50 zł. Cena zależy wyłącznie od formatu — wszystkie 19 kolorów
+nadruk na zamknięciu (klapka z tyłu) +1,99 zł, personalizacja +2,99 zł, ekspres +1,60 zł. Cena zależy wyłącznie od formatu — wszystkie 19 kolorów
 kosztuje tyle samo, bez rabatów ilościowych.
 
 **Klient płaci tyle, ile zobaczył** — `DEFAULT_PRICING` w `src/lib/pricing.ts` jest jedynym
@@ -141,7 +141,7 @@ dodania do koszyka.
 Dopłata ekspresowa nalicza się od łącznej liczby sztuk w koszyku i jest wliczona w ceny pozycji —
 w podsumowaniu pokazujemy ją osobno wyłącznie informacyjnie, żeby nie policzyć jej dwa razy.
 
-**Czas realizacji** — 5 dni roboczych (standard) lub 2 dni robocze (ekspres, +1,50 zł/szt.)
+**Czas realizacji** — 5 dni roboczych (standard) lub 2 dni robocze (ekspres, +1,60 zł/szt.)
 dla zamówień z nadrukiem lub personalizacją. Zamówienie bez tych opcji nie przechodzi przez
 produkcję: idzie w 2 dni robocze bez dopłaty i bez pytania klienta o wybór (`leadDaysPlain`).
 Regułę trzyma `leadTimeDays` w `src/lib/pricing.ts` i stosuje ją zarówno koszyk, jak i serwer

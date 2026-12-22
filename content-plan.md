@@ -416,6 +416,22 @@ nie liczą się do kadencji czterech pozycji tygodniowo i nie mają filara.
 
 ## Dziennik wdrożeń
 
+### 22 grudnia 2026 — ekspres: 1,60 zł brutto zamiast 1,50 zł
+
+**Decyzja właściciela.** `DEFAULT_PRICING.express` 1,5 → 1,6 (netto 1,30 zł). Pozostałe stawki bez
+zmian. Najdroższa konfiguracja DL w `AggregateOffer`: 9,06 → 9,16 zł.
+
+**Co przepisało się samo.** Koszyk, kwota liczona przez serwer, cenniki, FAQ z `FAQPage`,
+`HowTo`, `/llms.txt` i tabele we wpisach czytają stałą. Porównanie buildu sprzed zmiany i po niej:
+różnią się wyłącznie kwoty ekspresu i ich pochodne, na 16 stronach. Koszyki zapisane
+w przeglądarkach przeliczają się przy otwarciu. Złożone zamówienia zachowują swoją cenę.
+
+**Ręcznie.** `README.md`, `knowledge-base.md`, definicja agenta. Regulamin odsyła do Cennika bez
+kwoty, więc się nie zmienia.
+
+**Daty.** `PAGE_UPDATED` → 22 grudnia dla `/`, pięciu filarów i siedmiu LP branżowych; `updated`
+w trzech wpisach (poz. 9, 16 i 45).
+
 ### 12 października 2026 — minimum kopert gładkich: 10 sztuk zamiast 1
 
 **Decyzja właściciela.** `DEFAULT_PRICING.moqWithoutPrint` wzrosło z 1 do 10. Oba progi są dziś

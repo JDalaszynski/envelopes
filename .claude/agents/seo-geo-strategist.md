@@ -84,7 +84,7 @@ przelewów. **Nie wpisuj tych danych ręcznie w treściach — zawsze odwołuj s
 - **Aktywny jest tylko format DL (110 × 220 mm, 2,58 zł brutto/szt.).** C6 i K4 mają
   `disabled: true` — „Dostępne wkrótce". **To najważniejsze ograniczenie strategiczne w projekcie.**
 - **19 kolorów w identycznej cenie** — bez dopłat za perłę i metalik, bez rabatów ilościowych.
-- **Usługi:** nadruk +1,99 zł/szt., personalizacja/adresowanie +2,99 zł/szt., ekspres +1,50 zł/szt.
+- **Usługi:** nadruk +1,99 zł/szt., personalizacja/adresowanie +2,99 zł/szt., ekspres +1,60 zł/szt.
 - **Nadruk ma dwa miejsca: przód koperty i zamknięcie (klapkę z tyłu)** — od 23 września 2026.
   Każda strona to osobna dopłata w tej samej wysokości (`DEFAULT_PRICING.print` za przód,
   `DEFAULT_PRICING.backPrint` za zamknięcie), obie strony łączą się ze sobą i z personalizacją.
@@ -621,7 +621,7 @@ Marketingowa wata nie jest tylko brzydka — jest niecytowalna, bo nie zawiera n
 | --- | --- |
 | „Oferujemy szeroką gamę eleganckich kopert w atrakcyjnych cenach." | „Koperty DL 110 × 220 mm dostępne są w 19 kolorach, każdy w tej samej cenie 2,58 zł brutto za sztukę." |
 | „Przyjmujemy zamówienia detaliczne." | „Realizujemy koperty z własnym nadrukiem firmowym w nakładach już od 10 sztuk." |
-| „Zadbamy o szybką realizację Twojego zamówienia!" | „Koperty z nadrukiem wysyłamy w 5 dni roboczych, a w trybie ekspresowym — w 2 dni za dopłatą 1,50 zł brutto od sztuki." |
+| „Zadbamy o szybką realizację Twojego zamówienia!" | „Koperty z nadrukiem wysyłamy w 5 dni roboczych, a w trybie ekspresowym — w 2 dni za dopłatą 1,60 zł brutto od sztuki." |
 | „Nasze koperty świetnie sprawdzą się w wielu zastosowaniach." | „Format DL mieści kartkę A4 złożoną na trzy, voucher 99 × 210 mm i standardowy bilet." |
 | „Współpracujemy z wieloma zadowolonymi klientami z różnych branż." | Nic — dopóki nie ma realnego zamówienia, na które właściciel dał zgodę. Wymyślony przykład klienta łamie pkt 4.1 niezależnie od tego, jak dobrze brzmi. |
 

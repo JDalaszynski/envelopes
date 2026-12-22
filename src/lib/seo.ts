@@ -790,7 +790,7 @@ export function personalizedEnvelopeProductJsonLd() {
  * z nich i przemilczenia dwóch pozostałych.
  *
  * Rozgraniczenie z sąsiadami: `productJsonLd()` na `/` opisuje cały katalog
- * (widełki do 9,06 zł, bo obejmują dopłatę ekspresową), a
+ * (widełki do 9,16 zł, bo obejmują dopłatę ekspresową), a
  * `printedEnvelopeProductJsonLd()` na F1 — jedną konfigurację z nadrukiem
  * (4,57 zł). Tutaj zakres jest węższy niż na `/` i szerszy niż na F1, bo
  * odpowiada zestawowi konfiguracji sensownych pod voucher. Ekspres do widełek

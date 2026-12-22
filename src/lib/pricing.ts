@@ -44,7 +44,7 @@ export const DEFAULT_PRICING: PricingConfig = {
   print: 1.99,
   backPrint: 1.99,
   personalization: 2.99,
-  express: 1.5,
+  express: 1.6,
   // Koszt dostawy jest stały niezależnie od przewoźnika i wartości zamówienia.
   // Brak progu darmowej dostawy i brak odbioru osobistego (pkt 1.5).
   delivery: { kurier: 19.99, paczkomat: 19.99 },

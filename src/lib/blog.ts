@@ -1286,7 +1286,8 @@ const POSTS: BlogPost[] = [
        o minimalnym nakładzie (poz. 46). 23 września: dopłata za nadruk
        na zamknięciu w pierwszej sekcji */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-12-18',
+    /* 22 grudnia 2026: ekspres 1,60 zł zamiast 1,50 zł */
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'eko',
     format: 'DL',
@@ -2391,7 +2392,8 @@ const POSTS: BlogPost[] = [
     date: '2026-08-26',
     /* Akapit rozgraniczający dwa kalendarze — odsyła do LP poz. 25.
        18 grudnia 2026: płatność wyłącznie przelewem (bez BLIK i karty). */
-    updated: '2026-12-18',
+    /* 22 grudnia 2026: ekspres 1,60 zł zamiast 1,50 zł */
+    updated: '2026-12-22',
     readingMinutes: 7,
     colorId: 'granatowy',
     format: 'DL',
@@ -4029,7 +4031,8 @@ const POSTS: BlogPost[] = [
     date: '2026-09-26',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października).
        18 grudnia 2026: bez BLIK i Przelewy24 — pozostali klienci płacą przelewem. */
-    updated: '2026-12-18',
+    /* 22 grudnia 2026: ekspres 1,60 zł zamiast 1,50 zł */
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'granatowy',
     format: 'DL',
