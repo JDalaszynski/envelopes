@@ -138,7 +138,11 @@ const OCCASIONS: { name: string; text: string }[] = [
  *   listy: ślub jest najczęstszą okazją w tym klastrze (sekcja `#okazje`),
  *   a wpis odpowiada gościowi na pytania, których ta strona nie zadaje —
  *   kartka z życzeniami obok banknotów, podpis i odcień do zaproszenia.
- *   Pięć kart układa się w siatkę 3 + 2, jak na F2.
+ *   Pięć kart układało się w siatkę 3 + 2, jak na F2.
+ * - co napisać na kopercie → od 22 grudnia 2026 druga karta listy. Karty
+ *   okazji mówią, gdzie złożyć podpis, a wpis daje gotowe formuły na komunię,
+ *   chrzest, urodziny i dla księdza. Sześć kart to siatka 3 + 3 i górna
+ *   granica z briefu (3-6 treści wspierających).
  *
  * Świadomie **pominięte**: `jak-wreczyc-bon-podarunkowy...` i
  * `koperta-ozdobna-na-voucher...`. Oba opisują wydanie bonu przez firmę
@@ -150,9 +154,15 @@ const moqGuide = getPost('dlaczego-koperty-z-nadrukiem-od-10-sztuk');
 const namedEnvelopeGuide = getPost('personalizowana-koperta-na-pieniadze-kiedy-warto');
 const leadTimeGuide = getPost('szybka-realizacja-kopert-terminy-i-ekspres');
 const weddingGuide = getPost('koperty-na-pieniadze-na-slub-format-i-kolor');
-const GUIDES = [weddingGuide, namedEnvelopeGuide, paletteGuide, moqGuide, leadTimeGuide].filter(
-  (post) => post !== undefined
-);
+const signGuide = getPost('jak-podpisac-koperte');
+const GUIDES = [
+  weddingGuide,
+  signGuide,
+  namedEnvelopeGuide,
+  paletteGuide,
+  moqGuide,
+  leadTimeGuide,
+].filter((post) => post !== undefined);
 
 const moneyTitle = `Koperty na pieniądze — ozdobne, w ${COLORS.length} kolorach`;
 const moneyDescription = `Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny — banknot wchodzi płasko. Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, ${formatPrice(plain.unitTotal)} brutto za sztukę. Wysyłka w ${DEFAULT_PRICING.leadDaysPlain} dni robocze.`;
@@ -339,13 +349,19 @@ export default function MoneyEnvelopesPage() {
                 <p className="small" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
                   {occasion.text}
                 </p>
-                {/* Link w dół do wpisu z poz. 44 — karta o weselu jest jedyną, która
-                    ma osobny poradnik: kartka z życzeniami, podpis i odcień do
-                    zaproszenia. Pozostałe okazje zostają przy tekście strony. */}
+                {/* Linki w dół: karta o weselu prowadzi do wpisu z poz. 44 (kartka,
+                    podpis i odcień do zaproszenia), karta o komunii do wzorów
+                    podpisu. Pozostałe okazje zostają przy tekście strony. */}
                 {occasion.name === 'Wesele' && weddingGuide && (
                   <p className="small muted" style={{ margin: 'var(--space-2) 0 0' }}>
                     Jaki format i kolor wybrać na ślub, opisujemy w poradniku{' '}
                     <Link href={`/blog/${weddingGuide.slug}`}>koperty na pieniądze na ślub</Link>.
+                  </p>
+                )}
+                {occasion.name === 'Komunia' && signGuide && (
+                  <p className="small muted" style={{ margin: 'var(--space-2) 0 0' }}>
+                    Gotowe wzory do przepisania są w poradniku{' '}
+                    <Link href={`/blog/${signGuide.slug}`}>jak podpisać kopertę</Link>.
                   </p>
                 )}
               </div>

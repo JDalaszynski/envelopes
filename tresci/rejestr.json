@@ -113,7 +113,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-13",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {},
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      },
       "zadanie": {
         "rodzaj": "ctr",
         "tytul": "Sprawdzić klikalność po powrocie frazy cenowej",
@@ -162,7 +165,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dl",
@@ -201,7 +206,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-na-vouchery",
@@ -240,7 +247,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {},
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      },
       "zadanie": {
         "rodzaj": "konwersja",
         "tytul": "Dodać nadruk na zamknięciu do stron o bonach",
@@ -286,7 +296,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-na-pieniadze",
@@ -325,7 +337,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-07",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-kancelarii",
@@ -360,7 +375,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-07",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {},
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      },
       "zadanie": {
         "rodzaj": "konwersja",
         "tytul": "Dodać nadruk na zamknięciu do stron o dokumentach",
@@ -405,7 +422,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-nieruchomosci",
@@ -477,7 +496,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-15",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-na-certyfikaty",
@@ -513,7 +534,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-15",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-hoteli",
@@ -548,7 +571,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-klinik",
@@ -583,7 +608,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-salonow-spa",
@@ -618,7 +645,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-05",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-restauracji",
@@ -654,7 +683,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-06",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-dla-salonow-fryzjerskich",
@@ -724,7 +755,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-granatowy",
@@ -758,7 +791,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-zloty",
@@ -793,7 +828,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-ecru",
@@ -829,7 +866,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-bialy",
@@ -863,7 +902,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-matcha",
@@ -897,7 +938,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-blekit-lupkowy",
@@ -931,7 +974,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-taupe",
@@ -965,7 +1010,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-szara",
@@ -999,7 +1046,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-niebieski",
@@ -1033,7 +1082,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-jasnoniebieska",
@@ -1067,7 +1118,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-ciemnozielony",
@@ -1101,7 +1154,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-jasnozielony",
@@ -1136,7 +1191,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-czerwony",
@@ -1170,7 +1227,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-rozowa",
@@ -1204,7 +1263,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-eko",
@@ -1240,7 +1301,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-zolta",
@@ -1274,7 +1337,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-srebrna-perlowa",
@@ -1308,7 +1373,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "kolor-biala-perlowa",
@@ -1342,7 +1409,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "ile-kartek-miesci-koperta-dl-i-jak-je-zlozyc",
@@ -1379,7 +1448,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "jaki-format-koperty-wybrac-do-wkladki",
@@ -1414,7 +1485,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "cena-kopert-z-nadrukiem-i-koszt-zamowienia",
@@ -1448,7 +1521,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "adresowanie-kopert-z-arkusza-czy-recznie",
@@ -1485,7 +1560,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-16",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "jak-przygotowac-pliki-do-druku-na-kopertach",
@@ -1520,7 +1597,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-06-28",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "paleta-19-kolorow-jak-wybrac-odcien",
@@ -1556,7 +1635,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-20",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-bez-okienka-kiedy-je-wybrac",
@@ -1590,7 +1671,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-21",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "jak-zaadresowac-koperte-wysylana-przez-firme-wzor",
@@ -1629,7 +1712,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-22",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      }
     },
     {
       "id": "koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste",
@@ -1699,7 +1785,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-26",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "jak-wreczyc-bon-podarunkowy-zeby-wygladal-jak-prezent",
@@ -1734,7 +1822,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-07",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperta-ozdobna-na-voucher-jaki-format-i-kolor",
@@ -1769,7 +1859,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-10",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      }
     },
     {
       "id": "dlaczego-koperty-z-nadrukiem-od-10-sztuk",
@@ -1877,7 +1970,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-24",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      }
     },
     {
       "id": "personalizowane-koperty-slubne-adresy-gosci",
@@ -1947,7 +2043,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-25",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {},
+      "zgloszenia": {
+        "indexnow": "2026-12-22",
+        "gsc": "2026-12-22"
+      },
       "zadanie": {
         "rodzaj": "poglebienie",
         "tytul": "Dodać własne pytania do trzech wpisów",
@@ -1992,7 +2091,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-26",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "koperty-na-pieniadze-na-slub-format-i-kolor",
@@ -2031,14 +2132,16 @@
       "status": "opublikowane",
       "opublikowano": "2026-10-08",
       "zmieniono": "2026-12-22",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-22"
+      }
     },
     {
       "id": "jak-podpisac-koperte",
       "typ": "wpis",
       "sciezka": "/blog/jak-podpisac-koperte",
       "plik": "src/lib/blog.ts",
-      "tytul": "Jak podpisać kopertę: wzory na komunię, chrzest i urodziny",
+      "tytul": "Jak podpisać kopertę na komunię, chrzest i urodziny",
       "nazwa": "Jak podpisać kopertę",
       "zajawka": "Jak podpisać kopertę z prezentem: gotowe wzory na komunię, chrzest, urodziny i dla księdza, miejsce podpisu i to, czym pisać na ciemnym papierze.",
       "fraza": "jak podpisać kopertę",
@@ -2066,10 +2169,10 @@
         "tekst": "Wybierz kopertę, na której da się pisać"
       },
       "roznica": "Podpis na kopercie wręczanej do ręki. Adres pocztowy ma wpis o adresowaniu koperty, a podpis na kopercie ślubnej - wpis o pieniądzach na ślub: tu ślub dostaje jedno zdanie i link.",
-      "teza": "Największa luka w bazie: „jak podpisać kopertę” ma 1-10 tys. wyszukiwań miesięcznie, a warianty z komunią 100-1 tys. (Planer 22.12.2026). Zacząć od krótkiej odpowiedzi i tabeli: okazja, formuła na przodzie, podpis z tyłu albo na kartce. Potem: gdzie pisać (przód, klapka, kartka), czym pisać na papierze matowym, perłowym i ciemnym (odpowiedzi są na stronach kolorów), forma nazwiska w dopełniaczu. Bez wymyślonych zwyczajów: jeżeli formuła jest umowna, napisać to wprost. Sezon komunijny zaczyna się w kwietniu, więc wpis ma stać w Google od stycznia.",
       "priorytet": "P0",
-      "status": "w_kolejce",
-      "kolejnosc": 1,
+      "status": "opublikowane",
+      "opublikowano": "2026-12-22",
+      "zmieniono": "2026-12-22",
       "zgloszenia": {}
     },
     {
@@ -2178,7 +2281,7 @@
         "href": "/?format=DL&kolor=biala-perlowa#konfigurator",
         "tekst": "Wybierz kopertę na komunię"
       },
-      "roznica": "Uroczystości dziecka. Ślub ma osobny wpis, a gotowe formuły podpisu będą we wpisie o podpisywaniu kopert.",
+      "roznica": "Uroczystości dziecka. Ślub ma osobny wpis, a gotowe formuły podpisu są we wpisie /blog/jak-podpisac-koperte.",
       "teza": "Łączy dawne pozycje 65 i R1. „Koperta na komunię”, „koperta na chrzest” i „koperta na pieniądze komunia” mają po 100-1 tys. (Planer 22.12.2026), a szczyt przypada na kwiecień i maj. Minimum 10 sztuk trzeba nazwać od razu: gość kupuje zapas na kilka uroczystości, rodzic zamawia serię z napisem „Dziękujemy”. Wykorzystać istniejące zdjęcia błękitu łupkowego z nadrukiem na chrzest.",
       "priorytet": "P1",
       "status": "w_kolejce",

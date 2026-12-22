@@ -902,6 +902,26 @@ const WEDDING_UNIT_PRICE = calculatePrice({
   quantity: DEFAULT_PRICING.moqWithoutPrint,
 }).unitTotal;
 
+/* ── Wartości wyliczane dla wpisu o podpisywaniu koperty ───────────────── */
+
+/**
+ * Czym da się pisać na papierach z katalogu. Wpis nie dodaje nowych twierdzeń:
+ * grupy powtarzają to, co mówią strony kolorów (`color-pages.ts`).
+ * - Jasne i matowe: strony tych odcieni potwierdzają długopis.
+ * - Ciemne: pole `dark` katalogu, a na stronach długopis jest nieczytelny.
+ * - Z połyskiem: `hasSurfaceFinish()`, rada o cienkopisie alkoholowym pochodzi
+ *   ze strony Srebrnej Perłowej.
+ * - Reszta to odcienie pośrednie: strony kolorów nie mówią o pisaniu, więc
+ *   wpis nie obiecuje efektu, tylko każe zrobić próbę.
+ */
+const SIGN_PEN_IDS = ['ecru', 'bialy', 'jasnoniebieska', 'rozowa', 'zolta', 'jasnozielony', 'szara'];
+const SIGN_PEN_COLORS = SIGN_PEN_IDS.map(weddingColor);
+const SIGN_DARK_COLORS = COLORS.filter((color) => color.dark);
+const SIGN_MID_COLORS = COLORS.filter(
+  (color) => !SIGN_PEN_IDS.includes(color.id) && !color.dark && !hasSurfaceFinish(color.finish)
+);
+const signNames = (colors: EnvelopeColor[]) => listLabel(colors.map((color) => color.name));
+
 const POSTS: BlogPost[] = [
   {
     /* content-plan.md poz. 11 — treść wspierająca filar K4 (`/koperty-dl`),
@@ -2058,7 +2078,7 @@ const POSTS: BlogPost[] = [
        22 grudnia 2026. Właściciel fraz informacyjnych o adresowaniu listu
        (`jak zaadresować kopertę`, `adresowanie koperty wzór`); usługa
        `adresowanie kopert` należy do filara /koperty-personalizowane,
-       a podpis na kopercie okolicznościowej — do osobnego wpisu z kolejki.
+       a podpis na kopercie okolicznościowej — do wpisu `jak-podpisac-koperte`.
 
        Źródło liczb: „Zasady poprawnego adresowania i oznakowania przesyłek
        listowych", Poczta Polska, wersja z września 2025. Wymiary pól na
@@ -2096,6 +2116,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           'Koperta ma cztery pola, a każde ma swoje miejsce: nadawca po lewej u góry, opłata po prawej u góry, adresat po prawej na dole i pusty pas przy dolnej krawędzi. Adres wpisuje się na stronie bez klapki i bez sklejeń, równolegle do dłuższej krawędzi.',
           'Dane nadawcy nie są ozdobą. Bez nich poczta nie ma dokąd odesłać listu, którego nie udało się doręczyć.',
+          'Koperta z prezentem wręczana do ręki adresu nie potrzebuje. Wzory na komunię, chrzest i urodziny są w poradniku [jak podpisać kopertę](/blog/jak-podpisac-koperte).',
         ],
         table: {
           caption: 'Pola na stronie adresowej koperty według zasad Poczty Polskiej',
@@ -3367,7 +3388,7 @@ const POSTS: BlogPost[] = [
         id: 'mniej-niz-minimum',
         heading: `Co zrobić, gdy obdarowanych jest mniej niż ${DEFAULT_PRICING.moqWithPrint}`,
         paragraphs: [
-          `Przy kilku obdarowanych najprostsza jest koperta gładka z imieniem dopisanym odręcznie. Minimum jest takie samo — ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze — ale nie potrzeba listy imion, a koperty wysyłamy szybciej, bo nie przechodzą przez produkcję ani akceptację wizualizacji. Te, które zostaną, nie mają imienia ani daty, więc czekają na następną okazję. Do podpisu lepiej nadają się papiery matowe: na perłowym i metalicznym tusz schnie wolniej i łatwo go rozmazać.`,
+          `Przy kilku obdarowanych najprostsza jest koperta gładka z imieniem dopisanym odręcznie. Minimum jest takie samo — ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze — ale nie potrzeba listy imion, a koperty wysyłamy szybciej, bo nie przechodzą przez produkcję ani akceptację wizualizacji. Te, które zostaną, nie mają imienia ani daty, więc czekają na następną okazję. Do podpisu lepiej nadają się papiery matowe: na perłowym i metalicznym tusz schnie wolniej i łatwo go rozmazać. Gotowe formuły podaje poradnik [jak podpisać kopertę](/blog/jak-podpisac-koperte).`,
           'Drugą drogą jest dopełnienie serii kopertami na kolejną okazję. Koperta z samym imieniem nie ma daty, więc ta sama osoba może dostać dwie — jedną na święta, drugą na urodziny. Na liście wystarczy wpisać to imię dwa razy, bo jeden wiersz to zawsze jedna koperta.',
           `Progu nie da się obejść dopłatą. Wynika z pracy wykonywanej przed drukiem — sprawdzenia listy i wizualizacji do akceptacji — która wygląda tak samo przy pięciu i przy pięćdziesięciu kopertach. Uzasadnienie rozpisujemy w poradniku [dlaczego koperty z nadrukiem są od ${DEFAULT_PRICING.moqWithPrint} sztuk](/blog/dlaczego-koperty-z-nadrukiem-od-10-sztuk).`,
         ],
@@ -4447,7 +4468,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           'Bezpieczniej podpisać kartkę z życzeniami w środku, a na kopercie zostawić najwyżej krótką formułę, na przykład „Dla Pary Młodej”. Zwyczaj nie jest jednolity: część poradników zaleca podpis na kopercie, część wyłącznie na kartce.',
           'Powód jest praktyczny. Koperta trafia do skrzynki razem z wieloma innymi, a para otwiera ją później, więc podpis musi zostać z prezentem. Kartka z podpisem zostaje z nim nawet wtedy, gdy koperta zostanie wyrzucona.',
-          'Gdy chcą Państwo podpisać także kopertę, najlepszy jest odcień jasny i matowy. Pismo warto wypróbować najpierw na wewnętrznej stronie klapki.',
+          'Gdy chcą Państwo podpisać także kopertę, najlepszy jest odcień jasny i matowy. Pismo warto wypróbować najpierw na wewnętrznej stronie klapki. Formuły na inne uroczystości zebraliśmy w poradniku [jak podpisać kopertę](/blog/jak-podpisac-koperte).',
           `Zdjęcie otwierające ten poradnik pokazuje kopertę DL ${WEDDING_COVER_COLOR.name} z przykładowym nadrukiem „W dniu Ślubu” pismem odręcznym. Nadruk zamawia się od ${DEFAULT_PRICING.moqWithPrint} sztuk z tym samym napisem i dopiero po akceptacji wizualizacji, więc gość z jednym prezentem zostaje przy kopertach gładkich, a własne słowa pisze na kartce. Kiedy imię na kopercie się opłaca, liczymy w poradniku [personalizowana koperta na pieniądze](/blog/personalizowana-koperta-na-pieniadze-kiedy-warto).`,
         ],
       },
@@ -4526,6 +4547,254 @@ const POSTS: BlogPost[] = [
         {
           question: 'Czy koperty na ślub są dostępne w formacie C6?',
           answer: `Dziś nie. Format C6 ma w katalogu status „${FORMAT_MAP.C6.badge}” i nie da się go zamówić. Na ślub wystarcza koperta DL, w której banknoty leżą płasko, a obok mieści się kartka z życzeniami w formacie DL albo A6.`,
+        },
+      ],
+    },
+  },
+  {
+    /* `tresci/rejestr.json`, id `jak-podpisac-koperte` — wpis pod filarem
+       `/koperty-na-pieniadze`. Fraza główna: `jak podpisać kopertę`.
+
+       Pytanie wpisu: „mam kopertę z prezentem, co na niej napisać". Intencja
+       różni się od sąsiadów:
+       - adres pocztowy ma wpis `jak-zaadresowac-koperte…`: tutaj jedno zdanie
+         z odnośnikiem, bo część osób pisze „podpisać", a myśli „zaadresować";
+       - podpis dla pary młodej ma wpis `koperty-na-pieniadze-na-slub…`: tutaj
+         jedno zdanie z odnośnikiem i żadnego nagłówka o ślubie czy weselu;
+       - kolor na komunię i chrzest dostanie osobny wpis z kolejki, więc ten
+         nie dobiera odcienia do okazji, tylko pisak do papieru.
+
+       Formuły są umowne i wpis mówi to wprost. Imiona i nazwiska są
+       przykładowe. Odmiana nazwisk: Narodowe Centrum Kultury („Zapraszamy
+       Państwa Nowaków") i poradnia językowa PWN (A. Wolański, 1.05.2023),
+       kropka w skrócie „śp.": poradnia PWN (M. Bańko). Odczyt 22.12.2026. */
+    slug: 'jak-podpisac-koperte',
+    /* 51 znaków, 63 z dopiskiem marki. Tytuł roboczy z „wzory" miał 70. */
+    title: 'Jak podpisać kopertę na komunię, chrzest i urodziny',
+    lead: 'Jak podpisać kopertę z prezentem: gotowe wzory na komunię, chrzest, urodziny i dla księdza, miejsce podpisu i to, czym pisać na ciemnym papierze.',
+    category: 'Poradniki',
+    date: '2026-12-22',
+    readingMinutes: 7,
+    /* Bez `showcaseFile`: okładką jest zdjęcie katalogowe Ecru, czyli papieru,
+       na którym da się pisać i z którym otwiera się konfigurator. Kadry
+       aranżacyjne z napisami pokazują nadruk, a wpis jest o piśmie odręcznym. */
+    colorId: 'ecru',
+    format: 'DL',
+    ogImageSlug: 'blog-jak-podpisac-koperte',
+    ogImageAlt: 'Dwie koperty ozdobne DL Ecru bez nadruku, przednia klapką do widza, na jasnym tle',
+    keywords: [
+      'jak podpisać kopertę',
+      'jak podpisać kopertę na komunię',
+      'jak podpisać kopertę na chrzest',
+      'jak podpisać kopertę na urodziny',
+      'jak podpisać kopertę z pieniędzmi',
+      'co napisać na kopercie',
+      'jak podpisać kopertę dla księdza',
+    ],
+    intro:
+      'Jak podpisać kopertę z prezentem: na przodzie pisze się, dla kogo jest i z jakiej okazji, na przykład „Dla Zosi z okazji Pierwszej Komunii Świętej”. Życzenia i podpis osoby, która daje prezent, najlepiej zostawić na kartce w środku. To zwyczaj, a nie przepis, więc formułę można skrócić. Poniżej są wzory na dziesięć okazji, miejsce podpisu i dobór pisaka do papieru.',
+    sections: [
+      {
+        id: 'co-napisac',
+        heading: 'Co napisać na kopercie: wzory do przepisania',
+        paragraphs: [
+          'Na kopercie wystarczą dwie informacje: dla kogo jest prezent i z jakiej okazji. To, od kogo jest, lepiej napisać na kartce w środku. Wzory z tabeli można przepisać, zmieniając imiona, albo skrócić do samego „Dla Zosi”.',
+          'Żaden przepis nie mówi, co ma stać na kopercie wręczanej do ręki, a zwyczaje różnią się między rodzinami. Tabela podaje więc propozycje, a nie jedyne poprawne formuły.',
+          'Dwie sytuacje opisujemy osobno. Jeżeli koperta ma pojechać pocztą, potrzebuje adresu, a nie dedykacji: układ pól pokazuje poradnik [jak zaadresować kopertę](/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor). O podpisie na prezencie dla pary młodej piszemy w poradniku [koperty na pieniądze na ślub](/blog/koperty-na-pieniadze-na-slub-format-i-kolor).',
+        ],
+        table: {
+          caption: 'Wzory podpisu na kopercie z prezentem według okazji: przód koperty i kartka w środku',
+          head: ['Okazja', 'Na przodzie koperty', 'Podpis na kartce w środku'],
+          rows: [
+            [
+              'Pierwsza Komunia Święta',
+              '„Dla Zosi z okazji Pierwszej Komunii Świętej”',
+              '„Ciocia Ania i wujek Marek”',
+            ],
+            ['Chrzest', '„Dla Antosia z okazji Chrztu Świętego”', '„Chrzestni Ewa i Piotr”'],
+            ['Roczek', '„Dla Leona na pierwsze urodziny”', '„Babcia Krysia i dziadek Jan”'],
+            ['Bierzmowanie', '„Dla Jakuba z okazji bierzmowania”', '„Chrzestna Ewa z rodziną”'],
+            ['Urodziny', '„Dla Magdy z okazji urodzin”', '„Kasia i Tomek”'],
+            ['18. urodziny', '„Dla Kuby na osiemnaste urodziny”', '„Rodzina Nowaków”'],
+            [
+              '40., 50. i kolejne okrągłe urodziny',
+              '„Dla Jubilatki Haliny w dniu 50. urodzin”',
+              '„Koleżanki i koledzy z pracy”',
+            ],
+            ['Rocznica ślubu', '„Dla Basi i Andrzeja w 25. rocznicę ślubu”', '„Dzieci i wnuki”'],
+            ['Kolęda', '„Ofiara na kolędę, rodzina Nowaków”', 'Kartka nie jest potrzebna'],
+            [
+              'Msza za zmarłego',
+              '„Msza Święta za śp. Jana Nowaka, od rodziny Kowalskich”',
+              'Kartka tylko z kondolencjami',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'komunia',
+        heading: 'Jak podpisać kopertę na komunię',
+        paragraphs: [
+          'Kopertę na komunię podpisuje się imieniem dziecka i nazwą uroczystości: „Dla Zosi z okazji Pierwszej Komunii Świętej” albo krócej „Dla Zosi w dniu Pierwszej Komunii”. Życzenia, data i podpis gościa trafiają na kartkę w środku.',
+          'Na kartce najlepiej podpisać się tak, jak dziecko się do Państwa zwraca: „Ciocia Ania”, „Dziadkowie”, „Chrzestny Piotr”. Samo nazwisko niewiele mówi ośmiolatkowi, a przy kilkunastu kopertach rodzice muszą wiedzieć, komu podziękować.',
+          'Kwoty na kopercie lepiej nie pisać, bo przeczytają ją także inni goście. Jaka koperta mieści banknoty bez składania, pokazuje strona [koperty na pieniądze](/koperty-na-pieniadze).',
+        ],
+      },
+      {
+        id: 'chrzest-roczek-bierzmowanie',
+        heading: 'Jak podpisać kopertę na chrzest, roczek i bierzmowanie',
+        paragraphs: [
+          'Na chrzest pisze się imię dziecka i okazję: „Dla Antosia z okazji Chrztu Świętego”. Kopertę otworzą rodzice, więc równie dobre jest „Dla Antosia i jego rodziców”. Na kartce warto podać datę i pełne imiona chrzestnych, bo dziecko przeczyta ją dopiero po latach.',
+          'Na roczek wystarczy „Dla Leona na pierwsze urodziny” albo „Na roczek Leona”. Bierzmowanie przyjmuje już nastolatek, dlatego zdrobnienie z chrztu lepiej zamienić na imię, którego sam używa: „Dla Jakuba z okazji bierzmowania”.',
+        ],
+      },
+      {
+        id: 'urodziny-i-rocznica',
+        heading: 'Jak podpisać kopertę na urodziny, 18. urodziny i rocznicę ślubu',
+        paragraphs: [
+          'Kopertę na urodziny podpisuje się imieniem solenizanta i okazją: „Dla Magdy z okazji urodzin”. Wiek podaje się wtedy, gdy jest powodem przyjęcia, czyli na osiemnastkę i na okrągłe urodziny. Liczebnik zapisany cyframi ma kropkę: „w dniu 50. urodzin”.',
+          'Na 18. urodziny koperta może mówić mniej, a kartka więcej. „Dla Kuby na osiemnastkę” wystarczy na przodzie, a w środku jest miejsce na kilka zdań od siebie.',
+          'Na rocznicę ślubu wymienia się oboje małżonków: „Dla Basi i Andrzeja w 25. rocznicę ślubu”. Gdy prezent jest od całej grupy, na kartce dobrze zostawić miejsce, żeby podpisał się każdy osobno.',
+        ],
+      },
+      {
+        id: 'ksiadz-i-pogrzeb',
+        heading: 'Jak podpisać kopertę dla księdza i na pogrzeb',
+        paragraphs: [
+          'Na kopercie dla księdza pisze się, na co jest ofiara i od kogo: „Ofiara na kolędę, rodzina Nowaków”. Po chrzcie albo ślubie pasuje „Dla Księdza Proboszcza z podziękowaniem”. Ofiara na kolędę jest dobrowolna, a podpis zależy od Państwa, więc koperta bez nazwiska też jest w porządku.',
+          'Na kopercie z ofiarą za mszę najlepiej zapisać całą intencję: „Msza Święta za śp. Jana Nowaka”. Skrót „śp.” ma na końcu kropkę. Parafie przyjmują intencje różnie, dlatego o termin i zapis najlepiej zapytać w kancelarii.',
+          'Na pogrzebie podpis na kopercie przydaje się bardziej niż przy innych okazjach, bo rodzina może chcieć później podziękować. Do kondolencji pasuje „Dla rodziny śp. Jana Nowaka”, a nazwisko nadawcy może stać na klapce.',
+        ],
+      },
+      {
+        id: 'gdzie-podpisac',
+        heading: 'Jak i gdzie podpisać kopertę z pieniędzmi: przód, klapka czy kartka',
+        paragraphs: [
+          'Kopertę z pieniędzmi podpisuje się w trzech miejscach: okazja na przodzie, imię dającego na klapce, a życzenia z podpisem na kartce w środku. Najważniejsza jest kartka, bo zostaje z prezentem także wtedy, gdy koperta trafi do kosza.',
+          'Przód i klapkę widać na zdjęciu otwierającym ten poradnik. Napis na przodzie może stać na środku albo w dolnym rogu, w jednej lub dwóch liniach. Adres i znaczek nie są potrzebne, więc całe pole zostaje na kilka słów.',
+          'W poradach savoir-vivre’u można spotkać zalecenie, żeby na kopercie z pieniędzmi w ogóle nie pisać własnego nazwiska. Dotyczy ono głównie wesel. Kartka z podpisem spełnia je przy każdej okazji.',
+        ],
+        table: {
+          caption: 'Trzy miejsca podpisu na kopercie z prezentem: co w nich napisać i kiedy są potrzebne',
+          head: ['Miejsce', 'Co napisać', 'Kiedy się przydaje'],
+          rows: [
+            [
+              'Przód koperty',
+              'Dla kogo i z jakiej okazji',
+              'Koperta leży na stole obok innych albo wręcza ją ktoś w Państwa imieniu',
+            ],
+            [
+              'Klapka z tyłu',
+              'Imię albo nazwisko dającego',
+              'W środku nie ma kartki, na przykład przy ofierze albo na pogrzebie',
+            ],
+            [
+              'Kartka w środku',
+              'Życzenia, data i podpis',
+              'Zawsze, gdy prezent ma zostać zapamiętany razem z nadawcą',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'czym-pisac',
+        heading: 'Czym podpisać kopertę matową, perłową i ciemną',
+        paragraphs: [
+          'Na jasnym, matowym papierze pisze zwykły długopis albo cienkopis. Na papierze perłowym i metalicznym tusz schnie wolniej i łatwo go rozmazać, a na ciemnym długopisu nie widać. Dlatego kopertę do podpisania najpierw wybiera się po kolorze, a dopiero potem szuka pisaka.',
+          'Przed podpisaniem warto zrobić próbę na wewnętrznej stronie klapki: jedna kreska, minuta przerwy i przetarcie palcem. Tabela opisuje papiery z oferty Envelopes. Na kopercie innego producenta ten sam pisak może zachować się inaczej.',
+          `Szczegóły podają strony kolorów: [Ecru](${colorPath('ecru')}), [Czarny](${colorPath('czarny')}) i [Srebrna Perłowa](${colorPath('srebrna-perlowa')}). Kopertę, na której da się pisać długopisem, [wybiorą Państwo w konfiguratorze](/?format=DL&kolor=ecru#konfigurator), od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
+        ],
+        table: {
+          caption: `Czym pisać na kopertach DL w ${COLORS.length} kolorach: papier matowy, perłowy, metaliczny i ciemny`,
+          head: ['Papier', 'Kolory w Envelopes', 'Czym pisać'],
+          rows: [
+            ['Jasny, matowy', signNames(SIGN_PEN_COLORS), 'Długopis albo cienkopis'],
+            [
+              'W średnim odcieniu, matowy',
+              signNames(SIGN_MID_COLORS),
+              'Ciemny cienkopis, po próbie pod klapką: kontrast jest mniejszy niż na bieli',
+            ],
+            [
+              'Perłowy i metaliczny',
+              signNames(WEIGHT_GLOSS_COLORS),
+              'Cienkopis alkoholowy albo marker permanentny, po próbie i z czasem na wyschnięcie',
+            ],
+            [
+              'Ciemny',
+              signNames(SIGN_DARK_COLORS),
+              'Długopis jest nieczytelny, a jasny marker może się rozlać. Podpis zostaje na kartce',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'odmiana',
+        heading: 'Dla Nowaków czy dla Nowak: odmiana imion i nazwisk',
+        paragraphs: [
+          'Po słowach „dla” i „od” imię i nazwisko stoją w dopełniaczu: „Dla Jakuba Nowaka”, „Od rodziny Nowaków”. Podpis bez tych słów zostaje w mianowniku: „Anna i Piotr Nowakowie”.',
+          'Najczęstszy błąd to nieodmienione nazwisko małżeństwa. Narodowe Centrum Kultury w poradzie o zaproszeniach podaje formę „Państwa Nowaków”, a nie „Państwa Nowak”. Poradnia językowa PWN dodaje, że odmieniać należy wszystkie nazwiska, które mają w polszczyźnie swój wzór odmiany.',
+        ],
+        table: {
+          caption: 'Odmiana imienia i nazwiska na kopercie: forma po słowie „dla” i forma w podpisie',
+          head: ['Kto', 'Po słowie „dla”', 'W podpisie'],
+          rows: [
+            ['Kobieta', '„Dla Anny Nowak”, „Dla Anny Kowalskiej”', '„Anna Nowak”, „Anna Kowalska”'],
+            ['Mężczyzna', '„Dla Piotra Nowaka”, „Dla Piotra Kowalskiego”', '„Piotr Nowak”, „Piotr Kowalski”'],
+            ['Małżeństwo', '„Dla Anny i Piotra Nowaków”', '„Anna i Piotr Nowakowie”'],
+            ['Rodzina', '„Dla Państwa Kowalskich”', '„Rodzina Kowalskich”'],
+            ['Dziecko, zdrobnienie', '„Dla Zosi”, „Dla Antosia”, „Dla Kuby”', '„Zosia”, „Antoś”, „Kuba”'],
+          ],
+        },
+      },
+      {
+        id: 'zanim-podpisza',
+        heading: 'Zanim podpiszą Państwo kopertę',
+        paragraphs: ['Pięć rzeczy, które łatwiej sprawdzić przed napisaniem pierwszej litery.'],
+        list: [
+          'Koperta jest jeszcze pusta, bo na włożonych banknotach i kartce trudno pisać równo',
+          'Imię jest takie, jakiego używa obdarowany, i stoi w dopełniaczu po słowie „dla”',
+          'Pisak przeszedł próbę na wewnętrznej stronie klapki',
+          'Kartka w środku ma podpis i datę',
+          'Na przodzie nie ma kwoty',
+        ],
+      },
+    ],
+    /* Minimum nad przyciskiem (decyzja nr 4 w pliku agenta): gość z jednym
+       prezentem dowiaduje się o nim tutaj, a nie w koszyku. */
+    cta: `Koperta Ecru jest jasna i matowa, więc podpiszą ją Państwo zwykłym długopisem. Najmniejsze zamówienie to ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, czyli zapas na kilka uroczystości.`,
+    ctaConfigure: {
+      label: 'Wybierz kopertę, na której da się pisać',
+      format: 'DL',
+      color: 'ecru',
+    },
+    pillar: { href: '/koperty-na-pieniadze', anchor: 'koperty na pieniądze' },
+    faq: {
+      heading: 'Najczęstsze pytania o podpis na kopercie',
+      items: [
+        {
+          question: 'Co napisać na kopercie z pieniędzmi na komunię?',
+          answer:
+            'Na kopercie z pieniędzmi na komunię wystarczy imię dziecka i okazja: „Dla Zosi z okazji Pierwszej Komunii Świętej”. Życzenia i podpis, na przykład „Ciocia Ania i wujek Marek”, pisze się na kartce włożonej obok banknotów. Kwoty na kopercie lepiej nie podawać. To przyjęty zwyczaj, a nie obowiązkowy wzór.',
+        },
+        {
+          question: 'Co napisać na kopercie z pieniędzmi na osiemnastkę?',
+          answer:
+            'Na kopercie z pieniędzmi na osiemnastkę można napisać „Dla Kuby na osiemnaste urodziny” albo samo „Dla Kuby”. Życzenia i podpis zostają na kartce w środku. Na czarnej i granatowej kopercie długopisu nie widać, więc przy ciemnym kolorze przód zostaje pusty, a wszystkie słowa trafiają na kartkę.',
+        },
+        {
+          question: 'Czy na kopercie z prezentem pisze się, od kogo jest?',
+          answer:
+            'Nie trzeba. Podpis dającego najlepiej umieścić na kartce w środku, bo koperta często trafia do kosza zaraz po otwarciu. Jeżeli kartki nie ma, imię albo nazwisko można napisać na klapce z tyłu. Na przodzie zostaje wtedy tylko to, dla kogo jest prezent i z jakiej okazji.',
+        },
+        {
+          question: 'Co napisać na kopercie dla księdza po kolędzie?',
+          answer:
+            'Na kopercie na kolędę wystarczy „Ofiara na kolędę” i nazwisko rodziny, na przykład „rodzina Nowaków”. Ofiara jest dobrowolna, a podpis nie jest obowiązkowy, więc można go pominąć. Część parafii prosi o wrzucenie ofiary na tacę zamiast koperty, dlatego warto sprawdzić ogłoszenia swojej parafii.',
+        },
+        {
+          question: 'Jak podpisać kopertę od całej rodziny?',
+          answer:
+            'Od całej rodziny podpisuje się „Rodzina Nowaków” albo „Anna i Piotr Nowakowie z dziećmi”. Po słowie „od” potrzebny jest dopełniacz: „Od rodziny Nowaków”. Gdy obdarowane jest dziecko, czytelniejszy będzie podpis imionami, na przykład „Ciocia Ania, wujek Piotr, Ola i Staś”.',
         },
       ],
     },

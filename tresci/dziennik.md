@@ -2,6 +2,27 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2026-12-22 - Nowy wpis: jak podpisać kopertę
+
+**Adres:** `/blog/jak-podpisac-koperte`, pierwsza pozycja z kolejki (K2, pytania o kopertę).
+
+**Co jest na stronie:** tabela wzorów na dziesięć okazji, osobne odpowiedzi na komunię, chrzest, urodziny, dla księdza i na pogrzeb, trzy miejsca podpisu, dobór pisaka do 19 kolorów, odmiana nazwisk i pięć pytań FAQ. Wejście do konfiguratora z kolorem Ecru, minimum 10 sztuk przed przyciskiem.
+
+**Decyzje:**
+
+- Tytuł roboczy „Jak podpisać kopertę: wzory na komunię, chrzest i urodziny” miał 70 znaków z dopiskiem marki przy progu 66. Zostało „Jak podpisać kopertę na komunię, chrzest i urodziny”, a słowo „wzory” stoi w opisie i w pierwszym nagłówku.
+- Formuły są nazwane na stronie propozycjami. Nie znaleźliśmy źródła, które podawałoby obowiązujący wzór.
+- Okładką jest zdjęcie katalogowe Ecru, bo kadry z napisami pokazują nadruk, a nie pismo odręczne. Zdjęcie z chrztem w kadrze 16:9 ma ucięty napis.
+- Odcienie pośrednie (Jeansowy, Matcha, Szarobrązowy, Eko) dostały radę o próbie pod klapką: strony tych kolorów nie mówią, czym na nich pisać. Do uzupełnienia, gdy ktoś to sprawdzi na papierze.
+
+**Źródła, odczyt 22.12.2026:** odmiana nazwisk - Narodowe Centrum Kultury („Zapraszamy Państwa Nowaków”) i poradnia językowa PWN, kropka w skrócie „śp.” - poradnia PWN, dobrowolność ofiary na kolędę - Gazeta Prawna. Wyszukiwanie frazy głównej pokazało głównie artykuły o kwotach, bez gotowych wzorów podpisu.
+
+**Linki przychodzące:** `/koperty-na-pieniadze` (karta „Komunia” i poradniki) oraz wpisy o pieniądzach na ślub, o adresowaniu i o personalizowanej kopercie na pieniądze. Daty tych stron bez zmian.
+
+**Zgłoszenia:** po promocji na produkcję `npm run tresci:zglos -- --czekaj --nowa --gsc /blog/jak-podpisac-koperte`. Limit 7 próśb w Search Console z 22.12 jest wyczerpany, więc prośba najwcześniej 23.12.2026, jako pierwsza z listy.
+
+**Kiedy ocenić:** po 22.03.2027.
+
 ## 2026-12-22 - Nowy system treści, baza fraz i audyt całego serwisu
 
 **Zlecenie właściciela:** nowy agent na wzór MałeNaklejki i Wraca na miejsce, baza fraz SEO, GEO i AEO, przegląd serwisu pod kątem kanibalizacji i błędów, zakładka w panelu, zgłoszenia do Google.
@@ -28,12 +49,15 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Zgłoszenia:** 22.12.2026 w Search Console ruszyło „Sprawdź poprawkę” dla błędu serwera (5xx) z czasu przerwy: 83 adresy, wszystkie odpowiadają już kodem 200. Sprawdzanie obejmuje je zbiorczo i nie zużywa limitu 7 próśb. Wpis `/blog/szybka-realizacja-kopert-terminy-i-ekspres` jest w indeksie, prośba niepotrzebna.
 
-**GSC do zgłoszenia od dnia promocji na produkcję** (najwyżej 7 dziennie, przed każdą prośbą sprawdzić, czy produkcja pokazuje nową treść):
+**Promocja i zgłoszenia:** wdrożenie `bda1677` wypromowane na produkcję 22.12.2026. Sprawdzone na envelopes.pl: 61 adresów z sitemapy, 7 przekierowań w jednym kroku, nowe treści. Prośby o zindeksowanie z grupy 1 wysłane i przyjęte tego samego dnia (7 z 7). Sitemapa w Search Console: „Sukces”, odczyt 22.12.2026, 61 stron.
 
-1. `/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor`, `/koperty-na-pieniadze`, `/koperty-z-nadrukiem`, `/koperty-na-vouchery`, `/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl`, `/blog/gramatura-papieru-na-koperty`, `/blog/koperta-ozdobna-na-voucher-jaki-format-i-kolor`
-2. `/koperty/czarny`, `/koperty-dl`, `/koperty-premium`, `/koperty-na-certyfikaty`, `/blog/koperty-na-pieniadze-na-slub-format-i-kolor`, `/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia`, `/blog/odroczony-termin-platnosci-przy-zamowieniu-kopert`
-3. Pozostałe zmienione wpisy i strony kolorów, od tych z największą liczbą wyświetleń w panelu.
+**GSC do zgłoszenia od 23.12.2026** (najwyżej 7 dziennie, przed każdą prośbą sprawdzić, czy produkcja pokazuje nową treść):
 
-**IndexNow:** wszystkie zmienione adresy naraz, zaraz po promocji.
+1. **Zgłoszone 22.12.2026:** `/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor`, `/koperty-na-pieniadze`, `/koperty-z-nadrukiem`, `/koperty-na-vouchery`, `/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl`, `/blog/gramatura-papieru-na-koperty`, `/blog/koperta-ozdobna-na-voucher-jaki-format-i-kolor`
+2. `/blog/jak-podpisac-koperte` (po promocji), `/koperty/czarny`, `/koperty-premium`, `/koperty-na-certyfikaty`, `/blog/koperty-na-pieniadze-na-slub-format-i-kolor`, `/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia`, `/blog/odroczony-termin-platnosci-przy-zamowieniu-kopert`
+3. Od 25.12.2026: `/koperty-dl` (poprzednia prośba 18.12.2026, zasada 7 dni). `/koperty-z-nadrukiem` i `/koperty-na-vouchery` dostały 22.12 drugą prośbę po 4 dniach, bo zmieniła się treść. Następna najwcześniej 29.12.2026.
+4. Pozostałe zmienione wpisy i strony kolorów, od tych z największą liczbą wyświetleń w panelu.
+
+**IndexNow:** 22.12.2026 wysłane 52 zmienione adresy, odpowiedź 200.
 
 **Kiedy ocenić:** opisy i tytuły po 26.01.2027, pozycje po 22.03.2027.
