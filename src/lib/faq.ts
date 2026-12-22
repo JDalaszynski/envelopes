@@ -450,9 +450,9 @@ export const MONEY_FAQ_ITEMS: FaqItem[] = [
     answer: `Tak. Największa wkładka mieszcząca się w kopercie DL to ${MONEY_MAX_INSERT.short} × ${MONEY_MAX_INSERT.long} mm — z zapasem na kilka złożonych banknotów naraz, nie tylko jeden. Wymiary poszczególnych nominałów i to, że każdy z nich wchodzi płasko, bez składania, opisaliśmy na stronie wymiarów koperty DL.`,
   },
   {
-    question: 'Na jakie okazje najczęściej kupuje się kopertę na pieniądze?',
+    question: 'Jaka koperta na 18 urodziny z pieniędzmi w prezencie?',
     answer:
-      'Najczęściej na wesele, komunię i chrzciny — tam pieniądze w prezencie są normą, a koperta ozdobna zastępuje zwykłą, białą kopertę pocztową. Firmy sięgają po nią przy premiach i nagrodach w konkursach pracowniczych, a osoby prywatne — przy prezentach urodzinowych i świątecznych, gdy gotówka jest praktyczniejsza niż zgadywanie z upominkiem.',
+      'Na osiemnastkę pasuje koperta DL w mocnym kolorze: Czarny, Granatowy albo Złoty. Banknoty i kartka z życzeniami leżą w niej płasko. Na tych papierach długopis jest nieczytelny, dlatego podpis i życzenia lepiej zostawić na kartce w środku. Do podpisania samej koperty wystarczy jasny, matowy odcień, na przykład Ecru albo Biały.',
   },
 ];
 

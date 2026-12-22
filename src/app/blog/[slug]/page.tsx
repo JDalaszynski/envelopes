@@ -130,7 +130,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <span className="eyebrow">{post.category}</span>
           <h1>{post.title}</h1>
           <p className="small muted" style={{ marginTop: 'var(--space-3)' }}>
-            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && post.updated > post.date && (
+              <>
+                {' '}
+                · aktualizacja <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}{' '}
+            · {post.readingMinutes} min
             czytania
           </p>
 

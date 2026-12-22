@@ -919,9 +919,11 @@ const POSTS: BlogPost[] = [
        własnego `FAQPage` — dane strukturalne pytań zostają na filarze. */
     slug: 'ile-kartek-miesci-koperta-dl-i-jak-je-zlozyc',
     title: 'Ile kartek mieści koperta DL i jak je złożyć',
-    lead: 'Dowiedz się jak złożyć kartkę a4 do koperty dl aby zachować elegancję korespondencji. Zobacz ile kartek do koperty dl mieści się bezpiecznie i poznaj sprawdzone metody pakowania dokumentów biurowych.',
+    lead: 'Ile kartek A4 mieści koperta DL, jak złożyć arkusz na trzy, żeby wszedł płasko, i kiedy wkład robi się za gruby. Tabela z liczbą kartek i grubością.',
     category: 'Poradniki',
     date: '2026-08-18',
+    /* 22 grudnia 2026: nowy opis i ton */
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'granatowy',
     format: 'DL',
@@ -1084,7 +1086,7 @@ const POSTS: BlogPost[] = [
         heading: 'Pakowanie ręczne a automatyczne kopertowanie',
         paragraphs: [
           'Wszystkie koperty ozdobne Envelopes wykonane są z papieru barwionego w masie o gramaturze 115–140 g/m².',
-          'Koperty te są zoptymalizowane pod pakowanie ręczne: sztywny arkusz trzyma kształt przy wkładaniu wkładki i nadaje przesyłce prestiżowy wygląd. Nie są to koperty do maszynowych automatów pakujących (kopertówek), które wymagają cienkiego papieru 75–80 g/m².',
+          'Koperty te są zoptymalizowane pod pakowanie ręczne: sztywny arkusz trzyma kształt przy wkładaniu wkładki i nie faluje pod palcami. Nie są to koperty do maszynowych automatów pakujących (kopertówek), które wymagają cienkiego papieru 75–80 g/m².',
           'Do korespondencji firmowej, pism zarządczych, voucherów i zaproszeń pakowanie ręczne gwarantuje nienaganny stan każdego egzemplarza.',
         ],
       },
@@ -1134,12 +1136,13 @@ const POSTS: BlogPost[] = [
     title: 'Jaki format koperty wybrać do wkładki',
     /* Lead zasila `description`. Metoda, nie parametr — parametry stoją
        w tabeli niżej i w specyfikacji na filarze. */
-    lead: 'Sprawdź jaki format koperty wybrać dla różnych dokumentów. Poznaj zasady określające jaka koperta do wkładki będzie optymalna i uniknij pomyłek przy zamówieniach. Przejdź do naszego przewodnika po formatach.',
+    lead: 'Jaki format koperty wybrać do wkładki: zmierzyć złożony wkład, dodać 5 mm zapasu i porównać z tabelą. Przykłady dla A4, A5, voucherów i zaproszeń.',
     category: 'Poradniki',
     date: '2026-08-17',
     /* Akapit o dyplomach i certyfikatach — odsyła do LP poz. 27.
        24 września: odesłanie do wpisu o kopertach na zaproszenia (poz. 41). */
-    updated: '2026-09-24',
+    /* 22 grudnia 2026: nowy opis */
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'taupe',
     format: 'DL',
@@ -1263,12 +1266,16 @@ const POSTS: BlogPost[] = [
 
        Rozgraniczenie z filarem `/koperty-z-nadrukiem` (decyzja z 17 sierpnia
        2026). Filar zostaje właścicielem frazy usługowej `koperty z nadrukiem`
-       i całej warstwy transakcyjnej; ten wpis przejmuje frazę cenową
-       `koperty z nadrukiem cena` i przesuwa jednostkę rozliczenia ze **sztuki**
-       na **całe zamówienie**: dostawa rozłożona na sztuki oraz tabela pozycji,
+       i całej warstwy transakcyjnej; ten wpis przesuwa jednostkę rozliczenia
+       ze **sztuki** na **całe zamówienie**: dostawa rozłożona na sztuki oraz tabela pozycji,
        których nie doliczamy. Filar nadal ma sekcję `#cena` i pytanie „Ile
        kosztuje nadruk logo na kopertach?" w `PRINT_FAQ_ITEMS` — to sekcja
        strony sprzedażowej, nie osobny adres konkurujący o tę frazę.
+
+       22 grudnia 2026: frazy `koperty z nadrukiem cena` i `cennik` wróciły
+       do filara. Google i tak pokazywał na nie filar, a dwa tytuły o cenie
+       odbierały sobie kliknięcia. Wpis trzyma frazę o koszcie całego
+       zamówienia; slug zostaje, żeby nie tracić adresu.
 
        Świadomie nieobecne: uzasadnienie minimum 10 sztuk (poz. 46), terminy
        realizacji i moment, od którego biegną (poz. 16 i filar), specyfikacja
@@ -1276,10 +1283,10 @@ const POSTS: BlogPost[] = [
     slug: 'cena-kopert-z-nadrukiem-i-koszt-zamowienia',
     /* Tytuł bez kwoty i bez liczby — decyzja właściciela z 17 sierpnia 2026.
        Kwota należy do tabeli cennika, nie do nagłówka wyniku wyszukiwania. */
-    title: 'Cena kopert z nadrukiem i koszt zamówienia',
+    title: 'Koszt zamówienia kopert z nadrukiem i dostawą',
     /* Lead zasila `description`. Jedna kwota, nie trzy: koszt jednej wysłanej
        koperty jest liczbą, której nie ma nigdzie indziej w serwisie. */
-    lead: 'Sprawdź jak kształtuje się koszt zamówienia kopert z nadrukiem dla Twojej firmy. Poznaj czynniki wpływające na ostateczną wycenę i dokładnie zaplanuj swój budżet marketingowy. Przeczytaj nasz przejrzysty cennik.',
+    lead: 'Koszt zamówienia kopert z nadrukiem razem z dostawą dla czterech nakładów, lista pozycji, których nie doliczamy, i prosty wzór na własne wyliczenie.',
     category: 'Poradniki',
     date: '2026-08-17',
     /* Doszły odesłania do poradnika o terminach (poz. 16) i do poradnika
@@ -1298,10 +1305,9 @@ const POSTS: BlogPost[] = [
     ogImageAlt:
       'Dwie koperty DL z papieru Eko na ciemnym drewnianym blacie — widok klapki i przedniej ścianki',
     keywords: [
-      'koperty z nadrukiem cena',
-      'cena kopert z nadrukiem',
       'koszt zamówienia kopert z nadrukiem',
-      'koperty z nadrukiem koszt dostawy',
+      'ile kosztuje zamówienie kopert',
+      'koszt dostawy kopert',
     ],
     intro: `Zamówienie stu kopert DL z nadrukiem logo kosztuje ${formatPrice(REFERENCE_ORDER.withDelivery)} brutto: ${formatPrice(REFERENCE_ORDER.gross)} za koperty i ${formatPrice(DELIVERY_COST)} za jedną przesyłkę kurierską. Jedna gotowa koperta wychodzi więc ${formatPrice(REFERENCE_ORDER.perUnit)}. Poniżej rozpisujemy tę kwotę na czynniki, pokazujemy, jak zmienia się przy innym nakładzie, i wymieniamy pozycje, których do zamówienia nie doliczamy.`,
     sections: [
@@ -1490,11 +1496,12 @@ const POSTS: BlogPost[] = [
     /* Lead zasila `description` wpisu, więc otwiera go fraza główna, ale nie
        powtarza tytułu słowo w słowo — pod kartą na `/blog`, `/` i na filarze
        stoi bezpośrednio pod nagłówkiem o tej samej treści. */
-    lead: 'Zastanawiasz się czy wybrać adresowanie kopert z arkusza czy zaadresować koperty ręcznie? Odkryj, która metoda przygotowania listy adresów do nadruku oszczędzi czas Twojej firmy. Sprawdź nasz poradnik i zdecyduj.',
+    lead: 'Adresowanie kopert z arkusza czy wpisane w formularzu: o wyborze decyduje treść nadruku i to, gdzie leży lista odbiorców. Dwa pytania i lista kontrolna.',
     category: 'Poradniki',
     date: '2026-08-16',
     /* Akapit odsyłający do poz. 15 — przygotowanie listy po eksporcie */
-    updated: '2026-08-25',
+    /* 22 grudnia 2026: nowy opis, odpowiedź o druku adresów na własnej drukarce */
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'granatowy',
     format: 'DL',
@@ -1680,6 +1687,14 @@ const POSTS: BlogPost[] = [
         ],
       },
       {
+        id: 'wlasna-drukarka',
+        heading: 'Drukowanie na kopertach: jak wydrukować adres na własnej drukarce',
+        paragraphs: [
+          'Przy kilku kopertach wystarczy Word: karta Korespondencja, przycisk Koperty, format DL 110 × 220 mm w opcjach wydruku. Koperty podaje się pojedynczo, przez podajnik ręczny, bo złożony papier ma podwójną grubość i z głównej kasety łatwo się zacina. Pierwszy wydruk warto zrobić na zwykłej kartce przyciętej do wymiaru koperty.',
+          'Drukarka biurowa ma dwa ograniczenia. Nie drukuje bielą, więc na czarnej, granatowej czy zielonej kopercie adres będzie niewidoczny. I nie każda przyjmuje papier 115–140 g/m² złożony we dwoje, a limit gramatury podaje jej instrukcja. Przy ciemnym papierze i przy większej liście adresy lepiej zlecić razem z kopertami, od 10 sztuk.',
+        ],
+      },
+      {
         id: 'lista-kontrolna',
         heading: 'Lista kontrolna: który tryb wybrać',
         paragraphs: [
@@ -1706,11 +1721,12 @@ const POSTS: BlogPost[] = [
        filar /koperty-z-nadrukiem. Stary adres przekierowuje `next.config.mjs`. */
     slug: 'jak-przygotowac-pliki-do-druku-na-kopertach',
     title: 'Jak przygotować pliki do druku na kopertach',
-    lead: 'Zobacz jak powinno wyglądać poprawne przygotowanie logo do druku, aby uniknąć opóźnień. Sprawdź jakie pliki do druku na kopertach przyjmujemy oraz dlaczego polecamy plik wektorowy do nadruku. Przygotuj materiały.',
+    lead: 'Jak przygotować plik z logo do druku na kopertach: format wektorowy, krzywe zamiast czcionek, 300 dpi przy grafice i margines od krawędzi koperty.',
     category: 'Poradniki',
     date: '2026-06-28',
     /* 23 września: akapit o grafice na zamknięcie w sekcji o marginesach */
-    updated: '2026-09-23',
+    /* 22 grudnia 2026: nowy opis */
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'bialy',
     format: 'DL',
@@ -1841,12 +1857,13 @@ const POSTS: BlogPost[] = [
        dotyczące tego, jaki kolor pasuje do wizerunku firmy i czy nadruk
        będzie na nim czytelny. */
     slug: 'paleta-19-kolorow-jak-wybrac-odcien',
-    title: 'Koperty ozdobne: paleta 19 kolorów — jak wybrać odcień',
-    lead: 'Sprawdź, jak dobrać odcień kolorowej koperty ozdobnej do identyfikacji wizualnej firmy. Poznaj paletę 19 kolorów i wybierz najlepsze tło pod nadruk Twojego logo.',
+    title: 'Jaki kolor koperty wybrać do logo i okazji',
+    lead: 'Jaki kolor koperty wybrać do logo i okazji: 19 odcieni w sześciu rodzinach, ciemne i jasne tło pod nadruk, mat albo perła i pięć pytań na koniec.',
     category: 'Poradniki',
     date: '2026-08-20',
     /* Odnośnik do poz. 20 w sekcji o odcieniach jasnych */
-    updated: '2026-09-10',
+    /* 22 grudnia 2026: nowy tytuł i opis, sekcja o kolorach mocnych i ziemistych, linki do ośmiu odcieni */
+    updated: '2026-12-22',
     readingMinutes: 5,
     colorId: 'czarny',
     format: 'DL',
@@ -1854,18 +1871,18 @@ const POSTS: BlogPost[] = [
     ogImageSlug: 'blog-paleta-19-kolorow',
     ogImageAlt: 'Czarna koperta DL z białym nadrukiem zaproszenia obok czarnej klapki innej koperty',
     keywords: [
+      'jaki kolor koperty wybrać',
       'kolory kopert',
-      'jak wybrać odcień koperty',
-      'dobór koloru do marki',
-      'koperty ozdobne kolorowe',
+      'jak wybrać kolor koperty',
+      'kolor koperty do logo',
     ],
-    intro: `Kolor koperty to decyzja o tle, na którym wydrukowane zostanie Państwa logo. W ofercie Envelopes znajduje się 19 odcieni papieru ozdobnego o gramaturze od 115 do 140 g/m². Ponieważ każda koperta DL z naszej palety kosztuje dokładnie tyle samo — 2,58 zł brutto za sztukę — wybór koloru nie jest kwestią budżetu, lecz wyłącznie estetyki i spójności z marką. Poniżej pokazujemy, jak podzielona jest nasza paleta i który odcień będzie optymalny dla Państwa branży.`,
+    intro: `Kolor koperty to decyzja o tle, na którym wydrukowane zostanie Państwa logo. W ofercie Envelopes znajduje się 19 odcieni papieru ozdobnego o gramaturze od 115 do 140 g/m². Ponieważ każda koperta DL z naszej palety kosztuje dokładnie tyle samo — 2,58 zł brutto za sztukę — o kolorze decydują dwie rzeczy: logo i okazja. Jasny papier przyjmie znak wielobarwny, na ciemnym lepiej wygląda jeden jasny kolor. Poniżej jest podział palety i podpowiedzi dla branż oraz uroczystości.`,
     sections: [
       {
         id: 'podzial-palety',
         heading: 'Jak podzielona jest paleta 19 kolorów kopert ozdobnych',
         paragraphs: [
-          'Nasza paleta obejmuje 19 starannie wyselekcjonowanych odcieni, zgrupowanych w sześć rodzin kolorystycznych. Taki podział pozwala szybko zawęzić wybór z kilkunastu możliwości do kilku wariantów pasujących do tonacji Państwa marki.',
+          'Paleta ma 19 odcieni w sześciu rodzinach. Najpierw wybiera się rodzinę pasującą do logo, potem jeden z dwóch do pięciu odcieni w jej obrębie.',
           'Większość oferty to papiery całkowicie matowe, barwione w masie — oznacza to, że barwnik znajduje się w całej grubości arkusza, a nie tylko na jego powierzchni. Dzięki temu krawędzie koperty nie są białe, co jest charakterystyczne dla masowego druku offsetowego.',
           'Poza matami paleta obejmuje trzy odcienie z wykończeniem powierzchniowym: Złoty z połyskiem metalicznym oraz Srebrną Perłową i Białą Perłową o delikatnym, chłodnym połysku.',
         ],
@@ -1884,9 +1901,9 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'ciemne-kolory',
-        heading: 'Ciemne kolorowe koperty z jasnym nadrukiem — ekskluzywność w biznesie',
+        heading: 'Ciemne koperty z jasnym nadrukiem',
         paragraphs: [
-          'Wybór ciemnej koperty — takiej jak [Czarny](/koperty/czarny), [Granatowy](/koperty/granatowy) czy [Butelkowa Zieleń](/koperty/ciemnozielony) — jest sygnałem premium. Ciemne tło maskuje ewentualne zabrudzenia w transporcie i nadaje korespondencji prestiżowy charakter, obok którego trudno przejść obojętnie.',
+          'Wybór ciemnej koperty — takiej jak [Czarny](/koperty/czarny), [Granatowy](/koperty/granatowy) czy [Butelkowa Zieleń](/koperty/ciemnozielony) — dobrze znosi transport, bo nie widać na niej drobnych zabrudzeń, i odróżnia się od białej poczty na biurku odbiorcy.',
           'Decyzja o ciemnej kopercie wymusza jednak określoną technikę znakowania. Na ciemnym papierze barwionym w masie tradycyjny nadruk CMYK znika. Wyraźny efekt uzyskujemy stosując jasny nadruk — najczęściej całkowicie biały lub metalicznie złoty/srebrny.',
           'To rozwiązanie idealne dla marek z ustabilizowaną, minimalistyczną identyfikacją wizualną, dla których wyrazisty kontrast bieli na ciemnym tle jest przedłużeniem logotypu.',
         ],
@@ -1898,6 +1915,15 @@ const POSTS: BlogPost[] = [
           'Jeśli logotyp Państwa firmy składa się z kilku kolorów, które muszą zostać precyzyjnie odwzorowane na wydruku, najbezpieczniejszym wyborem są odcienie jasne. [Biały](/koperty/bialy), [Ecru](/koperty/ecru), [Błękitna](/koperty/jasnoniebieska) czy [Biała Perłowa](/koperty/biala-perlowa) przyjmują nadruk w pełnym kolorze bez wpływu na odcień pigmentu.',
           'Papiery pastelowe — takie jak [Różowa](/koperty/rozowa), [Matcha](/koperty/matcha), czy [Jasnozielony](/koperty/jasnozielony) — stanowią kompromis. Dodają do przesyłki unikalny kolor marki, a jednocześnie pozostają na tyle jasne, że czarny lub bardzo ciemny nadruk firmowy jest na nich doskonale czytelny.',
           'Taka paleta sprawdza się znakomicie w branży medycznej, edukacyjnej, w salonach kosmetycznych oraz przy wysyłce zaproszeń i bonów podarunkowych. Dobór odcienia pod konkretny bon — do branży i do okazji — rozpisujemy w poradniku [koperta ozdobna na voucher](/blog/koperta-ozdobna-na-voucher-jaki-format-i-kolor).',
+        ],
+      },
+      {
+        id: 'mocne-i-ziemiste',
+        heading: 'Kolory mocne i ziemiste: czerwień, żółć, szarość, brąz',
+        paragraphs: [
+          'Kolory nasycone wybiera się dla okazji. [Czerwone koperty](/koperty/czerwony) pasują do życzeń świątecznych i voucherów do restauracji, [żółte](/koperty/zolta) do wysyłek, które mają wyjść na wierzch stosu, a [niebieskie](/koperty/niebieski) do firm, które mają ten kolor w znaku.',
+          'Odcienie ziemiste są spokojniejsze i nie konkurują z logo. [Koperty eko](/koperty/eko) z brązowego papieru kraftowego pokazują surowiec, [szare](/koperty/szara) pasują do technologii i architektury, a [taupe](/koperty/taupe) ma najgrubszy papier w palecie, 140 g/m².',
+          'Na żółtym, szarym i kraftowym papierze najczytelniejszy jest czarny znak. Na czerwonym działa i czerń, i biel, więc o wyborze decyduje okazja: czerń wygląda technicznie, biel świątecznie.',
         ],
       },
       {
@@ -1918,7 +1944,7 @@ const POSTS: BlogPost[] = [
         list: [
           'Czy nadruk ma być jednokolorowy (biały/czarny), czy pełnokolorowy?',
           'Czy kolorystyka przesyłki ma współgrać z kolorami w księdze znaku marki?',
-          'Czy szukają Państwo efektu luksusowego (ciemne tło), czy klasycznego (jasne)?',
+          'Czy koperta ma się odróżniać od reszty poczty (tło ciemne albo nasycone), czy pasować do papieru firmowego (jasne)?',
           'Czy papier ma posiadać połysk (perła/metalik), czy być całkowicie matowy?',
           'Czy nadruk zdoła przebić się kontrastem, jeśli wybiorą Państwo papier pastelowy?',
         ],
@@ -1933,13 +1959,14 @@ const POSTS: BlogPost[] = [
        Rozgraniczenie z filarem F3: ten wpis obsługuje intencję decyzyjną dotyczącą wyboru między oknem a jego brakiem, podczas gdy filar po prostu podaje fakt, że cała oferta jest bez okienka. */
     slug: 'koperty-bez-okienka-kiedy-je-wybrac',
     title: 'Koperty bez okienka — kiedy je wybrać',
-    lead: 'Brak okienka w kopercie buduje prestiż i chroni poufne dane. Wybierzcie Państwo gładkie koperty DL w 19 kolorach z nadrukiem realizowanym od 10 sztuk.',
+    lead: 'Koperty bez okienka: kiedy zostawiają więcej miejsca na logo i lepiej chronią treść listu, a kiedy przy setkach faktur szybsza jest koperta z okienkiem.',
     category: 'Poradniki',
     date: '2026-08-21',
     /* Odnośnik do LP kancelaryjnej (poz. 17) w sekcji o poufności,
        a od 14 września — do LP biur rachunkowych (poz. 21) w sekcji
        o powierzchni nadruku, która wymienia tę branżę z nazwy */
-    updated: '2026-09-15',
+    /* 22 grudnia 2026: nowy opis, ton i odnośniki */
+    updated: '2026-12-22',
     readingMinutes: 5,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -1956,10 +1983,10 @@ const POSTS: BlogPost[] = [
     sections: [
       {
         id: 'estetyka',
-        heading: 'Koperty bez okienka to standard w korespondencji premium',
+        heading: 'Kiedy koperta bez okienka wygląda lepiej',
         paragraphs: [
-          'Koperta bez okienka to tradycyjna forma listu oficjalnego, która swoim jednolitym frontem buduje prestiż. Okienko adresowe kojarzy się z masową wysyłką faktur i wezwań do zapłaty, co automatycznie obniża rangę dokumentu.',
-          'W korespondencji oficjalnej, zaproszeniach i przesyłkach od kancelarii prawnych liczy się prestiż i dyskrecja. Koperta bez okienka przypomina tradycyjną formę eleganckiego listu. Jej powierzchnia nie jest zakłócona foliową wstawką, a struktura matowego papieru jest ciągła i spójna.',
+          'Koperta bez okienka to tradycyjna forma listu oficjalnego. Okienko kojarzy się z fakturą albo wezwaniem do zapłaty, więc zaproszenie, umowa czy podziękowanie w takiej kopercie wygląda jak rachunek.',
+          'W pismach kancelarii i w zaproszeniach liczy się też dyskrecja: z zewnątrz widać tylko nadawcę i adresata. Front bez foliowej wstawki jest jednolity, dlatego kolor papieru widać na całej kopercie.',
           'Decyzja o rezygnacji z okienka natychmiast przesuwa przesyłkę do kategorii listu oficjalnego, zanim jeszcze odbiorca zdąży rozerwać klapkę zamykającą.',
         ],
       },
@@ -2000,7 +2027,7 @@ const POSTS: BlogPost[] = [
           rows: [
             [
               'Korespondencja zarządów i pism prawnych',
-              'Rekomendowana, dba o prestiż i dyskrecję',
+              'Rekomendowana, z zewnątrz widać tylko nadawcę i adresata',
               'Kojarzona negatywnie, z wezwaniami masowymi',
             ],
             [
@@ -2022,19 +2049,30 @@ const POSTS: BlogPost[] = [
         },
       },
     ],
-    cta: 'Zapoznaj się z wymiarami gładkiej koperty DL, która nie posiada okienka ani szarego poddruku.',
+    cta: 'Wszystkie nasze koperty DL są bez okienka i bez szarego poddruku. Kolor i ilość wybierają Państwo w konfiguratorze.',
     ctaConfigure: { label: 'Sprawdź wymiary i dostępne kolory kopert', format: 'DL' },
     pillar: { href: '/koperty-dl', anchor: 'koperty dl' },
   },
   {
+    /* content-plan.md poz. 14 — wpis wspierający filar K2, przepisany
+       22 grudnia 2026. Właściciel fraz informacyjnych o adresowaniu listu
+       (`jak zaadresować kopertę`, `adresowanie koperty wzór`); usługa
+       `adresowanie kopert` należy do filara /koperty-personalizowane,
+       a podpis na kopercie okolicznościowej — do osobnego wpisu z kolejki.
+
+       Źródło liczb: „Zasady poprawnego adresowania i oznakowania przesyłek
+       listowych", Poczta Polska, wersja z września 2025. Wymiary pól na
+       kopercie DL są wyliczone z tych zasad: 110 − 40 − 15 = 55 mm wysokości
+       i 140 − 15 = 125 mm szerokości pola adresowego. Dokument nie mówi nic
+       o kolorze koperty — zdania o czytelności na ciemnym papierze to nasza
+       praktyka z druku i tak są napisane. */
     slug: 'jak-zaadresowac-koperte-wysylana-przez-firme-wzor',
-    title: 'Jak zaadresować kopertę wysyłaną przez firmę — wzór',
-    lead: 'Sprawdź poprawny wzór na adresowanie koperty od firmy. Poznaj układ danych nadawcy i odbiorcy, zasady formatowania i uniknij zwrotów korespondencji.',
+    title: 'Jak zaadresować kopertę — wzór dla firmy i urzędu',
+    lead: 'Jak zaadresować kopertę do osoby, firmy i urzędu: wzór z układem pól, marginesami i kolejnością wierszy według zasad Poczty Polskiej.',
     category: 'Poradniki',
     date: '2026-08-22',
-    /* Akapit odsyłający do poz. 15 — przygotowanie listy po eksporcie */
-    updated: '2026-08-25',
-    readingMinutes: 5,
+    updated: '2026-12-22',
+    readingMinutes: 6,
     colorId: 'niebieski',
     format: 'DL',
     showcaseFile: 'niebieska-koperta-dl-personalizacja-odreczna',
@@ -2042,63 +2080,146 @@ const POSTS: BlogPost[] = [
     ogImageSlug: 'blog-wzor-adresowania',
     ogImageAlt: 'Niebieska koperta DL z odręczną personalizacją imienną na drewnianym stole',
     keywords: [
-      'adresowanie koperty od firmy',
-      'jak zaadresować kopertę firmową',
-      'wzór adresowania koperty',
-      'dane nadawcy na kopercie',
+      'jak zaadresować kopertę',
+      'adresowanie koperty wzór',
+      'adresowanie koperty do firmy',
+      'jak zaadresować kopertę do urzędu',
+      'gdzie adresat na kopercie',
+      'gdzie nadawca na kopercie',
     ],
-    intro: 'Adresowanie koperty od firmy wymaga przestrzegania ścisłych reguł pocztowych. Poprawny układ danych gwarantuje, że korespondencja trafi do odbiorcy bez opóźnień, a w przypadku błędu — wróci do nadawcy. Poniżej przedstawiamy kompletny wzór rozmieszczenia informacji na kopercie DL, zasady formatowania adresów biznesowych oraz najczęstsze błędy powodujące zwroty przesyłek.',
+    intro:
+      'Jak zaadresować kopertę: adres nadawcy wpisuje się w lewym górnym rogu, a adres adresata w prawej dolnej części. Prawy górny róg zostaje na znaczek, a dolny pas o wysokości 15 mm musi być pusty. Poniżej jest wzór z podziałem na wiersze, wymiary pól na kopercie DL oraz przykłady dla osoby prywatnej, firmy i urzędu. Liczby pochodzą z zasad adresowania przesyłek listowych Poczty Polskiej.',
     sections: [
       {
         id: 'wzor-adresowania',
-        heading: 'Wzór: poprawne adresowanie koperty od firmy',
+        heading: 'Wzór adresowania koperty: co wpisać i gdzie',
         paragraphs: [
-          'Na kopercie firmowej dane rozmieszcza się w dwóch przeciwległych narożnikach. Dane nadawcy (firmy wysyłającej) umieszczamy w lewym górnym rogu. Dane odbiorcy zajmują prawy dolny róg, z zachowaniem marginesów dla maszyn sortujących.',
-          'Prawy górny róg jest zarezerwowany wyłącznie dla opłaty pocztowej (znaczka lub nadruku opłaty). Lewy dolny róg pozostawiamy pusty — poczta nanosi tam kody kreskowe służące do automatycznego sortowania listów.',
-          'Tabela poniżej precyzuje układ danych adresowych z podziałem na wiersze.',
+          'Koperta ma cztery pola, a każde ma swoje miejsce: nadawca po lewej u góry, opłata po prawej u góry, adresat po prawej na dole i pusty pas przy dolnej krawędzi. Adres wpisuje się na stronie bez klapki i bez sklejeń, równolegle do dłuższej krawędzi.',
+          'Dane nadawcy nie są ozdobą. Bez nich poczta nie ma dokąd odesłać listu, którego nie udało się doręczyć.',
         ],
         table: {
-          caption: 'Wzór rozmieszczenia danych nadawcy i odbiorcy na kopercie firmowej',
-          head: ['Wiersz', 'Dane nadawcy (lewy górny róg)', 'Dane odbiorcy (prawy dolny róg)'],
+          caption: 'Pola na stronie adresowej koperty według zasad Poczty Polskiej',
+          head: ['Pole', 'Gdzie na kopercie', 'Co się w nim znajduje'],
           rows: [
-            ['1', 'Nazwa firmy wysyłającej', 'Imię i nazwisko (lub nazwa działu)'],
-            ['2', 'Imię i nazwisko nadawcy (opcjonalnie)', 'Pełna nazwa firmy odbiorcy'],
-            ['3', 'Ulica i numer budynku/lokalu', 'Ulica i numer budynku/lokalu'],
-            ['4', 'Kod pocztowy i miejscowość', 'Kod pocztowy i miejscowość'],
+            ['Nadawca', 'Lewy górny róg', 'Nazwa, adres z kodem pocztowym, ewentualnie logo firmy'],
+            ['Znaczek albo znak opłaty', 'Prawy górny róg, 74 × 40 mm', 'Tylko opłata pocztowa'],
+            ['Adresat', 'Prawa dolna część, co najmniej 40 mm od górnej krawędzi', 'Pełny adres z kodem pocztowym'],
+            ['Miejsce informacyjne', 'Lewa część, pod adresem nadawcy', 'Adres strony, grafika, oznaczenie „Priorytet” albo „R”'],
+            ['Strefa kodowa', 'Pas 15 mm przy dolnej krawędzi', 'Nic. To miejsce na kod kreskowy poczty'],
           ],
         },
       },
       {
-        id: 'formatowanie-adresu',
-        heading: 'Jak sformatować adres docelowy',
+        id: 'przyklady',
+        heading: 'Jak zapisać adres: osoba prywatna, firma, urząd',
         paragraphs: [
-          'Poczta Polska i firmy kurierskie wymagają jednolitego zapisu adresu. Kod pocztowy zapisuje się zawsze z myślnikiem (np. 00-000), a nazwę miejscowości — w sposób czytelny, bez używania skrótów typu m. czy woj.',
-          'Numer lokalu oddzielamy od numeru budynku ukośnikiem, bez użycia słowa lokal czy m. Poprawny zapis to „ul. Nowa 15/2”. Jeśli list trafia do konkretnego działu w dużej korporacji, nazwę działu dopisujemy pod nazwiskiem odbiorcy, a nad nazwą firmy.',
-          'Dane adresowe wyrównujemy do lewej strony. Maszyny sortujące czytają tekst od lewej do prawej, dlatego środkowanie lub wyrównywanie do prawej (tzw. justowanie) spowalnia skanowanie i zwiększa ryzyko błędu.',
+          'Kolejność wierszy jest stała: najpierw imię i nazwisko albo pełna nazwa, potem ulica z numerem, na końcu kod pocztowy z miejscowością. Nazwę miejscowości pisze się wielkimi literami, bez podkreślenia, a kod stoi po jej lewej stronie.',
+          'Numer mieszkania w oficjalnym wzorze ma postać „26A m 14”. W miejscowości bez ulic zamiast ulicy wpisuje się nazwę miejscowości i numer domu. Wszystkie wiersze wyrównuje się do lewej.',
+        ],
+        table: {
+          caption: 'Przykłady zapisu adresu dla osoby prywatnej, firmy i urzędu',
+          head: ['Wiersz', 'Osoba prywatna', 'Firma', 'Urząd'],
+          rows: [
+            ['1', 'Janina Nowak', 'Przykład Meble sp. z o.o.', 'Urząd Miasta w Przykładowie'],
+            ['2', 'ul. Podleśna 26A m 14', 'Janina Nowak, dział zakupów', 'Wydział Spraw Obywatelskich'],
+            ['3', '00-000 PRZYKŁADOWO', 'ul. Fabryczna 8', 'ul. Rynek 1'],
+            ['4', 'nie dotyczy', '00-000 PRZYKŁADOWO', '00-000 PRZYKŁADOWO'],
+          ],
+        },
+      },
+      {
+        id: 'marginesy',
+        heading: 'Jakie marginesy zostawić na kopercie DL',
+        paragraphs: [
+          'Na kopercie DL o wymiarach 110 × 220 mm na adres odbiorcy zostaje prostokąt 125 × 55 mm. Zaczyna się 40 mm od górnej krawędzi i kończy 15 mm od prawej oraz 15 mm od dolnej.',
+          'Wokół samego adresu powinno zostać po 10 mm wolnego miejsca, a z prawej strony 15 mm. Druk ma mieć litery wysokie na co najmniej 2 mm. Odstęp między wierszami to od 20 do 50 procent wysokości czcionki, więc adres tworzy zwarty blok, a nie cztery luźne linijki.',
+          'Przechylenie bloku adresowego nie może przekroczyć 5 stopni. Przy naklejanych etykietach to najłatwiejszy błąd, bo etykietę przykleja się od ręki.',
+        ],
+        table: {
+          caption: 'Marginesy i wymiary pól adresowych na kopercie DL 110 × 220 mm',
+          head: ['Odległość albo wymiar', 'Wartość'],
+          rows: [
+            ['Adresat od górnej krawędzi', 'co najmniej 40 mm (tolerancja 2 mm)'],
+            ['Adresat od prawej krawędzi', 'co najmniej 15 mm'],
+            ['Adresat od dolnej krawędzi', 'co najmniej 15 mm'],
+            ['Początek pola adresowego', 'najwyżej 140 mm od prawej krawędzi'],
+            ['Wolne miejsce wokół adresu', '10 mm, z prawej strony 15 mm'],
+            ['Wysokość liter w druku', 'co najmniej 2 mm'],
+          ],
+        },
+      },
+      {
+        id: 'firma-i-urzad',
+        heading: 'Adresowanie koperty do firmy, do urzędu i do rąk własnych',
+        paragraphs: [
+          'W liście do firmy bezpieczniejsza jest pełna nazwa w pierwszym wierszu, a osoba albo dział w drugim. Samo nazwisko nie wystarczy: w biurowcu z kilkunastoma najemcami nikt nie wie, u kogo ta osoba pracuje. Nazwę podaje się razem z formą prawną, bo dwie spółki pod jednym adresem często różnią się tylko nią.',
+          'W liście do urzędu pierwszy wiersz to pełna nazwa instytucji bez skrótu, drugi to wydział. Numer sprawy, jeżeli go Państwo znają, lepiej podać w piśmie, a na kopercie najwyżej w lewej części, pod adresem nadawcy.',
+          'Dopisek „do rąk własnych” umieszcza się przy nazwisku osoby, która ma otworzyć list. W zwykłym liście to prośba do odbiorcy, a nie gwarancja. Jeżeli potrzebny jest dowód doręczenia, wybiera się list polecony z potwierdzeniem odbioru.',
+        ],
+      },
+      {
+        id: 'logo-na-kopercie',
+        heading: 'Gdzie umieścić logo na kopercie, która pojedzie pocztą',
+        paragraphs: [
+          'Logo nadawcy może stać w lewym górnym rogu, razem z adresem, albo niżej po lewej stronie. Na kopercie DL to pas o szerokości 80 mm na lewo od pola adresowego. Prawa dolna część zostaje wtedy wolna na adresata.',
+          'Duży znak na środku koperty wygląda dobrze przy wręczaniu, ale na poczcie zajmuje miejsce adresu. Grafikę w polu adresowym zasady dopuszczają tylko wtedy, gdy od adresu dzieli ją co najmniej 10 mm. Położenie logo widzą Państwo na wizualizacji, zanim [koperty z nadrukiem](/koperty-z-nadrukiem) trafią do druku.',
         ],
       },
       {
         id: 'adresowanie-reczne-czy-nadruk',
-        heading: 'Adresowanie ręczne czy nadruk maszynowy?',
+        heading: 'Adres pisany ręcznie, etykieta czy nadruk',
         paragraphs: [
-          'Wysyłka powyżej kilkunastu listów miesięcznie czyni adresowanie ręczne nieopłacalnym procesem. Ręczne wypisywanie danych generuje błędy (tzw. literówki) i obniża estetykę korespondencji, która w relacjach B2B jest wizytówką firmy.',
-          'Nadruk bezpośrednio na kopercie eliminuje ryzyko pomyłki i wygląda w pełni profesjonalnie. Envelopes oferuje usługę personalizacji kopert DL z gotowego arkusza Excel, w której drukujemy dane odbiorców i nadawcy w cenie 2,99 zł brutto za sztukę.',
-          'W przeciwieństwie do naklejanych etykiet, które mogą się odkleić w transporcie, nadruk płaski na papierze ozdobnym to rozwiązanie estetyczne, wybierane przez kancelarie i działy zarządcze.',
-          'Nadruk odtwarza dane dokładnie w takiej postaci, w jakiej stoją w arkuszu, więc przed wysyłką listę warto przejrzeć: zapis nazwisk, polskie znaki i powtórzone rekordy. Prowadzi przez to poradnik o [kopertach z imieniem i nazwiskiem](/blog/koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste).',
+          'Kilka listów najszybciej zaadresować długopisem, drukowanymi literami. Przy piśmie odręcznym zasady stawiają jeden warunek: litery i cyfry nie mogą na siebie zachodzić.',
+          'O czytelności decyduje też papier. Na jasnych, matowych kopertach widać zwykły długopis, na czarnej, granatowej czy butelkowozielonej potrzebny jest jasny druk. Przepisy pocztowe o kolorze koperty nie mówią, więc to rada z naszej praktyki, a nie wymóg.',
+          'Przy większej wysyłce adresy drukujemy wprost na kopertach, od 10 sztuk, z listy przesłanej w arkuszu. Nadruk odtwarza dane dokładnie tak, jak stoją w pliku, dlatego przed wysłaniem warto listę przejrzeć. Prowadzi przez to poradnik o [kopertach z imieniem i nazwiskiem](/blog/koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste), a wybór między arkuszem a wpisaniem danych z klawiatury opisuje [adresowanie kopert z arkusza czy ręcznie](/blog/adresowanie-kopert-z-arkusza-czy-recznie).',
         ],
       },
       {
         id: 'najczestsze-bledy',
-        heading: 'Najczęstsze błędy przy adresowaniu kopert firmowych',
-        paragraphs: [
-          'Brak pełnej nazwy firmy. Samo imię i nazwisko odbiorcy w dużym biurowcu to za mało dla kuriera czy listonosza. Zawsze należy podać pełną nazwę podmiotu gospodarczego.',
-          'Odwrotne umieszczenie danych. Zmiana miejsc nadawcy i odbiorcy skutkuje dostarczeniem listu... do nadawcy. Prawy dolny róg jest dla poczty nienaruszalnym miejscem adresu docelowego.',
-          'Zbyt niska czcionka lub pismo nieczytelne. W przypadku nadruku należy stosować font bezszeryfowy (np. Arial, Roboto) o wielkości minimum 10 punktów. Pismo odręczne musi być wyraźne, najlepiej drukowane.',
+        heading: 'Najczęstsze błędy w adresowaniu kopert',
+        paragraphs: ['Większość zwrotów bierze się z kilku powtarzalnych pomyłek. Przed wysyłką wystarczy sprawdzić sześć rzeczy.'],
+        list: [
+          'Kod pocztowy pasuje do ulicy, a nie tylko do miasta. W dużych miastach kody zmieniają się co kilka ulic',
+          'Nadawca i adresat nie są zamienieni miejscami',
+          'Nazwa firmy jest pełna, z formą prawną',
+          'Numer mieszkania albo lokalu jest podany, nie tylko numer budynku',
+          'Pas 15 mm przy dolnej krawędzi jest pusty, bez logo i bez adresu strony',
+          'Wiersze są wyrównane do lewej, a nie wyśrodkowane',
         ],
       },
     ],
-    cta: 'Usługa nadruku danych odbiorcy (personalizacji) eliminuje błędy w adresowaniu i przyspiesza wysyłkę korespondencji firmowej.',
-    ctaConfigure: { label: 'Zamów koperty DL z adresowaniem', format: 'DL', personalization: true },
+    faq: {
+      heading: 'Najczęstsze pytania o adresowanie kopert',
+      items: [
+        {
+          question: 'Gdzie na kopercie wpisać nadawcę, a gdzie adresata?',
+          answer:
+            'Nadawcę wpisuje się w lewym górnym rogu, a adresata w prawej dolnej części koperty, co najmniej 40 mm od górnej krawędzi i 15 mm od prawej. Prawy górny róg jest zarezerwowany na znaczek.',
+        },
+        {
+          question: 'Czy nazwę miasta na kopercie pisze się wielkimi literami?',
+          answer:
+            'Tak. Zasady Poczty Polskiej mówią o nazwie miejscowości zapisanej wielkimi literami i bez podkreślenia. Kod pocztowy stoi po lewej stronie nazwy, w układzie XX-XXX.',
+        },
+        {
+          question: 'Jak zapisać numer mieszkania na kopercie?',
+          answer:
+            'W oficjalnym wzorze Poczty Polskiej numer mieszkania stoi po literze „m”, na przykład „ul. Podleśna 26A m 14”. Numer budynku i numer mieszkania muszą być podane oba, w tym samym wierszu co ulica.',
+        },
+        {
+          question: 'Jak zaadresować kopertę za granicę?',
+          answer:
+            'Układ pól jest taki sam jak w liście krajowym. W ostatnim wierszu adresu dopisuje się nazwę kraju przeznaczenia po polsku. Kod pocztowy i nazwę miejscowości podaje się w zapisie, którego używa kraj odbiorcy.',
+        },
+        {
+          question: 'Czy na kopercie można umieścić reklamę albo kod QR?',
+          answer:
+            'Można. Miejscem na dodatkowe napisy i grafikę jest lewa część koperty, pod adresem nadawcy. Kod QR może stać także w polu adresowym, jeżeli od adresu odbiorcy dzieli go co najmniej 10 mm. Pas 15 mm przy dolnej krawędzi musi zostać pusty.',
+        },
+      ],
+    },
+    cta: 'Listę odbiorców drukujemy wprost na kopertach DL, od 10 sztuk. Układ adresu akceptują Państwo na wizualizacji.',
+    ctaConfigure: { label: 'Zamów koperty DL z adresami', format: 'DL', personalization: true },
     pillar: { href: '/koperty-personalizowane', anchor: 'personalizowane koperty' },
   },
   {
@@ -2629,11 +2750,11 @@ const POSTS: BlogPost[] = [
        `description` — stąd długość trzymana w progu ok. 155 znaków, tak jak
        przy innych wpisach. Liczba czterech błędów zapowiada tabelę w pierwszej
        sekcji. */
-    lead: 'Sposób wręczenia bonu podarunkowego liczy się bardziej niż sama usługa w środku. Cztery częste błędy przy wydawaniu bonu klientowi — i to, co je zastępuje.',
+    lead: 'Jak wręczyć bon podarunkowy albo voucher klientowi: cztery częste błędy przy kasie, sposób na każdy z nich i lista kontrolna przed sezonem.',
     category: 'Poradniki',
     date: '2026-09-07',
     /* Akapit odsyłający do poz. 20 i do LP branżowych poz. 19 i 23 */
-    updated: '2026-09-10',
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -2747,11 +2868,11 @@ const POSTS: BlogPost[] = [
        własna strona nie wiąże z daną branżą. */
     slug: 'koperta-ozdobna-na-voucher-jaki-format-i-kolor',
     title: 'Koperta ozdobna na voucher — jaki format i kolor',
-    lead: 'Koperta ozdobna na voucher to prawie zawsze format DL. Trudniejszy jest kolor — jak dobrać odcień do branży i okazji oraz kiedy wybrać perłę lub metalik.',
+    lead: 'Jaka koperta na voucher: format DL na bon 99 × 210 mm, a kolor zależnie od branży i okazji. Tabela odcieni dla salonu, restauracji i hotelu.',
     category: 'Poradniki',
     date: '2026-09-10',
     /* Akapit o branżach opisanych osobno dostał odnośnik do poz. 50 */
-    updated: '2026-10-08',
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'zloty',
     format: 'DL',
@@ -3370,17 +3491,18 @@ const POSTS: BlogPost[] = [
        poz. 25 — odsyła właściciela zaproszenia kwadratowego do formularza
        kontaktowego. `FAQPage` zostaje na filarze. */
     slug: 'koperty-na-zaproszenia-jak-dobrac-koperte-dl',
-    /* Tytuł z planu („Jak dobrać kopertę do zaproszeń") nie zaczynał się
-       od frazy głównej. 46 znaków, 58 z sufiksem marki. */
-    title: 'Koperty na zaproszenia — jak dobrać kopertę DL',
+    /* Od 22 grudnia 2026 tytuł mówi o wymiarach: wpis miał dużo wyświetleń na
+       zapytania „wymiary zaproszeń" i „format zaproszenia do koperty", a prawie
+       nikt go nie otwierał, bo wynik nie obiecywał wymiarów. */
+    title: 'Koperty na zaproszenia — wymiary i dobór formatu',
     /* Lead zasila `description`. Jeden konkret — wymiar graniczny
        w centymetrach, czyli w jednostce, w której klient zna swoje
        zaproszenie — i trzy pytania, na które wpis odpowiada. */
-    lead: `Zaproszenie do ${DL_MAX_INSERT_CM} zmieści się w kopercie DL. Pokazujemy, jak leży w niej karta A6, co z kwadratem lub A5 i jaki wymiar zamówić w drukarni.`,
+    lead: `Koperty na zaproszenia i wymiary zaproszeń w jednej tabeli: DL, A6, kwadrat i A5. W kopercie DL zmieści się karta do ${DL_MAX_INSERT_CM}.`,
     category: 'Poradniki',
     date: '2026-09-24',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'blekit-lupkowy',
     format: 'DL',
@@ -3806,12 +3928,12 @@ const POSTS: BlogPost[] = [
     title: `Gramatura papieru na koperty — ${WEIGHT_NUMBERS_LABEL} g/m²`,
     /* Lead zasila `description` i karty w „Poradnikach" na filarze. Bez ceny;
        jeden konkret — same gramatury. */
-    lead: `Koperty ozdobne DL mają gramatury ${WEIGHT_NUMBERS_LABEL} g/m². Pokazujemy, który odcień ma którą, ile więcej papieru to daje i co gramatura zmienia.`,
+    lead: `Gramatura papieru na koperty ozdobne DL to ${WEIGHT_NUMBERS_LABEL} g/m², zależnie od koloru. Tabela pokazuje, który odcień ma którą i kiedy różnica jest wyczuwalna.`,
     category: 'Poradniki',
     date: '2026-09-25',
     /* Złoty wrócił do sprzedaży — z tabel zniknął status z katalogu */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'matcha',
     format: 'DL',
@@ -4026,12 +4148,13 @@ const POSTS: BlogPost[] = [
          bo warunek zaksięgowania środków odpada przed produkcją. */
     slug: 'odroczony-termin-platnosci-przy-zamowieniu-kopert',
     title: 'Odroczony termin płatności przy zamówieniu kopert',
-    lead: 'Instytucje publiczne i jednostki budżetowe zamawiają koperty z odroczonym terminem płatności 14 dni. Produkcja rusza bez przedpłaty, a rozliczenie następuje przelewem po dostawie.',
+    lead: 'Odroczony termin płatności 14 dni przy zamówieniu kopert: dla jakich instytucji, jak zaznaczyć go w zamówieniu i dlaczego nie wstrzymuje produkcji.',
     category: 'Poradniki',
     date: '2026-09-26',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października).
        18 grudnia 2026: bez BLIK i Przelewy24 — pozostali klienci płacą przelewem. */
     /* 22 grudnia 2026: ekspres 1,60 zł zamiast 1,50 zł */
+    /* 22 grudnia 2026: nowy opis, usunięte zdanie o fakturze VAT */
     updated: '2026-12-22',
     readingMinutes: 6,
     colorId: 'granatowy',
@@ -4091,9 +4214,9 @@ const POSTS: BlogPost[] = [
         id: 'dlaczego-odroczony-termin',
         heading: 'Dlaczego odroczony termin płatności rozwiązuje barierę zakupową',
         paragraphs: [
-          'Zasady dyscypliny finansów publicznych nakazują dokonywanie wydatków po należytym wykonaniu usługi lub odbiorze dostawy. Żądanie 100% przedpłaty przez dostawcę zmusza pracowników administracji do uruchamiania wyjątkowych procedur zaliczkowych, uzyskiwania dodatkowych kontrasygnat skarbnika lub rezygnacji z zakupu.',
+          'Zasady dyscypliny finansów publicznych nakazują dokonywanie wydatków po należytym wykonaniu usługi lub odbiorze dostawy. Żądanie 100% przedpłaty przez dostawcę zmusza pracowników administracji do uruchamiania procedur zaliczkowych, uzyskiwania dodatkowych kontrasygnat skarbnika lub rezygnacji z zakupu.',
           'W Envelopes odroczony termin 14 dni usuwa to tarcie w całości: jednostka składa zamówienie przez konfigurator, zatwierdza bezpłatną wizualizację, a my natychmiast kierujemy koperty do druku i wysyłamy kurierem. Dopiero po dostarczeniu paczki faktura z 14-dniowym terminem trafia do obiegu księgowego i zostaje opłacona przelewem bankowym.',
-          'Warto przy tym jasno rozdzielić pojęcia: w Envelopes nie przedstawiamy wystawienia faktury VAT jako zalety czy wyróżnika oferty. W transakcjach B2B i w relacjach z sektorem publicznym faktura VAT jest elementarnym obowiązkiem prawnym i standardem e-commerce, a nie korzyścią marketingową. Realną wartością i ułatwieniem dla jednostki jest sam **odroczony termin płatności 14 dni bez wstrzymywania produkcji**.',
+          'Dla jednostki liczy się to, że odroczony termin nie wstrzymuje produkcji. Koperty są drukowane i wysyłane w zwykłym terminie, a płatność przechodzi przez obieg księgowy po dostawie.',
         ],
       },
       {
@@ -4171,7 +4294,7 @@ const POSTS: BlogPost[] = [
         heading: 'Jak odroczony termin wpływa na czas realizacji zamówienia',
         paragraphs: [
           'Przy standardowym zamówieniu komercyjnym czas realizacji liczy się od spełnienia dwóch warunków łącznie: zaksięgowania wpłaty oraz akceptacji wizualizacji projektu przez klienta (początek biegu terminu wyznacza zdarzenie późniejsze).',
-          'W przypadku jednostek publicznych korzystających z odroczonego terminu 14 dni warunek finansowy nie opóźnia prac. Termin realizacji liczymy **wyłącznie od momentu zatwierdzenia wizualizacji przez Państwa**. Zamówienie nie czeka w kolejce na przelew z księgowości ani na wieloetapowe autoryzacje w systemach bankowości samorządowej.',
+          'W przypadku jednostek publicznych korzystających z odroczonego terminu 14 dni warunek finansowy nie opóźnia prac. Termin realizacji liczymy wyłącznie od momentu zatwierdzenia wizualizacji przez Państwa. Zamówienie nie czeka w kolejce na przelew z księgowości ani na wieloetapowe autoryzacje w systemach bankowości samorządowej.',
           `Same terminy realizacji są zgodne ze standardowym cennikiem Envelopes: koperty gładkie wysyłamy w ${workingDaysLabel(DEFAULT_PRICING.leadDaysPlain)}, koperty z nadrukiem w ${workingDaysLabel(DEFAULT_PRICING.leadDaysStandard)} w trybie standardowym, a w trybie ekspresowym — w ${workingDaysLabel(DEFAULT_PRICING.leadDaysExpress)} za dopłatą ${formatPrice(DEFAULT_PRICING.express)} brutto do sztuki. Pełną arytmetykę kalendarza opisujemy w poradniku [szybka realizacja kopert — terminy i ekspres](/blog/szybka-realizacja-kopert-terminy-i-ekspres).`,
         ],
       },
@@ -4189,7 +4312,7 @@ const POSTS: BlogPost[] = [
         ],
       },
     ],
-    cta: `Wybierz format DL i kolor kopert w konfiguratorze. Jako jednostka publiczna zaznacz w zamówieniu odroczony termin 14 dni — produkcja ruszy bez czekania na przedpłatę.`,
+    cta: `Kolor i ilość kopert DL wybierają Państwo w konfiguratorze, a odroczony termin 14 dni zaznaczają w zamówieniu. Produkcja rusza bez czekania na przedpłatę.`,
     ctaConfigure: { label: 'Skonfiguruj koperty dla instytucji', format: 'DL', print: true },
     pillar: { href: '/koperty-z-nadrukiem', anchor: 'koperty z nadrukiem' },
   },
@@ -4232,12 +4355,12 @@ const POSTS: BlogPost[] = [
     title: 'Koperty na pieniądze na ślub — format i kolor',
     /* Lead zasila `description`. Jeden konkret — format DL — i wezwanie do
        sprawdzenia trzech decyzji gościa: formatu, koloru i podpisu. */
-    lead: 'Koperta na pieniądze na ślub: DL w jasnym odcieniu mieści banknoty płasko i kartkę z życzeniami. Sprawdź, jaki format, kolor i podpis wybrać.',
+    lead: 'Koperta na pieniądze na ślub: DL w jasnym odcieniu mieści banknoty płasko i kartkę z życzeniami. Podpowiadamy format, kolor i treść podpisu.',
     category: 'Poradniki',
     date: '2026-10-08',
     /* Złoty wrócił do sprzedaży — z tabeli kolorów zniknął status z katalogu */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    updated: '2026-12-22',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -4320,7 +4443,7 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'podpis',
-        heading: 'Jak podpisać kopertę na pieniądze na ślub',
+        heading: 'Jak podpisać kopertę na ślub i wesele',
         paragraphs: [
           'Bezpieczniej podpisać kartkę z życzeniami w środku, a na kopercie zostawić najwyżej krótką formułę, na przykład „Dla Pary Młodej”. Zwyczaj nie jest jednolity: część poradników zaleca podpis na kopercie, część wyłącznie na kartce.',
           'Powód jest praktyczny. Koperta trafia do skrzynki razem z wieloma innymi, a para otwiera ją później, więc podpis musi zostać z prezentem. Kartka z podpisem zostaje z nim nawet wtedy, gdy koperta zostanie wyrzucona.',
@@ -4356,7 +4479,7 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'lista-kontrolna',
-        heading: 'Zanim zamówią Państwo kopertę na pieniądze na ślub',
+        heading: 'Koperta na wesele: co sprawdzić przed zamówieniem',
         paragraphs: ['Sześć punktów do sprawdzenia przed zamówieniem koperty.'],
         list: [
           'Odcień pasuje do zaproszenia albo do stylu wesela i jest dostępny w katalogu',

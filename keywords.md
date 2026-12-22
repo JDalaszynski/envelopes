@@ -1,5 +1,10 @@
 # Baza fraz kluczowych — Envelopes
 
+> **Historia do 22 grudnia 2026.** Obowiązująca baza fraz SEO, AEO i GEO z przedziałami z Planera
+> i jednym właścicielem na frazę: `tresci/slowa-kluczowe.csv`. Zasady: `tresci/system.md`,
+> sekcja 11. Zmiany wobec tego pliku: frazy o cenie nadruku wróciły do `/koperty-z-nadrukiem`,
+> a wszystkie 19 stron kolorów (K5) jest opublikowanych.
+
 Źródło: eksport Semstorm (nisza: koperty ozdobne, nadruk, personalizacja).
 Status: **62 unikalne frazy** (z listy wejściowej usunięto 6 duplikatów: `koperty z nadrukiem`,
 `koperta personalizowana`, `personalizowane koperty`, `koperty z logo firmy` — powtórzone w liczbie
@@ -538,7 +543,7 @@ to zapis na powiadomienie o dostępności formatów, nie wejście do konfigurato
 | K3 Ozdobne / kolorowe | `/` | **przebudowane** | **P0** | Optymalizacja istniejącego zasobu, zero kosztu wdrożenia |
 | K4 Format DL | `/koperty-dl` | **istnieje** | **P0** | Najwyższy potencjał cytowań w AI, jedyny dostępny format |
 | K7 Vouchery | `/koperty-na-vouchery` | **istnieje** | **P0** | 9 z 22 profili klienta, zakupy cykliczne, brak konkurencji tematycznej |
-| K5 Kolory | `/koperty/[kolor]` × 19 | **1 z 19 opublikowana** (`/koperty/czarny`, 17 sierpnia 2026) | P1 | Skalowalny long-tail na gotowych danych z katalogu |
+| K5 Kolory | `/koperty/[kolor]` × 19 | **19 z 19 opublikowanych** (stan na 22 grudnia 2026) | P1 | Skalowalny long-tail na gotowych danych z katalogu |
 
 > **Decyzja z 13 sierpnia 2026 — hub `/koperty` zdjęty z planu.** Po przebudowie strony głównej
 > cała paleta 19 kolorów stoi na `/`: tabela gramatur i wykończeń, `ItemList` w danych

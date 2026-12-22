@@ -79,7 +79,7 @@ const BENEFITS: { heading: string; text: string }[] = [
 ];
 
 const META_DESCRIPTION =
-  'Envelopes to polska marka kopert ozdobnych dla firm, instytucji i agencji. Drukujemy logo i dane odbiorcy, wysyłamy kurierem w całej Polsce. Poznaj nasz sposób pracy.';
+  'Envelopes to polska marka kopert ozdobnych dla firm, instytucji i agencji. Drukujemy logo i dane odbiorcy, wysyłamy kurierem w całej Polsce.';
 
 export const metadata: Metadata = {
   /* Bez słowa „Envelopes" w tytule — szablon z layoutu dokleja markę na końcu,

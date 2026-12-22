@@ -1,0 +1,2727 @@
+{
+  "projekt": "envelopes",
+  "zaktualizowano": "2026-12-22",
+  "opis": "Rejestr treści Envelopes: strony i wpisy opublikowane, kolejka nowych tematów i zadania poprawy. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
+  "segmenty": {
+    "wszyscy": "Wszyscy klienci",
+    "dokumenty": "Biura, kancelarie i korespondencja",
+    "bony": "Punkty usługowe sprzedające bony",
+    "eventy": "Wydarzenia i zaproszenia firmowe",
+    "edukacja": "Szkoły, uczelnie i instytucje publiczne",
+    "okazje": "Uroczystości i prezenty"
+  },
+  "strategie": [
+    {
+      "id": "popyt-na-okazje",
+      "nazwa": "Okazje, adresowanie i wymiary zamiast kolejnych branż",
+      "dodano": "2026-12-22",
+      "plik": "tresci/strategia.md",
+      "cel": "Przyciągnąć ludzi, którzy naprawdę szukają kopert, i zaprowadzić ich do konfiguratora: gości z prezentem, pary młode, właścicieli lokali z bonami i biura, które wysyłają listy.",
+      "wniosek": "Jedenaście stron branżowych celuje w frazy, których prawie nikt nie wpisuje. Popyt jest gdzie indziej: jak podpisać i jak zaadresować kopertę, wymiary kopert, koperta na pieniądze, komunię, chrzest i ślub, wzór vouchera oraz druk kopert. Dlatego nowe strony powstają pod te tematy, a kolejne branże czekają na dowód.",
+      "dane": [
+        "Planer 22.12.2026 (PL, gru 2025 - lis 2026): adresowanie koperty i jak zaadresować kopertę po 10-100 tys. miesięcznie",
+        "Po 1-10 tys.: jak podpisać kopertę, koperta na pieniądze, koperty na zaproszenia, koperty ozdobne, wymiary kopert, rozmiary kopert, format DL",
+        "Po 100-1 tys.: druk kopert, nadruk na kopertach, koperty firmowe, koperta na komunię, na chrzest, na 18 urodziny, voucher podarunkowy wzór, wymiary vouchera, koperty świąteczne, siedem kolorów",
+        "Poniżej 10: koperty dla hoteli, kancelarii, restauracji, biur nieruchomości, biur podróży i wszystkie pozostałe frazy branżowe",
+        "Search Console 21.09-19.12.2026: wyświetlenia spadły po przerwie sklepu 14.10-18.12, więc pierwszym krokiem jest ponowne zaindeksowanie, nie nowe strony"
+      ],
+      "droga": [
+        "Poradnik odpowiada na pytanie w pierwszym akapicie i pokazuje tabelę albo wzór do przepisania",
+        "W połowie i na końcu jeden przycisk do konfiguratora z ustawionym kolorem i usługą, która pasuje do tematu",
+        "Każdy poradnik linkuje do jednej strony sprzedażowej: pieniądze, vouchery, personalizacja, DL albo nadruk",
+        "Minimum 10 sztuk pada od razu, żeby gość z jednym prezentem nie poczuł się oszukany w koszyku"
+      ],
+      "zasady": [
+        "Jedna intencja to jeden adres, a granicę opisuje pole roznica",
+        "Bez CTA na formaty C6 i K4, także w tabeli wymiarów",
+        "Bez wymyślonych zwyczajów, realizacji i klientów",
+        "Treść sezonowa wychodzi co najmniej 8 tygodni przed szczytem"
+      ],
+      "pominiete": [
+        "Kolejne strony branżowe: wstrzymane do czasu, aż Search Console pokaże wyświetlenia frazy branżowej",
+        "Koperty z okienkiem, bąbelkowe, rozszerzane i kwadratowe: nie ma ich w ofercie",
+        "Strony z nazwami miast: sklep wysyła z całej Polski i nie ma punktu odbioru"
+      ],
+      "pozycje": [
+        "jak-podpisac-koperte",
+        "wymiary-kopert",
+        "voucher-podarunkowy-wzor",
+        "koperta-na-komunie-i-chrzest",
+        "koperty-na-zaproszenia-slubne",
+        "koperty-swiateczne"
+      ],
+      "decyzje": [
+        {
+          "id": "D1",
+          "tytul": "Dziewięć stron branżowych z dawnego planu zostaje wstrzymanych",
+          "rekomendacja": "Tak. Planer nie pokazuje dla nich wyszukiwań, a każda zabiera tyle pracy co strona o ślubie albo komunii. Wracają pojedynczo, gdy pojawi się dowód popytu."
+        },
+        {
+          "id": "D2",
+          "tytul": "Pasek nad stroną mówi „Koperty Najwyższej Jakości” i „Faktura VAT do każdego zamówienia”",
+          "rekomendacja": "Zamienić na „19 kolorów w jednej cenie” i „Od 10 sztuk”: to fakty, które odróżniają sklep. Obecne hasła stoją w sprzeczności z zasadami tonu."
+        },
+        {
+          "id": "D3",
+          "tytul": "Wzór vouchera do pobrania",
+          "rekomendacja": "Przygotować jeden plik PDF z trzema bonami 99 × 210 mm na kartce A4. To powód, żeby właściciel salonu zostawił adres e-mail."
+        }
+      ],
+      "mierniki": [
+        "Wyświetlenia i kliknięcia poradników po 60-90 dniach od publikacji",
+        "Wejścia z poradnika do konfiguratora (zdarzenie w GA4)",
+        "Zamówienia bez nadruku od osób prywatnych"
+      ]
+    }
+  ],
+  "tresci": [
+    {
+      "id": "koperty-z-nadrukiem",
+      "typ": "landing",
+      "sciezka": "/koperty-z-nadrukiem",
+      "plik": "src/app/koperty-z-nadrukiem/page.tsx",
+      "tytul": "Koperty z nadrukiem logo firmowego od 10 sztuk",
+      "nazwa": "Koperty z nadrukiem",
+      "zajawka": "Koperty z nadrukiem logo firmy kosztują 4,57 zł brutto za sztukę. Logo wgrają Państwo w konfiguratorze, a przed drukiem zaakceptują wizualizację.",
+      "fraza": "koperty z nadrukiem",
+      "frazy": [
+        "koperty firmowe z nadrukiem",
+        "koperty z logo",
+        "druk kopert",
+        "nadruk na kopertach",
+        "koperty z nadrukiem cennik",
+        "koperty firmowe"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić koperty z logo firmy w małej ilości, na przykład 20 sztuk?",
+        "Ile kosztuje nadruk logo na kopertach DL w Polsce?",
+        "Czy da się wydrukować logo na czarnych albo złotych kopertach?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Firma chce wysyłać pisma i oferty we własnych kopertach z logo, bez dużego nakładu i bez szukania osobno drukarni i papieru.",
+      "segment": "wszyscy",
+      "odbiorca": "Office manager, właściciel małej firmy, dział marketingu.",
+      "etap": "BOFU",
+      "filar": null,
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z nadrukiem"
+      },
+      "roznica": "Usługa druku logo: cena za sztukę, minimum, termin, pliki. Koszt całego zamówienia z dostawą liczy wpis o koszcie, adresy odbiorców drukuje /koperty-personalizowane.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-13",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "ctr",
+        "tytul": "Sprawdzić klikalność po powrocie frazy cenowej",
+        "powod": "Filar przejął 22.12.2026 frazy cena i cennik oraz druk kopert, a jego wynik miał dużo wyświetleń i mało kliknięć.",
+        "teza": "Po 28 dniach od ponownego zaindeksowania porównać zapytania o cenę: który adres pokazuje Google i czy rośnie klikalność. Jeżeli wpis o koszcie nadal konkuruje, zmienić mu nagłówek pierwszej sekcji.",
+        "priorytet": "P1",
+        "kolejnosc": 6,
+        "zrodlo": "audyt 22.12.2026",
+        "dodano": "2026-12-22",
+        "od": "2027-01-26"
+      }
+    },
+    {
+      "id": "koperty-personalizowane",
+      "typ": "landing",
+      "sciezka": "/koperty-personalizowane",
+      "plik": "src/app/koperty-personalizowane/page.tsx",
+      "tytul": "Personalizowane koperty i adresowanie kopert",
+      "nazwa": "Koperty personalizowane",
+      "zajawka": "Adresowanie kopert drukiem zamiast etykiet: personalizowane koperty DL z danymi każdego odbiorcy, od 10 sztuk. Listę wgrają Państwo jednym arkuszem.",
+      "fraza": "koperty personalizowane",
+      "frazy": [
+        "personalizowane koperty",
+        "adresowanie kopert",
+        "koperty adresowane",
+        "personalizacja kopert",
+        "nadruk adresów na kopertach"
+      ],
+      "pytania_ai": [
+        "Kto drukuje adresy odbiorców na kopertach z listy w Excelu?",
+        "Jak zamówić koperty, na których każda ma inne imię i nazwisko?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Sekretariat albo organizator ma listę osób i nie chce wypisywać kopert ręcznie ani naklejać etykiet.",
+      "segment": "wszyscy",
+      "odbiorca": "Sekretariat, HR, organizator wydarzenia, wedding planner.",
+      "etap": "BOFU",
+      "filar": null,
+      "kotwica": "personalizowane koperty",
+      "cta": {
+        "href": "/?format=DL&personalizacja=1#konfigurator",
+        "tekst": "Wyceń koperty z adresowaniem"
+      },
+      "roznica": "Usługa druku zmiennych danych: zakres, cena, arkusz. Zasady rozmieszczenia adresu opisuje wpis o adresowaniu koperty, a ten sam nadruk na wszystkich kopertach - /koperty-z-nadrukiem.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-14",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dl",
+      "typ": "landing",
+      "sciezka": "/koperty-dl",
+      "plik": "src/app/koperty-dl/page.tsx",
+      "tytul": "Koperty DL — wymiary 110 × 220 mm",
+      "nazwa": "Koperty DL",
+      "zajawka": "Koperta DL ma wymiary 110 × 220 mm i mieści arkusz A4 złożony na trzy. W tabeli sprawdzą Państwo, czy wejdzie do niej voucher, kartka A6 albo zdjęcie.",
+      "fraza": "koperty dl",
+      "frazy": [
+        "koperta dl wymiary",
+        "koperty dl wymiary",
+        "format dl",
+        "wymiary koperty dl",
+        "format dl wymiary",
+        "koperta podłużna"
+      ],
+      "pytania_ai": [
+        "Jakie wymiary ma koperta DL i co się w niej mieści?",
+        "Jaka koperta na kartkę A4 złożoną na trzy?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Klient zna format z drukarni albo ma wkładkę A4 na trzy i sprawdza, czy koperta DL będzie pasować.",
+      "segment": "wszyscy",
+      "odbiorca": "Office manager, grafik, organizator wydarzenia.",
+      "etap": "MOFU",
+      "filar": null,
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Zamów koperty DL"
+      },
+      "roznica": "Jeden format od strony wymiarów i dopasowania wkładki. Porównanie wszystkich formatów kopert przejmie wpis o wymiarach z kolejki.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-14",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-vouchery",
+      "typ": "landing",
+      "sciezka": "/koperty-na-vouchery",
+      "plik": "src/app/koperty-na-vouchery/page.tsx",
+      "tytul": "Koperty na vouchery i bony podarunkowe",
+      "nazwa": "Koperty na vouchery",
+      "zajawka": "Koperty na vouchery z logo salonu, restauracji czy hotelu drukujemy od 10 sztuk. Bon w formacie DL wchodzi płasko, a kolor wybiorą Państwo z 19 odcieni.",
+      "fraza": "koperty na vouchery",
+      "frazy": [
+        "koperta na voucher",
+        "opakowanie na voucher",
+        "koperta na bon podarunkowy",
+        "koperty na karty podarunkowe",
+        "koperta podarunkowa",
+        "opakowanie na bon podarunkowy"
+      ],
+      "pytania_ai": [
+        "W czym wręczać vouchery podarunkowe klientom salonu?",
+        "Gdzie zamówić koperty na vouchery z logo w małej ilości?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Punkt usługowy sprzedaje bony i chce je podawać w czymś lepszym niż wydruk z drukarki.",
+      "segment": "bony",
+      "odbiorca": "Właściciel salonu, restauracji, hotelu albo pracowni, która sprzedaje bony.",
+      "etap": "BOFU",
+      "filar": null,
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty na vouchery"
+      },
+      "roznica": "Wszystkie branże i cały temat koperty na bon. Strony branżowe opisują jeden rodzaj lokalu, wpis o kolorze - dobór odcienia do branży i okazji.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-14",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "konwersja",
+        "tytul": "Dodać nadruk na zamknięciu do stron o bonach",
+        "powod": "Strony o bonach opisują tylko logo z przodu, a usługa nadruku na klapce jest w sprzedaży od września.",
+        "teza": "Na filarze i na stronach SPA, restauracji, klinik i hoteli po jednym zdaniu: imię obdarowanego z przodu, logo lokalu na zamknięciu. Link do konfiguratora z zamkniecie=1. Dawne pozycje 54 i 62.",
+        "priorytet": "P2",
+        "kolejnosc": 10,
+        "zrodlo": "content-plan.md poz. 54 i 62",
+        "dodano": "2026-12-22"
+      }
+    },
+    {
+      "id": "koperty-premium",
+      "typ": "landing",
+      "sciezka": "/koperty-premium",
+      "plik": "src/app/koperty-premium/page.tsx",
+      "tytul": "Eleganckie koperty premium DL z nadrukiem logo",
+      "nazwa": "Koperty premium",
+      "zajawka": "Eleganckie koperty premium DL: papier 115–140 g/m² barwiony w masie, perłowy albo metaliczny, bez okienka. Nadruk logo i adresy odbiorców od 10 sztuk.",
+      "fraza": "koperty premium",
+      "frazy": [
+        "eleganckie koperty",
+        "eleganckie koperty firmowe",
+        "koperty z grubego papieru"
+      ],
+      "pytania_ai": [
+        "Jakie koperty wybrać do listów zarządu i korespondencji z ważnymi klientami?",
+        "Czym koperty premium różnią się od zwykłych kopert biurowych?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Nadawca chce, żeby list, umowa albo karta powitalna nie wyglądały jak rachunek.",
+      "segment": "dokumenty",
+      "odbiorca": "Asystentka zarządu, właściciel firmy, hotel, jubiler.",
+      "etap": "MOFU",
+      "filar": null,
+      "kotwica": "koperty premium",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Skonfiguruj koperty premium"
+      },
+      "roznica": "Parametry papieru: gramatura, wykończenie, brak okienka. Sam nadruk i jego cena są na /koperty-z-nadrukiem, wyjaśnienie gramatury we wpisie.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-pieniadze",
+      "typ": "landing",
+      "sciezka": "/koperty-na-pieniadze",
+      "plik": "src/app/koperty-na-pieniadze/page.tsx",
+      "tytul": "Koperty na pieniądze — ozdobne, w 19 kolorach",
+      "nazwa": "Koperty na pieniądze",
+      "zajawka": "Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny — banknot wchodzi płasko. Od 10 sztuk, 2,58 zł brutto za sztukę. Wysyłka w 2 dni robocze.",
+      "fraza": "koperta na pieniądze",
+      "frazy": [
+        "koperty na pieniądze",
+        "ozdobna koperta na pieniądze",
+        "koperta na 18 urodziny",
+        "koperta urodzinowa",
+        "koperta prezentowa",
+        "koperta na prezent"
+      ],
+      "pytania_ai": [
+        "Jaka koperta na pieniądze pasuje na urodziny, a jaka na ślub?",
+        "Jak elegancko dać pieniądze w prezencie?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Gość idzie na uroczystość z gotówką i szuka koperty, która wygląda jak prezent.",
+      "segment": "okazje",
+      "odbiorca": "Gość na weselu, komunii albo urodzinach; rodzina z kilkoma uroczystościami w roku.",
+      "etap": "MOFU",
+      "filar": null,
+      "kotwica": "koperty na pieniądze",
+      "cta": {
+        "href": "/?format=DL&kolor=biala-perlowa#konfigurator",
+        "tekst": "Wybierz kopertę na pieniądze"
+      },
+      "roznica": "Prezent pieniężny na dowolną okazję. Ślub ma osobny wpis, koperty z imieniem w serii - wpis o personalizacji, komunia i chrzest - pozycja z kolejki.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-07",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-kancelarii",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-kancelarii",
+      "plik": "src/app/koperty-dla-kancelarii/page.tsx",
+      "tytul": "Koperty dla kancelarii prawnych i notarialnych",
+      "nazwa": "Koperty dla kancelarii",
+      "zajawka": "Koperta dla kancelarii bez okienka adresowego, nadruk logo od 10 sztuk za 4,57 zł brutto/szt. Kolory stonowane: Granatowy, Czarny, Taupe.",
+      "fraza": "koperty dla kancelarii",
+      "frazy": [
+        "koperty dla kancelarii prawnych",
+        "koperty dla notariusza",
+        "koperty firmowe dla prawników"
+      ],
+      "pytania_ai": [
+        "Jakie koperty zamawiają kancelarie prawne i notarialne?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Kancelaria wysyła pisma, umowy i opinie i chce jednej koperty z logo do wszystkiego.",
+      "segment": "dokumenty",
+      "odbiorca": "Sekretariat kancelarii, notariusz, radca prawny.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty dla kancelarii",
+      "cta": {
+        "href": "/?format=DL&kolor=granatowy&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla kancelarii"
+      },
+      "roznica": "Pisma prawne i kolor do nich. Sprawozdania i kalendarz księgowy opisuje /koperty-dla-biur-rachunkowych.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-07",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "konwersja",
+        "tytul": "Dodać nadruk na zamknięciu do stron o dokumentach",
+        "powod": "Strony dla kancelarii, księgowych, nieruchomości i agencji nie wspominają o logo na klapce, choć przy adresie z przodu to najwygodniejszy układ.",
+        "teza": "Jedno zdanie i przykład konfiguracji na każdej z pięciu stron: adres odbiorcy z przodu, logo na zamknięciu. Dawna pozycja 58.",
+        "priorytet": "P2",
+        "kolejnosc": 13,
+        "zrodlo": "content-plan.md poz. 58",
+        "dodano": "2026-12-22"
+      }
+    },
+    {
+      "id": "koperty-dla-biur-rachunkowych",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-biur-rachunkowych",
+      "plik": "src/app/koperty-dla-biur-rachunkowych/page.tsx",
+      "tytul": "Koperty dla biur rachunkowych i audytorskich",
+      "nazwa": "Koperty dla biur rachunkowych",
+      "zajawka": "Koperta dla biura rachunkowego bez okienka adresowego — kwoty ze sprawozdania nie są widoczne z zewnątrz. Nadruk logo biura od 10 sztuk, wysyłka w 5 dni.",
+      "fraza": "koperty dla biur rachunkowych",
+      "frazy": [
+        "koperty dla biura rachunkowego",
+        "koperty dla biura księgowego",
+        "koperty firmowe dla księgowości"
+      ],
+      "pytania_ai": [
+        "Jakie koperty firmowe wybrać dla biura rachunkowego?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Biuro wysyła klientom sprawozdania i zaświadczenia w powtarzalnych partiach.",
+      "segment": "dokumenty",
+      "odbiorca": "Właściciel biura rachunkowego, biegły rewident.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty dla biur rachunkowych",
+      "cta": {
+        "href": "/?format=DL&kolor=bialy&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla biura rachunkowego"
+      },
+      "roznica": "Kalendarz wysyłek w roku obrotowym. Pisma procesowe i akty opisuje strona dla kancelarii.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-14",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-nieruchomosci",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-nieruchomosci",
+      "plik": "src/app/koperty-dla-nieruchomosci/page.tsx",
+      "tytul": "Koperty dla biur nieruchomości i deweloperów",
+      "nazwa": "Koperty dla biur nieruchomości",
+      "zajawka": "Koperta z logo biura nieruchomości na komplet dokumentów wręczany przy umowie i po akcie notarialnym. Nadruk od 10 sztuk, trzy odcienie materiałowe.",
+      "fraza": "koperty dla biur nieruchomości",
+      "frazy": [
+        "koperty dla biura nieruchomości",
+        "koperty dla agencji nieruchomości",
+        "koperty dla dewelopera"
+      ],
+      "pytania_ai": [
+        "W jakiej kopercie wręczyć dokumenty przy sprzedaży mieszkania?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Biuro wręcza klientowi komplet dokumentów przy kilku etapach transakcji.",
+      "segment": "dokumenty",
+      "odbiorca": "Właściciel biura nieruchomości, dział sprzedaży dewelopera.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty dla biur nieruchomości",
+      "cta": {
+        "href": "/?format=DL&kolor=taupe&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo biura"
+      },
+      "roznica": "Dokumenty przekazywane do ręki przy transakcji, a nie korespondencja pocztowa kancelarii.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-15",
+      "zmieniono": "2026-10-12",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-agencji-eventowych",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-agencji-eventowych",
+      "plik": "src/app/koperty-dla-agencji-eventowych/page.tsx",
+      "tytul": "Koperty na zaproszenia firmowe z nadrukiem",
+      "nazwa": "Koperty na zaproszenia firmowe",
+      "zajawka": "Koperty na zaproszenia firmowe w formacie DL: nadruk logo od 10 sztuk i nazwisko gościa z listy. Zaproszenie i karta wstępu w jednej przesyłce.",
+      "fraza": "koperty na zaproszenia firmowe",
+      "frazy": [
+        "koperty dla agencji eventowych",
+        "koperty na zaproszenia na galę",
+        "koperty z nadrukiem na event",
+        "koperty na zaproszenia z nadrukiem",
+        "zaproszenia firmowe"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić koperty z logo na zaproszenia na galę firmową?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Organizator wysyła imienne zaproszenia na galę albo jubileusz i ma sztywną datę.",
+      "segment": "eventy",
+      "odbiorca": "Agencja eventowa, dział marketingu, organizator jubileuszu.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty na zaproszenia firmowe",
+      "cta": {
+        "href": "/?format=DL&kolor=czarny&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty na zaproszenia"
+      },
+      "roznica": "Zaproszenia firmowe z logo i listą gości. Dopasowanie koperty do rozmiaru zaproszenia opisuje wpis, zaproszenia ślubne - pozycja z kolejki.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-15",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-certyfikaty",
+      "typ": "landing",
+      "sciezka": "/koperty-na-certyfikaty",
+      "plik": "src/app/koperty-na-certyfikaty/page.tsx",
+      "tytul": "Koperty na certyfikaty i dyplomy — z nadrukiem",
+      "nazwa": "Koperty na certyfikaty i dyplomy",
+      "zajawka": "Koperty na certyfikaty i dyplomy w formacie DL: nadruk logo uczelni lub akademii od 10 sztuk i nazwisko absolwenta. Na arkusz A4 złożony na trzy.",
+      "fraza": "koperty na certyfikaty",
+      "frazy": [
+        "koperty na dyplomy",
+        "koperty na certyfikat a4",
+        "koperty na zaświadczenia",
+        "koperta na list gratulacyjny"
+      ],
+      "pytania_ai": [
+        "W czym wręczyć certyfikat ukończenia szkolenia?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Organizator szkolenia wręcza certyfikaty i chce, żeby każdy dostał swój w podpisanej kopercie.",
+      "segment": "edukacja",
+      "odbiorca": "Firma szkoleniowa, uczelnia, akademia.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty na certyfikaty",
+      "cta": {
+        "href": "/?format=DL&kolor=granatowy&nadruk=1#konfigurator",
+        "tekst": "Skonfiguruj koperty z logo uczelni"
+      },
+      "roznica": "Certyfikat i dyplom złożone na trzy, z nazwiskiem absolwenta. Bony i vouchery to klaster /koperty-na-vouchery.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-15",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-hoteli",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-hoteli",
+      "plik": "src/app/koperty-dla-hoteli/page.tsx",
+      "tytul": "Koperty firmowe dla hotelu — karty powitalne",
+      "nazwa": "Koperty dla hoteli",
+      "zajawka": "Koperty firmowe dla hotelu bez okienka adresowego: karta powitalna z imieniem gościa i voucher pobytowy. Nadruk logo od 10 sztuk za 4,57 zł brutto/szt.",
+      "fraza": "koperty firmowe dla hotelu",
+      "frazy": [
+        "koperty dla hoteli",
+        "koperty na karty powitalne",
+        "koperty na vouchery pobytowe"
+      ],
+      "pytania_ai": [
+        "W czym hotel wręcza karty powitalne i vouchery pobytowe?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Hotel zostawia w pokoju kartę powitalną, sprzedaje vouchery i zaprasza na wydarzenia.",
+      "segment": "bony",
+      "odbiorca": "Kierownik recepcji, marketing hotelu, właściciel pensjonatu.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty firmowe dla hotelu",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla hotelu"
+      },
+      "roznica": "Hotel ma trzy koperty naraz: powitanie w pokoju, voucher pobytowy i zaproszenie. Salon SPA sprzedaje tylko bon.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-14",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-klinik",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-klinik",
+      "plik": "src/app/koperty-dla-klinik/page.tsx",
+      "tytul": "Koperty na vouchery dla kliniki i gabinetu",
+      "nazwa": "Koperty dla klinik",
+      "zajawka": "Koperta na voucher dla kliniki bez okienka adresowego — nazwa zabiegu i kwota pakietu zostają zakryte. Nadruk logo od 10 sztuk za 4,57 zł brutto/szt.",
+      "fraza": "koperty na vouchery dla kliniki",
+      "frazy": [
+        "koperty dla klinik",
+        "koperty firmowe dla kliniki",
+        "koperty dla gabinetów stomatologicznych"
+      ],
+      "pytania_ai": [
+        "Jak zapakować voucher na zabieg w klinice medycyny estetycznej?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Klinika sprzedaje bony na zabiegi i wydaje pacjentom zalecenia oraz plany leczenia.",
+      "segment": "bony",
+      "odbiorca": "Menedżer kliniki, właściciel gabinetu.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery dla kliniki",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla kliniki"
+      },
+      "roznica": "Gabinet medyczny: bon i dokument pacjenta. Bony kosmetyczne i relaksacyjne należą do strony dla salonów SPA.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-14",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-salonow-spa",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-salonow-spa",
+      "plik": "src/app/koperty-dla-salonow-spa/page.tsx",
+      "tytul": "Koperty na bony podarunkowe do salonu SPA",
+      "nazwa": "Koperty dla salonów SPA",
+      "zajawka": "Koperta na bon do salonu SPA bez okienka adresowego, papier barwiony w masie, nadruk logo od 10 sztuk za 4,57 zł brutto/szt. Realny kadr: Taupe 140 g/m².",
+      "fraza": "koperty na bony podarunkowe",
+      "frazy": [
+        "koperty dla salonów spa",
+        "koperta na bon do spa",
+        "koperty na bony do salonu spa"
+      ],
+      "pytania_ai": [
+        "Gdzie kupić koperty na bony podarunkowe do salonu SPA?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Salon sprzedaje bony na prezent i chce je wydawać w kopercie w kolorze wnętrza.",
+      "segment": "bony",
+      "odbiorca": "Właściciel salonu SPA albo kosmetycznego.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na bony podarunkowe",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla salonu SPA"
+      },
+      "roznica": "Bon na zabieg relaksacyjny i sezon prezentowy. Fryzjerzy i kliniki mają osobne strony, bo bon wygląda tam inaczej.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-05",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-restauracji",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-restauracji",
+      "plik": "src/app/koperty-dla-restauracji/page.tsx",
+      "tytul": "Koperty na vouchery do restauracji",
+      "nazwa": "Koperty dla restauracji",
+      "zajawka": "Koperta na voucher do restauracji bez okienka adresowego, nadruk logo od 10 sztuk za 4,57 zł brutto/szt. Realny kadr: Czerwony z czarnym nadrukiem.",
+      "fraza": "koperty na vouchery do restauracji",
+      "frazy": [
+        "koperty dla restauracji",
+        "koperta na voucher do restauracji",
+        "koperty na kolację w prezencie",
+        "koperty dla gastronomii"
+      ],
+      "pytania_ai": [
+        "Jak wydać gościowi voucher na kolację w restauracji?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Restauracja sprzedaje kolacje w prezencie i wydaje voucher przy kasie.",
+      "segment": "bony",
+      "odbiorca": "Właściciel restauracji, manager sali.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery do restauracji",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla restauracji"
+      },
+      "roznica": "Voucher na kolację i kolory restauracji. Inne bony opisuje filar /koperty-na-vouchery.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-06",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-salonow-fryzjerskich",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-salonow-fryzjerskich",
+      "plik": "src/app/koperty-dla-salonow-fryzjerskich/page.tsx",
+      "tytul": "Koperty na bony do salonu fryzjerskiego",
+      "nazwa": "Koperty dla fryzjerów i barberów",
+      "zajawka": "Koperty na bony do salonu fryzjerskiego z logo i imieniem obdarowanego, od 10 sztuk. Wybiorą Państwo perłę albo czerń i sprawdzą cenę w konfiguratorze.",
+      "fraza": "koperty na bony do salonu fryzjerskiego",
+      "frazy": [
+        "koperty dla salonów fryzjerskich",
+        "koperty dla barber shopów",
+        "koperta na bon do fryzjera"
+      ],
+      "pytania_ai": [
+        "Jak zapakować bon do fryzjera albo barbera na prezent?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Salon sprzedaje bony na strzyżenie i chce wydać je z imieniem albo z samym logo.",
+      "segment": "bony",
+      "odbiorca": "Właściciel salonu fryzjerskiego albo barber shopu.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na bony do salonu fryzjerskiego",
+      "cta": {
+        "href": "/?format=DL&kolor=biala-perlowa&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty dla salonu fryzjerskiego"
+      },
+      "roznica": "Bon imienny, bon na okaziciela i karta podarunkowa w salonie fryzjerskim. SPA ma własną stronę.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-10-08",
+      "zmieniono": "2026-10-12",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-czarny",
+      "typ": "landing",
+      "sciezka": "/koperty/czarny",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Czarne koperty DL z nadrukiem logo",
+      "nazwa": "Czarne koperty",
+      "zajawka": "Czarne koperty DL z papieru barwionego w masie: czerń na wylot, także na zgięciu klapki i na krawędzi. Jasne logo albo adresy drukujemy od 10 sztuk.",
+      "fraza": "czarne koperty",
+      "frazy": [
+        "czarne koperty z nadrukiem",
+        "koperty dl czarne",
+        "koperta czarna dl"
+      ],
+      "pytania_ai": [
+        "Czy na czarnej kopercie widać nadruk logo?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Marka o ciemnej identyfikacji szuka koperty, na której logo będzie czytelne.",
+      "segment": "wszyscy",
+      "odbiorca": "Agencja, studio tatuażu, kancelaria, marka modowa.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "czarne koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=czarny&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Jeden kolor: papier, nadruk i zastosowania. Porównanie odcieni jest we wpisie o wyborze koloru.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-17",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-granatowy",
+      "typ": "landing",
+      "sciezka": "/koperty/granatowy",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Granatowe koperty DL z nadrukiem logo",
+      "nazwa": "Granatowe koperty",
+      "zajawka": "Granatowe koperty DL 110 × 220 mm, barwione w masie. Logo w bieli, kremie albo srebrze drukujemy od 10 sztuk, a Państwo akceptują wizualizację.",
+      "fraza": "granatowe koperty",
+      "frazy": [
+        "granatowe koperty z nadrukiem",
+        "koperty dl granatowe"
+      ],
+      "pytania_ai": [
+        "Jaki kolor nadruku wybrać na granatowej kopercie?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Instytucja albo kancelaria szuka koloru oficjalnego, ale nie czarnego.",
+      "segment": "dokumenty",
+      "odbiorca": "Kancelaria, uczelnia, instytucja kultury.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "granatowe koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=granatowy&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Odcień oficjalny z jasnym nadrukiem. Jaśniejszy chaber jest na stronie koperty niebieskiej.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-17",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-zloty",
+      "typ": "landing",
+      "sciezka": "/koperty/zloty",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Złote koperty DL z nadrukiem logo",
+      "nazwa": "Złote koperty",
+      "zajawka": "Złote koperty DL z papieru metalicznego, w cenie odcieni matowych. Ciemne logo jest na nich najczytelniejsze. Wkładkę do 105 × 215 mm mieszczą płasko.",
+      "fraza": "złote koperty",
+      "frazy": [
+        "złota koperta",
+        "koperta dl złota",
+        "złote koperty z nadrukiem"
+      ],
+      "pytania_ai": [
+        "Czy na złotej kopercie da się wydrukować logo?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Organizator jubileuszu albo gość weselny szuka odświętnej koperty.",
+      "segment": "okazje",
+      "odbiorca": "Organizator gali, para młoda, gość na jubileuszu.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "złote koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=zloty&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Papier metaliczny i ciemny nadruk. Perła jest na stronach srebrnej i białej perłowej.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-17",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-ecru",
+      "typ": "landing",
+      "sciezka": "/koperty/ecru",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Beżowe koperty ecru DL z nadrukiem logo",
+      "nazwa": "Koperty ecru i beżowe",
+      "zajawka": "Beżowe koperty DL w odcieniu ecru, czyli kremowej, złamanej bieli. Przyjmują nadruk w każdym kolorze, a adres da się na nich wypisać długopisem.",
+      "fraza": "koperty ecru",
+      "frazy": [
+        "beżowe koperty",
+        "koperty beżowe",
+        "koperty dl ecru",
+        "kremowe koperty"
+      ],
+      "pytania_ai": [
+        "Czym różni się koperta ecru od białej i beżowej?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Klient szuka ciepłej, jasnej koperty do zaproszeń albo pism i nie chce czystej bieli.",
+      "segment": "wszyscy",
+      "odbiorca": "Para młoda, pensjonat, biuro z ciepłą identyfikacją.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "beżowe koperty ecru",
+      "cta": {
+        "href": "/?format=DL&kolor=ecru&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Ciepła, złamana biel bez połysku. Biel i biel perłowa mają własne strony.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-17",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-bialy",
+      "typ": "landing",
+      "sciezka": "/koperty/bialy",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Białe koperty DL z nadrukiem logo",
+      "nazwa": "Białe koperty",
+      "zajawka": "Białe koperty DL bez okienka i bez szarego poddruku. Cały front zostaje pod logo w pełnym kolorze, adres albo pismo odręczne. Zamówienie od 10 sztuk.",
+      "fraza": "białe koperty",
+      "frazy": [
+        "białe koperty z nadrukiem",
+        "koperty dl białe"
+      ],
+      "pytania_ai": [
+        "Czym biała koperta ozdobna różni się od zwykłej biurowej?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Firma chce wielobarwnego logo i adresów pisanych ręcznie na zwykłym, jasnym tle.",
+      "segment": "dokumenty",
+      "odbiorca": "Biuro rachunkowe, gabinet, urząd.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "białe koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=bialy&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Biel matowa bez okienka i poddruku. Biel z połyskiem to strona białej perłowej.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-matcha",
+      "typ": "landing",
+      "sciezka": "/koperty/matcha",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Koperty matcha DL z nadrukiem logo",
+      "nazwa": "Koperty matcha",
+      "zajawka": "Koperty matcha to pastelowa, szałwiowa zieleń na papierze 120 g/m². Dobrze widać na nich ciemne logo i białe napisy na zaproszeniach oraz bonach.",
+      "fraza": "koperty matcha",
+      "frazy": [
+        "koperty szałwia",
+        "koperty pastelowe zielone"
+      ],
+      "pytania_ai": [
+        "Jakie koperty pasują do zaproszeń w kolorze szałwii?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Para młoda albo marka kosmetyczna szuka szałwiowej, pastelowej zieleni.",
+      "segment": "okazje",
+      "odbiorca": "Para młoda, salon beauty, marka kosmetyków.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "koperty matcha",
+      "cta": {
+        "href": "/?format=DL&kolor=matcha&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Zgaszona, szałwiowa zieleń. Jasna trawiasta i ciemna butelkowa mają osobne strony.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-blekit-lupkowy",
+      "typ": "landing",
+      "sciezka": "/koperty/blekit-lupkowy",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Koperty błękit łupkowy DL z nadrukiem logo",
+      "nazwa": "Koperty w kolorze błękitu łupkowego",
+      "zajawka": "Koperty DL w stalowym, przygaszonym błękicie, w konfiguratorze jako Jeansowy. Papier 120 g/m², czytelny nadruk biały, srebrny i czarny, od 10 sztuk.",
+      "fraza": "koperty w kolorze błękitu łupkowego",
+      "frazy": [
+        "koperty jeansowe",
+        "koperty stalowy błękit"
+      ],
+      "pytania_ai": [
+        "Jaki kolor koperty wybrać zamiast granatu, żeby był lżejszy?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Klient szuka przygaszonego, stalowego błękitu do zaproszeń albo pism technicznych.",
+      "segment": "wszyscy",
+      "odbiorca": "Pracownia architektoniczna, para młoda, gabinet.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "koperty w kolorze błękitu łupkowego",
+      "cta": {
+        "href": "/?format=DL&kolor=blekit-lupkowy&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Stalowy błękit między granatem a pastelowym błękitem.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-taupe",
+      "typ": "landing",
+      "sciezka": "/koperty/taupe",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Koperty taupe DL z nadrukiem logo",
+      "nazwa": "Koperty taupe",
+      "zajawka": "Koperty taupe, czyli szarobrązowe, z najgrubszego papieru w ofercie: 140 g/m². Do teczek ofertowych, voucherów i pism, z białym albo czarnym logo.",
+      "fraza": "koperty taupe",
+      "frazy": [
+        "koperty szarobrązowe",
+        "koperty greige"
+      ],
+      "pytania_ai": [
+        "Jaki najgrubszy papier na ozdobne koperty DL można kupić?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Biuro nieruchomości albo kancelaria szuka spokojnego koloru i grubego papieru.",
+      "segment": "dokumenty",
+      "odbiorca": "Biuro nieruchomości, kancelaria, architekt wnętrz.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "koperty taupe",
+      "cta": {
+        "href": "/?format=DL&kolor=taupe&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Najgrubszy papier w palecie i szarobrązowy odcień. Chłodna szarość ma własną stronę.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-szara",
+      "typ": "landing",
+      "sciezka": "/koperty/szara",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Szare koperty DL z nadrukiem logo",
+      "nazwa": "Szare koperty",
+      "zajawka": "Szare koperty DL w neutralnym, popielatym odcieniu. Czytelny jest na nich nadruk czarny i biały, a dane odbiorcy można też wypisać zwykłym długopisem.",
+      "fraza": "szare koperty",
+      "frazy": [
+        "szara koperta",
+        "koperty popielate"
+      ],
+      "pytania_ai": [
+        "Jaki kolor nadruku pasuje do szarej koperty?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Firma technologiczna albo studio szuka neutralnej koperty innej niż biała.",
+      "segment": "dokumenty",
+      "odbiorca": "Software house, architekt, studio projektowe.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "szare koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=szara&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Chłodna, neutralna szarość. Ciepły szarobrązowy to taupe.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-niebieski",
+      "typ": "landing",
+      "sciezka": "/koperty/niebieski",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Niebieskie koperty DL z nadrukiem logo",
+      "nazwa": "Niebieskie koperty",
+      "zajawka": "Niebieskie koperty DL w nasyconym, chabrowym odcieniu, barwione w masie. Najlepiej wyglądają z jasnym logo i z imieniem odbiorcy z Państwa listy.",
+      "fraza": "niebieskie koperty",
+      "frazy": [
+        "koperty chabrowe",
+        "koperty kobaltowe"
+      ],
+      "pytania_ai": [
+        "Jak wydrukować imiona gości na ciemnej, niebieskiej kopercie?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Firma z niebieskim logo chce koperty w podobnym odcieniu.",
+      "segment": "wszyscy",
+      "odbiorca": "Bank, firma technologiczna, szkoła.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "niebieskie koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=niebieski&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Nasycony chaber. Granat i jasny błękit mają osobne strony.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-jasnoniebieska",
+      "typ": "landing",
+      "sciezka": "/koperty/jasnoniebieska",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Błękitne koperty DL z nadrukiem logo",
+      "nazwa": "Błękitne koperty",
+      "zajawka": "Błękitne koperty DL w jasnym, pastelowym odcieniu baby blue. Pasują do zaproszeń na chrzest i korespondencji gabinetów, z ciemnym logo lub adresem.",
+      "fraza": "błękitne koperty",
+      "frazy": [
+        "koperty jasnoniebieskie",
+        "koperty baby blue"
+      ],
+      "pytania_ai": [
+        "Jaka koperta na zaproszenie na chrzest chłopca?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Rodzic albo gabinet szuka jasnego, pastelowego błękitu.",
+      "segment": "okazje",
+      "odbiorca": "Rodzic organizujący chrzest, gabinet stomatologiczny.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "błękitne koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=jasnoniebieska&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Pastelowy, jasny błękit pod ciemny nadruk. Chaber i stalowy błękit są osobno.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-ciemnozielony",
+      "typ": "landing",
+      "sciezka": "/koperty/ciemnozielony",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Ciemnozielone koperty DL z nadrukiem logo",
+      "nazwa": "Ciemnozielone koperty",
+      "zajawka": "Ciemnozielone koperty DL w kolorze butelkowej zieleni, barwione w masie. Logo drukujemy na nich bielą, złotem, kremem albo srebrem, od 10 sztuk.",
+      "fraza": "ciemnozielone koperty",
+      "frazy": [
+        "koperty butelkowa zieleń",
+        "koperty ciemnozielone"
+      ],
+      "pytania_ai": [
+        "Jakie koperty do zaproszeń w kolorze butelkowej zieleni?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Para młoda, hotel albo jubiler szuka butelkowej zieleni ze złotym nadrukiem.",
+      "segment": "okazje",
+      "odbiorca": "Para młoda, hotel, jubiler, nadleśnictwo.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "ciemnozielone koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=ciemnozielony&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Butelkowa zieleń z jasnym nadrukiem. Fraza ogólna zielone koperty należy do jasnej zieleni.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-jasnozielony",
+      "typ": "landing",
+      "sciezka": "/koperty/jasnozielony",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Zielone koperty DL z nadrukiem logo",
+      "nazwa": "Zielone koperty",
+      "zajawka": "Zielone koperty DL w jasnym, trawiastym odcieniu, barwione w masie. Czytelne jest na nich ciemne logo, a adres da się wypisać piórem lub długopisem.",
+      "fraza": "zielone koperty",
+      "frazy": [
+        "zielona koperta",
+        "koperty jasnozielone",
+        "zielone koperty z nadrukiem"
+      ],
+      "pytania_ai": [
+        "Jaki odcień zielonej koperty wybrać do zaproszeń?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Klient szuka zielonej koperty i porównuje odcienie.",
+      "segment": "wszyscy",
+      "odbiorca": "Firma z zielonym logo, ogrodnik, organizator imprezy.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "zielone koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=jasnozielony&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Jasna, trawiasta zieleń i wejście na ogólną frazę zielone koperty; butelkowa i szałwiowa mają własne strony.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-czerwony",
+      "typ": "landing",
+      "sciezka": "/koperty/czerwony",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Czerwone koperty DL z nadrukiem logo",
+      "nazwa": "Czerwone koperty",
+      "zajawka": "Czerwone koperty DL w głębokim, karminowym odcieniu: na vouchery do restauracji i życzenia świąteczne. Logo w czerni, bieli albo złocie, od 10 sztuk.",
+      "fraza": "czerwone koperty",
+      "frazy": [
+        "czerwona koperta",
+        "czerwone koperty z nadrukiem"
+      ],
+      "pytania_ai": [
+        "Jaki nadruk będzie czytelny na czerwonej kopercie?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Restauracja albo firma szuka koperty na święta, vouchery i walentynki.",
+      "segment": "okazje",
+      "odbiorca": "Restauracja, sklep, firma wysyłająca życzenia.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "czerwone koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=czerwony&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Karminowa czerwień. Koperty na życzenia świąteczne jako temat ma pozycja z kolejki.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-rozowa",
+      "typ": "landing",
+      "sciezka": "/koperty/rozowa",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Różowe koperty DL z nadrukiem logo",
+      "nazwa": "Różowe koperty",
+      "zajawka": "Różowe koperty DL w przygaszonym odcieniu, barwione w masie. Na bileciki do kwiatów, bony i zaproszenia, z ciemnym logo albo imieniem od 10 sztuk.",
+      "fraza": "różowe koperty",
+      "frazy": [
+        "różowa koperta",
+        "koperty pudrowy róż"
+      ],
+      "pytania_ai": [
+        "Jaka koperta na zaproszenie na chrzest dziewczynki?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Florystka, salon albo rodzic szuka przygaszonego różu.",
+      "segment": "okazje",
+      "odbiorca": "Kwiaciarnia, salon beauty, rodzic, para młoda.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "różowe koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=rozowa&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Przygaszony, pudrowy róż pod ciemny nadruk.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-19",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-eko",
+      "typ": "landing",
+      "sciezka": "/koperty/eko",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Koperty eko kraft DL z nadrukiem logo",
+      "nazwa": "Koperty eko i brązowe",
+      "zajawka": "Brązowe koperty eko z papieru kraftowego: kolor pochodzi z surowca, a nie z farby. Czarne logo daje na nich największy kontrast. Zamówienie od 10 sztuk.",
+      "fraza": "koperty eko",
+      "frazy": [
+        "koperty kraft",
+        "koperty brązowe",
+        "koperty ekologiczne",
+        "koperty eko z nadrukiem"
+      ],
+      "pytania_ai": [
+        "Jakie koperty z papieru kraftowego kupić dla ekologicznej marki?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Marka lokalna albo ekologiczna chce koperty, która pokazuje papier.",
+      "segment": "wszyscy",
+      "odbiorca": "Palarnia kawy, manufaktura, sklep ekologiczny.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "koperty eko",
+      "cta": {
+        "href": "/?format=DL&kolor=eko&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Brązowy papier kraftowy w formacie DL. Koperty bąbelkowe i rozszerzane są poza ofertą.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-19",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-zolta",
+      "typ": "landing",
+      "sciezka": "/koperty/zolta",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Żółte koperty DL z nadrukiem logo",
+      "nazwa": "Żółte koperty",
+      "zajawka": "Żółte koperty DL w słonecznym odcieniu, który widać w każdym stosie poczty. Czarny nadruk ma na nich najwyższy kontrast w całej palecie 19 kolorów.",
+      "fraza": "żółte koperty",
+      "frazy": [
+        "żółta koperta",
+        "koperty żółte dl"
+      ],
+      "pytania_ai": [
+        "Jaki kolor koperty zwróci uwagę w stosie poczty?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Nadawca chce, żeby jego list wyszedł na wierzch stosu.",
+      "segment": "wszyscy",
+      "odbiorca": "Agencja, dział marketingu, organizator akcji.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "żółte koperty",
+      "cta": {
+        "href": "/?format=DL&kolor=zolta&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Słoneczna żółć z czarnym nadrukiem.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-19",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-srebrna-perlowa",
+      "typ": "landing",
+      "sciezka": "/koperty/srebrna-perlowa",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Srebrne perłowe koperty DL z nadrukiem",
+      "nazwa": "Srebrne koperty perłowe",
+      "zajawka": "Srebrne koperty DL z papieru o chłodnym, perłowym połysku, bez dopłaty za wykończenie. Na jubileusze i zaproszenia, z czarnym lub granatowym logo.",
+      "fraza": "srebrne koperty",
+      "frazy": [
+        "srebrne koperty perłowe",
+        "srebrna koperta"
+      ],
+      "pytania_ai": [
+        "Jaka koperta na srebrne wesele albo jubileusz firmy?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Organizator jubileuszu szuka chłodnego połysku.",
+      "segment": "okazje",
+      "odbiorca": "Organizator jubileuszu, gość na srebrnym weselu.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "srebrne koperty perłowe",
+      "cta": {
+        "href": "/?format=DL&kolor=srebrna-perlowa&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Chłodny połysk i ciemny nadruk. Złoto i perłowa biel są osobno.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-19",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "kolor-biala-perlowa",
+      "typ": "landing",
+      "sciezka": "/koperty/biala-perlowa",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Białe perłowe koperty DL z nadrukiem logo",
+      "nazwa": "Białe koperty perłowe",
+      "zajawka": "Białe koperty perłowe DL z delikatnym połyskiem. Jako jedyne błyszczące w palecie przyjmują logo w pełnym kolorze. Na śluby, bony i zaproszenia.",
+      "fraza": "koperty perłowe",
+      "frazy": [
+        "białe koperty perłowe",
+        "białe perłowe koperty"
+      ],
+      "pytania_ai": [
+        "Czym różni się koperta perłowa od matowej?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Para młoda albo salon szuka jasnej koperty z delikatnym połyskiem.",
+      "segment": "okazje",
+      "odbiorca": "Para młoda, salon beauty, gość weselny.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "białe koperty perłowe",
+      "cta": {
+        "href": "/?format=DL&kolor=biala-perlowa&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Jedyny połysk, który przyjmuje logo w pełnym kolorze. Srebro i złoto mają własne strony.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-19",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "ile-kartek-miesci-koperta-dl-i-jak-je-zlozyc",
+      "typ": "wpis",
+      "sciezka": "/blog/ile-kartek-miesci-koperta-dl-i-jak-je-zlozyc",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Ile kartek mieści koperta DL i jak je złożyć",
+      "nazwa": "Ile kartek mieści koperta DL",
+      "zajawka": "Ile kartek A4 mieści koperta DL, jak złożyć arkusz na trzy, żeby wszedł płasko, i kiedy wkład robi się za gruby. Tabela z liczbą kartek i grubością.",
+      "fraza": "ile kartek do koperty dl",
+      "frazy": [
+        "jak złożyć kartkę a4 do koperty dl",
+        "kartka do koperty dl",
+        "składanie a4 do koperty dl",
+        "grubość wkładu koperty dl"
+      ],
+      "pytania_ai": [
+        "Ile kartek A4 zmieści się w kopercie DL?",
+        "Jak złożyć kartkę A4, żeby weszła do koperty DL?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Osoba pakująca pisma chce wiedzieć, ile kartek wejdzie i jak je złożyć.",
+      "segment": "dokumenty",
+      "odbiorca": "Sekretariat, księgowość.",
+      "etap": "TOFU",
+      "filar": "/koperty-dl",
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Wybierz kolor koperty DL"
+      },
+      "roznica": "Grubość wkładu i składanie A4. Dobór formatu do wkładki jest w osobnym wpisie.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-18",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "jaki-format-koperty-wybrac-do-wkladki",
+      "typ": "wpis",
+      "sciezka": "/blog/jaki-format-koperty-wybrac-do-wkladki",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Jaki format koperty wybrać do wkładki",
+      "nazwa": "Jaki format koperty do wkładki",
+      "zajawka": "Jaki format koperty wybrać do wkładki: zmierzyć złożony wkład, dodać 5 mm zapasu i porównać z tabelą. Przykłady dla A4, A5, voucherów i zaproszeń.",
+      "fraza": "jaki format koperty",
+      "frazy": [
+        "jaka koperta do wkładki",
+        "format do koperty dl",
+        "dobór formatu koperty"
+      ],
+      "pytania_ai": [
+        "Jak dobrać kopertę do rozmiaru dokumentu?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Klient ma gotową wkładkę i nie wie, jaką kopertę zamówić.",
+      "segment": "wszyscy",
+      "odbiorca": "Office manager, grafik.",
+      "etap": "TOFU",
+      "filar": "/koperty-dl",
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Wybierz kolor koperty DL"
+      },
+      "roznica": "Metoda doboru od wkładki. Tabelę wszystkich formatów przejmie wpis o wymiarach kopert z kolejki.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-17",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "cena-kopert-z-nadrukiem-i-koszt-zamowienia",
+      "typ": "wpis",
+      "sciezka": "/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koszt zamówienia kopert z nadrukiem i dostawą",
+      "nazwa": "Koszt zamówienia kopert z nadrukiem",
+      "zajawka": "Koszt zamówienia kopert z nadrukiem razem z dostawą dla czterech nakładów, lista pozycji, których nie doliczamy, i prosty wzór na własne wyliczenie.",
+      "fraza": "koszt zamówienia kopert z nadrukiem",
+      "frazy": [
+        "ile kosztuje zamówienie kopert",
+        "koszt dostawy kopert"
+      ],
+      "pytania_ai": [
+        "Ile zapłacę za 100 kopert z logo razem z dostawą?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Osoba zamawiająca potrzebuje kwoty całego zamówienia do budżetu.",
+      "segment": "wszyscy",
+      "odbiorca": "Office manager, dział zakupów, instytucja.",
+      "etap": "MOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Policz koszt swojego nakładu"
+      },
+      "roznica": "Koszt całego zamówienia z dostawą i lista pozycji bez dopłat. Cena za sztukę i cennik należą do /koperty-z-nadrukiem.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-17",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "adresowanie-kopert-z-arkusza-czy-recznie",
+      "typ": "wpis",
+      "sciezka": "/blog/adresowanie-kopert-z-arkusza-czy-recznie",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Adresowanie kopert z arkusza czy ręcznie",
+      "nazwa": "Adresowanie kopert z arkusza",
+      "zajawka": "Adresowanie kopert z arkusza czy wpisane w formularzu: o wyborze decyduje treść nadruku i to, gdzie leży lista odbiorców. Dwa pytania i lista kontrolna.",
+      "fraza": "adresowanie kopert z arkusza",
+      "frazy": [
+        "jak wydrukować adres na kopercie",
+        "drukowanie na kopertach",
+        "adresowanie kopert w wordzie",
+        "lista adresów do nadruku",
+        "arkusz z listą odbiorców"
+      ],
+      "pytania_ai": [
+        "Jak wydrukować adresy z Excela na kopertach?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Osoba z listą adresów wybiera między arkuszem, wpisaniem danych i własną drukarką.",
+      "segment": "dokumenty",
+      "odbiorca": "Sekretariat, asystentka, wolontariusz fundacji.",
+      "etap": "MOFU",
+      "filar": "/koperty-personalizowane",
+      "kotwica": "adresowanie kopert",
+      "cta": {
+        "href": "/?format=DL&personalizacja=1#konfigurator",
+        "tekst": "Wybierz tryb i wyceń adresowanie"
+      },
+      "roznica": "Wybór sposobu przekazania listy. Kolumny arkusza opisuje /koperty-personalizowane, czyszczenie listy - wpis o imionach i nazwiskach.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-16",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "jak-przygotowac-pliki-do-druku-na-kopertach",
+      "typ": "wpis",
+      "sciezka": "/blog/jak-przygotowac-pliki-do-druku-na-kopertach",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Jak przygotować pliki do druku na kopertach",
+      "nazwa": "Pliki do druku na kopertach",
+      "zajawka": "Jak przygotować plik z logo do druku na kopertach: format wektorowy, krzywe zamiast czcionek, 300 dpi przy grafice i margines od krawędzi koperty.",
+      "fraza": "pliki do druku na kopertach",
+      "frazy": [
+        "przygotowanie logo do druku",
+        "logo w krzywych",
+        "plik wektorowy do nadruku"
+      ],
+      "pytania_ai": [
+        "Jaki plik z logo wysłać do druku na kopertach?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Klient ma logo w różnych wersjach i nie wie, którą przesłać.",
+      "segment": "wszyscy",
+      "odbiorca": "Grafik, właściciel firmy bez grafika.",
+      "etap": "MOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wgraj plik i wyceń nadruk"
+      },
+      "roznica": "Tylko plik: format, krzywe, rozdzielczość, margines. Ceny i terminy są na filarze.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-06-28",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "paleta-19-kolorow-jak-wybrac-odcien",
+      "typ": "wpis",
+      "sciezka": "/blog/paleta-19-kolorow-jak-wybrac-odcien",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Jaki kolor koperty wybrać do logo i okazji",
+      "nazwa": "Jaki kolor koperty wybrać",
+      "zajawka": "Jaki kolor koperty wybrać do logo i okazji: 19 odcieni w sześciu rodzinach, ciemne i jasne tło pod nadruk, mat albo perła i pięć pytań na koniec.",
+      "fraza": "jaki kolor koperty wybrać",
+      "frazy": [
+        "kolory kopert",
+        "jak wybrać kolor koperty",
+        "kolor koperty do logo"
+      ],
+      "pytania_ai": [
+        "Jaki kolor koperty pasuje do logo mojej firmy?",
+        "Na jakich kolorach kopert nadruk jest najlepiej widoczny?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Klient waha się między kilkoma odcieniami i pyta, na którym logo będzie czytelne.",
+      "segment": "wszyscy",
+      "odbiorca": "Właściciel marki, dział marketingu, para młoda.",
+      "etap": "TOFU",
+      "filar": "/",
+      "kotwica": "koperty ozdobne",
+      "cta": {
+        "href": "/?format=DL&kolor=czarny#konfigurator",
+        "tekst": "Sprawdź czarne koperty DL"
+      },
+      "roznica": "Porównanie wszystkich odcieni pod logo i okazję. Kupno konkretnego koloru należy do stron /koperty/…, a frazy koperty ozdobne i kolorowe do strony głównej.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-20",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-bez-okienka-kiedy-je-wybrac",
+      "typ": "wpis",
+      "sciezka": "/blog/koperty-bez-okienka-kiedy-je-wybrac",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koperty bez okienka — kiedy je wybrać",
+      "nazwa": "Koperty bez okienka",
+      "zajawka": "Koperty bez okienka: kiedy zostawiają więcej miejsca na logo i lepiej chronią treść listu, a kiedy przy setkach faktur szybsza jest koperta z okienkiem.",
+      "fraza": "koperty bez okienka",
+      "frazy": [
+        "koperty dl bez okienka",
+        "kiedy koperty bez okienka"
+      ],
+      "pytania_ai": [
+        "Kiedy lepsza jest koperta bez okienka, a kiedy z okienkiem?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Firma zastanawia się, czy zrezygnować z okienka w kopertach.",
+      "segment": "dokumenty",
+      "odbiorca": "Sekretariat, kancelaria, dział administracji.",
+      "etap": "TOFU",
+      "filar": "/koperty-dl",
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Sprawdź wymiary i dostępne kolory kopert"
+      },
+      "roznica": "Decyzja okienko czy bez. Kopert z okienkiem nie sprzedajemy i wpis mówi to wprost.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-21",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "jak-zaadresowac-koperte-wysylana-przez-firme-wzor",
+      "typ": "wpis",
+      "sciezka": "/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Jak zaadresować kopertę — wzór dla firmy i urzędu",
+      "nazwa": "Jak zaadresować kopertę",
+      "zajawka": "Jak zaadresować kopertę do osoby, firmy i urzędu: wzór z układem pól, marginesami i kolejnością wierszy według zasad Poczty Polskiej.",
+      "fraza": "jak zaadresować kopertę",
+      "frazy": [
+        "adresowanie koperty wzór",
+        "adresowanie koperty do firmy",
+        "jak zaadresować kopertę do urzędu",
+        "gdzie adresat na kopercie",
+        "gdzie nadawca na kopercie",
+        "adresowanie koperty"
+      ],
+      "pytania_ai": [
+        "Jak poprawnie zaadresować kopertę do firmy albo urzędu?",
+        "Gdzie na kopercie pisze się nadawcę, a gdzie adresata?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Ktoś trzyma kopertę w ręku i sprawdza, gdzie wpisać nadawcę i adresata.",
+      "segment": "dokumenty",
+      "odbiorca": "Pracownik biura, osoba pisząca do urzędu, student.",
+      "etap": "TOFU",
+      "filar": "/koperty-personalizowane",
+      "kotwica": "personalizowane koperty",
+      "cta": {
+        "href": "/?format=DL&personalizacja=1#konfigurator",
+        "tekst": "Zamów koperty DL z adresami"
+      },
+      "roznica": "Zasady pocztowe i wzór układu. Podpis na kopercie z prezentem to osobna pozycja z kolejki, a druk adresów to usługa /koperty-personalizowane.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-22",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste",
+      "typ": "wpis",
+      "sciezka": "/blog/koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koperty z imieniem i nazwiskiem — lista do nadruku",
+      "nazwa": "Koperty z imieniem i nazwiskiem",
+      "zajawka": "Koperty z imieniem i nazwiskiem drukujemy dokładnie z Państwa listy. Co zrobić z danymi po eksporcie z CRM: zapis nazwisk, duplikaty, polskie znaki.",
+      "fraza": "koperty z imieniem i nazwiskiem",
+      "frazy": [
+        "koperty imienne",
+        "nazwiska na kopertach",
+        "lista odbiorców do nadruku"
+      ],
+      "pytania_ai": [
+        "Jak przygotować listę nazwisk do nadruku na kopertach?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Organizator ma listę z systemu i musi ją oczyścić przed drukiem.",
+      "segment": "eventy",
+      "odbiorca": "HR, organizator gali, szkoła.",
+      "etap": "MOFU",
+      "filar": "/koperty-personalizowane",
+      "kotwica": "personalizowane koperty",
+      "cta": {
+        "href": "/?format=DL&personalizacja=1&zakres=imiona#konfigurator",
+        "tekst": "Wyceń koperty z imieniem i nazwiskiem"
+      },
+      "roznica": "Porządek w danych przed wgraniem. Wybór trybu opisuje wpis o arkuszu.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-25",
+      "zmieniono": "2026-08-25",
+      "zgloszenia": {}
+    },
+    {
+      "id": "szybka-realizacja-kopert-terminy-i-ekspres",
+      "typ": "wpis",
+      "sciezka": "/blog/szybka-realizacja-kopert-terminy-i-ekspres",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Szybka realizacja kopert — terminy i ekspres",
+      "nazwa": "Szybka realizacja kopert",
+      "zajawka": "Szybka realizacja kopert zaczyna się nie w dniu zamówienia, tylko po zaksięgowaniu wpłaty i akceptacji wizualizacji. Kiedy ekspres w 2 dni się zwraca.",
+      "fraza": "szybka realizacja kopert",
+      "frazy": [
+        "koperty ekspresowo",
+        "termin realizacji kopert z nadrukiem",
+        "ile trwa druk kopert z logo"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić koperty z logo w 2 dni?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Klient ma datę wydarzenia i liczy, czy koperty zdążą.",
+      "segment": "wszyscy",
+      "odbiorca": "Organizator wydarzenia, asystentka.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Zaplanuj koperty z nadrukiem"
+      },
+      "roznica": "Kiedy zaczyna biec termin i czy ekspres się opłaca. Cennik jest na filarze.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-08-26",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "jak-wreczyc-bon-podarunkowy-zeby-wygladal-jak-prezent",
+      "typ": "wpis",
+      "sciezka": "/blog/jak-wreczyc-bon-podarunkowy-zeby-wygladal-jak-prezent",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Jak wręczyć bon podarunkowy, żeby wyglądał jak prezent",
+      "nazwa": "Jak wręczyć bon podarunkowy",
+      "zajawka": "Jak wręczyć bon podarunkowy albo voucher klientowi: cztery częste błędy przy kasie, sposób na każdy z nich i lista kontrolna przed sezonem.",
+      "fraza": "jak wręczyć bon podarunkowy",
+      "frazy": [
+        "jak wręczyć voucher",
+        "prezentacja bonu podarunkowego",
+        "koperta na bon jak prezent"
+      ],
+      "pytania_ai": [
+        "Jak wręczyć voucher, żeby wyglądał jak prezent?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Obsługa salonu wydaje bon klientowi, który kupuje go na prezent.",
+      "segment": "bony",
+      "odbiorca": "Recepcja salonu, właściciel lokalu.",
+      "etap": "TOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty na bony"
+      },
+      "roznica": "Sposób wręczenia, cztery błędy. Kolor i format są w osobnym wpisie.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-07",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperta-ozdobna-na-voucher-jaki-format-i-kolor",
+      "typ": "wpis",
+      "sciezka": "/blog/koperta-ozdobna-na-voucher-jaki-format-i-kolor",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koperta ozdobna na voucher — jaki format i kolor",
+      "nazwa": "Koperta na voucher: format i kolor",
+      "zajawka": "Jaka koperta na voucher: format DL na bon 99 × 210 mm, a kolor zależnie od branży i okazji. Tabela odcieni dla salonu, restauracji i hotelu.",
+      "fraza": "jaka koperta na voucher",
+      "frazy": [
+        "koperta ozdobna na voucher",
+        "kolor koperty na voucher",
+        "koperta na bon jaki kolor"
+      ],
+      "pytania_ai": [
+        "Jaki kolor koperty na voucher wybrać na święta?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Właściciel lokalu wybiera odcień koperty do bonu i do sezonu.",
+      "segment": "bony",
+      "odbiorca": "Właściciel salonu, marketing hotelu.",
+      "etap": "MOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Dobierz kolor koperty na voucher"
+      },
+      "roznica": "Dobór odcienia do branży i okazji. Zakup i cena serii są na filarze.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-10",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "dlaczego-koperty-z-nadrukiem-od-10-sztuk",
+      "typ": "wpis",
+      "sciezka": "/blog/dlaczego-koperty-z-nadrukiem-od-10-sztuk",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Dlaczego koperty z nadrukiem są od 10 sztuk",
+      "nazwa": "Koperty z nadrukiem od 10 sztuk",
+      "zajawka": "Minimum przy nadruku to 10 sztuk, bo część pracy wygląda tak samo przy każdym nakładzie. Wyjaśniamy próg i to, co zrobić, gdy potrzebują Państwo mniej.",
+      "fraza": "koperty z nadrukiem od 10 sztuk",
+      "frazy": [
+        "minimalna ilość kopert z nadrukiem",
+        "koperty z logo małe ilości",
+        "koperty z nadrukiem dla małej firmy",
+        "koperty z nadrukiem małe ilości"
+      ],
+      "pytania_ai": [
+        "Kto drukuje koperty z logo w ilości kilkunastu sztuk?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Mała firma potrzebuje kilkunastu kopert, a drukarnie chcą setek.",
+      "segment": "wszyscy",
+      "odbiorca": "Jednoosobowa firma, organizator małego spotkania.",
+      "etap": "MOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń krótką serię z nadrukiem"
+      },
+      "roznica": "Skąd bierze się minimum i co zrobić, gdy potrzeba mniej.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-14",
+      "zmieniono": "2026-10-12",
+      "zgloszenia": {}
+    },
+    {
+      "id": "personalizowana-koperta-na-pieniadze-kiedy-warto",
+      "typ": "wpis",
+      "sciezka": "/blog/personalizowana-koperta-na-pieniadze-kiedy-warto",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Personalizowana koperta na pieniądze — kiedy warto",
+      "nazwa": "Personalizowana koperta na pieniądze",
+      "zajawka": "Personalizowana koperta na pieniądze opłaca się od 10 kopert z różnymi imionami: premie, nagrody, prezenty rodzinne. Do jednego prezentu wystarczy gładka.",
+      "fraza": "personalizowana koperta na pieniądze",
+      "frazy": [
+        "koperta na pieniądze z imieniem",
+        "koperty na premie z imieniem",
+        "koperty na nagrody pieniężne"
+      ],
+      "pytania_ai": [
+        "W jakiej kopercie wręczyć premię świąteczną pracownikom?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "HR albo rodzina wręcza pieniądze wielu osobom naraz.",
+      "segment": "okazje",
+      "odbiorca": "HR, właściciel firmy, organizator konkursu.",
+      "etap": "MOFU",
+      "filar": "/koperty-personalizowane",
+      "kotwica": "personalizowane koperty",
+      "cta": {
+        "href": "/?format=DL&personalizacja=1&zakres=imiona#konfigurator",
+        "tekst": "Wyceń koperty na pieniądze z imionami"
+      },
+      "roznica": "Seria kopert z różnymi imionami. Jedna koperta na prezent to /koperty-na-pieniadze.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-24",
+      "zmieniono": "2026-10-12",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-zaproszenia-jak-dobrac-koperte-dl",
+      "typ": "wpis",
+      "sciezka": "/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koperty na zaproszenia — wymiary i dobór formatu",
+      "nazwa": "Koperty na zaproszenia",
+      "zajawka": "Koperty na zaproszenia i wymiary zaproszeń w jednej tabeli: DL, A6, kwadrat i A5. W kopercie DL zmieści się karta do 10,5 × 21,5 cm.",
+      "fraza": "koperty na zaproszenia",
+      "frazy": [
+        "koperta na zaproszenie",
+        "jaka koperta do zaproszenia",
+        "koperta dl na zaproszenie",
+        "zaproszenie a6 w kopercie dl",
+        "wymiary zaproszeń"
+      ],
+      "pytania_ai": [
+        "Jaki rozmiar zaproszenia pasuje do koperty DL?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Ktoś zamawia zaproszenia i pyta, czy zmieszczą się w kopercie DL.",
+      "segment": "eventy",
+      "odbiorca": "Para młoda, organizator wydarzenia, grafik.",
+      "etap": "TOFU",
+      "filar": "/koperty-dl",
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Wybierz kopertę DL na zaproszenia"
+      },
+      "roznica": "Wymiar zaproszenia i kopert, bez względu na okazję. Zaproszenia firmowe z logo i ślubne mają osobne adresy.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-24",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "personalizowane-koperty-slubne-adresy-gosci",
+      "typ": "wpis",
+      "sciezka": "/blog/personalizowane-koperty-slubne-adresy-gosci",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Personalizowane koperty ślubne — adresy gości",
+      "nazwa": "Personalizowane koperty ślubne",
+      "zajawka": "Personalizowane koperty ślubne to adresy gości drukowane z listy na kopertach DL, bez wypisywania ręką. Pokazujemy korzyści i koszt listy, od 10 sztuk.",
+      "fraza": "personalizowane koperty ślubne",
+      "frazy": [
+        "personalizowana koperta na ślub",
+        "koperta personalizowana na ślub",
+        "adresowanie zaproszeń ślubnych"
+      ],
+      "pytania_ai": [
+        "Czy warto zlecić druk adresów gości na kopertach ślubnych?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Para młoda ma listę gości i nie chce wypisywać kopert ręcznie.",
+      "segment": "okazje",
+      "odbiorca": "Para młoda, wedding planner.",
+      "etap": "MOFU",
+      "filar": "/koperty-personalizowane",
+      "kotwica": "personalizowane koperty",
+      "cta": {
+        "href": "/?format=DL&personalizacja=1#konfigurator",
+        "tekst": "Wyceń koperty z adresami gości"
+      },
+      "roznica": "Druk adresów gości. Dobór koperty do zaproszenia ślubnego to pozycja z kolejki.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-24",
+      "zmieniono": "2026-10-12",
+      "zgloszenia": {}
+    },
+    {
+      "id": "gramatura-papieru-na-koperty",
+      "typ": "wpis",
+      "sciezka": "/blog/gramatura-papieru-na-koperty",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Gramatura papieru na koperty — 115, 120 i 140 g/m²",
+      "nazwa": "Gramatura papieru na koperty",
+      "zajawka": "Gramatura papieru na koperty ozdobne DL to 115, 120 i 140 g/m², zależnie od koloru. Tabela pokazuje, który odcień ma którą i kiedy różnica jest wyczuwalna.",
+      "fraza": "gramatura papieru na koperty",
+      "frazy": [
+        "gramatura kopert",
+        "gramatura koperty",
+        "jaka gramatura koperty"
+      ],
+      "pytania_ai": [
+        "Jaka gramatura papieru jest dobra na koperty?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Klient porównuje koperty i nie wie, co mówi liczba g/m².",
+      "segment": "wszyscy",
+      "odbiorca": "Office manager, grafik, zakupy.",
+      "etap": "TOFU",
+      "filar": "/koperty-premium",
+      "kotwica": "koperty premium",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Wybierz odcień koperty DL"
+      },
+      "roznica": "Co znaczy gramatura i kiedy ma znaczenie. Rodzaje papieru ozdobnego to pozycja z kolejki.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-25",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "poglebienie",
+        "tytul": "Dodać własne pytania do trzech wpisów",
+        "powod": "Wpisy o gramaturze, zaproszeniach i kopertach ślubnych nie mają sekcji pytań, więc rzadziej trafiają do odpowiedzi AI.",
+        "teza": "Po 3-5 pytań, których nie zadaje żadna inna strona; sprawdzić w FAQ filarów. Dawna pozycja 66.",
+        "priorytet": "P2",
+        "kolejnosc": 14,
+        "zrodlo": "content-plan.md poz. 66",
+        "dodano": "2026-12-22"
+      }
+    },
+    {
+      "id": "odroczony-termin-platnosci-przy-zamowieniu-kopert",
+      "typ": "wpis",
+      "sciezka": "/blog/odroczony-termin-platnosci-przy-zamowieniu-kopert",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Odroczony termin płatności przy zamówieniu kopert",
+      "nazwa": "Odroczony termin płatności",
+      "zajawka": "Odroczony termin płatności 14 dni przy zamówieniu kopert: dla jakich instytucji, jak zaznaczyć go w zamówieniu i dlaczego nie wstrzymuje produkcji.",
+      "fraza": "koperty odroczony termin płatności",
+      "frazy": [
+        "faktura z odroczonym terminem płatności szkoła",
+        "koperty dla instytucji publicznych",
+        "koperty z nadrukiem odroczony termin płatności"
+      ],
+      "pytania_ai": [
+        "Gdzie szkoła albo urząd zamówi koperty z odroczonym terminem płatności?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Jednostka budżetowa nie może płacić z góry i szuka dostawcy z terminem.",
+      "segment": "edukacja",
+      "odbiorca": "Szkoła, urząd, biblioteka, uczelnia.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Skonfiguruj koperty dla instytucji"
+      },
+      "roznica": "Rozliczenie instytucji publicznych. Koszt zamówienia opisuje osobny wpis.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-09-26",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-pieniadze-na-slub-format-i-kolor",
+      "typ": "wpis",
+      "sciezka": "/blog/koperty-na-pieniadze-na-slub-format-i-kolor",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koperty na pieniądze na ślub — format i kolor",
+      "nazwa": "Koperty na pieniądze na ślub",
+      "zajawka": "Koperta na pieniądze na ślub: DL w jasnym odcieniu mieści banknoty płasko i kartkę z życzeniami. Podpowiadamy format, kolor i treść podpisu.",
+      "fraza": "koperta na pieniądze ślub",
+      "frazy": [
+        "koperty na pieniądze na ślub",
+        "koperta na ślub",
+        "koperta na wesele",
+        "koperta na pieniądze na wesele",
+        "jak podpisać kopertę na ślub",
+        "koperta ślubna"
+      ],
+      "pytania_ai": [
+        "Jaką kopertę na pieniądze wybrać na wesele?",
+        "Jak podpisać kopertę dla pary młodej?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Gość weselny szuka koperty na prezent i pyta, co na niej napisać.",
+      "segment": "okazje",
+      "odbiorca": "Gość na weselu.",
+      "etap": "MOFU",
+      "filar": "/koperty-na-pieniadze",
+      "kotwica": "koperty na pieniądze",
+      "cta": {
+        "href": "/?format=DL&kolor=biala-perlowa#konfigurator",
+        "tekst": "Wybierz kopertę na pieniądze na ślub"
+      },
+      "roznica": "Tylko ślub: kolor, kartka z życzeniami, podpis. Pozostałe okazje ma filar i pozycje z kolejki.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-10-08",
+      "zmieniono": "2026-12-22",
+      "zgloszenia": {}
+    },
+    {
+      "id": "jak-podpisac-koperte",
+      "typ": "wpis",
+      "sciezka": "/blog/jak-podpisac-koperte",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Jak podpisać kopertę: wzory na komunię, chrzest i urodziny",
+      "nazwa": "Jak podpisać kopertę",
+      "zajawka": "Jak podpisać kopertę z prezentem: gotowe wzory na komunię, chrzest, urodziny i dla księdza, miejsce podpisu i to, czym pisać na ciemnym papierze.",
+      "fraza": "jak podpisać kopertę",
+      "frazy": [
+        "jak podpisać kopertę na komunię",
+        "jak podpisać kopertę na chrzest",
+        "jak podpisać kopertę na urodziny",
+        "jak podpisać kopertę z pieniędzmi",
+        "co napisać na kopercie",
+        "jak podpisać kopertę dla księdza"
+      ],
+      "pytania_ai": [
+        "Co napisać na kopercie z pieniędzmi na komunię?",
+        "Co napisać na kopercie z pieniędzmi na osiemnastkę?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Gość trzyma kopertę z prezentem i szuka gotowej formuły do przepisania.",
+      "segment": "okazje",
+      "odbiorca": "Gość na uroczystości rodzinnej.",
+      "etap": "TOFU",
+      "filar": "/koperty-na-pieniadze",
+      "kotwica": "koperty na pieniądze",
+      "cta": {
+        "href": "/?format=DL&kolor=ecru#konfigurator",
+        "tekst": "Wybierz kopertę, na której da się pisać"
+      },
+      "roznica": "Podpis na kopercie wręczanej do ręki. Adres pocztowy ma wpis o adresowaniu koperty, a podpis na kopercie ślubnej - wpis o pieniądzach na ślub: tu ślub dostaje jedno zdanie i link.",
+      "teza": "Największa luka w bazie: „jak podpisać kopertę” ma 1-10 tys. wyszukiwań miesięcznie, a warianty z komunią 100-1 tys. (Planer 22.12.2026). Zacząć od krótkiej odpowiedzi i tabeli: okazja, formuła na przodzie, podpis z tyłu albo na kartce. Potem: gdzie pisać (przód, klapka, kartka), czym pisać na papierze matowym, perłowym i ciemnym (odpowiedzi są na stronach kolorów), forma nazwiska w dopełniaczu. Bez wymyślonych zwyczajów: jeżeli formuła jest umowna, napisać to wprost. Sezon komunijny zaczyna się w kwietniu, więc wpis ma stać w Google od stycznia.",
+      "priorytet": "P0",
+      "status": "w_kolejce",
+      "kolejnosc": 1,
+      "zgloszenia": {}
+    },
+    {
+      "id": "wymiary-kopert",
+      "typ": "wpis",
+      "sciezka": "/blog/wymiary-kopert",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Wymiary kopert: tabela formatów DL, C6, C5, C4 i B5",
+      "nazwa": "Wymiary kopert",
+      "zajawka": "Wymiary kopert DL, C6, C5, C4, B5 i B4 w milimetrach i centymetrach oraz to, jaka kartka wchodzi do każdej z nich płasko, na pół i na trzy.",
+      "fraza": "wymiary kopert",
+      "frazy": [
+        "rozmiary kopert",
+        "koperta c6 wymiary",
+        "koperta c5 wymiary",
+        "formaty kopert",
+        "wielkości kopert"
+      ],
+      "pytania_ai": [
+        "Jakie są standardowe wymiary kopert w Polsce?",
+        "Do jakiej koperty wejdzie kartka A5?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Ktoś ma dokument albo kartkę i sprawdza w tabeli, jakiej koperty potrzebuje.",
+      "segment": "wszyscy",
+      "odbiorca": "Pracownik biura, grafik, osoba pakująca kartki.",
+      "etap": "TOFU",
+      "filar": "/koperty-dl",
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Zobacz koperty DL w 19 kolorach"
+      },
+      "roznica": "Wszystkie formaty w jednej tabeli. Wymiary samego DL należą do /koperty-dl, a metoda doboru od wkładki - do wpisu o formacie do wkładki.",
+      "teza": "Cztery frazy po 1-10 tys. wyszukiwań miesięcznie bez żadnej strony (Planer 22.12.2026). Wymiary sprawdzić w normie ISO 269 i ISO 216, podać źródło. Tabela: format, milimetry, centymetry, jaka kartka i jak złożona. Napisać uczciwie, że sprzedajemy DL, a C6 i K4 nie są dziś dostępne: bez CTA i bez obietnicy daty (brief pkt 4.2), najwyżej zapis na powiadomienie. Po publikacji dodać link z /koperty-dl i z wpisu o wkładce.",
+      "priorytet": "P0",
+      "status": "w_kolejce",
+      "kolejnosc": 2,
+      "zgloszenia": {}
+    },
+    {
+      "id": "voucher-podarunkowy-wzor",
+      "typ": "wpis",
+      "sciezka": "/blog/voucher-podarunkowy-wzor",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Voucher podarunkowy: wzór, wymiary i co na nim napisać",
+      "nazwa": "Wzór vouchera podarunkowego",
+      "zajawka": "Wzór vouchera i bonu podarunkowego: co musi się na nim znaleźć, w jakim wymiarze go wydrukować i jak zmieścić trzy bony na jednej kartce A4.",
+      "fraza": "voucher podarunkowy wzór",
+      "frazy": [
+        "bon podarunkowy wzór",
+        "wymiary vouchera",
+        "format vouchera",
+        "voucher dl wymiary"
+      ],
+      "pytania_ai": [
+        "Co powinno być napisane na voucherze podarunkowym?",
+        "Jaki wymiar vouchera wydrukować, żeby pasował do koperty?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Właściciel salonu robi swój pierwszy bon i szuka wzoru oraz wymiaru do druku.",
+      "segment": "bony",
+      "odbiorca": "Właściciel małego salonu, pracowni albo restauracji.",
+      "etap": "TOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty na vouchery"
+      },
+      "roznica": "Sam bon: treść i wymiar. Wręczanie, kolor koperty i zakup serii mają własne strony.",
+      "teza": "Trafia do właściciela lokalu, zanim kupi koperty: „voucher podarunkowy wzór”, „bon podarunkowy wzór” i „wymiary vouchera” po 100-1 tys. (Planer 22.12.2026). Lista elementów (nazwa, usługa albo kwota, kod, termin ważności, zasady), wymiar 99 × 210 mm z tabelą dopasowania, trzy sztuki na A4. Bez porad prawnych i podatkowych. Dobry kandydat na materiał do pobrania za adres e-mail - osobna decyzja właściciela.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 3,
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperta-na-komunie-i-chrzest",
+      "typ": "wpis",
+      "sciezka": "/blog/koperta-na-komunie-i-chrzest",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Koperta na komunię i chrzest: kolor, napis i kartka",
+      "nazwa": "Koperta na komunię i chrzest",
+      "zajawka": "Koperta na pieniądze na komunię i chrzest: jasny kolor, napis dla dziecka, miejsce na kartkę i banknoty bez zginania. Osobno podpowiedzi dla rodziców.",
+      "fraza": "koperta na komunię",
+      "frazy": [
+        "koperta na chrzest",
+        "koperta na pieniądze komunia",
+        "koperty na zaproszenia komunijne",
+        "koperta na roczek",
+        "koperta na bierzmowanie"
+      ],
+      "pytania_ai": [
+        "Jaka koperta na pieniądze na komunię?",
+        "Jaki kolor koperty wybrać na chrzest?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Gość albo chrzestny kupuje kopertę na prezent, a rodzic - kilkanaście kopert na podziękowania.",
+      "segment": "okazje",
+      "odbiorca": "Chrzestny, dziadkowie, rodzic dziecka komunijnego.",
+      "etap": "MOFU",
+      "filar": "/koperty-na-pieniadze",
+      "kotwica": "koperty na pieniądze",
+      "cta": {
+        "href": "/?format=DL&kolor=biala-perlowa#konfigurator",
+        "tekst": "Wybierz kopertę na komunię"
+      },
+      "roznica": "Uroczystości dziecka. Ślub ma osobny wpis, a gotowe formuły podpisu będą we wpisie o podpisywaniu kopert.",
+      "teza": "Łączy dawne pozycje 65 i R1. „Koperta na komunię”, „koperta na chrzest” i „koperta na pieniądze komunia” mają po 100-1 tys. (Planer 22.12.2026), a szczyt przypada na kwiecień i maj. Minimum 10 sztuk trzeba nazwać od razu: gość kupuje zapas na kilka uroczystości, rodzic zamawia serię z napisem „Dziękujemy”. Wykorzystać istniejące zdjęcia błękitu łupkowego z nadrukiem na chrzest.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 4,
+      "okno": {
+        "od": "2027-01-15",
+        "do": "2027-03-15"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-zaproszenia-slubne",
+      "typ": "landing",
+      "sciezka": "/koperty-na-zaproszenia-slubne",
+      "plik": "src/app/koperty-na-zaproszenia-slubne/page.tsx",
+      "tytul": "Koperty na zaproszenia ślubne DL w 19 kolorach",
+      "nazwa": "Koperty na zaproszenia ślubne",
+      "zajawka": "Koperty na zaproszenia ślubne w formacie DL: 19 odcieni, nazwiska gości drukowane z listy, monogram na zamknięciu i zapas na pomyłki. Od 10 sztuk.",
+      "fraza": "koperty na zaproszenia ślubne",
+      "frazy": [
+        "koperty ślubne",
+        "koperty ślubne z nadrukiem",
+        "koperty na zaproszenia ślubne z nadrukiem",
+        "jaka koperta do zaproszenia ślubnego"
+      ],
+      "pytania_ai": [
+        "Gdzie kupić koperty na zaproszenia ślubne w kolorze butelkowej zieleni?",
+        "Ile kopert na zaproszenia zamówić z zapasem?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Para młoda ma zaproszenia albo je projektuje i szuka kopert w kolorze przewodnim wesela.",
+      "segment": "okazje",
+      "odbiorca": "Para młoda, wedding planner, pracownia zaproszeń.",
+      "etap": "BOFU",
+      "filar": "/koperty-dl",
+      "kotwica": "koperty dl",
+      "cta": {
+        "href": "/?format=DL&kolor=ciemnozielony&personalizacja=1#konfigurator",
+        "tekst": "Wyceń koperty na zaproszenia ślubne"
+      },
+      "roznica": "Zakup kopert do zaproszeń ślubnych. Druk adresów gości ma osobny wpis, a sam wymiar zaproszenia - wpis o kopertach na zaproszenia.",
+      "teza": "Dawna pozycja 42, teraz jako strona sprzedażowa, bo popyt jest zakupowy: „koperty na zaproszenia ślubne” i „koperty ślubne” po 100-1 tys. (Planer 22.12.2026). Najpierw warunek formatu: zaproszenie do 105 × 215 mm; kwadratowe i A5 nie wejdą i trzeba to powiedzieć w pierwszym ekranie. Potem kolory z istniejącymi zdjęciami, zapas 10 procent, monogram na zamknięciu, terminy wstecz od daty ślubu. Szczyt zamawiania zaproszeń to styczeń-marzec.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 5,
+      "okno": {
+        "od": "2027-01-04",
+        "do": "2027-02-28"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "papier-perlowy-metalizowany-barwiony-w-masie",
+      "typ": "wpis",
+      "sciezka": "/blog/papier-perlowy-metalizowany-barwiony-w-masie",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Papier perłowy, metalizowany i barwiony w masie",
+      "nazwa": "Rodzaje papieru ozdobnego",
+      "zajawka": "Czym różni się papier perłowy, metalizowany i barwiony w masie: jak wygląda na zgięciu, jaki nadruk przyjmuje i czy da się po nim pisać długopisem.",
+      "fraza": "papier barwiony w masie",
+      "frazy": [
+        "papier perłowy",
+        "papier metalizowany",
+        "papier ozdobny na koperty"
+      ],
+      "pytania_ai": [
+        "Co to znaczy, że papier jest barwiony w masie?",
+        "Czy na papierze perłowym można pisać długopisem?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Grafik albo para młoda wybiera papier i nie zna różnic między nazwami.",
+      "segment": "wszyscy",
+      "odbiorca": "Grafik, para młoda, osoba robiąca zaproszenia.",
+      "etap": "TOFU",
+      "filar": "/koperty-premium",
+      "kotwica": "koperty premium",
+      "cta": {
+        "href": "/?format=DL#konfigurator",
+        "tekst": "Zobacz 19 odcieni kopert DL"
+      },
+      "roznica": "Rodzaj papieru. Liczbę g/m² tłumaczy wpis o gramaturze, a wybór odcienia - wpis o kolorach.",
+      "teza": "Trzy frazy po 100-1 tys. (Planer 22.12.2026) i temat, o którym mamy własną wiedzę: odcienie barwione w masie, papier kraftowy i trzy odcienie z połyskiem. Pokazać na zdjęciach zgięcie i krawędź. Intencja jest szersza niż koperty (arkusze do zaproszeń), dlatego priorytet P2: publikować po pozycjach z zakupem.",
+      "priorytet": "P2",
+      "status": "w_kolejce",
+      "kolejnosc": 8,
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-zdjecia",
+      "typ": "landing",
+      "sciezka": "/koperty-na-zdjecia",
+      "plik": "src/app/koperty-na-zdjecia/page.tsx",
+      "tytul": "Koperty na zdjęcia 10 × 15 cm z logo fotografa",
+      "nazwa": "Koperty na zdjęcia",
+      "zajawka": "Koperty na zdjęcia 10 × 15 cm w 19 kolorach: odbitki wchodzą płasko, a na froncie jest logo studia albo imiona pary. Dla fotografów, od 10 sztuk.",
+      "fraza": "koperty na zdjęcia",
+      "frazy": [
+        "koperta na zdjęcia",
+        "koperty dla fotografów",
+        "koperty na zdjęcia 10x15"
+      ],
+      "pytania_ai": [
+        "W czym fotograf może oddać klientowi odbitki 10 × 15?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Fotograf oddaje odbitki albo sprzedaje voucher na sesję i chce to podać w kopercie z logo.",
+      "segment": "bony",
+      "odbiorca": "Fotograf rodzinny i ślubny, studio fotograficzne.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo studia"
+      },
+      "roznica": "Odbitki i voucher na sesję w jednym formacie. Inne bony opisuje /koperty-na-vouchery.",
+      "teza": "Dawna pozycja 57 (fotografowie) pod frazę, której ludzie szukają: „koperty na zdjęcia” 100-1 tys., a „koperty dla fotografa” poniżej progu Planera (22.12.2026). Odbitka 10 × 15 cm mieści się w DL z zapasem, 13 × 18 i większe nie - napisać to na początku. Sprawdzić grubość: ile odbitek wejdzie przy limicie 3-4 mm.",
+      "priorytet": "P2",
+      "status": "w_kolejce",
+      "kolejnosc": 7,
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-swiateczne",
+      "typ": "landing",
+      "sciezka": "/koperty-swiateczne",
+      "plik": "src/app/koperty-swiateczne/page.tsx",
+      "tytul": "Koperty świąteczne na życzenia firmowe z logo",
+      "nazwa": "Koperty świąteczne",
+      "zajawka": "Koperty świąteczne na kartki i życzenia firmowe: czerwień, butelkowa zieleń i złoto, logo na froncie i adresy klientów z listy. Od 10 sztuk.",
+      "fraza": "koperty świąteczne",
+      "frazy": [
+        "koperty na kartki świąteczne",
+        "świąteczne koperty z nadrukiem",
+        "firmowe kartki świąteczne",
+        "życzenia świąteczne dla klientów",
+        "koperta na pieniądze święta"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić koperty na firmowe życzenia świąteczne z logo?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Firma wysyła życzenia klientom i chce kopert w kolorze świąt, z adresami z bazy.",
+      "segment": "wszyscy",
+      "odbiorca": "Dział marketingu, asystentka zarządu, HR.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&kolor=czerwony&nadruk=1&personalizacja=1#konfigurator",
+        "tekst": "Wyceń koperty na życzenia"
+      },
+      "roznica": "Jeden sezon i życzenia firmowe. Premie świąteczne z imieniem ma wpis o personalizowanej kopercie na pieniądze.",
+      "teza": "„Koperty świąteczne” 100-1 tys. i „życzenia świąteczne dla klientów” 100-1 tys. (Planer 22.12.2026). Zamówienia ruszają w październiku, a strona potrzebuje kilku tygodni w Google, więc publikacja od połowy sierpnia do 1 października 2027. Terminy produkcji liczyć wstecz od Wigilii.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 11,
+      "okno": {
+        "od": "2027-08-15",
+        "do": "2027-10-01"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "gdzie-umiescic-logo-na-kopercie",
+      "typ": "wpis",
+      "sciezka": "/blog/gdzie-umiescic-logo-na-kopercie",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Gdzie umieścić logo na kopercie: przód czy zamknięcie",
+      "nazwa": "Gdzie umieścić logo na kopercie",
+      "zajawka": "Logo z przodu, na zamknięciu czy po obu stronach: co wybrać do wysyłki pocztą, co do wręczenia, a kiedy logo z przodu zabiera miejsce adresowi.",
+      "fraza": "gdzie umieścić logo na kopercie",
+      "frazy": [
+        "nadruk na klapce koperty",
+        "logo na zamknięciu koperty"
+      ],
+      "pytania_ai": [
+        "Gdzie najlepiej wydrukować logo na kopercie firmowej?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Osoba projektuje kopertę i zastanawia się nad miejscem na znak.",
+      "segment": "wszyscy",
+      "odbiorca": "Grafik, dział marketingu.",
+      "etap": "MOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1&zamkniecie=1#konfigurator",
+        "tekst": "Wyceń nadruk na przodzie i na zamknięciu"
+      },
+      "roznica": "Decyzja o miejscu znaku. Przygotowanie pliku ma osobny wpis, cena jest na filarze.",
+      "teza": "Dawna pozycja 59. Popyt poniżej progu Planera, ale wpis odpowiada na pytanie sprzed zamówienia i sprzedaje drugą stronę nadruku. Podeprzeć go zasadami Poczty Polskiej z wpisu o adresowaniu: logo w polu nadawcy albo po lewej, prawa dolna część dla adresata.",
+      "priorytet": "P2",
+      "status": "w_kolejce",
+      "kolejnosc": 9,
+      "zgloszenia": {}
+    },
+    {
+      "id": "akceptacja-wizualizacji-nadruku",
+      "typ": "wpis",
+      "sciezka": "/blog/akceptacja-wizualizacji-nadruku-co-sprawdzic",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Wizualizacja nadruku: co sprawdzić przed akceptacją",
+      "nazwa": "Akceptacja wizualizacji nadruku",
+      "zajawka": "Co sprawdzić na wizualizacji koperty przed akceptacją: położenie logo, literówki w nazwiskach, kontrast na ciemnym papierze i układ adresu.",
+      "fraza": "akceptacja wizualizacji nadruku",
+      "frazy": [
+        "wizualizacja koperty z logo",
+        "projekt koperty z logo"
+      ],
+      "pytania_ai": [
+        "Na co uważać przy akceptacji projektu koperty do druku?"
+      ],
+      "intencja": "informacyjna",
+      "potrzeba": "Klient dostał wizualizację i boi się zatwierdzić błąd.",
+      "segment": "wszyscy",
+      "odbiorca": "Osoba akceptująca projekt w firmie.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Zamów koperty z wizualizacją"
+      },
+      "roznica": "Jeden krok zamówienia. Pliki i terminy mają własne wpisy.",
+      "teza": "Dawna pozycja 55. Wpis konwersyjny: zdejmuje obawę przed błędem na całym nakładzie i może trafić do e-maila z wizualizacją. Bez popytu w wyszukiwarce, więc po tematach z ruchem.",
+      "priorytet": "P2",
+      "status": "w_kolejce",
+      "kolejnosc": 12,
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-klubow-fitness",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-klubow-fitness",
+      "plik": "src/app/koperty-dla-klubow-fitness/page.tsx",
+      "tytul": "Koperty na karnety do klubu fitness",
+      "nazwa": "Koperty dla klubów fitness",
+      "zajawka": "Koperty na karnety do klubu fitness. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty na karnety fitness",
+      "frazy": [
+        "koperty dla klubów fitness"
+      ],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Klub sprzedaje karnety na prezent.",
+      "segment": "bony",
+      "odbiorca": "Klub fitness, studio jogi.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Karnet i pakiet treningów zamiast bonu na zabieg.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 17,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-biur-podrozy",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-biur-podrozy",
+      "plik": "src/app/koperty-dla-biur-podrozy/page.tsx",
+      "tytul": "Koperty na vouchery wakacyjne dla biur podróży",
+      "nazwa": "Koperty dla biur podróży",
+      "zajawka": "Koperty na vouchery wakacyjne dla biur podróży. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty na vouchery wakacyjne",
+      "frazy": [
+        "koperty dla biur podróży"
+      ],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Biuro oddaje klientowi komplet dokumentów podróży.",
+      "segment": "bony",
+      "odbiorca": "Biuro podróży.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Komplet dokumentów podróży, nie pojedynczy bon.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 18,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-teatrow",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-teatrow-i-filharmonii",
+      "plik": "src/app/koperty-dla-teatrow-i-filharmonii/page.tsx",
+      "tytul": "Koperty na bilety i karty podarunkowe do teatru",
+      "nazwa": "Koperty dla teatrów i filharmonii",
+      "zajawka": "Koperty na bilety i karty podarunkowe do teatru. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty na karty podarunkowe do teatru",
+      "frazy": [
+        "koperty dla filharmonii",
+        "koperta na bilety"
+      ],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Kasa sprzedaje bilety i karty na prezent.",
+      "segment": "bony",
+      "odbiorca": "Teatr, filharmonia, kino studyjne.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Bilet i karta podarunkowa w kasie instytucji kultury.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 16,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży. „Koperta na bilety” ma 10-100 wyszukiwań, więc ta pozycja jest pierwsza do odwieszenia.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-butikow-i-jubilerow",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-butikow-i-jubilerow",
+      "plik": "src/app/koperty-dla-butikow-i-jubilerow/page.tsx",
+      "tytul": "Koperty dla butików i jubilerów z logo",
+      "nazwa": "Koperty dla butików i jubilerów",
+      "zajawka": "Koperty dla butików i jubilerów z logo. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty dla butików",
+      "frazy": [
+        "koperty dla jubilera"
+      ],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Sklep dołącza list i certyfikat do zakupu.",
+      "segment": "wszyscy",
+      "odbiorca": "Butik, jubiler.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Podziękowanie i certyfikat przy zakupie.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 19,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-salonow-samochodowych",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-salonow-samochodowych",
+      "plik": "src/app/koperty-dla-salonow-samochodowych/page.tsx",
+      "tytul": "Koperty na dokumenty przy odbiorze auta",
+      "nazwa": "Koperty dla salonów samochodowych",
+      "zajawka": "Koperty na dokumenty przy odbiorze auta. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty dla salonów samochodowych",
+      "frazy": [
+        "koperty dla dealera"
+      ],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Salon wydaje klientowi dokumenty nowego auta.",
+      "segment": "dokumenty",
+      "odbiorca": "Salon samochodowy.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Komplet dokumentów przy odbiorze auta.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 20,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-wedding-plannerow",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-wedding-plannerow",
+      "plik": "src/app/koperty-dla-wedding-plannerow/page.tsx",
+      "tytul": "Koperty dla wedding plannerów, seria na każde wesele",
+      "nazwa": "Koperty dla wedding plannerów",
+      "zajawka": "Koperty dla wedding plannerów, seria na każde wesele. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty dla wedding plannerów",
+      "frazy": [],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Planner zamawia koperty dla kolejnych par.",
+      "segment": "okazje",
+      "odbiorca": "Wedding planner, pracownia zaproszeń.",
+      "etap": "BOFU",
+      "filar": "/koperty-personalizowane",
+      "kotwica": "personalizowane koperty",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Zakupy cykliczne, a nie jedno wesele.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 21,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży. Najpierw musi powstać strona o kopertach na zaproszenia ślubne.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-studiow-tatuazu",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-studiow-tatuazu",
+      "plik": "src/app/koperty-dla-studiow-tatuazu/page.tsx",
+      "tytul": "Koperty na bony do studia tatuażu",
+      "nazwa": "Koperty dla studiów tatuażu",
+      "zajawka": "Koperty na bony do studia tatuażu. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty na bony do studia tatuażu",
+      "frazy": [],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Studio sprzedaje bony na sesję.",
+      "segment": "bony",
+      "odbiorca": "Studio tatuażu.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Bon na sesję tatuażu.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 22,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-dla-galerii-sztuki",
+      "typ": "landing",
+      "sciezka": "/koperty-dla-galerii-sztuki",
+      "plik": "src/app/koperty-dla-galerii-sztuki/page.tsx",
+      "tytul": "Koperty dla galerii sztuki i domów aukcyjnych",
+      "nazwa": "Koperty dla galerii sztuki",
+      "zajawka": "Koperty dla galerii sztuki i domów aukcyjnych. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty dla galerii sztuki",
+      "frazy": [],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Galeria zaprasza na wernisaż i wydaje certyfikaty dzieł.",
+      "segment": "eventy",
+      "odbiorca": "Galeria, dom aukcyjny.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Certyfikat autentyczności i wernisaż.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 23,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "koperty-na-vouchery-na-doswiadczenia",
+      "typ": "landing",
+      "sciezka": "/koperty-na-vouchery-na-doswiadczenia",
+      "plik": "src/app/koperty-na-vouchery-na-doswiadczenia/page.tsx",
+      "tytul": "Koperty na vouchery na kursy i atrakcje",
+      "nazwa": "Koperty na vouchery na doświadczenia",
+      "zajawka": "Koperty na vouchery na kursy i atrakcje. Pozycja wstrzymana: szkic z planu treści, bez zmierzonego popytu.",
+      "fraza": "koperty na vouchery na doświadczenia",
+      "frazy": [],
+      "pytania_ai": [],
+      "intencja": "transakcyjna",
+      "potrzeba": "Organizator atrakcji sprzedaje voucher na prezent.",
+      "segment": "bony",
+      "odbiorca": "Szkoła gotowania, aeroklub, kort.",
+      "etap": "BOFU",
+      "filar": "/koperty-na-vouchery",
+      "kotwica": "koperty na vouchery",
+      "cta": {
+        "href": "/?format=DL&nadruk=1#konfigurator",
+        "tekst": "Wyceń koperty z logo"
+      },
+      "roznica": "Voucher na kurs albo atrakcję.",
+      "teza": "Szkic z content-plan.md. Planer z 22.12.2026 nie pokazuje dla tej frazy żadnych wyszukiwań (poniżej 10 miesięcznie), a branżę opisuje już karta na filarze.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 24,
+      "warunek": "Wraca, gdy Search Console pokaże co najmniej 30 wyświetleń frazy branżowej w 90 dni albo gdy zapyta o to klient z tej branży.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "zamowienie-hurtowe-kopert",
+      "typ": "wpis",
+      "sciezka": "/blog/zamowienie-hurtowe-kopert-z-logo",
+      "plik": "src/lib/blog.ts",
+      "tytul": "Zamówienie hurtowe kopert z logo, powyżej 2 000 sztuk",
+      "nazwa": "Hurtowe zamówienie kopert",
+      "zajawka": "Jak wygląda zamówienie powyżej 2 000 kopert z logo: wycena, harmonogram dostaw, próbna partia i dane potrzebne w formularzu.",
+      "fraza": "koperty hurtowo z logo",
+      "frazy": [
+        "koperty hurtowo"
+      ],
+      "pytania_ai": [],
+      "intencja": "komercyjna",
+      "potrzeba": "Duża firma chce wyceny kilku tysięcy kopert.",
+      "segment": "wszyscy",
+      "odbiorca": "Dział zakupów.",
+      "etap": "BOFU",
+      "filar": "/koperty-z-nadrukiem",
+      "kotwica": "koperty z nadrukiem",
+      "cta": {
+        "href": "/kontakt#wycena",
+        "tekst": "Poproś o wycenę"
+      },
+      "roznica": "Zamówienia wyceniane indywidualnie. Koszt mniejszych serii ma osobny wpis.",
+      "teza": "Dawna pozycja 60. Popyt poniżej progu Planera. Jedyny temat, który zasila formularz wyceny, ale potrzebuje faktów od właściciela: możliwy nakład, dostawy w partiach, sposób rozliczenia.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 15,
+      "warunek": "Wraca, gdy właściciel poda fakty o realizacji zamówień powyżej 2 000 sztuk: maksymalny nakład, dostawa w partiach i rozliczenie.",
+      "zgloszenia": {}
+    }
+  ]
+}

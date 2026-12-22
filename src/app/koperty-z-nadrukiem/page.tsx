@@ -234,16 +234,19 @@ export const metadata: Metadata = {
      wyszukiwania niesie frazę i minimum zamówienia, czyli realną przewagę. */
   title: `Koperty z nadrukiem logo firmowego od ${DEFAULT_PRICING.moqWithPrint} sztuk`,
   description: printedDescription,
-  /* `koperty z nadrukiem cena` przeszła 17 sierpnia 2026 do wpisu
-     `/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia` — jeden właściciel
-     frazy na serwis. Filar zostaje przy frazie usługowej i transakcyjnej;
-     sekcja `#cena` i pytanie cenowe w `PRINT_FAQ_ITEMS` zostają nietknięte. */
+  /* 22 grudnia 2026: frazy `koperty z nadrukiem cena` i `cennik` wróciły
+     tu z wpisu o koszcie zamówienia — Google i tak wskazywał na nie filar.
+     Doszły frazy usługowe `druk kopert` i `nadruk na kopertach`, które nie
+     miały właściciela. Właścicieli trzyma `tresci/slowa-kluczowe.csv`. */
   keywords: [
     'koperty z nadrukiem',
     'koperty firmowe z nadrukiem',
     'koperty z logo firmy',
     'koperty z własnym nadrukiem',
     'koperty dl z nadrukiem',
+    'koperty z nadrukiem cennik',
+    'druk kopert',
+    'nadruk na kopertach',
   ],
   alternates: { canonical: '/koperty-z-nadrukiem' },
   openGraph: {
@@ -383,7 +386,7 @@ export default function PrintedEnvelopesPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Cennik</span>
-            <h2>Ile kosztują koperty z nadrukiem</h2>
+            <h2>Ile kosztują koperty z nadrukiem: cennik</h2>
           </div>
 
           <p style={{ maxWidth: '68ch' }}>
@@ -687,11 +690,12 @@ export default function PrintedEnvelopesPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Proces</span>
-            <h2>Jak zamówić koperty z nadrukiem</h2>
+            <h2>Druk kopert z logo krok po kroku</h2>
             <p>
-              Zamówienie przechodzi przez cztery kroki: konfigurację, płatność, akceptację
-              wizualizacji i wysyłkę. Kroku z wizualizacją nie da się pominąć — to on zdejmuje
-              ryzyko wydrukowania błędu na całym nakładzie.
+              Koperty i druk zamawiają Państwo w jednym miejscu, bez szukania drukarni i osobnego
+              kupowania papieru. Zamówienie ma cztery kroki: konfigurację, płatność, akceptację
+              wizualizacji i wysyłkę. Kroku z wizualizacją nie da się pominąć, bo chroni przed
+              błędem na całym nakładzie.
             </p>
           </div>
 
@@ -814,7 +818,7 @@ export default function PrintedEnvelopesPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Przykłady</span>
-            <h2>Jak wygląda nadruk logo na kopercie DL</h2>
+            <h2>Nadruk na kopertach DL: przykłady na ośmiu odcieniach</h2>
             <p>
               Ten sam nadruk jednokolorowy na ośmiu odcieniach papieru — najlepszy sposób, żeby
               zobaczyć, jak logo zachowa się na ciemnym i na jasnym tle. Każde zdjęcie otwiera

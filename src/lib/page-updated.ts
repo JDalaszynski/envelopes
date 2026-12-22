@@ -91,22 +91,27 @@ export const PAGE_UPDATED: Record<string, string> = {
      ślubnych (poz. 43). 25 września: wpis o gramaturze papieru na koperty
      (poz. 38). 26 września: wpis o odroczonym terminie płatności 14 dni (poz. 45).
      8 października: wpis o kopertach na pieniądze na ślub (poz. 44) */
-  '/blog': '2026-10-08',
+  /* 22 grudnia 2026: nowy nagłówek i `description`, przepisany wpis o adresowaniu koperty */
+  '/blog': '2026-12-22',
   /* Odnośnik do strony „O nas" w karcie danych rejestrowych */
-  '/kontakt': '2026-12-18',
+  /* 22 grudnia 2026: nowy `description` */
+  '/kontakt': '2026-12-22',
   /* Publikacja strony „O nas" */
-  '/o-nas': '2026-12-18',
+  /* 22 grudnia 2026: krótszy `description` */
+  '/o-nas': '2026-12-22',
+  /* Strony kolorów, 22 grudnia 2026: nowy `description` na wszystkich
+     dziewiętnastu, zdania o prestiżu i luksusie zamienione na fakty */
   /* Poz. 30–32 planu — druga partia stron kolorów. Karta „Hotele, pensjonaty
      i domy gościnne" dostała odnośnik do poz. 18, a karta „Biura, które nie
      chcą bieli" — do poz. 21 */
-  '/koperty/ecru': '2026-10-12',
+  '/koperty/ecru': '2026-12-22',
   /* Poz. 33–36 planu — Faza 3 stron kolorów. Karta „Gabinety lekarskie
      i kliniki" dostała odnośnik do poz. 22, a karta „Biura rachunkowe
      i audytorskie" — do poz. 21 */
-  '/koperty/bialy': '2026-10-12',
-  '/koperty/matcha': '2026-10-12',
+  '/koperty/bialy': '2026-12-22',
+  '/koperty/matcha': '2026-12-22',
   /* Karta „Hotele, resorty i apartamenty nadmorskie" — odnośnik do poz. 18 */
-  '/koperty/blekit-lupkowy': '2026-10-12',
+  '/koperty/blekit-lupkowy': '2026-12-22',
   /* Filar K6 — Eleganckie koperty premium (content-plan.md poz. 37).
      Karty „Kliniki medycyny estetycznej i SPA", „Kancelarie prawne
      i notarialne" i „Uroczystości ślubne i jubileusze VIP" dostały
@@ -118,22 +123,23 @@ export const PAGE_UPDATED: Record<string, string> = {
      dedykowany klastrowi (poz. 38) — pierwsza karta w „Poradnikach"
      (siatka na trzy kolumny), odnośnik pod tabelą porównawczą i w karcie
      Taupe. */
-  '/koperty-premium': '2026-10-12',
+  /* 22 grudnia 2026: nowy `description`, ton sekcji „Dla kogo” */
+  '/koperty-premium': '2026-12-22',
   /* Czwarta partia stron kolorów z backlogu klastra K5 */
-  '/koperty/szara': '2026-10-12',
-  '/koperty/niebieski': '2026-10-12',
+  '/koperty/szara': '2026-12-22',
+  '/koperty/niebieski': '2026-12-22',
   /* Karta „Kliniki stomatologiczne, medyczne i laboratoria" — odnośnik do poz. 22 */
-  '/koperty/jasnoniebieska': '2026-10-12',
+  '/koperty/jasnoniebieska': '2026-12-22',
   /* Piąta partia stron kolorów — przegląd kompletu 19 odcieni z 19 sierpnia.
      Karta „Hotele i resorty w otoczeniu natury" dostała odnośnik do poz. 18 */
-  '/koperty/ciemnozielony': '2026-10-12',
-  '/koperty/jasnozielony': '2026-10-12',
+  '/koperty/ciemnozielony': '2026-12-22',
+  '/koperty/jasnozielony': '2026-12-22',
   /* Szósta partia — domknięcie palety (poz. 36g–36k planu) */
-  '/koperty/rozowa': '2026-10-12',
-  '/koperty/eko': '2026-10-12',
-  '/koperty/zolta': '2026-10-12',
+  '/koperty/rozowa': '2026-12-22',
+  '/koperty/eko': '2026-12-22',
+  '/koperty/zolta': '2026-12-22',
   /* Karta „Kliniki stomatologiczne i medycyny estetycznej" — odnośnik do poz. 22 */
-  '/koperty/srebrna-perlowa': '2026-10-12',
+  '/koperty/srebrna-perlowa': '2026-12-22',
   /* Karty „Dla kogo" na stronach kolorów dostały odnośniki do stron
      branżowych i filara K8, które ten odcień rekomendują: Czarny, Granatowy
      i Szarobrązowy → poz. 17, Szarobrązowy → poz. 19, Czerwony → poz. 23,
@@ -142,18 +148,19 @@ export const PAGE_UPDATED: Record<string, string> = {
      i orkiestry" (Granatowy) i „Organizatorzy gal i eventów" (Złoty).
      8 października: karta „Studia tatuażu i barbershopy" (Czarny) —
      odnośnik do poz. 50 */
-  '/koperty/czarny': '2026-10-12',
-  '/koperty/granatowy': '2026-10-12',
-  '/koperty/taupe': '2026-10-12',
-  '/koperty/czerwony': '2026-10-12',
+  '/koperty/czarny': '2026-12-22',
+  '/koperty/granatowy': '2026-12-22',
+  '/koperty/taupe': '2026-12-22',
+  '/koperty/czerwony': '2026-12-22',
   /* Karta „Hotele i restauracje" dostała odnośnik do poz. 18 */
-  '/koperty/zloty': '2026-10-12',
+  '/koperty/zloty': '2026-12-22',
   /* Karta „Gabinety medycyny estetycznej i kliniki premium" — odnośnik do poz. 22.
      8 października: karta „Salony fryzjerskie i studia beauty" — odnośnik do poz. 50 */
-  '/koperty/biala-perlowa': '2026-10-12',
+  '/koperty/biala-perlowa': '2026-12-22',
   /* Wpisy blogowe wspierające filar K2 — poz. 14 i 15 planu. Poz. 14 dostała
      przy publikacji poz. 15 akapit odsyłający do przygotowania listy. */
-  '/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor': '2026-08-25',
+  /* 22 grudnia 2026: wpis przepisany według zasad Poczty Polskiej */
+  '/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor': '2026-12-22',
   '/blog/koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste': '2026-08-25',
   /* Wpisy wspierające filar K1 — poz. 9 i 16 planu. Poz. 9 dostała przy
      publikacji poz. 16 akapit odsyłający do poradnika o terminach. */
@@ -185,7 +192,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   /* Poz. 26 planu — ósma LP branżowa Fazy 2 i czwarta pod filarem F1 */
   '/koperty-dla-nieruchomosci': '2026-10-12',
   /* Poz. 27 planu — dziewiąta LP Fazy 2 i piąta pod filarem F1 */
-  '/koperty-na-certyfikaty': '2026-09-16',
+  /* 22 grudnia 2026: naprawione dwa martwe odnośniki, nowy `description` */
+  '/koperty-na-certyfikaty': '2026-12-22',
   /* Poz. 50 planu — pierwsza LP Fazy 5, piąta pod filarem F4 */
   '/koperty-dla-salonow-fryzjerskich': '2026-10-12',
 };

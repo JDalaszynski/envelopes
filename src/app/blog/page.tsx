@@ -15,12 +15,12 @@ export const metadata: Metadata = {
      wyszukiwania treści, której na stronie nie ma, to najkrótsza droga
      do powrotu do wyników — i obietnica bez pokrycia. */
   description:
-    'Poradniki o doborze koperty, przygotowaniu plików do druku i adresowaniu korespondencji firmowej — konkretne kroki, bez marketingowej waty.',
+    'Poradniki o doborze koperty, przygotowaniu plików do druku i adresowaniu korespondencji: konkretne kroki, tabele, wymiary i wzory do wykorzystania.',
   // Kanoniczny adres listy — filtry i sortowanie nie tworzą osobnych URL-i (pkt 8.3)
   alternates: { canonical: '/blog' },
   openGraph: {
     title: 'Blog Envelopes — koperty i korespondencja firmowa',
-    description: 'Poradniki o doborze koperty, przygotowaniu plików do druku i adresowaniu korespondencji firmowej — konkretne kroki, bez marketingowej waty.',
+    description: 'Poradniki o doborze koperty, przygotowaniu plików do druku i adresowaniu korespondencji: konkretne kroki, tabele, wymiary i wzory do wykorzystania.',
     url: '/blog',
     type: 'website',
     images: [ogImage('blog', 'Koperta DL z papieru Eko z brązowym nadrukiem logo palarni kawy')],
@@ -38,7 +38,7 @@ export default function BlogPage() {
           path: '/blog',
           type: 'CollectionPage',
           name: String(metadata.title),
-          description: 'Poradniki o doborze koperty, przygotowaniu plików do druku i adresowaniu korespondencji firmowej — konkretne kroki, bez marketingowej waty.',
+          description: 'Poradniki o doborze koperty, przygotowaniu plików do druku i adresowaniu korespondencji: konkretne kroki, tabele, wymiary i wzory do wykorzystania.',
           image: ogImage('blog', '').url,
           breadcrumb: true,
         })}
@@ -53,7 +53,7 @@ export default function BlogPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Blog</span>
-            <h1>Poradniki, inspiracje i realizacje</h1>
+            <h1>Poradniki o kopertach i korespondencji</h1>
             <p>
               Jak dobrać format koperty, przygotować plik do nadruku i zaplanować wysyłkę
               korespondencji firmowej — bez marketingowej waty.

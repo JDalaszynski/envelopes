@@ -653,7 +653,7 @@ export default function DlEnvelopesPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Porównanie</span>
-            <h2>Koperta DL a formaty C6 i K4</h2>
+            <h2>Format DL: wymiary na tle C6 i K4</h2>
             <p>
               Trzy rysunki poniżej są w tej samej skali, więc różnicę proporcji widać wprost.
               Przerywana ramka w kopercie DL pokazuje arkusz A4 złożony na trzy —{' '}

@@ -1,5 +1,10 @@
 # Plan publikacji — envelopes.pl
 
+> **Historia do 22 grudnia 2026.** Kolejka i stan treści są w `tresci/rejestr.json`, kierunki
+> w `tresci/strategia.md`, nowe wpisy dziennika w `tresci/dziennik.md`. Prowadzi je agent
+> `redaktor-tresci`. Otwarte pozycje 42–70 przeniesiono do rejestru: część w kolejce, strony
+> branżowe wstrzymane. Ten plik zostaje, bo odsyłają do niego komentarze w kodzie.
+
 Plan produkcji landing page'y i wpisów pod cele SEO/GEO. Prowadzi go agent
 `seo-geo-strategist` (`.claude/agents/seo-geo-strategist.md`) w oparciu o klastry
 z [keywords.md](keywords.md) i profil klienta z [knowledge-base.md](knowledge-base.md).
@@ -799,7 +804,7 @@ ma niecałe dwa miesiące danych. Dlatego trzy najsłabsze LP (poz. 67–69) maj
 
 **Zgodność z metodami płatności i UNAVAILABLE_PAYMENT_METHODS.** Zestawienie metod płatności precyzyjnie rozgranicza:
 - dla instytucji publicznych i urzędów: faktura z odroczonym terminem 14 dni (przelew po dostawie, produkcja rusza bez przedpłaty),
-- dla firm komercyjnych i klientów prywatnych: płatności z góry w trakcie zamówienia (BLIK, szybkie płatności i karty przez Przelewy24) lub przelew tradycyjny proforma (produkcja po zaksięgowaniu),
+- dla firm komercyjnych i klientów prywatnych: płatność z góry przelewem na podstawie proformy (produkcja po zaksięgowaniu); BLIK i Przelewy24, które wpis wymieniał pierwotnie, wycofano 18 grudnia 2026,
 - metody niedostępne: brak wysyłek za pobraniem (COD) z uwagi na spersonalizowany charakter druku oraz brak gotówki / odbioru osobistego (sklep wyłącznie wysyłkowy).
 
 **Sekcje:** dla kogo dostępny jest odroczony termin 14 dni (tabela podmiotów i typowych zastosowań kopert DL) → dlaczego odroczony termin rozwiązuje barierę zakupową (ustawa o finansach publicznych, brak przedpłaty, faktura jako standard) → procedura zamówienia krok po kroku (5 kroków w konfiguratorze) → obsługa relacji Nabywca i Odbiorca na fakturze (centralizacja VAT w samorządzie) → metody płatności w Envelopes (tabela: instytucje vs komercja vs metody niedostępne) → jak odroczony termin wpływa na czas realizacji (start terminu od akceptacji wizualizacji, a nie od wpłaty) → lista kontrolna (6 punktów).
@@ -4147,7 +4152,7 @@ z konfiguracją „Koperta DL Czarny z nadrukiem", 4,57 zł/szt.
 | Blokada | Wpływ | Kto odblokowuje |
 | --- | --- | --- |
 | ~~`NEXT_PUBLIC_SITE_URL` nieustawione~~ | **Odblokowane.** `SITE_URL` ma produkcyjny fallback `https://envelopes.pl` — sitemapa, robots, JSON-LD i OG wskazują na domenę | — |
-| ~~Dane rejestrowe zastępcze~~ | **Odblokowane.** `CONTACT_DETAILS` zawiera realne dane (JDG, NIP 6972414844, REGON, adres, telefon, rachunek) | — |
+| ~~Dane rejestrowe zastępcze~~ | **Odblokowane.** `CONTACT_DETAILS` zawiera realne dane. Od 18 grudnia 2026 sprzedawcą jest COM2NET sp. z o.o. (KRS 0000903680, NIP 7792527139), a płatność przyjmujemy wyłącznie przelewem | — |
 | ~~Brak analityki (GA4 / GSC)~~ | **Odblokowane 16 sierpnia 2026.** GA4 wpięte przez `NEXT_PUBLIC_GA_ID`, właściciel zweryfikowany w Search Console. Dane o zapytaniach i wejściach do konfiguratora zaczynają się zbierać | — |
 | `transitTime` w danych o dostawie | Google liczy obiecywaną datę doręczenia z `handlingTime` + `transitTime`; bez drugiego składnika adnotacja o dostawie jest niepełna. Zadeklarowanie czasu przewozu bez potwierdzenia przewoźnika byłoby obietnicą bez pokrycia | Właściciel — podanie realnego czasu przewozu kurierem |
 | Formaty C6 i K4 `disabled` | Klaster ślubny (K9) bez CTA zakupowego; poz. 27 ograniczona do A4 składanego | Właściciel — uruchomienie formatów |

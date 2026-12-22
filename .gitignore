@@ -22,3 +22,9 @@ tsconfig.tsbuildinfo
 desktop.ini
 Thumbs.db
 
+
+# System treści: pliki generowane z liczbami z Google i zamówień.
+# Repozytorium jest publiczne — liczby według strony zostają poza gitem.
+tresci/frazy.json
+tresci/dane-google.json
+tresci/dane-sklep.json

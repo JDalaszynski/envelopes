@@ -229,6 +229,8 @@ export const metadata: Metadata = {
     'koperty do voucherów',
     'koperta do vouchera',
     'koperta na bon podarunkowy',
+    'opakowanie na voucher',
+    'koperty na karty podarunkowe',
   ],
   alternates: { canonical: '/koperty-na-vouchery' },
   openGraph: {
@@ -305,9 +307,9 @@ export default function VoucherEnvelopesPage() {
             <span className="eyebrow">Bony i vouchery</span>
             <h1>Koperty na vouchery i bony podarunkowe</h1>
             <p className="hero-lead">
-              Bon w kopercie ozdobnej przestaje wyglądać jak wydruk, a zaczyna jak prezent. Bon
-              z jednej trzeciej arkusza A4 wchodzi do koperty DL płasko, bez zaginania — kod
-              zostaje czytelny, a papier nie łamie się w torebce. Koperta z logo salonu kosztuje{' '}
+              Koperty na vouchery w formacie DL mieszczą bon z jednej trzeciej arkusza A4 płasko,
+              bez zaginania — kod zostaje czytelny, a papier nie łamie się w torebce. Wydruk
+              zaczyna wyglądać jak prezent. Koperta z logo salonu kosztuje{' '}
               {formatPrice(printed.unitTotal)} brutto za sztukę, od {DEFAULT_PRICING.moqWithPrint}{' '}
               sztuk.
             </p>
@@ -367,14 +369,14 @@ export default function VoucherEnvelopesPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Po co koperta</span>
-            <h2>Dlaczego bon podarunkowy wręcza się w kopercie</h2>
+            <h2>Koperta jako opakowanie na voucher i bon podarunkowy</h2>
           </div>
 
           <p style={{ maxWidth: '68ch' }}>
             Bon podarunkowy jest wydrukiem na papierze, za który klient płaci pełną cenę usługi.
-            Koperta jest jedyną częścią tej transakcji, którą obdarowany widzi przed poznaniem
-            zawartości — i jedyną, która zostaje po wykorzystaniu bonu. To rozstrzyga trzy
-            praktyczne kwestie naraz.
+            Koperta to najprostsze opakowanie na voucher: nie trzeba jej sklejać ani wiązać, a bon
+            wkłada się do niej przy kasie w kilka sekund. Obdarowany widzi ją, zanim pozna
+            zawartość, i zostaje mu ona po wykorzystaniu bonu.
           </p>
 
           <div className="grid grid-3" style={{ gap: 'var(--space-5)' }}>
@@ -398,7 +400,12 @@ export default function VoucherEnvelopesPage() {
               <p className="small" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
                 Papier barwiony w masie odróżnia bon od kartki z drukarki biurowej. To różnica,
                 którą widać i czuć w dłoni w momencie wręczania — czyli dokładnie wtedy, kiedy
-                obdarowany wyrabia sobie zdanie o marce.
+                obdarowany wyrabia sobie zdanie o marce. Cztery częste błędy przy wręczaniu zbiera
+                poradnik{' '}
+                <Link href="/blog/jak-wreczyc-bon-podarunkowy-zeby-wygladal-jak-prezent">
+                  jak wręczyć bon podarunkowy
+                </Link>
+                .
               </p>
             </div>
           </div>
@@ -542,8 +549,9 @@ export default function VoucherEnvelopesPage() {
                 85,6 × 54 mm
               </p>
               <p className="small" style={{ marginBottom: 0 }}>
-                Karta plastikowa w wymiarze karty płatniczej. Do tej samej koperty wchodzi razem
-                z kartką z życzeniami albo z regulaminem bonu.
+                Karta plastikowa w wymiarze karty płatniczej jest dużo mniejsza od koperty DL, więc
+                warto przykleić ją do kartonika {VOUCHER_INSERT.width} × {VOUCHER_INSERT.height} mm
+                z życzeniami albo regulaminem. Karta nie przesuwa się wtedy w środku.
               </p>
             </div>
           </div>

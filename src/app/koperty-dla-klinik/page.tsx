@@ -498,7 +498,7 @@ export default function ClinicEnvelopesPage() {
           <p className="small muted" style={{ marginTop: 'var(--space-4)', maxWidth: '68ch' }}>
             Kwoty brutto, bez dostawy: kurier kosztuje {formatPrice(DELIVERY_COST)} brutto,
             naliczany raz na całe zamówienie. Pełną tabelę konfiguracji bonu i pozostałe branże
-            opisaliśmy na filarze <Link href="/koperty-na-vouchery">koperty na vouchery</Link>.
+            opisaliśmy na stronie <Link href="/koperty-na-vouchery">koperty na vouchery</Link>.
           </p>
         </div>
       </section>

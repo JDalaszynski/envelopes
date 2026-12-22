@@ -523,7 +523,7 @@ export default function HotelEnvelopesPage() {
             Kwoty brutto, bez dostawy: kurier kosztuje {formatPrice(DELIVERY_COST)} brutto,
             naliczany raz na całe zamówienie. Rozbicie ceny nadruku na składniki opisaliśmy na
             stronie <Link href="/koperty-z-nadrukiem#cena">koperty z nadrukiem</Link>, a pełną
-            tabelę konfiguracji bonu i pozostałe branże — na filarze{' '}
+            tabelę konfiguracji bonu i pozostałe branże — na stronie{' '}
             <Link href="/koperty-na-vouchery">koperty na vouchery</Link>.
           </p>
         </div>

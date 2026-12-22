@@ -1010,7 +1010,7 @@ export default function HomePage() {
                 Bony sprzedają się sezonowo i zamawia się je całymi seriami pod jedną akcję. Kiedy
                 złożyć zamówienie, żeby zdążyć przed szczytem, i ile kosztuje gotowa seria —
                 opisaliśmy na stronie <Link href="/koperty-na-vouchery">koperty na vouchery</Link>.
-                Ofertę dla korespondencji zarządczej i marek luksusowych przedstawia strona{' '}
+                Ofertę dla korespondencji zarządu, jubilerów i hoteli przedstawia strona{' '}
                 <Link href="/koperty-premium">koperty premium</Link>. Prezent pieniężny na wesele,
                 komunię czy chrzciny opisuje strona{' '}
                 <Link href="/koperty-na-pieniadze">koperty na pieniądze</Link>.
@@ -1252,7 +1252,7 @@ export default function HomePage() {
                 <div>
                   <h2>Rozliczenie dopasowane do obiegu dokumentów</h2>
                   <p className="small">
-                    Rozliczenia realizujemy zgodnie z obiegiem księgowym Twojej organizacji.
+                    Rozliczenia realizujemy zgodnie z obiegiem księgowym Państwa organizacji.
                     Faktura z odroczonym terminem płatności 14 dni jest dostępna dla instytucji
                     publicznych i urzędów, których obieg zakupowy nie przewiduje przedpłaty. Taka
                     płatność nie wstrzymuje realizacji — zamówienie rusza bez oczekiwania na wpłatę.

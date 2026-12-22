@@ -89,27 +89,27 @@ const FESTIVE_COLOR_IDS = ['zloty', 'srebrna-perlowa'];
 const OCCASIONS: { name: string; text: string }[] = [
   {
     name: 'Wesele',
-    text: 'Najczęstsza okazja w klastrze. Koperta zastępuje zwykłą, białą kopertę pocztową i staje się częścią prezentu, który gość wręcza przy stole gratulacyjnym.',
+    text: 'Gość wręcza kopertę przy życzeniach albo wkłada ją do skrzynki na prezenty. W kopercie DL obok banknotów mieści się kartka z życzeniami i podpisem.',
   },
   {
     name: 'Komunia',
-    text: 'Prezent pieniężny dla dziecka pierwszokomunijnego niemal zawsze trafia do koperty ozdobnej — jasne odcienie i perłowy połysk pasują do charakteru uroczystości.',
+    text: 'Koperta na komunię jest zwykle jasna: Biała Perłowa, Ecru albo Biały. Na matowym Ecru i Białym długopis nie zostawia smug, więc imię dziecka można dopisać ręcznie.',
   },
   {
     name: 'Chrzciny',
-    text: 'Podobny schemat co przy komunii: gotówka lub bon na przyszłość dziecka wręczana rodzicom w eleganckim opakowaniu, a nie w zwykłej kopercie z szuflady.',
+    text: 'Kopertę na chrzest odbierają rodzice, więc podpis na kartce w środku przyda się im po latach. Pasuje Błękitna, Różowa, Ecru albo Biała Perłowa.',
   },
   {
-    name: 'Urodziny i imieniny',
-    text: 'Gotówka jest praktyczniejsza niż zgadywanie z prezentem — koperta ozdobna z nadrukiem okolicznościowym sprawia, że taki prezent nie wygląda na wymówkę.',
+    name: 'Urodziny, także osiemnaste',
+    text: 'Koperta na 18 urodziny nie musi być pastelowa: czarna albo granatowa wygląda poważniej. Długopis jest na niej nieczytelny, więc życzenia i podpis zostają na kartce w środku.',
   },
   {
     name: 'Święta Bożego Narodzenia',
-    text: 'Koperta na pieniądze pod choinkę dla starszych dzieci i dalszej rodziny — sezonowy szczyt zamówień w tym klastrze przypada właśnie na grudzień.',
+    text: 'Koperta na pieniądze pod choinkę dla starszych dzieci i dalszej rodziny. Czerwony, Zielony i Złoty pasują do opakowań pozostałych prezentów.',
   },
   {
     name: 'Premie i nagrody firmowe',
-    text: 'Jedyne zastosowanie B2B w tym klastrze: nagroda w konkursie pracowniczym albo premia wręczana do ręki, w kopercie z logo firmy zamiast zwykłej wypłaty na konto.',
+    text: 'Nagroda w konkursie pracowniczym albo premia wręczana do ręki, w kopercie z logo firmy. Od 10 sztuk na każdej kopercie może być inne imię.',
   },
 ];
 
@@ -225,8 +225,8 @@ export default function MoneyEnvelopesPage() {
             <span className="eyebrow">Prezent pieniężny</span>
             <h1>Koperty na pieniądze</h1>
             <p className="hero-lead">
-              Ozdobna koperta DL {DL.dimensions} na gotówkę wręczaną w prezencie — na wesele,
-              komunię, chrzciny albo jako nagrodę. Banknot wchodzi płasko, bez składania. Koperta
+              Koperta na pieniądze w formacie DL {DL.dimensions}: na wesele, komunię, chrzciny,
+              urodziny albo jako nagroda w firmie. Banknot wchodzi płasko, bez składania. Koperta
               gładka kosztuje {formatPrice(plain.unitTotal)} brutto za sztukę, a zamawia się ją od{' '}
               {DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.{' '}
               <strong>
@@ -325,10 +325,10 @@ export default function MoneyEnvelopesPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Okazje</span>
-            <h2>Na jakie okazje kupuje się kopertę na pieniądze</h2>
+            <h2>Koperta na pieniądze na wesele, komunię, chrzest i urodziny</h2>
             <p>
-              Gotówka w prezencie ma swój stały kalendarz — sześć sytuacji, w których koperta
-              ozdobna zastępuje zwykłą, białą kopertę pocztową.
+              Koperta jest ta sama, zmienia się kolor i to, kto ją otwiera. Przy każdej okazji
+              podpowiadamy odcień i sposób podpisania.
             </p>
           </div>
 

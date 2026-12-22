@@ -125,16 +125,18 @@ const GUIDES = [weightGuide, noWindowGuide, paletteGuide, printFilesGuide, leadT
   (post) => post !== undefined
 );
 
+/** Jeden opis dla wyniku wyszukiwania, podglądu odnośnika i danych strukturalnych. */
+const PREMIUM_DESCRIPTION =
+  'Eleganckie koperty premium DL: papier 115–140 g/m² barwiony w masie, perłowy albo metaliczny, bez okienka. Nadruk logo i adresy odbiorców od 10 sztuk.';
+
 export const metadata: Metadata = {
   title: 'Eleganckie koperty premium DL z nadrukiem logo',
-  description:
-    'Koperty premium DL: papier barwiony w masie 115–140 g/m², wykończenia perłowe i metaliczne, bez okienka adresowego. Nadruk logo i personalizacja od 10 sztuk.',
+  description: PREMIUM_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/koperty-premium` },
   openGraph: {
     type: 'website',
     title: 'Eleganckie koperty premium DL z nadrukiem logo',
-    description:
-      'Koperty premium DL: papier barwiony w masie 115–140 g/m², wykończenia perłowe i metaliczne, bez okienka adresowego. Nadruk logo i personalizacja od 10 sztuk.',
+    description: PREMIUM_DESCRIPTION,
     url: `${SITE_URL}/koperty-premium`,
     images: [
       ogImage(
@@ -146,8 +148,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Eleganckie koperty premium DL z nadrukiem logo',
-    description:
-      'Koperty premium DL: papier barwiony w masie 115–140 g/m², wykończenia perłowe i metaliczne, bez okienka adresowego. Nadruk logo i personalizacja od 10 sztuk.',
+    description: PREMIUM_DESCRIPTION,
     images: [`${SITE_URL}/images/og/koperty-premium.jpg`],
   },
 };
@@ -157,8 +158,7 @@ export default function KopertyPremiumPage() {
     webPageJsonLd({
       path: '/koperty-premium',
       name: 'Eleganckie koperty premium DL z nadrukiem logo',
-      description:
-        'Koperty premium DL: papier barwiony w masie 115–140 g/m², wykończenia perłowe i metaliczne, bez okienka adresowego. Nadruk logo i personalizacja od 10 sztuk.',
+      description: PREMIUM_DESCRIPTION,
       type: 'ItemPage',
     }),
     breadcrumbJsonLd([
@@ -379,7 +379,7 @@ export default function KopertyPremiumPage() {
               <p className="small">
                 Subtelna, satynowa poświata odbijająca światło bez efektu jaskrawego brokatu.
                 Dedykowana dla branży beauty, salonów medycyny estetycznej, marek motoryzacyjnych
-                oraz ekskluzywnych zaproszeń ślubnych.
+                oraz zaproszeń ślubnych.
               </p>
               <div className="row" style={{ marginTop: 'var(--space-4)' }}>
                 <span className="small muted">Biała Perłowa · Srebrna Perłowa</span>
@@ -540,7 +540,7 @@ export default function KopertyPremiumPage() {
             <h2>Dla kogo projektujemy koperty klasy premium</h2>
             <p>
               Koperty premium zamawiają firmy i instytucje, dla których korespondencja jest
-              bezpośrednim nośnikiem prestiżu i jakości marki.
+              częścią obsługi klienta: list, umowa albo karta powitalna trafia prosto do jego rąk.
             </p>
           </div>
 
@@ -570,7 +570,7 @@ export default function KopertyPremiumPage() {
               <h3 style={{ fontSize: 19 }}>Hotele boutique i resorty 5*</h3>
               <p className="small" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
                 Karty powitalne dla gości VIP, vouchery pobytowe i rachunki w eleganckiej oprawie.
-                Wykończenia Złote i Perłowe doskonale harmonizują z luksusowymi wnętrzami. Dobór
+                Wykończenia Złote i Perłowe pasują do sali galowej i recepcji z ciepłym światłem. Dobór
                 odcienia do pokoju, sali galowej i obiektu w naturze opisaliśmy na stronie{' '}
                 <Link href="/koperty-dla-hoteli">koperty firmowe dla hotelu</Link>.
               </p>
@@ -589,10 +589,10 @@ export default function KopertyPremiumPage() {
             </div>
 
             <div className="card">
-              <h3 style={{ fontSize: 19 }}>Marki luksusowe i salony jubilerskie</h3>
+              <h3 style={{ fontSize: 19 }}>Salony jubilerskie i marki modowe</h3>
               <p className="small" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
                 Certyfikaty autentyczności kamieni szlachetnych, podziękowania za zakup biżuterii
-                i karty stałego klienta dołączane do ekskluzywnych przesyłek.
+                i karty stałego klienta dołączane do paczek z zamówieniem.
               </p>
             </div>
 
@@ -707,7 +707,7 @@ export default function KopertyPremiumPage() {
             </p>
             <p className="small" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
               Koperty premium projektujemy pod sytuacje, w których przesyłka ma budować bezpośrednią
-              relację, prestiż i wywoływać pozytywne wrażenie w momencie wręczenia lub wyjęcia ze skrzynki.
+              relację: przy wręczeniu albo po wyjęciu ze skrzynki ma się odróżniać od rachunków i reklam.
             </p>
           </div>
         </div>
@@ -782,7 +782,7 @@ export default function KopertyPremiumPage() {
         <div className="container">
           <div className="card" style={{ padding: 'var(--space-6)', textAlign: 'center' }}>
             <h2 style={{ fontSize: 24, margin: '0 0 var(--space-3)' }}>
-              Wybierz koperty premium dopasowane do identyfikacji Twojej firmy
+              Koperty premium dopasowane do identyfikacji Państwa firmy
             </h2>
             <p className="muted" style={{ maxWidth: '64ch', margin: '0 auto var(--space-5)' }}>
               Koperty gładkie wysyłamy w {DEFAULT_PRICING.leadDaysPlain} dni robocze, a wersje z logo

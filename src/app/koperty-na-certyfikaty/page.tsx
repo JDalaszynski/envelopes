@@ -172,7 +172,7 @@ const TRAINING_GROUPS: { label: string; quantity: number; note: string }[] = [
 ];
 
 const certTitle = 'Koperty na certyfikaty i dyplomy — z nadrukiem';
-const certDescription = `Koperty na certyfikaty i dyplomy w formacie DL: elegancki papier, nadruk logo uczelni lub akademii od 10 szt. i nazwisko absolwenta. Na arkusz A4 złożony na 3.`;
+const certDescription = `Koperty na certyfikaty i dyplomy w formacie DL: nadruk logo uczelni lub akademii od 10 sztuk i nazwisko absolwenta. Na arkusz A4 złożony na trzy.`;
 
 export const metadata: Metadata = {
   title: certTitle,
@@ -418,7 +418,7 @@ export default function CertificateEnvelopesPage() {
             </h3>
             <p className="small" style={{ marginBottom: 'var(--space-2)' }}>
               Jeśli Państwa dyplom drukowany jest na sztywnym kartonie kredowym 300–350 g/m²
-              w pełnym formacie A4 (210 × 297 mm) i ze względów prestiżowych lub formalnych nie może
+              w pełnym formacie A4 (210 × 297 mm) i ze względów formalnych nie może
               być zaginany — <strong>nie pomieści go żadna koperta z naszej oferty</strong>.
               Taki arkusz na płasko wymaga koperty formatu C4 (229 × 324 mm).
             </p>
@@ -433,7 +433,7 @@ export default function CertificateEnvelopesPage() {
 
           <p className="small muted" style={{ marginTop: 'var(--space-4)', maxWidth: '68ch' }}>
             Szczegółową analizę geometrii wkładki oraz zasady doboru formatu znajdą Państwo
-            w przewodniku <Link href="/blog/jak-dobrac-format-koperty-do-wkladki">jak dobrać format koperty do wkładki</Link>.
+            w przewodniku <Link href="/blog/jaki-format-koperty-wybrac-do-wkladki">jak dobrać format koperty do wkładki</Link>.
             Specyfikację techniczną samego formatu opisuje strona <Link href="/koperty-dl">koperty DL</Link>.
           </p>
         </div>
@@ -507,10 +507,10 @@ export default function CertificateEnvelopesPage() {
 
           <p className="small muted" style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
             Jak przygotować plik z listą kursantów krok po kroku, wyjaśniamy w poradniku{' '}
-            <Link href="/blog/adresowanie-kopert-z-arkusza-krok-po-kroku">
+            <Link href="/blog/adresowanie-kopert-z-arkusza-czy-recznie">
               adresowanie kopert z arkusza Excel
             </Link>
-            . Ofertę zmiennego druku opisuje też filar{' '}
+            . Ofertę zmiennego druku opisuje też strona{' '}
             <Link href="/koperty-personalizowane">koperty personalizowane</Link>.
           </p>
         </div>
@@ -701,7 +701,7 @@ export default function CertificateEnvelopesPage() {
               <h3 style={{ fontSize: 18 }}>Papiery o gramaturze premium</h3>
               <p className="small" style={{ marginTop: 'var(--space-2)' }}>
                 Koperty o podwyższonej gramaturze do 140 g/m² oraz papiery metaliczne, które
-                podkreślają prestiż dyplomów na specjalne okazje.
+                pasują do dyplomów wręczanych na gali albo na scenie.
               </p>
               <Link href="/koperty-premium" className="small" style={{ fontWeight: 600 }}>
                 Odkryj koperty premium →

@@ -154,7 +154,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   czarny: {
     title: 'Czarne koperty DL z nadrukiem logo',
     description:
-      'Wybierz eleganckie czarne koperty i zrób niezapomniane wrażenie na odbiorcach. Głęboki odcień idealnie podkreśli prestiż Twojej marki. Zamów z własnym nadrukiem.',
+      'Czarne koperty DL z papieru barwionego w masie: czerń na wylot, także na zgięciu klapki i na krawędzi. Jasne logo albo adresy drukujemy od 10 sztuk.',
     phrase: 'czarne koperty DL',
     phraseShort: 'czarne koperty',
     eyebrow: 'Kolor · Czarny',
@@ -250,7 +250,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   granatowy: {
     title: 'Granatowe koperty DL z nadrukiem logo',
     description:
-      'Odkryj profesjonalne granatowe koperty, które wzbudzają zaufanie w relacjach biznesowych. Postaw na klasyczną elegancję i wyróżnij swoją korespondencję. Sprawdź opcje personalizacji.',
+      'Granatowe koperty DL 110 × 220 mm, barwione w masie. Logo w bieli, kremie albo srebrze drukujemy od 10 sztuk, a Państwo akceptują wizualizację.',
     phrase: 'granatowe koperty DL',
     phraseShort: 'granatowe koperty',
     eyebrow: 'Kolor · Granatowy',
@@ -348,7 +348,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   zloty: {
     title: 'Złote koperty DL z nadrukiem logo',
     description:
-      'Złote koperty z pięknym połyskiem dodadzą blasku Twoim voucherom i zaproszeniom. Zbuduj ekskluzywny wizerunek już od pierwszego wejrzenia. Skonfiguruj własny zestaw.',
+      'Złote koperty DL z papieru metalicznego, w cenie odcieni matowych. Ciemne logo jest na nich najczytelniejsze. Wkładkę do 105 × 215 mm mieszczą płasko.',
     phrase: 'złote koperty DL',
     phraseShort: 'złote koperty',
     eyebrow: 'Kolor · Złoty',
@@ -449,7 +449,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   ecru: {
     title: 'Beżowe koperty ecru DL z nadrukiem logo',
     description:
-      'Klasyczne koperty ecru wprowadzają ciepły i przyjazny ton do każdej wysyłki. Zadbaj o doskonałą czytelność logotypu oraz estetykę dokumentów. Zobacz dostępne warianty.',
+      'Beżowe koperty DL w odcieniu ecru, czyli kremowej, złamanej bieli. Przyjmują nadruk w każdym kolorze, a adres da się na nich wypisać długopisem.',
     phrase: 'koperty ecru DL',
     phraseShort: 'koperty ecru',
     eyebrow: 'Kolor · Ecru',
@@ -538,7 +538,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   bialy: {
     title: 'Białe koperty DL z nadrukiem logo',
     description:
-      'Śnieżnobiałe koperty stanowią idealne tło dla Twojej komunikacji wizualnej. Pokaż profesjonalizm i dbaj o wyrazistość przekazu. Poznaj naszą ofertę i zamów online.',
+      'Białe koperty DL bez okienka i bez szarego poddruku. Cały front zostaje pod logo w pełnym kolorze, adres albo pismo odręczne. Zamówienie od 10 sztuk.',
     phrase: 'białe koperty DL',
     phraseShort: 'białe koperty',
     eyebrow: 'Kolor · Biały',
@@ -590,7 +590,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         },
         {
           name: 'Gabinety lekarskie i kliniki',
-          text: 'Wyniki badań, zalecenia lekarskie i oficjalne zaświadczenia. Odcień budzi naturalne skojarzenie z czystością, sterylnością i profesjonalizmem placówki.',
+          text: 'Wyniki badań, zalecenia lekarskie i oficjalne zaświadczenia. Biel kojarzy się z czystością, a tekst w każdym kolorze jest na niej czytelny.',
           link: { href: '/koperty-dla-klinik', anchor: 'Koperty na vouchery dla kliniki' },
         },
       ],
@@ -632,7 +632,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   matcha: {
     title: 'Koperty matcha DL z nadrukiem logo',
     description:
-      'Pastelowe koperty w odcieniu matcha przyciągają wzrok swoją delikatnością. Podkreśl ekologiczne i nowoczesne wartości swojej marki. Stwórz unikalny projekt z nadrukiem.',
+      'Koperty matcha to pastelowa, szałwiowa zieleń na papierze 120 g/m². Dobrze widać na nich ciemne logo i białe napisy na zaproszeniach oraz bonach.',
     phrase: 'koperty matcha DL',
     phraseShort: 'koperty matcha',
     eyebrow: 'Kolor · Matcha',
@@ -729,7 +729,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   'blekit-lupkowy': {
     title: 'Koperty błękit łupkowy DL z nadrukiem logo',
     description:
-      'Unikalne koperty w kolorze błękitu łupkowego gwarantują stonowany i nowoczesny wygląd. Zaskocz klientów oryginalnym detalem w codziennej korespondencji. Przejdź do zamówienia.',
+      'Koperty DL w stalowym, przygaszonym błękicie, w konfiguratorze jako Jeansowy. Papier 120 g/m², czytelny nadruk biały, srebrny i czarny, od 10 sztuk.',
     phrase: 'koperty DL w kolorze błękitu łupkowego',
     phraseShort: 'koperty w kolorze błękitu łupkowego',
     eyebrow: 'Kolor · Błękit Łupkowy',
@@ -776,11 +776,11 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         },
         {
           name: 'Uroczystości rodzinne i jubileusze',
-          text: 'Zaproszenia na chrzest, komunię czy rocznice. Kadr wyżej pokazuje realizację z białym nadrukiem okolicznościowym na jasnych deskach.',
+          text: 'Zaproszenia na chrzest, komunię czy rocznice. Zdjęcie wyżej pokazuje przykładowy biały nadruk okolicznościowy na jasnych deskach.',
         },
         {
           name: 'Kliniki medyczne i stomatologia estetyczna',
-          text: 'Bony na zabiegi i pakiety powitalne. Błękit łupkowy łączy profesjonalizm medyczny ze współczesnym, eleganckim wzornictwem.',
+          text: 'Bony na zabiegi i pakiety powitalne. Błękit łupkowy pasuje do gabinetów, które unikają szpitalnej bieli.',
         },
       ],
     },
@@ -821,7 +821,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   taupe: {
     title: 'Koperty taupe DL z nadrukiem logo',
     description:
-      'Wybierz modne koperty taupe łączące szarość i brąz, aby nadać wysyłce wyjątkowy charakter. Zadbaj o nowoczesny design i solidność opakowania. Zamów z dostawą do biura.',
+      'Koperty taupe, czyli szarobrązowe, z najgrubszego papieru w ofercie: 140 g/m². Do teczek ofertowych, voucherów i pism, z białym albo czarnym logo.',
     phrase: 'koperty taupe DL',
     phraseShort: 'koperty taupe',
     eyebrow: 'Kolor · Taupe',
@@ -836,7 +836,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
       heading: 'Czym odcień taupe różni się od szarości i klasycznego brązu',
       paragraphs: [
         'Taupe to zbalansowany odcień łączący chłodną szarość z ciepłym brązem i beżem. W odróżnieniu od surowego grafitu ma organiczny, naturalny ton, a w porównaniu z ciemnym brązem pozostaje lekki i neutralny. W świetle dziennym ujawnia ciepłe, ziemiste nuty, które przy sztucznym oświetleniu nabierają głębszego, eleganckiego wyrazu.',
-        'Papier o gramaturze 140 g/m² to najgrubszy arkusz w całym naszym katalogu. Zapewnia wyjątkową sztywność w dłoni, co od razu buduje wrażenie produktu z najwyższej półki. Papier jest barwiony w masie — pigment sięga w głąb struktury, więc zagięcia klapki oraz rozcięte krawędzie nie odsłaniają jasnego rdzenia.',
+        'Papier o gramaturze 140 g/m² to najgrubszy arkusz w całym naszym katalogu. Koperta jest przez to wyraźnie sztywniejsza od pozostałych i trudniej ją zagnieść w teczce albo w torebce. Papier jest barwiony w masie — pigment sięga w głąb struktury, więc zagięcia klapki oraz rozcięte krawędzie nie odsłaniają jasnego rdzenia.',
         'W zapytaniach klientów odcień ten bywa nazywany taupe, szarobrązowym, ciemnym beżem, greige lub ciepłym szarym. W naszym konfiguratorze, katalogu i na fakturze występuje pod nazwą Szarobrązowy — to dokładnie ten sam odcień papieru.',
       ],
     },
@@ -844,14 +844,14 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
       heading: 'Nadruk logo i adresowanie na kopercie taupe',
       paragraphs: [
         'Na szarobrązowym tle znakomicie pracują dwa kierunki kolorystyczne: świeży nadruk biały lub kremowy oraz głęboka czerń, ciemny grafit i czekoladowy brąz. Zastosowanie bieli nadaje projektowi lekkości, co widać na kadrze z logo salonu SPA poniżej.',
-        'Ciemny nadruk podkreśla formalny, minimalistyczny i prestiżowy charakter korespondencji, chętnie wybierany przez biura prawne i agencje nieruchomości.',
+        'Ciemny nadruk daje kopercie formalny, minimalistyczny wygląd. Pasuje do pism kancelarii i do dokumentów, które agencja nieruchomości wręcza przy podpisaniu umowy.',
         'Wizualizację przygotowujemy bezpłatnie na rzeczywistym tle odcienia taupe przed uruchomieniem maszyn. Produkcja rusza dopiero po jednoznacznej akceptacji projektu przez Państwa.',
       ],
     },
     audience: {
       heading: 'Kto zamawia koperty w odcieniu taupe',
       intro:
-        'Kolor taupe wybierają nadawcy szukający bezkompromisowej jakości papieru, prestiżu i stonowanej, naturalnej elegancji.',
+        'Taupe wybierają nadawcy, którym zależy na najgrubszym papierze z palety i na kolorze spokojniejszym od czerni.',
       items: [
         {
           name: 'Kancelarie prawne i doradcy podatkowi',
@@ -860,12 +860,12 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         },
         {
           name: 'Agencje nieruchomości premium i deweloperzy',
-          text: 'Prezentacje luksusowych inwestycji, akty notarialne i vouchery dla nabywców. Ziemisty odcień doskonale współgra ze współczesną architekturą.',
+          text: 'Prezentacje inwestycji, akty notarialne i vouchery dla nabywców. Ziemisty odcień pasuje do materiałów pokazujących drewno, beton i kamień.',
           link: { href: '/koperty-dla-nieruchomosci', anchor: 'Koperty dla biur nieruchomości' },
         },
         {
           name: 'Salony SPA, kliniki beauty i medycyna estetyczna',
-          text: 'Karty podarunkowe i ekskluzywne zaproszenia na zabiegi. Kadr wyżej prezentuje realizację z białym nadrukiem logo salonu wellness.',
+          text: 'Karty podarunkowe i zaproszenia na zabiegi. Zdjęcie wyżej pokazuje przykładowy biały nadruk logo salonu wellness.',
           link: { href: '/koperty-dla-salonow-spa', anchor: 'Koperty na bony podarunkowe' },
         },
         {
@@ -874,7 +874,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         },
         {
           name: 'Marki modowe i biżuteria autorska',
-          text: 'Bileciki z podziękowaniem za zakup i certyfikaty autentyczności dołączane do przesyłek w segmencie luksusowym.',
+          text: 'Bileciki z podziękowaniem za zakup i certyfikaty autentyczności dołączane do paczek z zamówieniem.',
         },
       ],
     },
@@ -915,7 +915,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   szara: {
     title: 'Szare koperty DL z nadrukiem logo',
     description:
-      'Uniwersalne szare koperty świetnie współgrają z każdym projektem graficznym. Wykorzystaj ich minimalistyczny styl do budowania nowoczesnego wizerunku. Sprawdź możliwości nadruku.',
+      'Szare koperty DL w neutralnym, popielatym odcieniu. Czytelny jest na nich nadruk czarny i biały, a dane odbiorcy można też wypisać zwykłym długopisem.',
     phrase: 'szare koperty DL',
     phraseShort: 'szare koperty',
     eyebrow: 'Kolor · Szary',
@@ -1003,7 +1003,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   niebieski: {
     title: 'Niebieskie koperty DL z nadrukiem logo',
     description:
-      'Nasycone niebieskie koperty pozwolą Twojej ofercie wyróżnić się z daleka. Pokaż dynamikę swojej firmy i zadbaj o wyraziste pierwsze wrażenie. Skonfiguruj zamówienie.',
+      'Niebieskie koperty DL w nasyconym, chabrowym odcieniu, barwione w masie. Najlepiej wyglądają z jasnym logo i z imieniem odbiorcy z Państwa listy.',
     phrase: 'niebieskie koperty DL',
     phraseShort: 'niebieskie koperty',
     eyebrow: 'Kolor · Niebieski',
@@ -1022,14 +1022,14 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
       heading: 'Nadruk logo i personalizacja na niebieskiej kopercie',
       paragraphs: [
         'Na nasyconym niebieskim tle optymalny kontrast zapewnia nadruk jasny: biel, srebro oraz ciepły krem. Jasny znak pozostaje doskonale czytelny nawet przy drobnych detalach logotypu i cienkich liniach kroju pisma.',
-        'Kadr wyżej prezentuje realizację z personalizacją imienną wykonaną jasnym drukiem odręcznym. Na ciemnym tle drukujemy zmienne dane odbiorców w ramach jednej serii, bez konieczności ręcznego wypisywania.',
+        'Zdjęcie wyżej pokazuje przykładową personalizację: imię wydrukowane jasnym kolorem, krojem przypominającym pismo. Na ciemnym tle drukujemy zmienne dane odbiorców w ramach jednej serii, bez konieczności ręcznego wypisywania.',
         'Logotypy wielobarwne zawierające ciemne elementy nasz grafik bezpłatnie adaptuje do wersji jednobarwnej jasnej, przedstawiając wizualizację do akceptacji przed uruchomieniem maszyn.',
       ],
     },
     audience: {
       heading: 'Kto zamawia niebieskie koperty',
       intro:
-        'Niebieski to kolor zaufania, dynamiki i profesjonalizmu, chętnie wybierany przez sektor finansowy, edukacyjny oraz organizatorów uroczystości.',
+        'Niebieski jest w identyfikacji wielu banków, uczelni i firm technologicznych, dlatego koperta w tym odcieniu często po prostu pasuje do logo nadawcy.',
       items: [
         {
           name: 'Instytucje finansowe, fintech i ubezpieczenia',
@@ -1090,7 +1090,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   jasnoniebieska: {
     title: 'Błękitne koperty DL z nadrukiem logo',
     description:
-      'Delikatne błękitne koperty wnoszą spokój i przejrzystość do komunikacji z klientem. Idealne rozwiązanie do lekkiej i eleganckiej korespondencji. Zobacz jak mogą wyglądać z Twoim logo.',
+      'Błękitne koperty DL w jasnym, pastelowym odcieniu baby blue. Pasują do zaproszeń na chrzest i korespondencji gabinetów, z ciemnym logo lub adresem.',
     phrase: 'błękitne koperty DL',
     phraseShort: 'błękitne koperty',
     eyebrow: 'Kolor · Błękitny',
@@ -1120,7 +1120,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
       items: [
         {
           name: 'Kliniki stomatologiczne, medyczne i laboratoria',
-          text: 'Bony na zabiegi, pakiety profilaktyczne i oficjalna korespondencja. Jasny błękit budzi naturalne skojarzenia ze sterylnością, spokojem i profesjonalizmem.',
+          text: 'Bony na zabiegi, pakiety profilaktyczne i oficjalna korespondencja. Jasny błękit kojarzy się z czystością i spokojem.',
           link: { href: '/koperty-dla-klinik', anchor: 'Koperty na vouchery dla kliniki' },
         },
         {
@@ -1178,7 +1178,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   ciemnozielony: {
     title: 'Ciemnozielone koperty DL z nadrukiem logo',
     description:
-      'Prestiżowe ciemnozielone koperty budują wizerunek marki godnej zaufania. Elegancki odcień butelkowej zieleni doskonale komponuje się ze szlachetnymi dodatkami. Zleć nadruk swojego logo.',
+      'Ciemnozielone koperty DL w kolorze butelkowej zieleni, barwione w masie. Logo drukujemy na nich bielą, złotem, kremem albo srebrem, od 10 sztuk.',
     phrase: 'ciemnozielone koperty DL',
     phraseShort: 'ciemnozielone koperty',
     eyebrow: 'Kolor · Butelkowa Zieleń',
@@ -1188,7 +1188,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     character: {
       heading: 'Czym Butelkowa Zieleń różni się od Matchy i odcienia Zielonego',
       paragraphs: [
-        'Butelkowa Zieleń to najciemniejszy odcień zieleni w naszej palecie — głęboki, leśny i dostojny. W zestawieniu z pastelową, zgaszoną Matchą jest wielokrotnie ciemniejsza, a w odróżnieniu od jasnego, trawiastego Zielonego ma charakter wybitnie oficjalny i prestiżowy.',
+        'Butelkowa Zieleń to najciemniejszy odcień zieleni w naszej palecie — głęboki, leśny i dostojny. W zestawieniu z pastelową, zgaszoną Matchą jest wielokrotnie ciemniejsza, a w odróżnieniu od jasnego, trawiastego Zielonego jest odcieniem oficjalnym: pasuje do pism i dyplomów, nie do wiosennych zaproszeń.',
         'Papier jest barwiony w masie: pigment nasyca całą strukturę arkusza. Zagięcie klapki, rozcięty bok i wewnętrzne krawędzie pozostają głęboko zielone, bez jasnego rdzenia, który odsłania się na papierach barwionych wyłącznie powierzchniowo.',
         'W zapytaniach klientów odcień ten funkcjonuje jako butelkowa zieleń, ciemnozielony, zieleń leśna, szmaragdowy, ciemny szmaragd lub bottle green. W katalogu, konfiguratorze i na fakturze występuje pod nazwą Butelkowa Zieleń — to ten sam papier i jedna karta produktu.',
       ],
@@ -1205,15 +1205,15 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     audience: {
       heading: 'Kto zamawia ciemnozielone koperty',
       intro:
-        'Głęboką zieleń wybierają marki i instytucje, które budują wizerunek oparty na tradycji, zrównoważonym rozwoju, szlachetności i prestiżu.',
+        'Głęboką zieleń zamawiają nadawcy, u których kolor ma związek z tym, co robią: z lasem, ogrodem, wnętrzem albo wieloletnią tradycją firmy.',
       items: [
         {
           name: 'Nadleśnictwa, instytucje ochrony środowiska i parki narodowe',
           text: 'Oficjalna korespondencja, dyplomy, podziękowania i zaproszenia na wydarzenia przyrodnicze. Leśna zieleń to naturalny wybór instytucjonalny.',
         },
         {
-          name: 'Luksusowe marki jubilerskie i domy mody',
-          text: 'Karty gwarancyjne, certyfikaty autentyczności kamieni szlachetnych i vouchery prezentowe. Butelkowa zieleń w połączeniu z jasnym nadrukiem tworzy ekskluzywny duet.',
+          name: 'Jubilerzy i domy mody',
+          text: 'Karty gwarancyjne, certyfikaty autentyczności kamieni szlachetnych i vouchery prezentowe. Złoty albo kremowy znak ma na butelkowej zieleni pełny kontrast.',
         },
         {
           name: 'Hotele i resorty w otoczeniu natury',
@@ -1267,7 +1267,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   jasnozielony: {
     title: 'Zielone koperty DL z nadrukiem logo',
     description:
-      'Świeże zielone koperty natychmiast ożywią Twoją komunikację. Zwróć uwagę odbiorców pozytywnym przekazem już przed otwarciem listu. Zapoznaj się z naszymi rozwiązaniami dla firm.',
+      'Zielone koperty DL w jasnym, trawiastym odcieniu, barwione w masie. Czytelne jest na nich ciemne logo, a adres da się wypisać piórem lub długopisem.',
     phrase: 'zielone koperty DL',
     phraseShort: 'zielone koperty',
     eyebrow: 'Kolor · Zielony',
@@ -1354,7 +1354,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   czerwony: {
     title: 'Czerwone koperty DL z nadrukiem logo',
     description:
-      'Energetyczne czerwone koperty przykują wzrok każdego adresata. Idealne do wysyłki specjalnych zaproszeń, voucherów czy ważnych ofert. Zrób krok w stronę odważnego wizerunku.',
+      'Czerwone koperty DL w głębokim, karminowym odcieniu: na vouchery do restauracji i życzenia świąteczne. Logo w czerni, bieli albo złocie, od 10 sztuk.',
     phrase: 'czerwone koperty DL',
     phraseShort: 'czerwone koperty',
     eyebrow: 'Kolor · Czerwony',
@@ -1372,7 +1372,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     printing: {
       heading: 'Nadruk logo restauracji i voucherów na czerwonej kopercie',
       paragraphs: [
-        'Kadr wyżej prezentuje realizację z czarnym nadrukiem logo restauracji. Na nasyconym czerwonym tle głęboka czerń i ciemny grafit dają mocny, wyrazisty kontrast, idealny pod vouchery gastronomiczne i karty podarunkowe.',
+        'Zdjęcie wyżej pokazuje przykładowy czarny nadruk logo restauracji. Na nasyconym czerwonym tle głęboka czerń i ciemny grafit dają mocny, wyrazisty kontrast, idealny pod vouchery gastronomiczne i karty podarunkowe.',
         'Na czerwonym papierze znakomicie prezentuje się także nadruk jasny — czysta biel, srebro oraz złoty metalik — szczególnie na zaproszeniach świątecznych, jubileuszowych i karnawałowych.',
         'Przed rozpoczęciem druku nasz grafik przygotowuje bezpłatną cyfrową wizualizację na odcieniu Czerwonym, co pozwala precyzyjnie ocenić kontrast i kompozycję przed produkcją.',
       ],
@@ -1442,7 +1442,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   rozowa: {
     title: 'Różowe koperty DL z nadrukiem logo',
     description:
-      'Subtelne różowe koperty pomagają w kreowaniu ciepłych relacji z odbiorcą. Przygaszony odcień zapewnia elegancję i świetnie eksponuje firmowy nadruk. Obejrzyj realizacje i złóż zamówienie.',
+      'Różowe koperty DL w przygaszonym odcieniu, barwione w masie. Na bileciki do kwiatów, bony i zaproszenia, z ciemnym logo albo imieniem od 10 sztuk.',
     phrase: 'różowe koperty DL',
     phraseShort: 'różowe koperty',
     eyebrow: 'Kolor · Różowy',
@@ -1529,7 +1529,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   eko: {
     title: 'Koperty eko kraft DL z nadrukiem logo',
     description:
-      'Ekologiczne koperty z papieru kraftowego podkreślają odpowiedzialność społeczną Twojego biznesu. Zbuduj autentyczną więź z klientami poprzez dbałość o naturę. Skonfiguruj własną wysyłkę.',
+      'Brązowe koperty eko z papieru kraftowego: kolor pochodzi z surowca, a nie z farby. Czarne logo daje na nich największy kontrast. Zamówienie od 10 sztuk.',
     phrase: 'koperty eko DL',
     phraseShort: 'koperty eko',
     eyebrow: 'Kolor · Eko',
@@ -1551,7 +1551,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     printing: {
       heading: 'Nadruk logo na brązowym papierze eko',
       paragraphs: [
-        'Najwyższy kontrast na papierze eko daje czerń. Znak wygląda wtedy jednocześnie technicznie i rzemieślniczo, co odpowiada estetyce marek mówiących o pochodzeniu produktu — kadr poniżej pokazuje taką realizację dla palarni kawy.',
+        'Najwyższy kontrast na papierze eko daje czerń. Znak wygląda wtedy jednocześnie technicznie i rzemieślniczo, co odpowiada estetyce marek mówiących o pochodzeniu produktu — zdjęcie poniżej pokazuje przykładowy nadruk logo palarni kawy.',
         'Biel działa odwrotnie: odcina się od ciepłego tła i daje efekt lekki oraz współczesny. To jest wybór na krótkie napisy, monogramy i logotypy zbudowane z samej typografii.',
         'Znak wielobarwny sprowadzamy przed drukiem do jednej barwy. Brązowe podłoże zmienia temperaturę nakładanych kolorów, więc pastele i jasne błękity gasną na nim najbardziej — grafik pokazuje efekt na wizualizacji, zanim zamówienie ruszy do produkcji.',
       ],
@@ -1563,7 +1563,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
       items: [
         {
           name: 'Palarnie kawy, herbaciarnie i manufaktury spożywcze',
-          text: 'Karty z opisem pochodzenia ziarna, bony na degustację i wysyłki do klientów abonamentowych. Kadr wyżej pokazuje kopertę z logo palarni.',
+          text: 'Karty z opisem pochodzenia ziarna, bony na degustację i wysyłki do klientów abonamentowych. Zdjęcie wyżej pokazuje przykładowy nadruk.',
         },
         {
           name: 'Marki modowe slow fashion',
@@ -1579,7 +1579,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         },
         {
           name: 'Zespoły odpowiedzialne za raportowanie ESG',
-          text: 'Pisma przewodnie do raportów zrównoważonego rozwoju i korespondencja świąteczna. Koperta jest tu pierwszym elementem, który potwierdza deklarację z dokumentu.',
+          text: 'Pisma przewodnie do raportów zrównoważonego rozwoju i korespondencja świąteczna. Brązowy papier bez warstwy farby pasuje do dokumentu, który mówi o surowcach.',
         },
       ],
     },
@@ -1595,6 +1595,11 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         question: 'Czy papier eko to to samo co kraftowy?',
         answer:
           'Tak. Eko to nasza nazwa katalogowa naturalnie brązowego papieru kraftowego. Pod tym samym odcieniem klienci szukają też kopert brązowych i kopert z papieru z odzysku.',
+      },
+      {
+        question: 'Czy koperty z papieru kraftowego są ekologiczne?',
+        answer:
+          'Nazwa Eko oznacza w naszym katalogu odcień i rodzaj papieru: brązowy papier kraftowy, którego kolor pochodzi z surowca, a nie z farby. Nie jest certyfikatem środowiskowym. Jeżeli kryteria zakupu ekologicznego wymagają konkretnego dokumentu do papieru, prosimy o pytanie przed zamówieniem.',
       },
       {
         question: 'Czy papier eko ma wyczuwalną fakturę?',
@@ -1620,7 +1625,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   zolta: {
     title: 'Żółte koperty DL z nadrukiem logo',
     description:
-      'Optymistyczne żółte koperty gwarantują, że Twój list nie zostanie przeoczony. Wyróżnij się w gąszczu standardowej poczty pozytywnym i radosnym akcentem. Przejdź do naszego konfiguratora.',
+      'Żółte koperty DL w słonecznym odcieniu, który widać w każdym stosie poczty. Czarny nadruk ma na nich najwyższy kontrast w całej palecie 19 kolorów.',
     phrase: 'żółte koperty DL',
     phraseShort: 'żółte koperty',
     eyebrow: 'Kolor · Żółty',
@@ -1707,7 +1712,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   'srebrna-perlowa': {
     title: 'Srebrne perłowe koperty DL z nadrukiem',
     description:
-      'Ekskluzywne srebrne koperty z perłowym połyskiem dodadzą wyjątkowej oprawy każdej przesyłce. Postaw na błysk i najwyższy standard w komunikacji premium. Poznaj możliwości personalizacji.',
+      'Srebrne koperty DL z papieru o chłodnym, perłowym połysku, bez dopłaty za wykończenie. Na jubileusze i zaproszenia, z czarnym lub granatowym logo.',
     phrase: 'srebrne perłowe koperty DL',
     phraseShort: 'srebrne perłowe koperty',
     eyebrow: 'Kolor · Srebrna Perłowa',
@@ -1799,7 +1804,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   'biala-perlowa': {
     title: 'Białe perłowe koperty DL z nadrukiem logo',
     description:
-      'Luksusowe białe koperty perłowe zapewniają niezwykłe wrażenia estetyczne. Delikatna poświata podkreśli rangę dokumentu i prestiż Twojej oferty. Zadbaj o detale budujące markę.',
+      'Białe koperty perłowe DL z delikatnym połyskiem. Jako jedyne błyszczące w palecie przyjmują logo w pełnym kolorze. Na śluby, bony i zaproszenia.',
     phrase: 'białe perłowe koperty DL',
     phraseShort: 'białe perłowe koperty',
     eyebrow: 'Kolor · Biała Perłowa',
@@ -1855,7 +1860,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
         },
         {
           name: 'Firmy detailingowe i serwisy pojazdów premium',
-          text: 'Dokumenty pojazdu, umowy serwisowe i karty gwarancyjne wydawane przy odbiorze. Kadr wyżej pokazuje taką realizację z czarnym znakiem.',
+          text: 'Dokumenty pojazdu, umowy serwisowe i karty gwarancyjne wydawane przy odbiorze. Zdjęcie wyżej pokazuje przykładowy nadruk z czarnym znakiem.',
         },
         {
           name: 'Marki modowe i jubilerskie',

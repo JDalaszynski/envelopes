@@ -9,7 +9,11 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "tresci:sprawdz": "node scripts/tresci/sprawdz.mts",
+    "tresci:frazy": "node scripts/tresci/frazy.mts",
+    "tresci:zglos": "node scripts/tresci/zglos.mjs",
+    "tresci:podpowiedzi": "node scripts/tresci/podpowiedzi.mjs"
   },
   "dependencies": {
     "firebase": "^11.1.0",
