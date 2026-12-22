@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { trackFileUpload } from '@/lib/analytics';
 import type { UploadedFile } from '@/lib/types';
 
 /**
@@ -80,9 +81,11 @@ export function FileDropzone({
       if (!accept.includes(ext)) {
         entry.status = 'blad';
         entry.error = `Format .${ext} nie jest obsługiwany.`;
+        trackFileUpload({ purpose, extension: ext, error: 'format' });
       } else if (file.size > maxBytes) {
         entry.status = 'blad';
         entry.error = `Plik przekracza ${formatBytes(maxBytes)}.`;
+        trackFileUpload({ purpose, extension: ext, error: 'rozmiar' });
       } else if (PREVIEWABLE.includes(ext)) {
         newPreviews[entry.id] = URL.createObjectURL(file);
       }
@@ -107,9 +110,11 @@ export function FileDropzone({
         entry.path = json.path;
         entry.url = json.url;
         if (!res.ok) entry.error = json.error ?? 'Nie udało się przesłać pliku.';
+        trackFileUpload({ purpose, extension: entry.ext, error: res.ok ? undefined : 'serwer' });
       } catch {
         entry.status = 'blad';
         entry.error = 'Błąd połączenia podczas przesyłania.';
+        trackFileUpload({ purpose, extension: entry.ext, error: 'polaczenie' });
       }
       onChange([...files, ...prepared]);
     }

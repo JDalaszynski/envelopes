@@ -49,7 +49,7 @@ export const COOKIE_CATEGORIES = [
   {
     id: 'analytics' as const,
     name: 'Analityczne',
-    description: 'Anonimowe statystyki ruchu — pomagają nam poprawiać ścieżkę zakupową.',
+    description: 'Statystyki ruchu w Google Analytics — pomagają nam poprawiać ścieżkę zakupową.',
     locked: false,
   },
   {
@@ -138,6 +138,9 @@ export function CookieBanner() {
 
   const decide = (consent: Omit<CookieConsent, 'necessary' | 'decidedAt'>) => {
     saveConsent({ necessary: true, ...consent, decidedAt: new Date().toISOString() });
+    /* Ustawienia otwarte ponownie mają pokazać podjętą decyzję, a nie stan
+       sprzed niej — inaczej „Zapisz wybór" przywróciłby odrzucone zgody. */
+    setPrefs(consent);
     setVisible(false);
     setShowSettings(false);
   };

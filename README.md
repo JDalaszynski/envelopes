@@ -174,6 +174,43 @@ i `p24Reference` — panel je tylko wyświetla.
 
 ---
 
+## Analityka
+
+GA4 (`NEXT_PUBLIC_GA_ID`) ładuje się dopiero po zgodzie analitycznej w banerze. Całość pomiaru jest
+w `src/lib/analytics.ts` i `src/components/analytics/`. Odsłony liczy sklep, nie pomiar zaawansowany
+GA4 — ten jest w usłudze wyłączony i ma taki zostać, inaczej odsłony policzą się podwójnie.
+
+| Zdarzenie | Kiedy | Parametry |
+| --- | --- | --- |
+| `page_view` | każda strona, także przy przejściu bez przeładowania | `content_group` |
+| `configurator_cta` | kliknięcie przycisku prowadzącego do konfiguratora | `cta_text` |
+| `configurator_view` | konfigurator dotarł do środka ekranu | — |
+| ★ `configurator_start` | pierwsze działanie klienta w konfiguratorze | `format`, `start_type` |
+| `configurator_step` | włączona opcja: kolor, ilość, nadruki, personalizacja | `step_name`, `step_value` |
+| `view_item` | wybrany kolor w konfiguratorze; strona koloru | `items`, `value` |
+| `file_upload` | przesłanie grafiki lub arkusza, także nieudane | `file_purpose`, `upload_status`, `error_reason` |
+| `configurator_error` | „Dodaj do koszyka" zatrzymane przez brak | `error_reason` |
+| ★ `add_to_cart` | konfigurator, strona koloru, ponowne zamówienie, link do koszyka | `cart_source`, `items`, `value` |
+| `view_cart`, `remove_from_cart`, `cart_edit`, `share` | działania w koszyku | `items`, `value` |
+| `select_shipping_speed` | wybór standardu lub ekspresu | `shipping_tier` |
+| ★ `begin_checkout` | strona zamówienia z pełnym koszykiem | `items`, `value` |
+| `checkout_contact_info` | poprawne dane kontaktowe | `items`, `value` |
+| `add_shipping_info` | poprawny adres | `shipping_tier` |
+| `add_payment_info` | „Zamawiam i płacę" z kompletnym formularzem | `payment_type` |
+| `checkout_error` | formularz odrzucony albo błąd serwera | `error_reason`, `error_fields` |
+| ★ `purchase` | potwierdzenie, raz na zamówienie, tylko w karcie, w której je złożono | `transaction_id`, `value`, `shipping`, `payment_type` |
+| ★ `generate_lead` | wysłane zapytanie o wycenę | `lead_type` |
+| `contact_form_sent`, `contact_click`, `proforma_download`, `login`, `sign_up` | kontakt, dokumenty, konto | `contact_topic`, `contact_method`, `method` |
+
+★ — kluczowe zdarzenie w GA4.
+
+- `/admin` i `/akceptacja` są poza pomiarem. Numer zamówienia, e-mail i zawartość linku do koszyka
+  są usuwane z adresów przed wysłaniem (`publicUrl()`).
+- Nowy parametr trzeba dodać w GA4 jako wymiar niestandardowy (Administracja → Definicje
+  niestandardowe), inaczej nie pokaże się w raportach.
+
+---
+
 ## SEO
 
 - Strona główna, blog i strony informacyjne renderowane serwerowo — pełny HTML bez wykonywania JS.

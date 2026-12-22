@@ -3,9 +3,12 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
+import { useTrackView } from '@/components/analytics/useTrackView';
 import { useCart } from '@/components/providers/CartProvider';
+import { trackAddToCart, trackViewItem } from '@/lib/analytics';
 import type { FormatId } from '@/lib/catalog';
 import { DEFAULT_PRICING, calculatePrice, formatPrice } from '@/lib/pricing';
+import { buildProductName } from '@/lib/product-name';
 import type { EnvelopeConfig } from '@/lib/types';
 
 /**
@@ -54,6 +57,8 @@ export function AddColorToCart({
     shippingSpeed: 'standard',
   };
   const price = calculatePrice(config);
+
+  useTrackView(true, () => trackViewItem(config, price, buildProductName(config)));
 
   return (
     <div className="card">
@@ -105,7 +110,7 @@ export function AddColorToCart({
         className="btn btn-lg btn-block"
         disabled={!ready}
         onClick={() => {
-          addItem(config);
+          trackAddToCart([addItem(config)], 'strona_koloru');
           setAdded((count) => count + 1);
         }}
       >

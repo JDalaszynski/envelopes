@@ -3,12 +3,22 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { ConfigProgress } from '@/components/configurator/ConfigProgress';
 import type { StepNumber } from '@/components/configurator/ConfigProgress';
 import { SummaryBar } from '@/components/configurator/SummaryBar';
 
-import { trackAddToCart, trackConfiguratorStart } from '@/lib/analytics';
+import { useTrackView } from '@/components/analytics/useTrackView';
+import {
+  trackAddToCart,
+  trackConfiguratorError,
+  trackConfiguratorStart,
+  trackConfiguratorStep,
+  trackConfiguratorView,
+  trackViewItem,
+} from '@/lib/analytics';
+import type { ConfiguratorStep } from '@/lib/analytics';
 import { StepFormat } from '@/components/configurator/steps/StepFormat';
 import { StepColor } from '@/components/configurator/steps/StepColor';
 import { StepPrint } from '@/components/configurator/steps/StepPrint';
@@ -16,6 +26,7 @@ import { StepPersonalization } from '@/components/configurator/steps/StepPersona
 import { useCart, EDIT_KEY } from '@/components/providers/CartProvider';
 
 import { calculatePrice, minimumQuantity, needsProduction } from '@/lib/pricing';
+import { buildProductName } from '@/lib/product-name';
 import {
   COLOR_MAP,
   DEFAULT_PERSONALIZATION_SCOPE,
@@ -47,6 +58,8 @@ const DEFAULT_CONFIG: EnvelopeConfig = {
 interface Problem {
   ref: React.RefObject<HTMLDivElement | null>;
   message: string;
+  /** Kod do pomiaru — treść komunikatu bywa zmieniana, a raport ma ją przeżyć */
+  code: string;
 }
 
 /** Preselekcja konfiguratora — ze zdarzenia `envelopes:configure` albo z adresu. */
@@ -77,34 +90,25 @@ export function Configurator() {
   
   const [showScrollBack, setShowScrollBack] = useState(false);
 
-  /*
-   * `configurator_start` — jedno zdarzenie na sesję strony, przy pierwszej
-   * realnej zmianie konfiguracji. Ref, a nie stan: przestawienie flagi nie ma
-   * niczego przerysować, a stan wywołałby dodatkowy render przy każdym
-   * kliknięciu w krok. Konfigurator otwiera się na kroku 2 z formatem DL,
-   * więc bez tego sygnału odsłona strony głównej i faktyczne rozpoczęcie
-   * konfiguracji są w GA4 nie do rozróżnienia.
-   */
-  const startedRef = useRef(false);
   const configRef = useRef(config);
   useEffect(() => {
     configRef.current = config;
   }, [config]);
 
-  const markConfiguratorStart = useCallback((format?: FormatId) => {
-    if (startedRef.current) return;
-    startedRef.current = true;
-    /* Format bierzemy z samej zmiany, jeśli to on się właśnie zmienia —
-       ref niesie jeszcze wartość sprzed kliknięcia. */
-    trackConfiguratorStart(format ?? configRef.current.format);
-  }, []);
+  /* Stan dla pomiaru. `started` zapala się przy pierwszym działaniu klienta
+     w konfiguratorze. Samo wejście z preselekcją nim nie jest: przyciski na
+     stronach ofertowych zawsze niosą format, więc każde kliknięcie w nie
+     udawałoby korzystanie z konfiguratora. */
+  const [started, setStarted] = useState(false);
+  const [preselected, setPreselected] = useState(false);
+  const [openedForEdit, setOpenedForEdit] = useState(false);
 
   const patch = useCallback(
     (changes: Partial<EnvelopeConfig>) => {
-      markConfiguratorStart(changes.format);
+      setStarted(true);
       setConfig((prev) => ({ ...prev, ...changes }));
     },
-    [markConfiguratorStart]
+    []
   );
 
   const scrollToRef = useCallback((ref: React.RefObject<HTMLDivElement | null>) => {
@@ -133,11 +137,11 @@ export function Configurator() {
         return;
       }
 
-      /* Wejście z preselekcją — z wpisu blogowego albo ze strony koloru — jest
-         rozpoczęciem konfiguracji tak samo jak kliknięcie w krok. To zresztą
-         ścieżka, którą buduje cały plan treści, więc pominięcie jej wycięłoby
-         z pomiaru ruch organiczny. */
-      markConfiguratorStart(format);
+      /* Sam format DL niczego nie ustawia — konfigurator i tak się z nim
+         otwiera. */
+      if (color || detail.print || detail.backPrint || detail.personalization) {
+        setPreselected(true);
+      }
 
       setConfig((prev) => ({
         ...prev,
@@ -157,7 +161,7 @@ export function Configurator() {
         scrollToRef(colorRef);
       }
     },
-    [scrollToRef, markConfiguratorStart]
+    [scrollToRef]
   );
 
   useEffect(() => {
@@ -174,6 +178,7 @@ export function Configurator() {
         const parsed = JSON.parse(raw) as { itemId?: string; config: EnvelopeConfig };
         setConfig({ ...DEFAULT_CONFIG, ...parsed.config });
         setEditingItemId(parsed.itemId ?? null);
+        setOpenedForEdit(true);
         window.sessionStorage.removeItem(EDIT_KEY);
         setToast('Wczytano konfigurację do edycji.');
         return () => window.removeEventListener('envelopes:configure', handlePreselect);
@@ -207,16 +212,18 @@ export function Configurator() {
     if (isColorOutOfStock(config.color, config.format)) {
       return {
         ref: colorRef,
+        code: 'kolor_niedostepny',
         message: `Kolor ${COLOR_MAP[config.color].name} jest chwilowo niedostępny. Prosimy wybrać inny kolor.`,
       };
     }
     if (!config.quantity || config.quantity < 1) {
-      return { ref: colorRef, message: 'Prosimy podać liczbę kopert.' };
+      return { ref: colorRef, code: 'brak_ilosci', message: 'Prosimy podać liczbę kopert.' };
     }
     if (config.quantity < minimum) {
       if (!needsProduction(config)) {
         return {
           ref: colorRef,
+          code: 'ponizej_minimum',
           message: `Minimalna ilość to ${minimum} szt. Prosimy zwiększyć ilość.`,
         };
       }
@@ -225,6 +232,7 @@ export function Configurator() {
       const plainHelps = config.quantity >= minimumQuantity(false);
       return {
         ref: printRef,
+        code: 'ponizej_minimum',
         message: `Minimalna ilość dla koperty z nadrukiem lub personalizacją to ${minimum} szt. Prosimy zwiększyć ilość${
           plainHelps ? ' albo wyłączyć te opcje' : ''
         }.`,
@@ -233,6 +241,7 @@ export function Configurator() {
     if (config.print && config.printFiles.filter((f) => f.status === 'przeslano').length === 0) {
       return {
         ref: printRef,
+        code: 'brak_pliku_przod',
         message:
           'Do nadruku na przodzie potrzebujemy pliku z grafiką. Prosimy dodać go w sekcji Nadruk.',
       };
@@ -243,6 +252,7 @@ export function Configurator() {
     ) {
       return {
         ref: printRef,
+        code: 'brak_pliku_zamkniecie',
         message:
           'Do nadruku na zamknięciu potrzebujemy pliku z grafiką. Prosimy dodać go w sekcji Nadruk.',
       };
@@ -250,6 +260,7 @@ export function Configurator() {
     if (config.personalization && !config.personalizationMethod) {
       return {
         ref: printRef,
+        code: 'brak_metody_personalizacji',
         message: 'Prosimy wybrać, w jaki sposób przekażą Państwo treść personalizacji.',
       };
     }
@@ -260,6 +271,7 @@ export function Configurator() {
     ) {
       return {
         ref: printRef,
+        code: 'brak_tresci_personalizacji',
         message: 'Prosimy wpisać treść, którą mamy nadrukować na kopertach.',
       };
     }
@@ -270,14 +282,68 @@ export function Configurator() {
     ) {
       return {
         ref: printRef,
+        code: 'brak_pliku_personalizacji',
         message: 'Prosimy wgrać uzupełniony szablon z danymi do personalizacji.',
       };
     }
     return null;
   }, [config, minimum]);
 
+  /* ── Pomiar ──────────────────────────────────────────────── */
+
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || seen) return;
+    /* Sekcja liczy się jako obejrzana, gdy sięgnie środka ekranu — sama jej
+       krawędź widoczna pod nagłówkiem strony głównej to za mało. */
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setSeen(true),
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [seen]);
+
+  useTrackView(seen, trackConfiguratorView);
+  useTrackView(started && !openedForEdit, () =>
+    trackConfiguratorStart(config.format, preselected ? 'po_preselekcji' : 'od_zera')
+  );
+
+  /* Każda włączona opcja i każdy obejrzany produkt — raz na wizytę
+     w konfiguratorze. Przy edycji pozycji z koszyka wszystkie opcje są już
+     włączone, więc policzyłyby się bez udziału klienta. */
+  const reported = useRef(new Set<string>());
+  useEffect(() => {
+    if (openedForEdit) return;
+    const once = (key: string, send: () => boolean) => {
+      if (!reported.current.has(key) && send()) reported.current.add(key);
+    };
+
+    const steps: [ConfiguratorStep, boolean, string][] = [
+      ['kolor', Boolean(config.color), COLOR_MAP[config.color]?.name ?? ''],
+      ['ilosc', config.quantity !== DEFAULT_CONFIG.quantity, 'zmieniona'],
+      ['nadruk_przod', config.print, 'tak'],
+      ['nadruk_zamkniecie', Boolean(config.backPrint), 'tak'],
+      ['personalizacja', config.personalization, 'tak'],
+    ];
+    for (const [step, used, value] of steps) {
+      if (started && used) once(step, () => trackConfiguratorStep(step, value));
+    }
+    if (config.color) {
+      once(`produkt:${config.format}:${config.color}`, () =>
+        trackViewItem(config, price, buildProductName(config))
+      );
+    }
+  }, [config, price, openedForEdit, started]);
+
   function handleAdd() {
+    /* Klient z gotową preselekcją może od razu kliknąć „Dodaj do koszyka".
+       `flushSync` wysyła wtedy początek konfiguracji przed `add_to_cart` —
+       w odwrotnej kolejności wypadłby z lejka. */
+    if (!started) flushSync(() => setStarted(true));
     if (problem) {
+      trackConfiguratorError(problem.code);
       setShowProblem(true);
       scrollToRef(problem.ref);
       return;
@@ -291,7 +357,7 @@ export function Configurator() {
       /* `addItem` zwraca gotową pozycję — z utrwaloną nazwą i przeliczoną
          ceną — więc zdarzenie opisuje dokładnie to, co wylądowało w koszyku,
          a nie konfigurację odtworzoną drugi raz obok. */
-      trackAddToCart(addItem(config));
+      trackAddToCart([addItem(config)], 'konfigurator');
       setToast('Dodano do koszyka.');
     }
     router.push('/koszyk');

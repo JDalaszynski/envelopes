@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import { trackLead } from '@/lib/analytics';
 import { FORMATS } from '@/lib/catalog';
 
 /** Dedykowana ścieżka lead-gen B2B — zapytanie o wycenę hurtową (pkt 6.3, 7). */
@@ -35,6 +36,7 @@ export function QuoteForm() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Nie udało się wysłać zapytania.');
+      trackLead('wycena_hurtowa');
       setState('done');
       setMessage('Dziękujemy. Wycenę przygotujemy w ciągu jednego dnia roboczego.');
     } catch (error) {

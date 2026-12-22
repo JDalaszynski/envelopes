@@ -4,9 +4,17 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 
+import { useTrackView } from '@/components/analytics/useTrackView';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
 import { useCart, EDIT_KEY } from '@/components/providers/CartProvider';
-import { trackBeginCheckout } from '@/lib/analytics';
+import {
+  trackAddToCart,
+  trackCartEdit,
+  trackRemoveFromCart,
+  trackShareCart,
+  trackShippingSpeed,
+  trackViewCart,
+} from '@/lib/analytics';
 import { COLOR_MAP, FORMAT_MAP, personalizationScope } from '@/lib/catalog';
 import {
   DEFAULT_PRICING,
@@ -47,6 +55,8 @@ function CartInner() {
 
   const [shareLink, setShareLink] = useState<string | null>(null);
 
+  useTrackView(ready && items.length > 0, () => trackViewCart(items));
+
   /* Import koszyka z linku „Zapisz koszyk i wyślij link" */
   useEffect(() => {
     const packed = searchParams.get('k');
@@ -56,7 +66,7 @@ function CartInner() {
         decodeURIComponent(escape(window.atob(packed.replace(/-/g, '+').replace(/_/g, '/'))))
       ) as EnvelopeConfig[];
       if (Array.isArray(decoded) && decoded.length) {
-        reorder(decoded);
+        trackAddToCart(reorder(decoded), 'link_koszyka');
         router.replace('/koszyk');
       }
     } catch {
@@ -66,6 +76,7 @@ function CartInner() {
 
   function editItem(itemId: string, config: EnvelopeConfig) {
     window.sessionStorage.setItem(EDIT_KEY, JSON.stringify({ itemId, config }));
+    trackCartEdit();
     router.push('/#konfigurator');
   }
 
@@ -75,6 +86,7 @@ function CartInner() {
       .replace(/\+/g, '-')
       .replace(/\//g, '_')
       .replace(/=+$/, '');
+    trackShareCart();
     setShareLink(`${window.location.origin}/koszyk?k=${packed}`);
   }
 
@@ -125,7 +137,10 @@ function CartInner() {
                 <div className="cart-item" style={{ position: 'relative' }}>
                   <button
                     type="button"
-                    onClick={() => removeItem(item.id)}
+                    onClick={() => {
+                      trackRemoveFromCart(item);
+                      removeItem(item.id);
+                    }}
                     aria-label="Usuń pozycję"
                     style={{
                       position: 'absolute',
@@ -254,7 +269,10 @@ function CartInner() {
                       className="option-card"
                       role="radio"
                       aria-checked={selected}
-                      onClick={() => setShippingSpeed(speed)}
+                      onClick={() => {
+                        if (!selected) trackShippingSpeed(speed);
+                        setShippingSpeed(speed);
+                      }}
                     >
                       <span className="speed-icon" aria-hidden="true">
                         {speed === 'standard' ? <CalendarIcon /> : <BoltIcon />}
@@ -350,11 +368,7 @@ function CartInner() {
               </p>
             </>
           ) : (
-            <Link
-              href="/zamowienie"
-              className="btn btn-block btn-lg"
-              onClick={() => trackBeginCheckout(items, gross)}
-            >
+            <Link href="/zamowienie" className="btn btn-block btn-lg">
               Przejdź do zamówienia
             </Link>
           )}

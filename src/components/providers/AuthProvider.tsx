@@ -21,6 +21,7 @@ import {
   type User,
 } from 'firebase/auth';
 
+import { trackAuth } from '@/lib/analytics';
 import { getFirebaseAuth, googleProvider, isFirebaseConfigured } from '@/lib/firebase/client';
 
 export interface SessionUser {
@@ -126,9 +127,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!auth) {
         if (password.length < 6) throw new Error('Hasło musi mieć co najmniej 6 znaków.');
         persistDev(makeDevUser(email));
+        trackAuth('login', 'email');
         return;
       }
       await signInWithEmailAndPassword(auth, email, password);
+      trackAuth('login', 'email');
     },
     [persistDev]
   );
@@ -139,9 +142,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!auth) {
         if (password.length < 6) throw new Error('Hasło musi mieć co najmniej 6 znaków.');
         persistDev(makeDevUser(email, displayName));
+        trackAuth('sign_up', 'email');
         return;
       }
       const credential = await createUserWithEmailAndPassword(auth, email, password);
+      trackAuth('sign_up', 'email');
       if (displayName) await updateProfile(credential.user, { displayName });
     },
     [persistDev]
@@ -154,8 +159,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { isNewUser: true };
     }
     const credential = await signInWithPopup(auth, googleProvider);
-    const info = getAdditionalUserInfo(credential);
-    return { isNewUser: info?.isNewUser ?? false };
+    const isNewUser = getAdditionalUserInfo(credential)?.isNewUser ?? false;
+    trackAuth(isNewUser ? 'sign_up' : 'login', 'google');
+    return { isNewUser };
   }, [persistDev]);
 
   const logout = useCallback(async () => {

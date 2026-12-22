@@ -79,8 +79,9 @@ const PRINT_EXT_LABEL = PRINT_FILE_EXTENSIONS.filter((ext) => ext !== 'jpeg')
  * Data ostatniej aktualizacji polityki prywatności i polityki cookies.
  * 18 grudnia 2026: administratorem danych jest COM2NET sp. z o.o., bez
  * operatora płatności Przelewy24 wśród odbiorców danych.
+ * 22 grudnia 2026: opis Google Analytics 4 uruchamianego za zgodą.
  */
-const UPDATED = '2026-12-18';
+const UPDATED = '2026-12-22';
 
 /**
  * Data ostatniej aktualizacji regulaminu. Osobna od `UPDATED`, bo §5 podaje
@@ -803,9 +804,9 @@ export const PRIVACY: LegalDocument = {
             'Do upływu okresu przedawnienia roszczeń, maksymalnie 6 lat',
           ],
           [
-            'Statystyka i pomiar ruchu w serwisie (jeżeli takie narzędzia zostaną uruchomione)',
+            'Statystyka i pomiar ruchu w serwisie z użyciem Google Analytics',
             'art. 6 ust. 1 lit. a RODO — zgoda wyrażona w banerze cookies',
-            'Do wycofania zgody',
+            'Do wycofania zgody, nie dłużej niż 14 miesięcy od ostatniej wizyty',
           ],
         ],
       },
@@ -826,6 +827,9 @@ export const PRIVACY: LegalDocument = {
         },
         {
           text: 'W związku z korzystaniem z serwisu przetwarzamy dane techniczne zapisywane w logach serwera: adres IP, datę i godzinę zapytania, typ przeglądarki i system operacyjny. Służą one wyłącznie zapewnieniu bezpieczeństwa i poprawnego działania serwisu.',
+        },
+        {
+          text: 'Za zgodą wyrażoną w banerze cookies przetwarzamy również dane o korzystaniu z serwisu: odwiedzone strony, kroki w konfiguratorze, koszyku i formularzu zamówienia, zawartość i wartość zamówienia, źródło wizyty, rodzaj urządzenia, przybliżoną lokalizację oraz losowy identyfikator przeglądarki. Nie łączymy z nimi imienia, adresu e-mail, telefonu ani treści przekazanych do druku.',
         },
         {
           text: 'Nie przetwarzamy szczególnych kategorii danych osobowych (tzw. danych wrażliwych) i prosimy o nieprzekazywanie ich w treści zamówień ani w korespondencji.',
@@ -861,6 +865,7 @@ export const PRIVACY: LegalDocument = {
         'firma kurierska realizująca dostawę — w zakresie danych adresowych i kontaktowych potrzebnych do doręczenia przesyłki;',
         'dostawcy infrastruktury informatycznej — hosting aplikacji, chmurowa baza danych oraz magazyn plików, w których przechowywane są zamówienia i pliki klientów;',
         'dostawca usługi wysyłki wiadomości e-mail — w zakresie adresu e-mail i treści wiadomości transakcyjnych;',
+        'Google Ireland Limited, dostawca usługi Google Analytics — wyłącznie za zgodą wyrażoną w banerze cookies i w zakresie danych o korzystaniu z serwisu;',
         'dostawca systemu do wystawiania faktur oraz biuro rachunkowe — w zakresie danych niezbędnych do wystawienia i zaksięgowania dokumentów sprzedaży;',
         'doradcy prawni i firmy windykacyjne — wyłącznie w razie sporu lub dochodzenia należności;',
         'organy publiczne — wyłącznie gdy obowiązek przekazania danych wynika z przepisów prawa.',
@@ -944,7 +949,7 @@ export const COOKIES: LegalDocument = {
     'Pliki cookies i podobne technologie w serwisie envelopes.pl: co faktycznie zapisujemy w przeglądarce, w jakim celu, na jak długo i jak zarządzać zgodami.',
   updated: UPDATED,
   intro:
-    'Dokument opisuje, co serwis envelopes.pl zapisuje w przeglądarce użytkownika. Opisuje stan faktyczny: dziś korzystamy wyłącznie z technologii niezbędnych do działania sklepu i nie uruchamiamy żadnych narzędzi analitycznych ani marketingowych.',
+    'Dokument opisuje, co serwis envelopes.pl zapisuje w przeglądarce użytkownika. Opisuje stan faktyczny: korzystamy z technologii niezbędnych do działania sklepu oraz — wyłącznie za Państwa zgodą — z Google Analytics. Nie stosujemy narzędzi marketingowych.',
   sections: [
     {
       id: 'czym-sa',
@@ -963,10 +968,13 @@ export const COOKIES: LegalDocument = {
       heading: '2. Co serwis zapisuje na Państwa urządzeniu',
       clauses: [
         {
-          text: 'Serwis envelopes.pl nie zapisuje własnych plików cookies. Wszystkie dane niezbędne do działania sklepu — zawartość koszyka, wybrany tryb realizacji, decyzja o zgodach i informacja o zalogowaniu — przechowywane są w pamięci lokalnej przeglądarki.',
+          text: 'Do działania sklepu nie używamy plików cookies. Wszystkie dane niezbędne do działania sklepu — zawartość koszyka, wybrany tryb realizacji, decyzja o zgodach i informacja o zalogowaniu — przechowywane są w pamięci lokalnej przeglądarki.',
         },
         {
-          text: 'Nie korzystamy z Google Analytics, Meta Pixel, Google Ads ani z żadnego innego narzędzia analitycznego lub reklamowego. Nie osadzamy skryptów śledzących podmiotów trzecich i nie przekazujemy nikomu danych o Państwa zachowaniu w serwisie.',
+          text: 'Za Państwa zgodą na kategorię „Analityczne” uruchamiamy Google Analytics 4, usługę Google Ireland Limited. Zapisuje ona pliki cookies z losowym identyfikatorem i przekazuje Google informacje o odwiedzonych stronach oraz krokach w konfiguratorze, koszyku i zamówieniu. Bez tej zgody skrypt Google w ogóle nie jest pobierany.',
+        },
+        {
+          text: 'Do Google Analytics nie przekazujemy danych wpisanych w formularzach, nazw przesłanych plików ani treści personalizacji. Nie korzystamy z Meta Pixel ani z innych narzędzi reklamowych osadzonych w serwisie.',
         },
         {
           text: 'Kroje pisma używane w serwisie są pobierane z naszego serwera, a nie z serwerów zewnętrznych — samo otwarcie strony nie powoduje więc połączenia z dostawcą czcionek.',
@@ -1024,9 +1032,23 @@ export const COOKIES: LegalDocument = {
             'Sesja zalogowanego użytkownika utrzymywana przez dostawcę usługi logowania',
             'Do wylogowania',
           ],
+          [
+            '_ga, _ga_*',
+            'cookie',
+            'Analityczne',
+            'Google Analytics: rozróżnienie odwiedzających i wizyt na podstawie losowego identyfikatora',
+            'Do 24 miesięcy; usuwane od razu po wycofaniu zgody',
+          ],
+          [
+            'envelopes.placedOrder',
+            'sessionStorage',
+            'Analityczne',
+            'Numer złożonego przed chwilą zamówienia, aby w statystykach policzyć je tylko raz',
+            'Do wyświetlenia potwierdzenia zamówienia lub zamknięcia karty',
+          ],
         ],
       },
-      note: 'Wykaz odzwierciedla stan na dzień ostatniej aktualizacji dokumentu. Jeżeli uruchomimy narzędzia analityczne lub marketingowe, uzupełnimy tabelę o ich nazwy, cele i czasy przechowywania, zanim zaczną działać.',
+      note: 'Wykaz odzwierciedla stan na dzień ostatniej aktualizacji dokumentu. Jeżeli uruchomimy kolejne narzędzia analityczne lub marketingowe, uzupełnimy tabelę o ich nazwy, cele i czasy przechowywania, zanim zaczną działać.',
     },
     {
       id: 'kategorie',
@@ -1039,7 +1061,7 @@ export const COOKIES: LegalDocument = {
           text: 'Funkcjonalne — zapamiętanie preferencji użytkownika wykraczających poza podstawowe działanie sklepu. Obecnie nie stosujemy żadnych technologii tej kategorii.',
         },
         {
-          text: 'Analityczne — statystyki ruchu pozwalające poprawiać ścieżkę zakupową. Obecnie nie stosujemy żadnych narzędzi tej kategorii. Ich uruchomienie nastąpi wyłącznie po uzyskaniu Państwa zgody.',
+          text: 'Analityczne — statystyki ruchu pozwalające poprawiać ścieżkę zakupową. W tej kategorii korzystamy z Google Analytics 4, uruchamianego wyłącznie po uzyskaniu Państwa zgody.',
         },
         {
           text: 'Marketingowe — pomiar skuteczności kampanii i dopasowanie komunikatów reklamowych. Obecnie nie stosujemy żadnych narzędzi tej kategorii. Ich uruchomienie nastąpi wyłącznie po uzyskaniu Państwa zgody.',
@@ -1072,10 +1094,10 @@ export const COOKIES: LegalDocument = {
       heading: '6. Cookies a dane osobowe',
       clauses: [
         {
-          text: 'Dane zapisywane obecnie w przeglądarce dotyczą wyłącznie stanu sklepu (koszyk, preferencje, sesja) i nie służą identyfikacji użytkownika w celach analitycznych ani reklamowych.',
+          text: 'Dane niezbędne zapisywane w przeglądarce dotyczą wyłącznie stanu sklepu (koszyk, preferencje, sesja). Identyfikator Google Analytics pozwala rozpoznać tę samą przeglądarkę przy kolejnej wizycie, ale nie zawiera danych, które wskazywałyby konkretną osobę.',
         },
         {
-          text: 'Jeżeli w przyszłości informacje z technologii wymagających zgody będą stanowić dane osobowe, ich przetwarzanie będzie odbywać się na zasadach opisanych w Polityce Prywatności, na podstawie art. 6 ust. 1 lit. a RODO.',
+          text: 'W zakresie, w jakim informacje z technologii wymagających zgody stanowią dane osobowe, ich przetwarzanie odbywa się na zasadach opisanych w Polityce Prywatności, na podstawie art. 6 ust. 1 lit. a RODO.',
         },
         {
           text: `Pytania dotyczące niniejszego dokumentu prosimy kierować na adres ${CONTACT_DETAILS.email}.`,

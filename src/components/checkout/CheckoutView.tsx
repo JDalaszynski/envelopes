@@ -4,9 +4,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { useTrackView } from '@/components/analytics/useTrackView';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
 import { useCart } from '@/components/providers/CartProvider';
 import { useAuth } from '@/components/providers/AuthProvider';
+import {
+  markOrderPlaced,
+  trackBeginCheckout,
+  trackCheckoutContact,
+  trackCheckoutError,
+  trackPaymentInfo,
+  trackShippingInfo,
+} from '@/lib/analytics';
 import { DEFAULT_PRICING, DELIVERY_COST, formatPrice, needsProduction, round2 } from '@/lib/pricing';
 import { PAYMENT_METHOD_LABEL } from '@/lib/orders';
 import type { CustomerData, PaymentMethod } from '@/lib/types';
@@ -188,6 +197,29 @@ export function CheckoutView() {
   const net = round2(gross / (1 + DEFAULT_PRICING.vatRate));
   const requiresApproval = items.some((i) => needsProduction(i.config));
 
+  /* ── Pomiar ──────────────────────────────────────────────────
+     Formularz jest jednym ekranem, więc o tym, dokąd klient dotarł, mówi
+     sekcja wypełniona poprawnie, a nie numer kroku. */
+  const allValid = (names: FieldName[]) => names.every((name) => !validators[name]());
+  const hasItems = ready && items.length > 0;
+  useTrackView(hasItems, () => trackBeginCheckout(items, gross));
+  useTrackView(hasItems && allValid(['email', 'telefon', 'imie', 'nazwisko']), () =>
+    trackCheckoutContact(items, gross)
+  );
+  useTrackView(
+    hasItems &&
+      allValid([
+        'firma',
+        'ulica',
+        'kodPocztowy',
+        'miasto',
+        'deliveryUlica',
+        'deliveryKodPocztowy',
+        'deliveryMiasto',
+      ]),
+    () => trackShippingInfo(items, gross)
+  );
+
   if (ready && items.length === 0) {
     return (
       <div className="empty-state">
@@ -222,12 +254,14 @@ export function CheckoutView() {
 
     const firstInvalid = ORDER.find((name) => found[name]);
     if (firstInvalid) {
+      trackCheckoutError('walidacja', ORDER.filter((name) => found[name]));
       const node = refs.current[firstInvalid];
       node?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       window.setTimeout(() => node?.focus?.(), 350);
       return;
     }
 
+    trackPaymentInfo(items, gross, payment);
     setSubmitting(true);
     try {
       if (createAccount && !user) {
@@ -258,10 +292,12 @@ export function CheckoutView() {
         );
       }
 
+      markOrderPlaced(json.order.number);
       clear();
 
       router.push(`/zamowienie/potwierdzenie/${json.order.number}`);
     } catch (err) {
+      trackCheckoutError('serwer');
       setSubmitError(err instanceof Error ? err.message : 'Wystąpił błąd.');
       setSubmitting(false);
     }

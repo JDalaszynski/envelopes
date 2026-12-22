@@ -43,9 +43,9 @@ export default async function ConfirmationPage({
         <PurchaseEvent
           number={order.number}
           items={order.items}
-          itemsGross={order.totals.itemsGross}
           deliveryGross={order.totals.deliveryGross}
           gross={order.totals.gross}
+          payment={order.paymentMethod}
         />
         <span className="eyebrow">Zamówienie przyjęte</span>
 

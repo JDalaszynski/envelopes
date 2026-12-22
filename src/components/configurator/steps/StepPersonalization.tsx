@@ -9,6 +9,7 @@ import {
   personalizationScope,
 } from '@/lib/catalog';
 import type { PersonalizationScope } from '@/lib/catalog';
+import { trackFileUpload } from '@/lib/analytics';
 import { DEFAULT_PRICING, formatPrice, plural } from '@/lib/pricing';
 import { Toggle } from '@/components/ui/Toggle';
 import { formatBytes } from '@/components/ui/FileDropzone';
@@ -88,7 +89,11 @@ export function StepPersonalization({
     setUploadError(null);
 
     const ext = selected.name.split('.').pop()?.toLowerCase() ?? '';
+    const report = (error?: 'format' | 'serwer' | 'polaczenie') =>
+      trackFileUpload({ purpose: 'personalizacja', extension: ext, error });
+
     if (!PERSONALIZATION_SHEET_EXTENSIONS.includes(ext)) {
+      report('format');
       setUploadError(
         `Obsługujemy pliki ${PERSONALIZATION_SHEET_EXTENSIONS_LABEL} — prosimy zapisać arkusz w jednym z tych formatów.`
       );
@@ -105,6 +110,7 @@ export function StepPersonalization({
       const json = (await res.json()) as { error?: string; path?: string; url?: string };
 
       if (!res.ok) {
+        report('serwer');
         setUploadError(json.error ?? 'Nie udało się przesłać pliku.');
         onFileChange({
           id: 'personalizacja',
@@ -117,6 +123,7 @@ export function StepPersonalization({
         return;
       }
 
+      report();
       onFileChange({
         id: 'personalizacja',
         name: selected.name,
@@ -127,6 +134,7 @@ export function StepPersonalization({
         url: json.url,
       });
     } catch {
+      report('polaczenie');
       setUploadError('Błąd połączenia podczas przesyłania pliku.');
     } finally {
       setUploading(false);

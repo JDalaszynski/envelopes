@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 
+import { trackContactForm, trackLead } from '@/lib/analytics';
+
 const TOPICS = ['Zapytanie ofertowe', 'Wsparcie zamówienia', 'Współpraca', 'Inne'];
 
 export function ContactForm() {
@@ -42,6 +44,9 @@ function ContactInner() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Nie udało się wysłać wiadomości.');
+      const topic = String(data.get('topic'));
+      if (topic === TOPICS[0]) trackLead('zapytanie_ofertowe');
+      else trackContactForm(topic);
       setState('done');
       setMessage('Dziękujemy. Odpowiemy w ciągu jednego dnia roboczego.');
     } catch (error) {

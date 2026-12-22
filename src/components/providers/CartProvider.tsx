@@ -47,7 +47,7 @@ interface CartContextValue {
   removeItem: (id: string) => void;
   clear: () => void;
   /** Ponowne zamówienie — przelicza konfigurację wg aktualnego cennika (pkt 6.11) */
-  reorder: (configs: EnvelopeConfig[]) => void;
+  reorder: (configs: EnvelopeConfig[]) => CartItem[];
   ready: boolean;
 }
 
@@ -143,10 +143,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const reorder = useCallback(
     (configs: EnvelopeConfig[]) => {
-      setItems((prev) => [
-        ...prev,
-        ...configs.map((config) => makeItem({ ...config, shippingSpeed })),
-      ]);
+      const added = configs.map((config) => makeItem({ ...config, shippingSpeed }));
+      setItems((prev) => [...prev, ...added]);
+      return added;
     },
     [shippingSpeed]
   );

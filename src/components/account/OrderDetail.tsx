@@ -9,6 +9,7 @@ import { PrintSidesDetail } from '@/components/ui/PrintSidesDetail';
 import { PaymentPill } from '@/components/ui/StatusPill';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useCart } from '@/components/providers/CartProvider';
+import { trackAddToCart } from '@/lib/analytics';
 import { personalizationScope } from '@/lib/catalog';
 import {
   BANK_TRANSFER_DETAILS,
@@ -195,7 +196,8 @@ export function OrderDetail({ number }: { number: string }) {
               type="button"
               className="btn"
               onClick={() => {
-                reorder(order.items.map((i) => i.config));
+                const added = reorder(order.items.map((i) => i.config));
+                trackAddToCart(added, 'ponowne_zamowienie');
                 router.push('/koszyk');
               }}
             >
