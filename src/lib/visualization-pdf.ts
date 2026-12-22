@@ -12,7 +12,7 @@ import {
   type TextStyle,
 } from './pdf-writer';
 import { formatDate, leadTimeDays, needsProduction, plural } from './pricing';
-import { PRINT_SIDE_LABEL, printSides } from './print-sides';
+import { PRINT_SIDE_LABEL, isLogoOnly, printSides } from './print-sides';
 import type { CartItem, Order } from './types';
 
 /**
@@ -491,8 +491,9 @@ function drawProduct(page: PdfPage, type: Type, card: ProductCard, y: number, he
 const ACCEPT_PADDING = 14;
 const REPLY_PADDING = 10;
 
-const CHECKLIST = [
-  'pisownię nazw, numerów i\u00a0adresów',
+/** Pisownię sprawdza się tylko w projekcie z personalizacją — logo jej nie ma */
+const checklist = (logoOnly: boolean): string[] => [
+  ...(logoOnly ? [] : ['pisownię nazw, numerów i\u00a0adresów']),
   'układ i\u00a0wielkość nadruku',
   'kolor i\u00a0format koperty',
   'nakład i\u00a0parametry zamówienia',
@@ -511,13 +512,15 @@ const REPLY = {
 
 interface AcceptCard {
   heading: string[];
+  checklist: string[];
   reply: string[];
   /** Wysokość białego pola z prośbą o odpowiedź */
   replyHeight: number;
   height: number;
 }
 
-function measureAccept(type: Type): AcceptCard {
+function measureAccept(type: Type, logoOnly: boolean): AcceptCard {
+  const entries = checklist(logoOnly);
   const inner = ACCEPT_WIDTH - ACCEPT_PADDING * 2;
   const heading = wrap(
     'Przed akceptacją prosimy sprawdzić',
@@ -532,13 +535,14 @@ function measureAccept(type: Type): AcceptCard {
   const replyHeight = 31 + (reply.length - 1) * 12 + REPLY_PADDING;
   return {
     heading,
+    checklist: entries,
     reply,
     replyHeight,
     height:
       26 +
       (heading.length - 1) * 16 +
       12 +
-      CHECKLIST.length * 14 +
+      entries.length * 14 +
       10 +
       replyHeight +
       ACCEPT_PADDING,
@@ -566,7 +570,7 @@ function drawAccept(page: PdfPage, type: Type, card: AcceptCard, y: number, heig
   );
 
   let cursor = y + 26 + (card.heading.length - 1) * 16 + 12;
-  for (const entry of CHECKLIST) {
+  for (const entry of card.checklist) {
     const baseline = cursor + 9;
     page.polyline(
       [
@@ -606,13 +610,15 @@ function drawAccept(page: PdfPage, type: Type, card: AcceptCard, y: number, heig
 
 /* ── Zasady akceptacji (Regulamin §8 i §9) ──────────────────── */
 
-const NOTES = [
+const notesContent = (logoOnly: boolean) => [
   {
     title: 'Akceptacja zatwierdza druk',
-    body: 'To ostatni moment na\u00a0korektę treści, pisowni i\u00a0układu projektu.',
+    body: logoOnly
+      ? 'To ostatni moment na\u00a0poprawę wielkości logo i\u00a0układu projektu.'
+      : 'To ostatni moment na\u00a0korektę treści, pisowni i\u00a0układu projektu.',
   },
   {
-    title: 'Dwie korekty w\u00a0cenie',
+    title: 'Jedna korekta w\u00a0cenie',
     body: 'Uwagi najlepiej zebrać w\u00a0jednej wiadomości\u00a0— przygotujemy kolejną wersję.',
   },
   {
@@ -621,21 +627,28 @@ const NOTES = [
   },
 ];
 
+const NOTE_COUNT = 3;
 const NOTE_GAP = 18;
-const NOTE_WIDTH = (WIDTH - NOTE_GAP * (NOTES.length - 1)) / NOTES.length;
+const NOTE_WIDTH = (WIDTH - NOTE_GAP * (NOTE_COUNT - 1)) / NOTE_COUNT;
 
-function measureNotes(type: Type): { bodies: string[][]; height: number } {
-  const bodies = NOTES.map((note) =>
-    wrap(note.body, { font: type.sans, size: 7.8, color: INK_SOFT }, NOTE_WIDTH)
-  );
-  return { bodies, height: 10 + Math.max(...bodies.map((lines) => lines.length)) * 10.5 + 2 };
+interface NotesBlock {
+  notes: { title: string; body: string[] }[];
+  height: number;
 }
 
-function drawNotes(page: PdfPage, type: Type, bodies: string[][], y: number): void {
-  NOTES.forEach((note, index) => {
+function measureNotes(type: Type, logoOnly: boolean): NotesBlock {
+  const notes = notesContent(logoOnly).map((note) => ({
+    title: note.title,
+    body: wrap(note.body, { font: type.sans, size: 7.8, color: INK_SOFT }, NOTE_WIDTH),
+  }));
+  return { notes, height: 10 + Math.max(...notes.map((note) => note.body.length)) * 10.5 + 2 };
+}
+
+function drawNotes(page: PdfPage, type: Type, notes: NotesBlock['notes'], y: number): void {
+  notes.forEach((note, index) => {
     const x = MARGIN + index * (NOTE_WIDTH + NOTE_GAP);
     page.text(note.title, x, y + 8, { font: type.sansBold, size: 8.2, color: INK });
-    bodies[index].forEach((line, lineIndex) =>
+    note.body.forEach((line, lineIndex) =>
       page.text(line, x, y + 19.5 + lineIndex * 10.5, { font: type.sans, size: 7.8, color: INK_SOFT })
     );
   });
@@ -648,6 +661,7 @@ export async function buildVisualizationPdf(
 ): Promise<Uint8Array<ArrayBuffer>> {
   const { order, version } = input;
   const items = input.items.length ? input.items : order.items;
+  const logoOnly = isLogoOnly(items);
 
   const doc = new PdfDocument({
     title: `Wizualizacja do akceptacji — zamówienie ${order.number} (wersja ${version})`,
@@ -683,8 +697,8 @@ export async function buildVisualizationPdf(
   y = drawMeta(page, type, input, y) + GAP;
 
   const products = items.map((item, index) => measureProduct(item, index, items.length, type));
-  const accept = measureAccept(type);
-  const notes = measureNotes(type);
+  const accept = measureAccept(type, logoOnly);
+  const notes = measureNotes(type, logoOnly);
   const productsHeight =
     products.reduce((sum, card) => sum + card.height, 0) + GAP * (products.length - 1);
   const rowHeight = Math.max(productsHeight, accept.height);
@@ -724,7 +738,7 @@ export async function buildVisualizationPdf(
   y = page === rowPage ? Math.max(productY, y + accept.height + GAP) : productY;
 
   if (y + notes.height > BOTTOM) y = newPage() + 18;
-  drawNotes(page, type, notes.bodies, y);
+  drawNotes(page, type, notes.notes, y);
 
   pages.forEach((entry, index) => drawFooter(entry, type, index, pages.length));
   return doc.save();

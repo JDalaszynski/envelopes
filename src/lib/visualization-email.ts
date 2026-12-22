@@ -1,4 +1,5 @@
 import { CONTACT_DETAILS } from './orders';
+import { isLogoOnly } from './print-sides';
 import type { CartItem, Order } from './types';
 
 /**
@@ -35,11 +36,15 @@ export function buildVisualizationEmail(input: {
       ? `${subjectLine} — ${describe(items[0])}`
       : `${subjectLine}:\n${items.map((item) => `– ${describe(item)}`).join('\n')}`;
 
+  const toCheck = isLogoOnly(items)
+    ? 'układu i wielkości nadruku'
+    : 'pisowni nazw, numerów i adresów, układu i wielkości nadruku';
+
   const body = [
     'Dzień dobry,',
     opening,
-    'Prosimy o sprawdzenie projektu: pisowni nazw, numerów i adresów, układu i wielkości nadruku, koloru i formatu koperty oraz nakładu.',
-    'Jeśli wszystko się zgadza, prosimy odpowiedzieć na tę wiadomość: „Akceptuję projekt”. Jeśli coś wymaga zmiany, prosimy opisać poprawki w odpowiedzi — przygotujemy kolejną wersję. W cenie zamówienia mieszczą się dwie korekty.',
+    `Prosimy o sprawdzenie projektu: ${toCheck}, koloru i formatu koperty oraz nakładu.`,
+    'Jeśli wszystko się zgadza, prosimy odpowiedzieć na tę wiadomość: „Akceptuję projekt”. Jeśli coś wymaga zmiany, prosimy opisać poprawki w odpowiedzi — przygotujemy kolejną wersję. W cenie zamówienia mieści się jedna korekta.',
     'Produkcję rozpoczynamy po Państwa akceptacji.',
     `Pozdrawiamy\n${CONTACT_DETAILS.brand}\n${CONTACT_DETAILS.email} · ${CONTACT_DETAILS.phone}`,
   ].join('\n\n');

@@ -1,5 +1,5 @@
 import { plural } from './pricing';
-import type { EnvelopeConfig, UploadedFile } from './types';
+import type { CartItem, EnvelopeConfig, UploadedFile } from './types';
 
 /**
  * Nadruk ma dwa miejsca: przód koperty i zamknięcie (klapkę z tyłu). Każde
@@ -56,4 +56,14 @@ export function printSides(config: EnvelopeConfig): PrintSideSpec[] {
   }
 
   return sides;
+}
+
+/**
+ * Czy projekt to sam nadruk (logo), bez personalizacji. Nazwy, numery i adresy
+ * odbiorców pojawiają się na kopercie wyłącznie z personalizacji, więc bez niej
+ * nie prosimy klienta o sprawdzanie pisowni. Wystarczy jedna pozycja
+ * z personalizacją, żeby prośba wróciła.
+ */
+export function isLogoOnly(items: CartItem[]): boolean {
+  return items.every((item) => !item.config.personalization);
 }
