@@ -2,7 +2,7 @@ import 'server-only';
 
 import { buildPdf, type PdfLine } from './pdf';
 import { formatDate, formatPrice, round2 } from './pricing';
-import { BANK_TRANSFER_DETAILS, CONTACT_DETAILS } from './orders';
+import { BANK_TRANSFER_DETAILS, CONTACT_DETAILS, isDeferredInvoice } from './orders';
 import type { Order } from './types';
 
 /**
@@ -73,13 +73,17 @@ export function buildProformaPdf(order: Order): Buffer {
     { text: `Bank: ${BANK_TRANSFER_DETAILS.bank}`, size: 10 },
     { text: `Numer konta: ${BANK_TRANSFER_DETAILS.konto}`, size: 10 },
     { text: `Kwota: ${formatPrice(order.totals.gross)}`, size: 10 },
-    { text: `Tytuł przelewu: ${order.number}`, size: 10, bold: true },
-    {
+    { text: `Tytuł przelewu: ${order.number}`, size: 10, bold: true }
+  );
+
+  // Przy odroczonym terminie produkcja nie czeka na wpłatę
+  if (!isDeferredInvoice(order.paymentMethod)) {
+    lines.push({
       text: 'Druk rusza po zaksięgowaniu wpłaty (lub po ewentualnym zaakceptowaniu projektów przed drukiem). ',
       size: 9,
       spaceBefore: 10,
-    }
-  );
+    });
+  }
 
   lines.push({
     text: `Wartość zamówienia obliczona wg cennika obowiązującego ${formatDate(order.createdAt)}.`,

@@ -130,6 +130,9 @@ export function AdminOrderDetail({ number }: { number: string }) {
         </div>
         <div className="row">
           <PaymentPill status={order.paymentStatus} />
+          <a className="btn btn-secondary btn-sm" href={`/api/dokumenty/proforma/${order.number}`}>
+            Pobierz proformę (PDF)
+          </a>
           <Link
             className="btn btn-secondary btn-sm"
             href={`/admin/generator-wizualizacji?zamowienie=${order.number}`}
