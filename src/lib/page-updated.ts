@@ -85,7 +85,8 @@ export const PAGE_UPDATED: Record<string, string> = {
      i poz. 22. 8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu; karta „Salony fryzjerskie i barber
      shopy" — odnośnik do poz. 50 */
-  '/koperty-na-vouchery': '2026-12-22',
+  /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
+  '/koperty-na-vouchery': '2026-12-23',
   /* Doszły wpisy o personalizowanej kopercie na pieniądze (poz. 40),
      o kopertach na zaproszenia (poz. 41) i o personalizowanych kopertach
      ślubnych (poz. 43). 25 września: wpis o gramaturze papieru na koperty
@@ -167,9 +168,11 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia': '2026-12-22',
   '/blog/szybka-realizacja-kopert-terminy-i-ekspres': '2026-12-22',
   /* Poz. 19 planu — pierwsza LP branżowa Fazy 2, filar F4 */
-  '/koperty-dla-salonow-spa': '2026-12-22',
+  /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
+  '/koperty-dla-salonow-spa': '2026-12-23',
   /* Poz. 23 planu — druga LP branżowa Fazy 2, filar F4 */
-  '/koperty-dla-restauracji': '2026-12-22',
+  /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
+  '/koperty-dla-restauracji': '2026-12-23',
   /* Poz. 17 planu — trzecia LP branżowa Fazy 2, filar F1. 14 września sekcja
      koloru dostała akapit z granicą branżową wobec poz. 21 */
   '/koperty-dla-kancelarii': '2026-12-22',
@@ -181,9 +184,11 @@ export const PAGE_UPDATED: Record<string, string> = {
      odnośnik w karcie „Wesele" i w sekcji koloru */
   '/koperty-na-pieniadze': '2026-12-22',
   /* Poz. 18 planu — czwarta LP branżowa Fazy 2, filar F4 */
-  '/koperty-dla-hoteli': '2026-12-22',
+  /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
+  '/koperty-dla-hoteli': '2026-12-23',
   /* Poz. 22 planu — piąta LP branżowa Fazy 2, filar F4 */
-  '/koperty-dla-klinik': '2026-12-22',
+  /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
+  '/koperty-dla-klinik': '2026-12-23',
   /* Poz. 21 planu — szósta LP branżowa Fazy 2 i druga pod filarem F1 */
   '/koperty-dla-biur-rachunkowych': '2026-12-22',
   /* Poz. 25 planu — siódma LP branżowa Fazy 2 i trzecia pod filarem F1.

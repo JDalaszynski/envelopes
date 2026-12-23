@@ -2,6 +2,25 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2026-12-23 - Nadruk na zamknięciu na stronach o bonach
+
+**Adresy:** `/koperty-na-vouchery`, `/koperty-dla-salonow-spa`, `/koperty-dla-restauracji`, `/koperty-dla-klinik`, `/koperty-dla-hoteli`. Zadanie z kolejki (konwersja), dawna pozycja 54.
+
+**Co się zmieniło:** na każdej stronie jedno zdanie o układzie „imię obdarowanego na przodzie, logo lokalu na zamknięciu” i link do konfiguratora z personalizacją samym imieniem i nadrukiem na zamknięciu (`/?format=DL&personalizacja=1&zakres=imiona&zamkniecie=1#konfigurator`). Zdania są różne, na stronie klinik z argumentem dyskrecji: koperta leżąca przodem do góry nie pokazuje, z jakiego gabinetu jest bon.
+
+**Dlaczego:** strony opisywały tylko logo z przodu, a nadruk na zamknięciu jest w sprzedaży od 23 września.
+
+**Decyzje:**
+
+- Cena i zasady usługi zostają na `/koperty-z-nadrukiem`, na stronach o bonach ich nie ma. Główne przyciski bez zmian.
+- `ConfigureLink` nie zna parametru `zamkniecie`, a jest komponentem wspólnym, więc nowe linki są zwykłym adresem.
+- Na `/koperty-na-vouchery` nagłówek „Karta podarunkowa ID-1” brzmi teraz „Koperta na kartę podarunkową ID-1”. Fraza „koperty na karty podarunkowe” nie stała w żadnym nagłówku.
+- Z dawnej pozycji 62 zostały nieruszone: `/koperty-dl`, `/koperty-premium`, `/koperty-na-pieniadze` oraz wpisy o kopertach bez okienka, o kolorze koperty na voucher i o wręczaniu bonu. Zlecenie obejmowało tylko strony o bonach.
+
+**Zgłoszenia:** po promocji na produkcję `npm run tresci:zglos -- --czekaj --gsc /koperty-na-vouchery /koperty-dla-salonow-spa /koperty-dla-restauracji /koperty-dla-klinik /koperty-dla-hoteli`. Prośba w Search Console dla `/koperty-na-vouchery` najwcześniej 29.12.2026 (poprzednia 22.12.2026, zasada 7 dni). Strony branżowe P2 bez prośby, `/koperty-dla-salonow-spa` (P1) po pozycjach z listy z 22.12.
+
+**Kiedy ocenić:** po 23.03.2027, dodania do koszyka z nadrukiem na zamknięciu w GA4.
+
 ## 2026-12-22 - Nowy wpis: jak podpisać kopertę
 
 **Adres:** `/blog/jak-podpisac-koperte`, pierwsza pozycja z kolejki (K2, pytania o kopertę).

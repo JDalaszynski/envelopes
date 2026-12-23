@@ -351,6 +351,15 @@ export default function ClinicEnvelopesPage() {
                 obdarowanego — na stronie{' '}
                 <Link href="/koperty-personalizowane">personalizowane koperty</Link>.
               </p>
+              {/* Zwykły `Link`, bo `ConfigureLink` nie zna `zamkniecie=1`. */}
+              <p className="small" style={{ marginTop: 'var(--space-3)' }}>
+                Na przodzie koperty może stać samo imię obdarowanego, a logo kliniki na zamknięciu,
+                czyli na klapce z tyłu: koperta leżąca przodem do góry nie zdradza wtedy, z jakiego
+                gabinetu jest bon.{' '}
+                <Link href="/?format=DL&personalizacja=1&zakres=imiona&zamkniecie=1#konfigurator">
+                  Wyceń koperty z imieniem i logo kliniki na zamknięciu →
+                </Link>
+              </p>
             </div>
 
             <div style={{ maxWidth: 420 }}>

@@ -1,6 +1,6 @@
 {
   "projekt": "envelopes",
-  "zaktualizowano": "2026-12-22",
+  "zaktualizowano": "2026-12-23",
   "opis": "Rejestr treści Envelopes: strony i wpisy opublikowane, kolejka nowych tematów i zadania poprawy. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -246,20 +246,10 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-23",
       "zgloszenia": {
         "indexnow": "2026-12-22",
         "gsc": "2026-12-22"
-      },
-      "zadanie": {
-        "rodzaj": "konwersja",
-        "tytul": "Dodać nadruk na zamknięciu do stron o bonach",
-        "powod": "Strony o bonach opisują tylko logo z przodu, a usługa nadruku na klapce jest w sprzedaży od września.",
-        "teza": "Na filarze i na stronach SPA, restauracji, klinik i hoteli po jednym zdaniu: imię obdarowanego z przodu, logo lokalu na zamknięciu. Link do konfiguratora z zamkniecie=1. Dawne pozycje 54 i 62.",
-        "priorytet": "P2",
-        "kolejnosc": 10,
-        "zrodlo": "content-plan.md poz. 54 i 62",
-        "dodano": "2026-12-22"
       }
     },
     {
@@ -570,7 +560,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-23",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
@@ -607,7 +597,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-23",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
@@ -644,7 +634,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-09-05",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-23",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
@@ -682,7 +672,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-06",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-23",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }

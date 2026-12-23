@@ -372,6 +372,14 @@ export default function HotelEnvelopesPage() {
                 produkcyjny co nadruk logo, więc karta powitalna może nieść jedno i drugie naraz:
                 znak obiektu w rogu i nazwisko gościa na środku ścianki.
               </p>
+              {/* Zwykły `Link`, bo `ConfigureLink` nie zna `zamkniecie=1`. */}
+              <p className="small">
+                Na kopercie z voucherem pobytowym przód może zostać w całości na imię obdarowanego,
+                a logo hotelu stanąć na zamknięciu, czyli na klapce z tyłu.{' '}
+                <Link href="/?format=DL&personalizacja=1&zakres=imiona&zamkniecie=1#konfigurator">
+                  Wyceń koperty z imieniem i logo hotelu na zamknięciu →
+                </Link>
+              </p>
               <div className="row" style={{ marginTop: 'var(--space-5)' }}>
                 <ConfigureLink
                   format="DL"

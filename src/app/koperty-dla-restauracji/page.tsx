@@ -405,6 +405,15 @@ export default function RestaurantEnvelopesPage() {
             konfiguracji i pozostałe branże — na stronie{' '}
             <Link href="/koperty-na-vouchery">koperty na vouchery</Link>.
           </p>
+
+          {/* Zwykły `Link`, bo `ConfigureLink` nie zna `zamkniecie=1`. */}
+          <p style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
+            Gdy przód koperty z voucherem ma należeć do imienia obdarowanego, logo restauracji
+            drukujemy na zamknięciu, czyli na klapce z tyłu, i gość widzi je w chwili otwierania.{' '}
+            <Link href="/?format=DL&personalizacja=1&zakres=imiona&zamkniecie=1#konfigurator">
+              Wyceń koperty z imieniem i logo restauracji na zamknięciu →
+            </Link>
+          </p>
         </div>
       </section>
 

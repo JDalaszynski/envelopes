@@ -417,6 +417,15 @@ export default function SpaEnvelopesPage() {
             konfiguracji i pozostałe branże — na stronie{' '}
             <Link href="/koperty-na-vouchery">koperty na vouchery</Link>.
           </p>
+
+          {/* Zwykły `Link`, bo `ConfigureLink` nie zna `zamkniecie=1`. */}
+          <p style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
+            Na przodzie koperty może stać samo imię obdarowanej osoby, a logo salonu, wydrukowane na
+            zamknięciu, czyli na klapce z tyłu, widać wtedy dopiero przy otwieraniu.{' '}
+            <Link href="/?format=DL&personalizacja=1&zakres=imiona&zamkniecie=1#konfigurator">
+              Wyceń koperty z imieniem i logo salonu na zamknięciu →
+            </Link>
+          </p>
         </div>
       </section>
 

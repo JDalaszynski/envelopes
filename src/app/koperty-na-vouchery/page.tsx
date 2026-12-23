@@ -544,7 +544,7 @@ export default function VoucherEnvelopesPage() {
               </p>
             </div>
             <div className="card">
-              <h3 style={{ fontSize: 19 }}>Karta podarunkowa ID-1</h3>
+              <h3 style={{ fontSize: 19 }}>Koperta na kartę podarunkową ID-1</h3>
               <p className="mono-sm muted" style={{ margin: '2px 0 var(--space-3)' }}>
                 85,6 × 54 mm
               </p>
@@ -698,6 +698,15 @@ export default function VoucherEnvelopesPage() {
               </div>
             </div>
           </div>
+
+          {/* Zwykły `Link`, bo `ConfigureLink` nie zna `zamkniecie=1`. */}
+          <p style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
+            Na przodzie koperty może stanąć samo imię obdarowanego, a logo lokalu na zamknięciu,
+            czyli na klapce z tyłu, którą widać w chwili otwierania.{' '}
+            <Link href="/?format=DL&personalizacja=1&zakres=imiona&zamkniecie=1#konfigurator">
+              Wyceń koperty z imieniem i logo na zamknięciu →
+            </Link>
+          </p>
         </div>
       </section>
 
