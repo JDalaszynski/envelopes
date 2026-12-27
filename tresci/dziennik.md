@@ -73,7 +73,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 **GSC do zgłoszenia od 23.12.2026** (najwyżej 7 dziennie, przed każdą prośbą sprawdzić, czy produkcja pokazuje nową treść):
 
 1. **Zgłoszone 22.12.2026:** `/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor`, `/koperty-na-pieniadze`, `/koperty-z-nadrukiem`, `/koperty-na-vouchery`, `/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl`, `/blog/gramatura-papieru-na-koperty`, `/blog/koperta-ozdobna-na-voucher-jaki-format-i-kolor`
-2. `/blog/jak-podpisac-koperte` (po promocji), `/koperty/czarny`, `/koperty-premium`, `/koperty-na-certyfikaty`, `/blog/koperty-na-pieniadze-na-slub-format-i-kolor`, `/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia`, `/blog/odroczony-termin-platnosci-przy-zamowieniu-kopert`
+2. **Zgłoszone 27.12.2026:** `/koperty/czarny`, `/koperty-premium`, `/koperty-na-certyfikaty`, `/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia`, `/blog/odroczony-termin-platnosci-przy-zamowieniu-kopert`. Prośba niepotrzebna: `/blog/jak-podpisac-koperte` (w indeksie, bez zmian od publikacji) i `/blog/koperty-na-pieniadze-na-slub-format-i-kolor` (w indeksie, Google pobrał stronę 27.12.2026, już po zmianie). Razem z `/koperty-dla-salonow-spa` to 6 próśb tego dnia.
 3. Od 25.12.2026: `/koperty-dl` (poprzednia prośba 18.12.2026, zasada 7 dni). `/koperty-z-nadrukiem` i `/koperty-na-vouchery` dostały 22.12 drugą prośbę po 4 dniach, bo zmieniła się treść. Następna najwcześniej 29.12.2026.
 4. Pozostałe zmienione wpisy i strony kolorów, od tych z największą liczbą wyświetleń w panelu.
 
