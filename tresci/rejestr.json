@@ -1,6 +1,6 @@
 {
   "projekt": "envelopes",
-  "zaktualizowano": "2026-12-23",
+  "zaktualizowano": "2026-12-27",
   "opis": "Rejestr treści Envelopes: strony i wpisy opublikowane, kolejka nowych tematów i zadania poprawy. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -248,7 +248,7 @@
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-23",
       "zgloszenia": {
-        "indexnow": "2026-12-22",
+        "indexnow": "2026-12-27",
         "gsc": "2026-12-22"
       }
     },
@@ -562,7 +562,7 @@
       "opublikowano": "2026-09-14",
       "zmieniono": "2026-12-23",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-27"
       }
     },
     {
@@ -599,7 +599,7 @@
       "opublikowano": "2026-09-14",
       "zmieniono": "2026-12-23",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-27"
       }
     },
     {
@@ -636,7 +636,8 @@
       "opublikowano": "2026-09-05",
       "zmieniono": "2026-12-23",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-27",
+        "gsc": "2026-12-27"
       }
     },
     {
@@ -674,7 +675,7 @@
       "opublikowano": "2026-09-06",
       "zmieniono": "2026-12-23",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-27"
       }
     },
     {

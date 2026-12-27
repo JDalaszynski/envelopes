@@ -17,7 +17,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 - Na `/koperty-na-vouchery` nagłówek „Karta podarunkowa ID-1” brzmi teraz „Koperta na kartę podarunkową ID-1”. Fraza „koperty na karty podarunkowe” nie stała w żadnym nagłówku.
 - Z dawnej pozycji 62 zostały nieruszone: `/koperty-dl`, `/koperty-premium`, `/koperty-na-pieniadze` oraz wpisy o kopertach bez okienka, o kolorze koperty na voucher i o wręczaniu bonu. Zlecenie obejmowało tylko strony o bonach.
 
-**Zgłoszenia:** po promocji na produkcję `npm run tresci:zglos -- --czekaj --gsc /koperty-na-vouchery /koperty-dla-salonow-spa /koperty-dla-restauracji /koperty-dla-klinik /koperty-dla-hoteli`. Prośba w Search Console dla `/koperty-na-vouchery` najwcześniej 29.12.2026 (poprzednia 22.12.2026, zasada 7 dni). Strony branżowe P2 bez prośby, `/koperty-dla-salonow-spa` (P1) po pozycjach z listy z 22.12.
+**Promocja i zgłoszenia:** wdrożenie `cc6e324` sprawdzone na envelopes.pl 27.12.2026 na wszystkich pięciu stronach. IndexNow tego samego dnia: 5 adresów, odpowiedź 200. Prośba w Search Console: `/koperty-dla-salonow-spa`, przyjęta 27.12.2026 (strony nie było w indeksie, przyczyna „Błąd serwera (5xx)” z czasu przerwy). `/koperty-na-vouchery` do zgłoszenia od 29.12.2026 (poprzednia prośba 22.12.2026, zasada 7 dni). Restauracje, kliniki i hotele (P2) bez prośby.
 
 **Kiedy ocenić:** po 23.03.2027, dodania do koszyka z nadrukiem na zamknięciu w GA4.
 
