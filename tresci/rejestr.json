@@ -201,7 +201,7 @@
         "href": "/?format=DL#konfigurator",
         "tekst": "Zamów koperty DL"
       },
-      "roznica": "Jeden format od strony wymiarów i dopasowania wkładki. Porównanie wszystkich formatów kopert przejmie wpis o wymiarach z kolejki.",
+      "roznica": "Jeden format od strony wymiarów i dopasowania wkładki. Porównanie wszystkich formatów kopert ma wpis /blog/wymiary-kopert.",
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
@@ -1474,7 +1474,7 @@
         "href": "/?format=DL#konfigurator",
         "tekst": "Wybierz kolor koperty DL"
       },
-      "roznica": "Metoda doboru od wkładki. Tabelę wszystkich formatów przejmie wpis o wymiarach kopert z kolejki.",
+      "roznica": "Metoda doboru od wkładki. Tabelę wszystkich formatów ma wpis /blog/wymiary-kopert.",
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
@@ -2203,10 +2203,10 @@
         "tekst": "Zobacz koperty DL w 19 kolorach"
       },
       "roznica": "Wszystkie formaty w jednej tabeli. Wymiary samego DL należą do /koperty-dl, a metoda doboru od wkładki - do wpisu o formacie do wkładki.",
-      "teza": "Cztery frazy po 1-10 tys. wyszukiwań miesięcznie bez żadnej strony (Planer 22.12.2026). Wymiary sprawdzić w normie ISO 269 i ISO 216, podać źródło. Tabela: format, milimetry, centymetry, jaka kartka i jak złożona. Napisać uczciwie, że sprzedajemy DL, a C6 i K4 nie są dziś dostępne: bez CTA i bez obietnicy daty (brief pkt 4.2), najwyżej zapis na powiadomienie. Po publikacji dodać link z /koperty-dl i z wpisu o wkładce.",
       "priorytet": "P0",
-      "status": "w_kolejce",
-      "kolejnosc": 2,
+      "status": "opublikowane",
+      "opublikowano": "2026-12-27",
+      "zmieniono": "2026-12-27",
       "zgloszenia": {}
     },
     {

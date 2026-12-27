@@ -2,6 +2,29 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2026-12-27 - Nowy wpis: wymiary kopert
+
+**Adres:** `/blog/wymiary-kopert`, druga pozycja z kolejki (K2, pytania o kopertę).
+
+**Co jest na stronie:** dziewięć formatów z normy ISO 269 w milimetrach i centymetrach, osobne odpowiedzi na C6, C5 oraz C4, B5 i B4, dobór koperty do kartki A4, A5 i A6 z zapasem na bokach, znaczenie liter w nazwach, formaty listów S, M i L oraz cztery pytania FAQ. Jeden link do konfiguratora w środku i przycisk na końcu, przed każdym minimum 10 sztuk.
+
+**Decyzje:**
+
+- ISO 269 jest wycofana i strona mówi to wprost. Daty wycofania nie podajemy, bo źródła podają różne (2009 i 2019).
+- C6 i K4: strona mówi, że nie da się ich dziś zamówić, bez terminu i bez przycisku. Zapisu na powiadomienie nie ma w sklepie, więc wpis go nie obiecuje.
+- Dodana odpowiedź na „koperta A4” i „koperta A5”: podpowiedzi Google pokazują te pytania, a takich formatów kopert norma nie zna. Dwie frazy dopisane do bazy.
+- Na `/koperty-dl` poradniki stoją teraz w siatce 2 + 2, bo doszła czwarta karta.
+
+**Źródła, odczyt 27.12.2026:** ISO 269:1985, tabela 2 i pkt 6 (podgląd normy w katalogu iTeh), status „withdrawn” w katalogu ISO (z wyników wyszukiwania, strona iso.org blokuje automaty), wymiary listów ze strony Poczty Polskiej „List zwykły krajowy”. Wyszukiwanie frazy głównej pokazało głównie zagraniczne tabele formatów.
+
+**Do sprawdzenia:** formaty S, M i L po 1.01.2027, gdy wejdzie nowy cennik Poczty Polskiej.
+
+**Linki przychodzące:** `/koperty-dl` (porównanie formatów i poradniki) oraz wpisy o formacie do wkładki, o zaproszeniach i o liczbie kartek w kopercie DL. Daty tych stron bez zmian.
+
+**Zgłoszenia:** po promocji na produkcję `npm run tresci:zglos -- --czekaj --nowa --gsc /blog/wymiary-kopert`. 27.12 poszło już 6 z 7 próśb w Search Console.
+
+**Kiedy ocenić:** po 27.03.2027.
+
 ## 2026-12-23 - Nadruk na zamknięciu na stronach o bonach
 
 **Adresy:** `/koperty-na-vouchery`, `/koperty-dla-salonow-spa`, `/koperty-dla-restauracji`, `/koperty-dla-klinik`, `/koperty-dla-hoteli`. Zadanie z kolejki (konwersja), dawna pozycja 54.

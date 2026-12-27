@@ -521,18 +521,20 @@ format vouchera,google,voucher-podarunkowy-wzor,bony,info,TOFU,P1,brak danych,br
 voucher dl wymiary,google,voucher-podarunkowy-wzor,bony,info,TOFU,P1,poniżej 10,brak danych,"Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/voucher-podarunkowy-wzor,brak
 voucher podarunkowy wzór,google,voucher-podarunkowy-wzor,bony,info,TOFU,P1,100-1 tys.,"0,34-1,29 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/voucher-podarunkowy-wzor,brak
 wymiary vouchera,google,voucher-podarunkowy-wzor,bony,info,TOFU,P1,100-1 tys.,brak danych,"Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/voucher-podarunkowy-wzor,brak
-Do jakiej koperty wejdzie kartka A5?,ai,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,pytanie do asystentów AI [ZAŁOŻENIE],2026-12-22,teraz,/blog/wymiary-kopert,brak
-Jakie są standardowe wymiary kopert w Polsce?,ai,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,pytanie do asystentów AI [ZAŁOŻENIE],2026-12-22,teraz,/blog/wymiary-kopert,brak
-formaty kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,100-1 tys.,"0,12-0,94 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,brak
-jaka koperta na a4,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,brak
-jaka koperta na a5,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,brak
-koperta b4 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,brak
-koperta b5 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,brak
-koperta c4 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,brak
-koperta c5 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,17-0,79 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,brak
-koperta c6 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,14-0,72 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,brak
-rozmiary kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,24-0,85 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,brak
-wielkości kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,Search Console (21.09-19.12.2026),2026-12-22,teraz,/blog/wymiary-kopert,brak
-wymiary kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,21-0,87 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,brak
+Do jakiej koperty wejdzie kartka A5?,ai,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,pytanie do asystentów AI [ZAŁOŻENIE],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+Jakie są standardowe wymiary kopert w Polsce?,ai,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,pytanie do asystentów AI [ZAŁOŻENIE],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+formaty kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,100-1 tys.,"0,12-0,94 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+jaka koperta na a4,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+jaka koperta na a5,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+koperta b4 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+koperta b5 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+koperta c4 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+koperta c5 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,17-0,79 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+koperta c6 wymiary,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,14-0,72 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+rozmiary kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,24-0,85 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+wielkości kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,brak danych,brak danych,Search Console (21.09-19.12.2026),2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+wymiary kopert,google,wymiary-kopert,wszyscy,info,TOFU,P0,1-10 tys.,"0,21-0,87 zł","Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/wymiary-kopert,istnieje
+wymiary koperty a4,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,podpowiedzi Google,2026-12-27,teraz,/blog/wymiary-kopert,istnieje
+wymiary koperty a5,google,wymiary-kopert,wszyscy,info,TOFU,P1,brak danych,brak danych,podpowiedzi Google,2026-12-27,teraz,/blog/wymiary-kopert,istnieje
 koperty hurtowo,google,zamowienie-hurtowe-kopert,wszyscy,kom,BOFU,P2,poniżej 10,brak danych,"Planer słów kluczowych (PL, gru 2025 - lis 2026)",2026-12-22,teraz,/blog/zamowienie-hurtowe-kopert-z-logo,brak
 koperty hurtowo z logo,google,zamowienie-hurtowe-kopert,wszyscy,kom,BOFU,P2,brak danych,brak danych,keywords.md i treść strony [bez pomiaru],2026-12-22,teraz,/blog/zamowienie-hurtowe-kopert-z-logo,brak

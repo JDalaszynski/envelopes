@@ -120,12 +120,14 @@ const BESTSELLERS = COLORS.filter((color) => color.bestseller);
  * usunięta 16 sierpnia razem z wpisami startowymi i wraca wraz z pierwszym
  * wpisem klastra. `filter` zostawia listę pustą, dopóki wpisu nie ma —
  * nagłówek nie renderuje się nad pustą siatką. Poz. 41 (koperty na
- * zaproszenia) doszła 24 września jako trzecia karta.
+ * zaproszenia) doszła 24 września jako trzecia karta, a wpis z tabelą
+ * wszystkich formatów (`wymiary-kopert`) 27 grudnia jako czwarta.
  */
 const GUIDES = [
   getPost('jaki-format-koperty-wybrac-do-wkladki'),
   getPost('ile-kartek-miesci-koperta-dl-i-jak-je-zlozyc'),
   getPost('koperty-na-zaproszenia-jak-dobrac-koperte-dl'),
+  getPost('wymiary-kopert'),
 ].filter((post) => post !== undefined);
 
 /**
@@ -713,7 +715,9 @@ export default function DlEnvelopesPage() {
             Zamówić można dziś wyłącznie format DL. Koperty {UPCOMING_LABEL} mają w katalogu
             Envelopes status „Dostępne wkrótce" — nie da się ich kupić ani gładkich, ani
             z nadrukiem. Podajemy ich wymiary, bo bez nich porównanie formatów byłoby niepełne,
-            ale żaden przycisk na tej stronie nie prowadzi do zamówienia koperty C6 ani K4.
+            ale żaden przycisk na tej stronie nie prowadzi do zamówienia koperty C6 ani K4. Formaty
+            C5, C4, B5 i B4, których nie mamy w katalogu, zestawia poradnik{' '}
+            <Link href="/blog/wymiary-kopert">wymiary kopert</Link>.
           </p>
         </div>
       </section>
@@ -1035,7 +1039,11 @@ export default function DlEnvelopesPage() {
 
             <div
               className={
-                GUIDES.length > 2 ? 'grid grid-3' : GUIDES.length > 1 ? 'grid grid-2' : undefined
+                GUIDES.length === 2 || GUIDES.length === 4
+                  ? 'grid grid-2'
+                  : GUIDES.length > 2
+                    ? 'grid grid-3'
+                    : undefined
               }
               style={{ gap: 'var(--space-5)' }}
             >

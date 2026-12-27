@@ -922,6 +922,87 @@ const SIGN_MID_COLORS = COLORS.filter(
 );
 const signNames = (colors: EnvelopeColor[]) => listLabel(colors.map((color) => color.name));
 
+/* ── Wartości wyliczane dla wpisu o wymiarach kopert ───────────────────── */
+
+/**
+ * Komplet formatów z tabeli 2 normy ISO 269:1985 („Correspondence envelopes —
+ * Designation and sizes"), odczyt 27.12.2026. DL i C6 idą z katalogu, żeby wpis
+ * nie rozjechał się z konfiguratorem. Kolumna `holds` podaje arkusze ISO 216,
+ * a dopasowanie pilnuje `sheetRow()` niżej.
+ */
+interface IsoEnvelope {
+  name: string;
+  width: number;
+  height: number;
+  holds: string;
+}
+
+const ISO_ENVELOPES: IsoEnvelope[] = [
+  {
+    name: 'DL',
+    width: DL_FORMAT.width,
+    height: DL_FORMAT.height,
+    holds: 'A4 złożona na trzy',
+  },
+  {
+    name: 'C6',
+    width: FORMAT_MAP.C6.width,
+    height: FORMAT_MAP.C6.height,
+    holds: 'A6 płasko, A5 na pół, A4 na cztery',
+  },
+  { name: 'B6', width: 125, height: 176, holds: 'A6 z grubszym wkładem, koperta C6' },
+  { name: 'C5', width: 162, height: 229, holds: 'A5 płasko, A4 złożona na pół' },
+  { name: 'B5', width: 176, height: 250, holds: 'A5 z grubszym wkładem, koperta C5' },
+  { name: 'B6/C4', width: 125, height: 324, holds: 'A4 złożona na pół wzdłuż' },
+  { name: 'C4', width: 229, height: 324, holds: 'A4 płasko, A3 złożona na pół' },
+  { name: 'B4', width: 250, height: 353, holds: 'Plik kartek A4 płasko, koperta C4' },
+  { name: 'C3', width: 324, height: 458, holds: 'A3 płasko' },
+];
+
+/** Brak formatu ma zatrzymać budowanie, tak jak w `insertByLabel()`. */
+function isoEnvelope(name: string): IsoEnvelope {
+  const found = ISO_ENVELOPES.find((envelope) => envelope.name === name);
+  if (!found) throw new Error(`ISO_ENVELOPES nie zawiera koperty ${name}`);
+  return found;
+}
+
+const C5_ENVELOPE = isoEnvelope('C5');
+const C4_ENVELOPE = isoEnvelope('C4');
+const B5_ENVELOPE = isoEnvelope('B5');
+const B4_ENVELOPE = isoEnvelope('B4');
+
+/** Kartka po złożeniu i koperta, która ją przyjmie z zapasem na obu bokach. */
+function sheetRow(label: string, width: number, height: number, envelopeName: string): string[] {
+  const envelope = isoEnvelope(envelopeName);
+  const short = Math.min(envelope.width, envelope.height) - Math.min(width, height);
+  const long = Math.max(envelope.width, envelope.height) - Math.max(width, height);
+  if (short < INSERT_CLEARANCE_MM || long < INSERT_CLEARANCE_MM) {
+    throw new Error(`„${label}" nie mieści się w kopercie ${envelopeName} z zapasem`);
+  }
+  return [label, insertMm({ width, height }), envelopeName, `${short} i ${long} mm`];
+}
+
+/**
+ * Formaty listów krajowych Poczty Polskiej (poczta-polska.pl, „List zwykły
+ * krajowy", odczyt 27.12.2026): S do 230 × 160 mm, M do 325 × 230 mm, oba do
+ * 20 mm grubości, L do 900 mm sumy wymiarów i 600 mm długości. Tolerancja 2 mm
+ * rozstrzyga o kopercie C5, szerszej od limitu S dokładnie o 2 mm.
+ */
+const POST_TOLERANCE_MM = 2;
+const POST_S = { width: 160, height: 230 };
+const POST_M = { width: 230, height: 325 };
+
+function postFormat(envelope: IsoEnvelope): 'S' | 'M' | 'L' {
+  const within = (limit: { width: number; height: number }) =>
+    envelope.width <= limit.width + POST_TOLERANCE_MM &&
+    envelope.height <= limit.height + POST_TOLERANCE_MM;
+  if (within(POST_S)) return 'S';
+  return within(POST_M) ? 'M' : 'L';
+}
+
+const postEnvelopes = (format: 'S' | 'M' | 'L') =>
+  listLabel(ISO_ENVELOPES.filter((e) => postFormat(e) === format).map((e) => e.name));
+
 const POSTS: BlogPost[] = [
   {
     /* content-plan.md poz. 11 — treść wspierająca filar K4 (`/koperty-dl`),
@@ -1023,7 +1104,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           'Koperty ozdobne DL w ofercie Envelopes — o gramaturach 115 g/m², 120 g/m² oraz 140 g/m² — to koperty płaskie. Przednia i tylna ścianka są sklejone bezpośrednio na bocznych krawędziach, bez poszerzanego boku ani dna harmonijkowego.',
           'Gdy do środka trafia wkład o grubości powyżej 3 mm, przednia ścianka wybrzusza się, przyciągając krawędzie boczne do środka. W efekcie użytkowa szerokość i wysokość wnętrza koperty ulegają pozornemu skróceniu o około 2–4 mm. Jeśli wkładka miała maksymalny wymiar graniczny, przy grubym pliku zaczyna napierać na boczne zgrzewy koperty.',
-          'Dlatego przy wielostronicowych dokumentach (np. powyżej 8 kartek A4) bezpieczniejszym rozwiązaniem jest rozbicie przesyłki na dwie koperty lub zastosowanie większego formatu.',
+          'Dlatego przy wielostronicowych dokumentach (np. powyżej 8 kartek A4) bezpieczniejszym rozwiązaniem jest rozbicie przesyłki na dwie koperty lub zastosowanie większego formatu. Który przyjmie arkusz A4 bez składania albo złożony na pół, pokazuje tabela [wymiary kopert](/blog/wymiary-kopert).',
         ],
       },
       {
@@ -1184,7 +1265,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           `Wybór zaczyna się od zmierzenia wkładki, nie od przejrzenia katalogu kopert. Do zmierzonych wymiarów dokładają Państwo ${INSERT_CLEARANCE_MM} mm zapasu w każdym kierunku i szukają koperty, która ten powiększony prostokąt przyjmie. Jeśli pasuje więcej niż jedna, wygrywa mniejsza — w niej wkładka mniej się przesuwa.`,
           `Wymiary porównuje się bok w bok: krótszy bok wkładki z krótszym bokiem koperty, dłuższy z dłuższym. Kolejność zapisu nie ma znaczenia, bo wkładkę wsuwa się w tę stronę, w którą wchodzi. Banknot opisywany jako ${insertMm(BANKNOTE)} leży w kopercie DL płasko, bez składania, mimo że jego „szerokość" jest większa od szerokości koperty.`,
-          `Tabela poniżej przechodzi przez ${STANDARD_INSERTS.length} wkładek, o które pytają Państwo najczęściej, i przy każdej podaje format, który ją przyjmie. Trzecia kolumna odpowiada na pytanie o geometrię, czwarta — na pytanie, co z tego wynika dla zamówienia składanego dzisiaj.`,
+          `Tabela poniżej przechodzi przez ${STANDARD_INSERTS.length} wkładek, o które pytają Państwo najczęściej, i przy każdej podaje format, który ją przyjmie. Trzecia kolumna odpowiada na pytanie o geometrię, czwarta — na pytanie, co z tego wynika dla zamówienia składanego dzisiaj. Formaty spoza naszego katalogu, od C5 po B4, zestawia tabela [wymiary kopert](/blog/wymiary-kopert).`,
         ],
         table: {
           caption:
@@ -3588,7 +3669,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           `Nie. Zaproszenie kwadratowe ${insertCm(INVITE_SQUARE)} jest o ${formatMm(SQUARE_OVERHANG)} mm szersze niż koperta DL, a karta A5 — o ${formatMm(A5_OVERHANG)} mm. W obu przypadkach przeszkodą jest szerokość, a tej nie nadrobi ani długość koperty, ani inne ułożenie karty.`,
           `Zaproszenie kwadratowe wymaga koperty kwadratowej. W katalogu Envelopes jest nią format K4, który — tak jak C6 — ma dziś status „${FORMAT_MAP.K4.badge}". Jeśli zaproszenia są już wydrukowane w kwadracie, prosimy o wiadomość przez [formularz kontaktowy](/kontakt): odpowiemy, na jakim etapie jest uruchomienie tego formatu.`,
-          'Płaska karta A5 wymaga koperty C5, której w naszym katalogu nie ma. Jeśli zaproszenie A5 jest składane na pół, po złożeniu ma wymiar A6 i wchodzi do koperty DL tak, jak opisaliśmy wyżej — z tym samym luzem na długości.',
+          'Płaska karta A5 wymaga koperty C5, której w naszym katalogu nie ma. Jej wymiar i pozostałe formaty podaje poradnik [wymiary kopert](/blog/wymiary-kopert). Jeśli zaproszenie A5 jest składane na pół, po złożeniu ma wymiar A6 i wchodzi do koperty DL tak, jak opisaliśmy wyżej — z tym samym luzem na długości.',
         ],
       },
       {
@@ -4795,6 +4876,184 @@ const POSTS: BlogPost[] = [
           question: 'Jak podpisać kopertę od całej rodziny?',
           answer:
             'Od całej rodziny podpisuje się „Rodzina Nowaków” albo „Anna i Piotr Nowakowie z dziećmi”. Po słowie „od” potrzebny jest dopełniacz: „Od rodziny Nowaków”. Gdy obdarowane jest dziecko, czytelniejszy będzie podpis imionami, na przykład „Ciocia Ania, wujek Piotr, Ola i Staś”.',
+        },
+      ],
+    },
+  },
+  {
+    /* `tresci/rejestr.json`, id `wymiary-kopert` — wpis pod filarem
+       `/koperty-dl`. Fraza główna: `wymiary kopert`.
+
+       Pytanie wpisu: „jaka koperta ma jaki wymiar i co do niej wejdzie".
+       Granice wobec sąsiadów:
+       - wymiary i dopasowanie samej koperty DL ma filar `/koperty-dl`: tutaj
+         DL to jeden wiersz tabeli i odnośnik. Pytanie „Czym różni się koperta
+         DL od C6" należy do `DL_FAQ_ITEMS`;
+       - metodę doboru od wkładki (pomiar, zapas, kształt) ma wpis
+         `jaki-format-koperty-wybrac-do-wkladki`: tutaj tylko arkusze
+         znormalizowane i jedno zdanie z odnośnikiem;
+       - wymiary zaproszeń ma wpis `koperty-na-zaproszenia…`.
+
+       C6 i K4 nie są dziś w sprzedaży, a C5, C4, B5 i B4 nie ma w katalogu.
+       Wpis mówi to wprost, nie podaje terminu i nie prowadzi do nich żadnym
+       przyciskiem (brief pkt 4.2). Zapisu na powiadomienie nie ma w kodzie,
+       więc wpis go nie obiecuje.
+
+       Źródła, odczyt 27.12.2026: ISO 269:1985 (tabela 2, pkt 4.3 i 6), status
+       normy z katalogu ISO, formaty listów z poczta-polska.pl. */
+    slug: 'wymiary-kopert',
+    /* 51 znaków, 63 z dopiskiem marki. */
+    title: 'Wymiary kopert: tabela formatów DL, C6, C5, C4 i B5',
+    lead: 'Wymiary kopert DL, C6, C5, C4, B5 i B4 w milimetrach i centymetrach oraz to, jaka kartka wchodzi do każdej z nich płasko, na pół i na trzy.',
+    category: 'Poradniki',
+    date: '2026-12-27',
+    readingMinutes: 6,
+    /* Zdjęcie katalogowe koperty gładkiej: wpis jest o geometrii, więc kadr
+       z nadrukiem odciągałby uwagę od formatu. */
+    colorId: 'matcha',
+    format: 'DL',
+    ogImageSlug: 'blog-wymiary-kopert',
+    ogImageAlt: 'Dwie koperty ozdobne DL Matcha bez nadruku, przednia klapką do widza, na jasnym tle',
+    keywords: [
+      'wymiary kopert',
+      'rozmiary kopert',
+      'koperta c6 wymiary',
+      'koperta c5 wymiary',
+      'koperta c4 wymiary',
+      'koperta b5 wymiary',
+      'formaty kopert',
+      'wielkości kopert',
+    ],
+    intro: `Standardowe wymiary kopert w Polsce to DL ${DL_FORMAT.dimensions}, C6 ${FORMAT_MAP.C6.dimensions}, C5 ${insertMm(C5_ENVELOPE)}, C4 ${insertMm(C4_ENVELOPE)}, B5 ${insertMm(B5_ENVELOPE)} i B4 ${insertMm(B4_ENVELOPE)}. Kartka A4 wchodzi bez składania do koperty C4, złożona na pół do C5, a złożona na trzy do DL. Poniżej jest pełna tabela, dobór koperty do kartki A4, A5 i A6 oraz formaty listów na poczcie.`,
+    sections: [
+      {
+        id: 'tabela',
+        heading: 'Jakie są standardowe wymiary kopert: tabela w mm i cm',
+        paragraphs: [
+          'Standardowe wymiary kopert pochodzą z międzynarodowej normy ISO 269, która opisuje dziewięć formatów: od C6 na kartkę pocztową po C3 na arkusz A3. Tabela podaje wszystkie w milimetrach i centymetrach, razem z kartką, która do nich pasuje.',
+          'ISO 269 została wycofana i nie ma następczyni, ale nazwy i wymiary zostały w użyciu. Norma dopuszczała odchylenie 1,5 mm w obie strony, więc koperta zmierzona linijką może się od tabeli minimalnie różnić. Wymiary kartek A4, A5 i A6 podaje osobna norma, ISO 216.',
+          'Format DL opisujemy dokładniej na stronie [koperty DL](/koperty-dl): tam jest lista wkładek, które się w nim mieszczą, i największy dopuszczalny wymiar.',
+        ],
+        table: {
+          caption: 'Wymiary kopert według normy ISO 269 w milimetrach i centymetrach z pasującą kartką',
+          head: ['Koperta', 'Wymiary w mm', 'Wymiary w cm', 'Jaka kartka się mieści'],
+          rows: ISO_ENVELOPES.map((envelope) => [
+            envelope.name,
+            insertMm(envelope),
+            insertCm(envelope),
+            envelope.holds,
+          ]),
+        },
+      },
+      {
+        id: 'koperta-c6',
+        heading: 'Koperta C6: wymiary i co się w niej mieści',
+        paragraphs: [
+          `Koperta C6 ma wymiary ${FORMAT_MAP.C6.dimensions}, czyli ${insertCm(FORMAT_MAP.C6)}. Mieści kartkę A6 bez składania, kartkę A5 złożoną na pół albo arkusz A4 złożony dwa razy na pół. To format na pocztówki, kartki z życzeniami i zaproszenia A6.`,
+          'Arkusz A4 złożony na trzy do koperty C6 nie wejdzie, bo jest od niej dłuższy. Gdy kartka A6 ma w środku wstążkę albo dodatkową wkładkę, wygodniejsza bywa koperta B6: jest szersza i dłuższa o ponad centymetr.',
+        ],
+      },
+      {
+        id: 'koperta-c5',
+        heading: 'Koperta C5: wymiary i co się w niej mieści',
+        paragraphs: [
+          `Koperta C5 ma wymiary ${insertMm(C5_ENVELOPE)}, czyli ${insertCm(C5_ENVELOPE)}. Mieści kartkę A5 bez składania albo arkusz A4 złożony raz na pół. Sprawdza się, gdy pismo ma mieć tylko jedno zagięcie albo gdy w środku jest broszura A5.`,
+          'Koperta C5 jest dwa razy większa od C6. Dwie koperty C6 położone obok siebie dłuższymi bokami zajmują tyle miejsca, co jedna C5.',
+        ],
+      },
+      {
+        id: 'koperta-c4-b5-b4',
+        heading: 'Koperta C4, B5 i B4: wymiary dużych kopert',
+        paragraphs: [
+          `Koperta C4 ma wymiary ${insertMm(C4_ENVELOPE)} i mieści arkusz A4 bez żadnego składania. Wybiera się ją na dyplomy, umowy i dokumenty, które mają zostać płaskie.`,
+          `Koperta B5 mierzy ${insertMm(B5_ENVELOPE)}, a B4 ${insertMm(B4_ENVELOPE)}. Każda jest nieco większa od koperty C o tym samym numerze. Ten zapas przydaje się przy katalogu, grubszym pliku kartek albo wtedy, gdy do środka trafia druga koperta, na przykład zwrotna C5 w kopercie B5.`,
+        ],
+      },
+      {
+        id: 'jaka-koperta-na-kartke',
+        heading: 'Do jakiej koperty wejdzie kartka A5, A4 i A6',
+        paragraphs: [
+          'Kartka A5 bez składania wejdzie do koperty C5, a złożona na pół do koperty C6. Arkusz A4 płasko wymaga koperty C4, złożony na pół mieści się w C5, a złożony na trzy w DL. Kartka A6 pasuje do koperty C6. W każdym z tych przypadków zostaje zapas, dzięki któremu papier nie zagina się przy wkładaniu.',
+          `Ostatnia kolumna tabeli podaje ten zapas na krótszym i na dłuższym boku. Przyjmujemy, że potrzeba co najmniej ${INSERT_CLEARANCE_MM} mm. Przy wkładce o nietypowym wymiarze, z ozdobą albo w kilku warstwach pomoże poradnik [jaki format koperty wybrać do wkładki](/blog/jaki-format-koperty-wybrac-do-wkladki).`,
+          `Jeżeli pismo A4 można złożyć na trzy, wystarczy koperta DL. Zamówią ją Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze: [zobacz koperty DL w ${COLORS.length} kolorach](/?format=DL#konfigurator).`,
+        ],
+        table: {
+          caption: 'Jaka koperta na kartkę A4, A5, A6 i A3 w zależności od sposobu złożenia',
+          head: ['Kartka', 'Wymiar po złożeniu', 'Koperta', 'Zapas na bokach'],
+          rows: [
+            sheetRow('A4 bez składania', A4_FLAT.width, A4_FLAT.height, 'C4'),
+            sheetRow('A4 złożona na pół', A4_HALF.width, A4_HALF.height, 'C5'),
+            sheetRow('A4 złożona na trzy', A4_THIRDS.width, A4_THIRDS.height, 'DL'),
+            sheetRow('A4 złożona na cztery', A6_SHEET.width, A6_SHEET.height, 'C6'),
+            sheetRow('A5 bez składania', A4_HALF.width, A4_HALF.height, 'C5'),
+            sheetRow('A5 złożona na pół', A6_SHEET.width, A6_SHEET.height, 'C6'),
+            sheetRow('A6 bez składania', A6_SHEET.width, A6_SHEET.height, 'C6'),
+            sheetRow('A3 złożona na pół', A4_FLAT.width, A4_FLAT.height, 'C4'),
+          ],
+        },
+      },
+      {
+        id: 'litery-w-nazwie',
+        heading: 'Formaty kopert: co oznaczają litery A, B, C i skrót DL',
+        paragraphs: [
+          'Litera A oznacza kartkę, C kopertę na tę kartkę, a B format o stopień większy. Liczba rośnie, gdy format maleje: C6 jest mniejsza od C5, a C5 od C4. Dlatego do kartki A5 szuka się koperty C5, a do kartki A6 koperty C6.',
+          'DL stoi poza tą serią. Norma rozwija skrót jako „Dimension Lengthwise”, czyli wymiar podłużny. Częściej spotyka się objaśnienie „DIN lang”.',
+          `Norma podaje najpierw krótszy bok. W sklepach i programach graficznych kolejność bywa odwrotna, więc ${C5_ENVELOPE.height} × ${C5_ENVELOPE.width} mm to ta sama koperta C5. Z nazwy formatu nie wynika też, na którym boku jest klapka. Grafik powinien to sprawdzić, zanim ustawi projekt nadruku.`,
+        ],
+      },
+      {
+        id: 'format-listu',
+        heading: 'Wielkości kopert a format listu na poczcie: S, M i L',
+        paragraphs: [
+          `Koperty ${postEnvelopes('S')} mieszczą się w formacie S Poczty Polskiej. Koperty ${postEnvelopes('M')} to format M, a ${postEnvelopes('L')} format L. Listy w formacie S i M mogą mieć najwyżej 20 mm grubości, więc gruby wkład przenosi do formatu L nawet małą kopertę.`,
+          `Koperta C5 jest przypadkiem granicznym. Ma ${C5_ENVELOPE.width} mm szerokości przy limicie ${POST_S.width} mm, a poczta przyjmuje wymiary z tolerancją ${POST_TOLERANCE_MM} mm. Wypchana koperta może już tego warunku nie spełnić.`,
+          'Limity pochodzą ze strony Poczty Polskiej o listach krajowych, odczytanej 27 grudnia 2026 roku. Cennik zmienia się 1 stycznia 2027, dlatego przed większą wysyłką dobrze sprawdzić aktualne stawki. Gdzie na kopercie wpisać adres i nakleić znaczek, pokazuje poradnik [jak zaadresować kopertę](/blog/jak-zaadresowac-koperte-wysylana-przez-firme-wzor).',
+        ],
+        table: {
+          caption: 'Formaty listów krajowych Poczty Polskiej i koperty, które się w nich mieszczą',
+          head: ['Format listu', 'Największe wymiary', 'Koperty'],
+          rows: [
+            ['S', `${POST_S.height} × ${POST_S.width} mm, grubość 20 mm`, postEnvelopes('S')],
+            ['M', `${POST_M.height} × ${POST_M.width} mm, grubość 20 mm`, postEnvelopes('M')],
+            [
+              'L',
+              'Długość do 600 mm, suma długości, szerokości i grubości do 900 mm',
+              postEnvelopes('L'),
+            ],
+          ],
+        },
+      },
+      {
+        id: 'rozmiary-w-envelopes',
+        heading: 'Rozmiary kopert w sklepie Envelopes: co można dziś zamówić',
+        paragraphs: [
+          `Envelopes sprzedaje dziś jeden rozmiar: kopertę DL, gładką albo z nadrukiem. Kopert C6 i kwadratowych K4 ${FORMAT_MAP.K4.dimensions} nie da się teraz u nas zamówić, a kopert C5, C4, B5 i B4 nie mamy w katalogu.`,
+          'Na płaską kartkę A5 albo dyplom A4 potrzebują Państwo koperty z innego sklepu. DL będzie dobrym wyborem na pismo A4 składane na trzy, voucher i zaproszenie w podłużnym formacie. Jeżeli zaproszenia nie są jeszcze wydrukowane, ich wymiar można dopasować do koperty: podpowiada to poradnik [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).',
+        ],
+      },
+    ],
+    /* Minimum nad przyciskiem (decyzja nr 4 w pliku agenta). */
+    cta: `Pismo A4 złożone na trzy, voucher albo podłużne zaproszenie wejdą do koperty DL. Najmniejsze zamówienie to ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
+    ctaConfigure: { label: `Zobacz koperty DL w ${COLORS.length} kolorach`, format: 'DL' },
+    pillar: { href: '/koperty-dl', anchor: 'koperty DL' },
+    faq: {
+      heading: 'Najczęstsze pytania o wymiary kopert',
+      items: [
+        {
+          question: 'Jakie wymiary ma koperta A4, a jakie A5?',
+          answer: `Formaty A4 i A5 to kartki, więc koperty o takiej nazwie norma nie przewiduje. Pod nazwą „koperta A4” kryje się zwykle C4, ${insertMm(C4_ENVELOPE)}, albo większa B4, ${insertMm(B4_ENVELOPE)}. „Koperta A5” to najczęściej C5, ${insertMm(C5_ENVELOPE)}. Przed zakupem najlepiej sprawdzić wymiar w milimetrach, a nie samą nazwę.`,
+        },
+        {
+          question: 'Czym różni się koperta C5 od C6?',
+          answer: `Koperta C5 ma ${insertMm(C5_ENVELOPE)} i jest dwa razy większa od koperty C6, która ma ${FORMAT_MAP.C6.dimensions}. Do C5 wchodzi kartka A5 płasko albo arkusz A4 złożony raz na pół. Do C6 wchodzi kartka A6, a arkusz A4 trzeba złożyć dwa razy. Na poczcie obie mieszczą się w formacie S.`,
+        },
+        {
+          question: 'Jaka koperta na zdjęcie 10 × 15 cm i 13 × 18 cm?',
+          answer: `Na zdjęcie 10 × 15 cm pasuje koperta C6: zostaje 14 mm zapasu na krótszym i 12 mm na dłuższym boku. Zdjęcie 13 × 18 cm jest na nią za duże, podobnie jak na kopertę B6, i potrzebuje koperty C5. Odbitkę, która ma zostać płaska, dobrze usztywnić kartonikiem.`,
+        },
+        {
+          question: 'W jakiej kopercie wysłać kopertę zwrotną?',
+          answer: 'Koperta zwrotna musi być mniejsza od zewnętrznej. Do koperty C5 wejdzie bez składania zwrotna DL albo C6, do B5 zwrotna C5, a do B4 zwrotna C4. Dwie koperty DL nie wejdą jedna w drugą, więc przy wysyłce w DL kopertę zwrotną trzeba złożyć albo wybrać na nią mniejszy format.',
         },
       ],
     },
