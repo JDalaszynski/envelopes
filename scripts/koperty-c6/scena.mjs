@@ -33,6 +33,7 @@ export const FORMATY = {
     W: 162, H: 114, grubosc: 0.45, wypuklosc: 1.0, odstajeKlapka: 5,
     klapka: { ramie: 5.0, skos: 0.852, promien: 4, ramieK: 1.6 },
     szew: { ramie: 7.2, skos: 0.817, promien: 5, ramieK: 1.8 },
+    cienTylu: [0.35, 0.82, 0.8],
   },
   K4: {
     W: 155, H: 155, grubosc: 0.45, wypuklosc: 1.0, odstajeKlapka: 5.5,

@@ -54,6 +54,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Kiedy ocenić:** po 28.03.2027.
 
+**Poprawka zdjęć (28.12.2026):** cień przedniej koperty sięgał prawego górnego rogu tylnej. Wszystkie 60 ujęć C6 policzone od nowa z tym samym wygaszaniem cienia co K4 (`cienTylu` w `scripts/koperty-c6/scena.mjs`). Nazwy plików, kolory i proporcje bez zmian.
+
 ## 2026-12-27 - Nowy wpis: wymiary kopert
 
 **Adres:** `/blog/wymiary-kopert`, druga pozycja z kolejki (K2, pytania o kopertę).
