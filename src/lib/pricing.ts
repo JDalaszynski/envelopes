@@ -39,8 +39,8 @@ export interface PricingConfig {
 }
 
 export const DEFAULT_PRICING: PricingConfig = {
-  // Cena zależy wyłącznie od formatu — wszystkie 19 kolorów kosztuje tyle samo
-  base: { DL: 2.58, C6: 2.12, K4: 2.15 },
+  // Cena zależy wyłącznie od formatu — w jego obrębie każdy kolor kosztuje tyle samo
+  base: { DL: 2.58, C6: 2.2, K4: 2.15 },
   print: 1.99,
   backPrint: 1.99,
   personalization: 2.99,

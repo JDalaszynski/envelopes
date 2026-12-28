@@ -22,9 +22,9 @@ import { COLORS, COLOR_MAP, type EnvelopeColor } from './catalog';
 /**
  * **Reguła adresowania: kolor ma adres, format jest wariantem na stronie.**
  *
- * `/koperty/czarny` opisuje dziś kopertę DL, bo tylko ten format da się kupić,
- * ale w adresie formatu nie ma — i to jest decyzja, nie przeoczenie. Gdy ruszą
- * C6 i K4, ta sama strona pokaże trzy warianty zamiast rozmnażać się na
+ * `/koperty/czarny` opisuje kopertę w tym kolorze w każdym formacie, w którym
+ * da się ją zamówić. Formatem wiodącym jest DL (tytuł, H1, zdjęcie w hero),
+ * a C6 ma na tej samej stronie własną sekcję, zamiast rozmnażać adresy na
  * `czarny-dl`, `czarny-c6` i `czarny-k4`.
  *
  * Powód jest wyszukiwarkowy: zapytania idą albo po kolorze („czarne koperty"),
@@ -34,22 +34,16 @@ import { COLORS, COLOR_MAP, type EnvelopeColor } from './catalog';
  * i kanibalizacja z definicji. Format jest wariantem zakupowym, tak samo jak
  * w konfiguratorze; kolor jest tematem strony.
  *
- * **Co trzeba ruszyć w dniu uruchomienia C6 i K4:**
- * 1. `phrase` i `phraseShort` tracą „DL" (`czarne koperty DL` → `czarne koperty`),
- *    a `h1` i `title` zostają przy formacie wiodącym albo obejmują wszystkie —
- *    do rozstrzygnięcia treścią, nie kodem.
- * 2. Tabela specyfikacji dostaje wiersz na format: wymiary **i cenę**, bo ceny
- *    formatów się różnią (`DEFAULT_PRICING.base`).
- * 3. `AddColorToCart` dostaje wybór formatu przed ilością — przyjmuje go już
- *    parametrem, więc to zmiana w interfejsie, nie w logice.
- * 4. Dane strukturalne: dziś jeden `Offer`, wtedy `ProductGroup` z `hasVariant`
- *    albo trzy `Offer`. Symbole są gotowe — `colorSku()` niesie format,
- *    a `colorGroupId()` daje grupę wariantów per format.
- * 5. Feed produktowy: dochodzą `ENV-C6-<KOLOR>` i `ENV-K4-<KOLOR>` wskazujące
- *    **ten sam adres** — Merchant Center to dopuszcza, jeśli wariant da się na
- *    stronie wybrać, czyli po wykonaniu punktu 3.
- * 6. Zdjęcia: `EnvelopeColor.images` ma już miejsce na kadry per format
- *    (`Partial<Record<FormatId, string>>`), brakuje wyłącznie plików.
+ * **Uruchomienie C6 (28 grudnia 2026).** Strona koloru bierze formaty
+ * z `formatsForColor()` i dla każdego pokazuje wymiary, cenę i wybór przy
+ * koszyku, a w danych strukturalnych osobny `Product`. Feed ma pozycje
+ * `ENV-C6-<KOLOR>` z adresem `?format=C6`. Cztery odcienie (Jeansowy, Matcha,
+ * Szarobrązowy, Srebrna Perłowa) nie mają C6 i ich strony go nie pokazują —
+ * decyduje `unavailableIn` w `catalog.ts`.
+ *
+ * **K4** wchodzi tą samą drogą: zdjęcia w `catalog.ts`, zdjęcie `disabled`
+ * z formatu i sekcja na stronie koloru obok `#format-c6`. `phrase` i H1 trzymają
+ * „DL", bo pod tą frazą strony są w wynikach wyszukiwania.
  *
  * Gdyby kiedyś Search Console pokazała realny wolumen na „kolor + format",
  * furtką jest podstrona `/koperty/czarny/c6`: strona koloru staje się hubem,

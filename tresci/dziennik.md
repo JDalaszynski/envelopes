@@ -2,6 +2,27 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2026-12-28 - Koperta C6 w sprzedaży
+
+**Decyzja właściciela z 28.12.2026:** koperta C6 114 × 162 mm wchodzi do sprzedaży po 2,20 zł brutto za sztukę, gładka, z nadrukiem na przodzie i na zamknięciu oraz z adresowaniem. Zasada nr 3 w pliku agenta zmieniona. K4 zostaje „Dostępne wkrótce”.
+
+**Kolory:** 15 z 19. Jeansowy, Matcha, Szarobrązowy i Srebrna Perłowa są tylko w DL, bo nie ma zdjęć tych papierów w C6. Rozstrzyga `unavailableIn` w `src/lib/catalog.ts`.
+
+**Zdjęcia:** 60 kadrów (15 kolorów × 4 konfiguracje) w trzech szerokościach, wyrenderowanych skryptem `scripts/koperty-c6/` w proporcji 114 × 162 mm, z kolorem i fakturą ze zdjęć prawdziwych kopert. Nazwy plików według wzoru DL, alty z `buildImageAlt()`, wszystkie w sitemapie stron kolorów.
+
+**Co się zmieniło na stronach:**
+
+- 15 stron kolorów: sekcja „… koperty C6 114 × 162 mm” ze zdjęciami, wymiary i cena obu formatów, wybór formatu przy koszyku, osobny `Product` w danych strukturalnych. H1, tytuły i opisy bez zmian: trzymają frazę z DL.
+- `/`, `/koperty-z-nadrukiem`, `/koperty-personalizowane`, `/koperty-dl`, `/koperty-na-vouchery`, `/koperty-dla-agencji-eventowych`: zdania „C6 wkrótce” zastąpione ofertą, cennik na `/` z ceną C6.
+- Wpisy o wymiarach kopert, o formacie do wkładki, o zaproszeniach, o kopertach ślubnych i o pieniądzach na ślub: karta A6 prowadzi teraz do koperty C6.
+- `/feed.xml`: 15 pozycji `ENV-C6-…` z adresem `?format=C6`. `/llms.txt`: oba formaty.
+
+**Do decyzji:** strona sprzedażowa `/koperty-c6`. Frazy „koperty c6” i „koperty c6 kolorowe” mają w bazie status „na później”.
+
+**Zgłoszenia:** po promocji na produkcję. IndexNow: strony z datą 2026-12-28. Search Console: limit 7 próśb dziennie.
+
+**Kiedy ocenić:** po 28.03.2027.
+
 ## 2026-12-27 - Nowy wpis: wymiary kopert
 
 **Adres:** `/blog/wymiary-kopert`, druga pozycja z kolejki (K2, pytania o kopertę).

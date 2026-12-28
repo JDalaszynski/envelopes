@@ -24,12 +24,11 @@ import type { EnvelopeConfig } from '@/lib/types';
  * Supporting LP klastra K1 pod filarem F1 — „koperty na zaproszenia firmowe"
  * (content-plan.md poz. 25, Tydzień 7).
  *
- * **Warunek brzegowy z planu: zaproszenia sugerują C6 i K4, a oba mają
- * w katalogu `disabled: true`.** Cała strona prowadzi więc do formatu DL —
- * zaproszenia składane, programy, karty wstępu — a formaty zapowiedziane
- * występują wyłącznie w wierszu tabeli ze statusem i w akapicie, który mówi
- * wprost, czego dziś nie zrobimy. Żaden przycisk na tej stronie nie prowadzi
- * do zamówienia koperty C6 ani K4 (pkt 4.2 briefu SEO/GEO).
+ * **Format.** Strona prowadzi do DL: zaproszenia składane, programy, karty
+ * wstępu. Od 28 grudnia 2026 w sprzedaży jest też C6, więc karta A6 dostaje
+ * w sekcji `#format` własny odnośnik do konfiguratora. K4 ma w katalogu
+ * `disabled: true` i występuje wyłącznie ze statusem, bez przycisku
+ * (pkt 4.2 briefu SEO/GEO).
  *
  * **Rozgraniczenie wobec poz. 41 i 42, które czekają w planie.** Fraza
  * `koperty na zaproszenia` należy do poz. 41 (wpis pod F3), a `koperty na
@@ -397,7 +396,7 @@ export default function EventAgencyEnvelopesPage() {
       </section>
 
       {/* ── Format: co się mieści, a co wymaga formatu spoza sprzedaży ──
-          Sekcja jest miejscem, w którym ograniczenie C6/K4 zostaje powiedziane
+          Sekcja jest miejscem, w którym ograniczenie K4 zostaje powiedziane
           wprost. Tabela liczy dopasowanie z wymiarów katalogowych, więc status
           nie może rozjechać się z ofertą. */}
       <section className="section" id="format">
@@ -408,7 +407,12 @@ export default function EventAgencyEnvelopesPage() {
             <p>
               Koperta DL {DL.dimensions} przyjmuje zaproszenie złożone do jednej trzeciej arkusza
               A4, kartę A6 i wejściówkę w wymiarze karty płatniczej. Za szerokie są dwie postacie:
-              program A5 złożony tylko raz i zaproszenie kwadratowe.
+              program A5 złożony tylko raz i zaproszenie kwadratowe. Karta A6 leży stabilniej
+              w kopercie C6 {FORMAT_MAP.C6.dimensions}, bo w DL przesuwa się na długości:{' '}
+              <ConfigureLink format="C6" print>
+                skonfiguruj koperty C6 z nadrukiem
+              </ConfigureLink>
+              .
             </p>
           </div>
 

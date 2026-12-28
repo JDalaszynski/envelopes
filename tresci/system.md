@@ -92,7 +92,7 @@ Nowa strona ma **co najmniej 3 linki przychodzące w dniu publikacji**, w tym li
 
 - Pierwszy ekran odpowiada na `potrzeba` językiem osoby z `odbiorca`.
 - TOFU: jeden przycisk w środku i jeden na końcu. MOFU: po tabeli i na końcu. BOFU: w pierwszym ekranie, po tabeli i na końcu.
-- Link do konfiguratora ustawia kolor i usługę z tematu. Bez CTA na C6 i K4.
+- Link do konfiguratora ustawia kolor i usługę z tematu. CTA na DL i C6 (`?format=C6`), bez CTA na K4. W C6 jest 15 kolorów z 19: lista z `colorsInFormat('C6')`, nie z pamięci.
 - „Od 10 sztuk” pada przed przyciskiem. Gość z jednym prezentem dowiaduje się o minimum ze strony, nie z koszyka.
 - Strona nie odpowiada na intencję innej strony. Wspólny temat oddaje linkiem.
 

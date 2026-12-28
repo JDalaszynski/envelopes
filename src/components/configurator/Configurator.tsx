@@ -32,6 +32,8 @@ import {
   DEFAULT_PERSONALIZATION_SCOPE,
   FORMAT_MAP,
   PERSONALIZATION_SCOPES,
+  isColorOffered,
+  isColorOrderable,
   isColorOutOfStock,
 } from '@/lib/catalog';
 import type { FormatId, PersonalizationScope } from '@/lib/catalog';
@@ -121,14 +123,12 @@ export function Configurator() {
     (detail: Preselect) => {
       const format =
         detail.format && !FORMAT_MAP[detail.format]?.disabled ? detail.format : undefined;
-      /* Odcienia bez stanu magazynowego nie zaznaczamy — wejście ze strony
-         takiego koloru kończy się w kroku 2, gdzie widać plakietkę braku. */
+      /* Odcienia bez stanu magazynowego albo spoza oferty danego formatu nie
+         zaznaczamy — wejście ze strony takiego koloru kończy się w kroku 2,
+         gdzie widać plakietkę z powodem. */
+      const targetFormat = format ?? configRef.current.format;
       const color =
-        detail.color &&
-        COLOR_MAP[detail.color] &&
-        !isColorOutOfStock(detail.color, format ?? configRef.current.format)
-          ? detail.color
-          : undefined;
+        detail.color && isColorOrderable(detail.color, targetFormat) ? detail.color : undefined;
       const scope = PERSONALIZATION_SCOPES.some((option) => option.id === detail.personalizationScope)
         ? detail.personalizationScope
         : undefined;
@@ -146,7 +146,12 @@ export function Configurator() {
       setConfig((prev) => ({
         ...prev,
         ...(format ? { format } : {}),
-        ...(color ? { color } : {}),
+        /* Odcień wybrany wcześniej mógł nie istnieć w nowym formacie. */
+        ...(color
+          ? { color }
+          : prev.color && !isColorOrderable(prev.color, targetFormat)
+            ? { color: '' }
+            : {}),
         ...(detail.print ? { print: true } : {}),
         ...(detail.backPrint ? { backPrint: true } : {}),
         ...(detail.personalization ? { personalization: true } : {}),
@@ -209,6 +214,13 @@ export function Configurator() {
   const problem = useMemo<Problem | null>(() => {
     /* Pozycja wczytana z koszyka do edycji może nieść kolor, który od tamtej
        pory zniknął z magazynu — preselekcja go odrzuca, edycja już nie. */
+    if (config.color && !isColorOffered(config.color, config.format)) {
+      return {
+        ref: colorRef,
+        code: 'kolor_poza_formatem',
+        message: `Koloru ${COLOR_MAP[config.color]?.name ?? config.color} nie ma w formacie ${config.format}. Prosimy wybrać inny kolor albo inny format.`,
+      };
+    }
     if (isColorOutOfStock(config.color, config.format)) {
       return {
         ref: colorRef,
@@ -416,8 +428,19 @@ export function Configurator() {
             value={config.format}
             colorId={config.color}
             onChange={(format) => {
-              patch({ format: format || undefined });
-              if (!hasFormat) scrollToRef(colorRef);
+              /* Paleta zależy od formatu: Matcha jest w DL, a w C6 jej nie ma.
+                 Zamiast po cichu trzymać kolor, którego nie da się zamówić,
+                 odznaczamy go i mówimy dlaczego. */
+              const lost = Boolean(
+                format && config.color && !isColorOrderable(config.color, format)
+              );
+              patch({ format: format || undefined, ...(lost ? { color: '' } : {}) });
+              if (lost) {
+                setToast(
+                  `Koloru ${COLOR_MAP[config.color].name} nie ma w formacie ${format}. Prosimy wybrać inny.`
+                );
+              }
+              if (!hasFormat || lost) scrollToRef(colorRef);
             }}
             onNextStep={() => scrollToRef(colorRef)}
           />

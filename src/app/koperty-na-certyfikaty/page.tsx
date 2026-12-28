@@ -26,7 +26,7 @@ import type { EnvelopeConfig } from '@/lib/types';
  *
  * **Warunek brzegowy z planu: ograniczenie formatu A4 składanego na trzy.**
  * Tradycyjny dyplom A4 na sztywnym kartonie wręczany na płasko (210 × 297 mm)
- * wymaga formatu C4, którego nie ma w naszym katalogu (koperty C6 i K4 mają
+ * wymaga formatu C4, którego nie ma w naszym katalogu (w sprzedaży są DL i C6, a K4 ma
  * status `disabled: true`, a format DL mierzy 110 × 220 mm).
  *
  * Strona mówi o tym wprost od pierwszych akapitów i w tabeli dopasowań:

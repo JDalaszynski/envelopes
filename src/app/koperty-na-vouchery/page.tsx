@@ -559,8 +559,9 @@ export default function VoucherEnvelopesPage() {
           <p className="small muted" style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
             Pełną tabelę dopasowań — dziesięć standardowych wkładek z wymiarami i zapasem
             w milimetrach — oraz porównanie formatu DL z C6 i K4 zebraliśmy na stronie{' '}
-            <Link href="/koperty-dl">wymiary kopert DL</Link>. Formaty C6 i K4 mają dziś
-            w katalogu status „Dostępne wkrótce" i nie można ich zamówić.
+            <Link href="/koperty-dl">wymiary kopert DL</Link>. Na bon w formacie
+            A6 zamówią Państwo <ConfigureLink format="C6">koperty C6</ConfigureLink>. Format K4 ma
+            w katalogu status „Dostępne wkrótce".
           </p>
         </div>
       </section>

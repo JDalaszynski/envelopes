@@ -258,8 +258,8 @@ const INDUSTRIES: { heading: string; text: ReactNode }[] = [
     text: (
       <>
         Zaproszenia adresowane drukiem wychodzą jednolicie, niezależnie od tego, ile osób
-        wypisywało listę gości. Personalizację wykonujemy dziś na kopertach DL — formaty C6 i K4
-        mają status „Dostępne wkrótce" i nie można ich jeszcze zamówić.
+        wypisywało listę gości. Zaproszenie w formacie DL jedzie w kopercie DL, a karta A6 w kopercie
+        C6 — adresujemy oba formaty. Koperta kwadratowa K4 ma status „Dostępne wkrótce".
         {weddingGuide && (
           <>
             {' '}
@@ -826,9 +826,14 @@ export default function PersonalizedEnvelopesPage() {
           </div>
 
           <p style={{ maxWidth: '68ch' }}>
-            Personalizację wykonujemy na kopercie DL o wymiarach {DL.dimensions}. To jedyny format
-            dostępny dziś w sprzedaży — koperty C6 {FORMAT_MAP.C6.dimensions} i K4{' '}
-            {FORMAT_MAP.K4.dimensions} mają w katalogu status „Dostępne wkrótce". Tabelę dopasowań
+            Personalizację wykonujemy na kopertach DL {DL.dimensions} i C6{' '}
+            {FORMAT_MAP.C6.dimensions}, za taką samą dopłatą w obu formatach. Parametry w tabeli
+            dotyczą koperty DL, a cenę i podgląd drugiego formatu pokaże konfigurator:{' '}
+            <ConfigureLink format="C6" personalization>
+              koperty C6 z adresowaniem
+            </ConfigureLink>
+            . Format K4 {FORMAT_MAP.K4.dimensions} ma w katalogu status „Dostępne wkrótce". Tabelę
+            dopasowań
             wkładek i porównanie formatów zebraliśmy na stronie{' '}
             <Link href="/koperty-dl">wymiary kopert DL</Link>.
           </p>

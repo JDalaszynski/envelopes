@@ -1,9 +1,16 @@
 'use client';
 
-import { COLORS, OUT_OF_STOCK_LABEL, colorImageSrcSet, isColorOutOfStock } from '@/lib/catalog';
+import {
+  COLORS,
+  OUT_OF_STOCK_LABEL,
+  colorImageSrcSet,
+  isColorOffered,
+  isColorOutOfStock,
+  unavailableLabel,
+} from '@/lib/catalog';
 import { EnvelopeShape } from '@/components/ui/EnvelopeShape';
 
-/** Krok 2 — Kolor. Siatka 19 swatchy w kształcie koperty. */
+/** Krok 2 — Kolor. Siatka 19 swatchy; odcień spoza wybranego formatu jest nieaktywny. */
 export function StepColor({
   value,
   format,
@@ -30,13 +37,24 @@ export function StepColor({
              „Dostępne wkrótce" zostaje w kroku 1 — klient widzi, że kolor
              istnieje i wróci, zamiast szukać go na próżno. */
           const outOfStock = isColorOutOfStock(color.id, format);
+          const offered = isColorOffered(color.id, format);
+          const blockedLabel = !offered
+            ? unavailableLabel(color.id)
+            : outOfStock
+              ? OUT_OF_STOCK_LABEL
+              : null;
+          /* Odcień spoza formatu pokazujemy na zdjęciu DL, bo tylko takie ma.
+             Plakietka mówi wprost, że wchodzi wyłącznie w tym formacie. */
+          const image =
+            color.images?.[format as keyof typeof color.images] ??
+            (offered ? undefined : color.images?.DL);
           return (
             <button
               key={color.id}
               type="button"
               className="swatch"
               aria-pressed={selected}
-              disabled={outOfStock}
+              disabled={Boolean(blockedLabel)}
               onClick={() => {
                 if (selected) {
                   onChange('');
@@ -46,7 +64,7 @@ export function StepColor({
               }}
             >
               <span className="swatch-shape">
-                {color.images?.[format as keyof typeof color.images] ? (
+                {image ? (
                   /* Swatch ma 104–170 px, a plik źródłowy 1200 px — bez
                      `srcSet` konfigurator pobierał 19 obrazów w rozdzielczości
                      dwudziestokrotnie większej niż potrzebna. `sizes` opisuje
@@ -58,8 +76,8 @@ export function StepColor({
                      w dziewiętnastu sąsiadujących kadrach czytnik ekranu
                      odczytywałby jako ścianę tekstu. */
                   <img
-                    src={color.images[format as keyof typeof color.images]}
-                    srcSet={colorImageSrcSet(color.images[format as keyof typeof color.images])}
+                    src={image}
+                    srcSet={colorImageSrcSet(image)}
                     sizes="(min-width: 820px) 210px, 104px"
                     alt={color.name}
                     loading="lazy"
@@ -68,7 +86,7 @@ export function StepColor({
                 ) : (
                   <EnvelopeShape colorId={color.id} />
                 )}
-                {outOfStock && <span className="swatch-stock">{OUT_OF_STOCK_LABEL}</span>}
+                {blockedLabel && <span className="swatch-stock">{blockedLabel}</span>}
               </span>
               <span className="swatch-name">{color.name}</span>
               {selected && (

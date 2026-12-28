@@ -192,8 +192,7 @@ export const PERSONALIZATION_SHOTS: ShowcaseShot[] = [
 /**
  * Nadruk okolicznościowy na kopercie DL. Format DL jest dostępny, więc te
  * kadry nie obiecują niczego spoza oferty — zaproszenie i kartka złożone
- * do DL mieszczą się w kopercie, a koperty C6 i K4 mają w katalogu status
- * „Dostępne wkrótce" i nie występują na żadnym z tych zdjęć.
+ * do DL mieszczą się w kopercie. Kopert C6 i K4 nie ma na żadnym z tych zdjęć.
  */
 export const OCCASION_SHOTS: ShowcaseShot[] = [
   {

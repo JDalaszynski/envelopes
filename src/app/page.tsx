@@ -20,6 +20,7 @@ import {
   COLOR_MAP,
   FORMAT_MAP,
   UPCOMING_FORMATS,
+  colorsInFormat,
 } from '@/lib/catalog';
 import { colorPagePath, hasColorPage } from '@/lib/color-pages';
 import { FAQ_ITEMS } from '@/lib/faq';
@@ -78,6 +79,7 @@ const greatVibes = Great_Vibes({
 });
 
 const DL = FORMAT_MAP.DL;
+const C6 = FORMAT_MAP.C6;
 
 /** Wspólna baza konfiguracji do wyliczeń cenowych na tej stronie. */
 const BASE_CONFIG: EnvelopeConfig = {
@@ -91,6 +93,7 @@ const BASE_CONFIG: EnvelopeConfig = {
 };
 
 const plain = calculatePrice({ ...BASE_CONFIG });
+const plainC6 = calculatePrice({ ...BASE_CONFIG, format: 'C6' });
 
 /** Cena netto pojedynczego składnika — ta sama stawka VAT co w kalkulatorze. */
 function net(gross: number): number {
@@ -119,15 +122,11 @@ function weightLabel(colorId: string): string {
 }
 
 
-/** Formaty zapowiedziane, wypisane zdaniem: „C6 114 × 162 mm i K4 155 × 155 mm". */
+/** Formaty zapowiedziane, wypisane zdaniem: „K4 155 × 155 mm". */
 const UPCOMING_LABEL = UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ');
 
-/**
- * Te same formaty bez wymiarów. W tabeli formatów milimetry są treścią
- * kolumny, ale w akapicie o zaproszeniach niosą tylko szum — czytelnik na
- * tym etapie pyta, czy może zamówić, a nie ile to ma milimetrów.
- */
-const UPCOMING_LABEL_SHORT = UPCOMING_FORMATS.map((f) => f.id).join(' i ');
+/** Liczba kolorów w C6 — cztery odcienie z palety są tylko w DL. */
+const C6_COLOR_COUNT = colorsInFormat('C6').length;
 
 const HOW_TO_STEPS = [
   {
@@ -186,7 +185,7 @@ const USE_CASES: {
     },
     {
       heading: 'Zaproszenia i programy wydarzeń',
-      text: `Zaproszenie składane i program wydarzenia wysyłamy dziś w kopercie DL. Na zaproszenia kwadratowe i w formacie A6 potrzebne są koperty ${UPCOMING_LABEL_SHORT}, które mają w katalogu status „Dostępne wkrótce".`,
+      text: 'Zaproszenie składane i program wydarzenia wchodzą do koperty DL, a zaproszenie i kartka A6 do koperty C6. Na zaproszenie kwadratowe potrzebny jest format K4, który ma w katalogu status „Dostępne wkrótce".',
       shot: shotByFile('granatowa-koperta-dl-nadruk-logo-orkiestry'),
     },
     {
@@ -281,7 +280,7 @@ const SHOWCASE: { colorId: string; variant: 'nadruk' | 'personalizacja'; note: s
    forma „Państwo”. Liczbę odcieni niesie tytuł, więc opis dokłada próg zamówienia
    i termin kopert gładkich; kwota zostaje w cenniku i w pasku faktów. Przy
    dzisiejszym cenniku 151 znaków. */
-const homeDescription = `Koperty ozdobne DL w jednej cenie za każdy odcień, także perłowy. Zamówią je Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, a koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze od wpłaty.`;
+const homeDescription = `Koperty ozdobne DL i C6 bez dopłaty za kolor, także perłowy. Zamówią je Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, a koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze od wpłaty.`;
 
 export const metadata: Metadata = {
   /* Szablon `%s | Envelopes` z `layout.tsx` obejmuje wyłącznie segmenty
@@ -550,9 +549,10 @@ export default function HomePage() {
               <div className="chapter-head">
                 <h2>Formaty kopert — co da się zamówić dziś</h2>
                 <p className="chapter-lead">
-                  W sprzedaży jest dziś jeden format: koperta DL {DL.dimensions}. Koperty{' '}
-                  {UPCOMING_LABEL} mają w katalogu Envelopes status „Dostępne wkrótce" i nie można
-                  ich zamówić — ani gładkich, ani z nadrukiem. Wszystkie nasze koperty są bez
+                  W sprzedaży są dwa formaty: DL {DL.dimensions} w {COLORS.length} kolorach i C6{' '}
+                  {C6.dimensions} w {C6_COLOR_COUNT} kolorach, oba gładkie albo z nadrukiem.
+                  Format {UPCOMING_LABEL} ma w katalogu Envelopes status „Dostępne wkrótce" i nie
+                  można go jeszcze zamówić. Wszystkie nasze koperty są bez
                   okienka adresowego, więc nadruk i adres mogą objąć całą przednią ściankę.
                 </p>
               </div>
@@ -621,9 +621,10 @@ export default function HomePage() {
               <p className="chapter-note">
                 Format DL mieści kartkę A4 złożoną na trzy, czyli 99 × 210 mm, voucher w tym samym
                 wymiarze oraz złożony program wydarzenia. To wymiar, który obsługuje zdecydowaną
-                większość korespondencji firmowej — pisma, umowy, faktury i bony podarunkowe. Pełną
-                tabelę dopasowań i porównanie z formatami C6 i K4 znajdą Państwo na stronie{' '}
-                <Link href="/koperty-dl">wymiary kopert DL</Link>.
+                większość korespondencji firmowej — pisma, umowy, faktury i bony podarunkowe.
+                Format C6 jest krótszy i szerszy: mieści kartkę A6 bez składania, kartkę A5 złożoną
+                na pół i zdjęcie 10 × 15 cm. Pełną tabelę dopasowań i porównanie formatów znajdą
+                Państwo na stronie <Link href="/koperty-dl">wymiary kopert DL</Link>.
               </p>
             </div>
           </div>
@@ -656,14 +657,18 @@ export default function HomePage() {
                 <div className="price-figure-head">
                   <div className="price-figure-main">
                     <span className="price-figure-value">{formatPrice(plain.unitTotal)}</span>
-                    <span className="price-figure-unit">brutto za sztukę</span>
+                    <span className="price-figure-unit">brutto za sztukę, format DL</span>
                     <span className="price-figure-net">{formatPrice(plain.net)} netto</span>
                   </div>
 
                   <ul className="price-figure-facts">
                     <li>
+                      <span className="figure">{formatPrice(DEFAULT_PRICING.base.C6)}</span>
+                      <span>brutto za sztukę, format C6</span>
+                    </li>
+                    <li>
                       <span className="figure">{COLORS.length}</span>
-                      <span>kolorów w tej samej cenie</span>
+                      <span>kolorów bez dopłaty za odcień</span>
                     </li>
                     <li>
                       <span className="figure">{DEFAULT_PRICING.moqWithoutPrint} szt.</span>
@@ -683,9 +688,12 @@ export default function HomePage() {
                   pełnego zdania — i dla wyszukiwarki. */}
               <div className="chapter-fineprint">
                 <p>
-                  Gładka koperta ozdobna kosztuje{' '}
+                  Gładka koperta ozdobna DL kosztuje{' '}
                   <strong>{formatPrice(plain.unitTotal)} brutto</strong> ({formatPrice(plain.net)}{' '}
-                  netto) za sztukę — tyle samo w każdym z {COLORS.length} kolorów. Rabatów
+                  netto) za sztukę, a C6{' '}
+                  <strong>{formatPrice(DEFAULT_PRICING.base.C6)} brutto</strong> (
+                  {formatPrice(plainC6.net)} netto). W obrębie formatu każdy kolor kosztuje tyle
+                  samo. Rabatów
                   ilościowych nie stosujemy, więc cena za sztukę przy dziesięciu kopertach i przy
                   tysiącu jest ta sama; do zamówienia dochodzi jednorazowo{' '}
                   {formatPrice(DELIVERY_COST)} brutto za kuriera.
@@ -990,8 +998,7 @@ export default function HomePage() {
 
               {/* Trzy kadry okolicznościowe — jedyne miejsce w serwisie, gdzie
                   nadruk pokazany jest w roli innej niż firmowa. Wszystkie trzy to
-                  format DL, czyli ten, który da się dziś kupić; koperty C6 i K4 ze
-                  statusem „Dostępne wkrótce" nie występują na żadnym z nich. */}
+                  format DL, stąd „na kopercie DL" w nagłówku. */}
               <div className="subhead">
                 <h3>Nadruk okolicznościowy na kopercie DL</h3>
                 <p>
@@ -1106,7 +1113,8 @@ export default function HomePage() {
                   Koperty ozdobne różnią się od pocztowych papierem: zamiast białego offsetu jest
                   papier barwiony w masie, więc kolor sięga w głąb arkusza i nie znika na zagięciu
                   klapki. Wszystkie {COLORS.length} odcieni kosztuje tyle samo — również te
-                  perłowe, metaliczne i eko. Kolor wybierają Państwo pod markę albo pod okazję, nie
+                  perłowe, metaliczne i eko. W formacie DL jest cała paleta, a w C6{' '}
+                  {C6_COLOR_COUNT} z tych kolorów. Kolor wybierają Państwo pod markę albo pod okazję, nie
                   pod budżet.
                 </p>
               </div>

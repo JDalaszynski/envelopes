@@ -1,0 +1,17 @@
+[
+  { "nazwa": "czarne", "zdjecie": "koperta-c6-prostokatna-czarna-letica.jpg" },
+  { "nazwa": "szare", "zdjecie": "koperta-c6-prostokatna-szara-letica.jpg" },
+  { "nazwa": "granatowe", "zdjecie": "koperta-c6-prostokatna-ciemnogranatowa-letica.jpg" },
+  { "nazwa": "niebieskie", "zdjecie": "koperta-c6-prostokatna-granatowy-letica.jpg" },
+  { "nazwa": "blekitne", "zdjecie": "koperta-c6-prostokatna-blekitna-letica.jpg" },
+  { "nazwa": "ciemnozielone", "zdjecie": "koperta-c6-prostokatna-ciemnozielony-letica-1.jpg" },
+  { "nazwa": "zielone", "zdjecie": "koperta-c6-prostokatna-zielona.jpg" },
+  { "nazwa": "czerwone", "zdjecie": "koperta-c6-prostokatna-czerwony-letica.jpg" },
+  { "nazwa": "rozowe", "zdjecie": "koperta-c6-prostokatna-rozowa-letica.jpg" },
+  { "nazwa": "eko", "zdjecie": "koperta-c6-prostokatna-eko-letica.jpg" },
+  { "nazwa": "zolte", "zdjecie": "koperta-dl-prostokatna-gladka-ozdobna-kolorowa-letica.jpg" },
+  { "nazwa": "zlote", "zdjecie": "koperta-c6-prostokatna-zlota-letica.jpg", "polysk": 0.35 },
+  { "nazwa": "biale-perlowe", "zdjecie": "koperta-c6-prostokatna-biala-perlowa-letica.jpg", "polysk": 0.3 },
+  { "nazwa": "ecru", "zdjecie": "koperta-c6-prostokatna-ecru-letica.jpg" },
+  { "nazwa": "biale", "zdjecie": "koperta-c6-prostokatna-biala-letica.jpg" }
+]

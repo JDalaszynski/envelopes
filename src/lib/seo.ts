@@ -5,6 +5,8 @@ import {
   COLORS,
   FORMATS,
   FORMAT_MAP,
+  UPCOMING_FORMATS,
+  colorsInFormat,
   hasSurfaceFinish,
   maxInsertSize,
   weightLabel,
@@ -124,7 +126,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
     description:
-      'Producent i dystrybutor kopert ozdobnych z nadrukiem firmowym i adresowaniem. Formaty DL, C6, K4 w 19 kolorach.',
+      'Producent i dystrybutor kopert ozdobnych z nadrukiem firmowym i adresowaniem. Formaty DL i C6, gładkie albo z nadrukiem.',
     telephone: CONTACT_DETAILS.phoneHref,
     email: CONTACT_DETAILS.email,
     taxID: CONTACT_DETAILS.nip,
@@ -306,7 +308,7 @@ export function webSiteJsonLd() {
     url: SITE_URL,
     inLanguage: 'pl-PL',
     description:
-      'Sklep z kopertami ozdobnymi DL w 19 kolorach, z nadrukiem logo firmowego i adresowaniem. Wysyłka na terenie Polski.',
+      'Sklep z kopertami ozdobnymi DL i C6 w 19 kolorach, z nadrukiem logo firmowego i adresowaniem. Wysyłka na terenie Polski.',
     publisher: organizationRef,
   };
 }
@@ -316,9 +318,8 @@ export function webSiteJsonLd() {
  *
  * Do wyliczeń wchodzą wyłącznie formaty faktycznie dostępne w sprzedaży
  * (`AVAILABLE_FORMATS`). Wcześniej `lowPrice` liczone było ze wszystkich
- * formatów, więc dane strukturalne obiecywały 2,12 zł za kopertę C6, której
- * nie da się kupić — to wprost ostrzeżenie w Search Console i rozjazd
- * z konfiguratorem.
+ * formatów, także zapowiedzianych — to wprost ostrzeżenie w Search Console
+ * i rozjazd z konfiguratorem.
  *
  * `highPrice` to maksymalna cena jednostkowa, jaką da się dziś skonfigurować:
  * koperta + nadruk + personalizacja + ekspres.
@@ -340,12 +341,12 @@ export function productJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': `${SITE_URL}/#product`,
-    name: `Koperty ozdobne DL ${FORMAT_MAP.DL.dimensions}`,
-    description: `Koperty ozdobne z papieru barwionego w masie, format DL ${FORMAT_MAP.DL.dimensions}, dostępne w ${COLORS.length} kolorach w jednej cenie. Gramatura 115–140 g/m², bez okienka adresowego. Opcjonalny nadruk logo firmowego i personalizacja, czyli nadruk adresu odbiorcy.`,
+    name: `Koperty ozdobne ${AVAILABLE_FORMATS.map((f) => f.id).join(' i ')}`,
+    description: `Koperty ozdobne z papieru barwionego w masie: ${AVAILABLE_FORMATS.map((f) => `format ${f.id} ${f.dimensions} w ${colorsInFormat(f.id).length} kolorach`).join(' i ')}. W obrębie formatu każdy kolor kosztuje tyle samo. Gramatura 115–140 g/m², bez okienka adresowego. Opcjonalny nadruk logo firmowego i personalizacja, czyli nadruk adresu odbiorcy.`,
     brand: brandRef,
     category: 'Koperty ozdobne',
     material: 'Papier ozdobny 115–140 g/m²',
-    size: FORMAT_MAP.DL.dimensions,
+    size: AVAILABLE_FORMATS.map((f) => f.dimensions).join(', '),
     image: images,
     url: `${SITE_URL}/#konfigurator`,
     /*
@@ -362,7 +363,7 @@ export function productJsonLd() {
       priceCurrency: 'PLN',
       lowPrice: lowPrice.toFixed(2),
       highPrice: highPrice.toFixed(2),
-      offerCount: COLORS.length,
+      offerCount: AVAILABLE_FORMATS.reduce((sum, f) => sum + colorsInFormat(f.id).length, 0),
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       areaServed: 'PL',
@@ -590,11 +591,12 @@ export function colorSku(colorId: string, format: FormatId): string {
  * schema.org, jak i Merchant Center, i nie wymaga istnienia osobnego węzła
  * `ProductGroup`, którego w serwisie nie ma — grupą jest zbiór stron kolorów.
  *
- * **Format jest parametrem, nie założeniem.** Dziś wchodzi tu wyłącznie `DL`,
- * bo tylko ten format da się kupić. Gdy ruszą C6 i K4, ta sama strona koloru
- * wystawi po jednym bloku na format — adres pozostaje kolorowy, bo wariantem
- * jest format, a nie odcień (reguła w `src/lib/color-pages.ts`). Cena, wymiary
- * i symbol handlowy schodzą wtedy z parametru, więc nie ma tu czego przepisywać.
+ * **Format jest parametrem, nie założeniem.** Strona koloru wystawia po jednym
+ * bloku na format, w którym odcień jest w ofercie: adres pozostaje kolorowy
+ * (reguła w `src/lib/color-pages.ts`), a cena, wymiary i symbol handlowy schodzą
+ * z parametru. DL jest formatem wiodącym i trzyma identyfikator `#product`;
+ * oferta C6 ma własny identyfikator i adres z `?format=C6`, który otwiera
+ * stronę z zaznaczonym formatem i jego ceną.
  */
 export function colorEnvelopeProductJsonLd(input: {
   colorId: string;
@@ -605,7 +607,9 @@ export function colorEnvelopeProductJsonLd(input: {
   images: string[];
 }) {
   const spec = FORMAT_MAP[input.format];
-  const url = `${SITE_URL}/koperty/${input.colorId}`;
+  const page = `${SITE_URL}/koperty/${input.colorId}`;
+  const leading = input.format === 'DL';
+  const url = leading ? page : `${page}?format=${input.format}`;
   const weight = input.weight ? weightLabel(input.weight) : undefined;
 
   /*
@@ -633,9 +637,9 @@ export function colorEnvelopeProductJsonLd(input: {
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    '@id': `${url}#product`,
+    '@id': leading ? `${page}#product` : `${page}#product-${input.format.toLowerCase()}`,
     name: `Koperta ${input.format} ${spec.dimensions} — kolor ${input.colorName}`,
-    description: `Koperta ozdobna ${input.format} ${spec.dimensions} w kolorze ${input.colorName}. ${paperBase}${weight ? ` o gramaturze ${weight}` : ''}${finishClause}, bez okienka adresowego. Cena identyczna jak w pozostałych ${COLORS.length - 1} odcieniach — zależy wyłącznie od formatu. Opcjonalny nadruk logo i personalizacja, czyli nadruk danych odbiorcy.`,
+    description: `Koperta ozdobna ${input.format} ${spec.dimensions} w kolorze ${input.colorName}. ${paperBase}${weight ? ` o gramaturze ${weight}` : ''}${finishClause}, bez okienka adresowego. Cena identyczna jak w pozostałych ${colorsInFormat(input.format).length - 1} odcieniach — zależy wyłącznie od formatu. Opcjonalny nadruk logo i personalizacja, czyli nadruk danych odbiorcy.`,
     brand: brandRef,
     sku: colorSku(input.colorId, input.format),
     inProductGroupWithID: colorGroupId(input.format),
@@ -696,7 +700,7 @@ export function colorEnvelopeProductJsonLd(input: {
 /**
  * ItemList formatów kopert — DL, C6 i K4 z wymiarami i statusem dostępności.
  *
- * Celowo **bez** zagnieżdżonych typów `Product` i bez `Offer` dla C6 i K4.
+ * Celowo **bez** zagnieżdżonych typów `Product` i bez `Offer`.
  * Format ze statusem „Dostępne wkrótce" opisany jako produkt z ofertą byłby
  * deklaracją sprzedaży czegoś, czego konfigurator nie przyjmuje — to wprost
  * ostrzeżenie w Search Console i rozjazd z katalogiem (pkt 4.10 briefu).
@@ -707,7 +711,7 @@ export function envelopeFormatsJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Formaty kopert w Envelopes — wymiary i dostępność',
-    description: `Porównanie formatów kopert oferowanych przez Envelopes. W sprzedaży jest format DL ${FORMAT_MAP.DL.dimensions}. Pozostałe formaty mają status „Dostępne wkrótce".`,
+    description: `Porównanie formatów kopert oferowanych przez Envelopes. W sprzedaży: ${AVAILABLE_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ')}. Status „Dostępne wkrótce" ma format ${UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ')}.`,
     numberOfItems: FORMATS.length,
     itemListOrder: 'https://schema.org/ItemListUnordered',
     itemListElement: FORMATS.map((format, index) => ({

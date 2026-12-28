@@ -17,6 +17,7 @@ import {
   PRINT_SAFE_MARGIN_MM,
   STANDARD_INSERTS,
   UPCOMING_FORMATS,
+  colorsInFormat,
   fitsInFormat,
   formatMm,
   maxInsertSize,
@@ -138,7 +139,7 @@ const GUIDES = [
  */
 const weightGuide = getPost('gramatura-papieru-na-koperty');
 
-/** Formaty zapowiedziane, wypisane zdaniem: „C6 114 × 162 mm i K4 155 × 155 mm". */
+/** Formaty zapowiedziane, wypisane zdaniem: „K4 155 × 155 mm". */
 const UPCOMING_LABEL = UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ');
 
 /**
@@ -650,7 +651,7 @@ export default function DlEnvelopesPage() {
         </div>
       </section>
 
-      {/* ── Porównanie formatów — bez CTA na formaty `disabled` (pkt 4.2 briefu) ── */}
+      {/* ── Porównanie formatów — CTA na C6, bez CTA na formaty `disabled` (pkt 4.2 briefu) ── */}
       <section className="section section-surface" id="formaty">
         <div className="container">
           <div className="section-head">
@@ -712,10 +713,12 @@ export default function DlEnvelopesPage() {
           </div>
 
           <p style={{ maxWidth: '68ch', marginTop: 'var(--space-5)' }}>
-            Zamówić można dziś wyłącznie format DL. Koperty {UPCOMING_LABEL} mają w katalogu
-            Envelopes status „Dostępne wkrótce" — nie da się ich kupić ani gładkich, ani
-            z nadrukiem. Podajemy ich wymiary, bo bez nich porównanie formatów byłoby niepełne,
-            ale żaden przycisk na tej stronie nie prowadzi do zamówienia koperty C6 ani K4. Formaty
+            Zamówić można DL i C6. Koperta C6 {FORMAT_MAP.C6.dimensions} kosztuje{' '}
+            {formatPrice(DEFAULT_PRICING.base.C6)} brutto za sztukę i jest w{' '}
+            {colorsInFormat('C6').length} kolorach, gładka albo z nadrukiem:{' '}
+            <ConfigureLink format="C6">skonfiguruj koperty C6</ConfigureLink>. Format{' '}
+            {UPCOMING_LABEL} ma w katalogu Envelopes status „Dostępne wkrótce" i nie da się go
+            jeszcze kupić. Formaty
             C5, C4, B5 i B4, których nie mamy w katalogu, zestawia poradnik{' '}
             <Link href="/blog/wymiary-kopert">wymiary kopert</Link>.
           </p>

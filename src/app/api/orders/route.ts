@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { verifyRequest } from '@/lib/firebase/admin';
+import { AVAILABLE_FORMATS, COLOR_MAP, isColorOrderable } from '@/lib/catalog';
 import { getPricing, listOrders, nextOrderNumber, saveOrder } from '@/lib/store';
 import {
   calculatePrice,
@@ -112,6 +113,24 @@ async function createOrder(request: Request) {
   if (!isPaymentMethodAvailable(body.paymentMethod)) {
     return NextResponse.json(
       { error: 'Wybrana metoda płatności jest niedostępna. Wybierz przelew tradycyjny.' },
+      { status: 400 }
+    );
+  }
+
+  /* Paleta zależy od formatu, a konfigurator pilnuje tego tylko w przeglądarce.
+     Bez tej zapory przeszłaby Matcha w C6, a nieznany format policzyłby się
+     po 0 zł, bo `calculatePrice()` nie ma dla niego stawki. */
+  const unavailable = body.items.find(
+    ({ config }) =>
+      !AVAILABLE_FORMATS.some((format) => format.id === config?.format) ||
+      !isColorOrderable(config.color, config.format)
+  );
+  if (unavailable) {
+    const { format, color } = unavailable.config ?? {};
+    return NextResponse.json(
+      {
+        error: `Koperty ${format ?? ''} w kolorze ${COLOR_MAP[color]?.name ?? color ?? ''} nie da się dziś zamówić. Prosimy usunąć ją z koszyka i wybrać inny format albo kolor.`,
+      },
       { status: 400 }
     );
   }

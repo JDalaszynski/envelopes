@@ -12,6 +12,9 @@ import {
   COLORS,
   COLOR_MAP,
   FORMAT_MAP,
+  colorsInFormat,
+  formatsForColor,
+  maxInsertSize,
   paperSpecLabel,
   weightLabel,
   type FormatId,
@@ -47,7 +50,7 @@ import type { EnvelopeConfig } from '@/lib/types';
  * 2. Wobec `/` (K3): paleta wszystkich odcieni i cennik kopert gładkich stoją
  *    na stronie głównej. Tutaj pojawia się cena **tego wariantu** — bo to jest
  *    strona produktowa i strona docelowa oferty w Merchant Center, a oferta bez
- *    widocznej ceny jest odrzucana.
+ *    widocznej ceny jest odrzucana. Dotyczy to obu formatów, DL i C6.
  * 3. Wobec F1 i F2: nadruk i personalizacja to po jednej sekcji z odesłaniem.
  *    Wymagania plikowe, proces akceptacji i cennik usług zostają na filarach.
  *
@@ -57,15 +60,16 @@ import type { EnvelopeConfig } from '@/lib/types';
  */
 
 /**
- * Format wiodący strony koloru. Dziś `DL` jest jedynym, który da się kupić,
- * więc strona opisuje wariant kolorystyczny w tym formacie.
+ * Format wiodący strony koloru: DL jest w każdym odcieniu, a pod nim stoją
+ * tytuł, H1 i zdjęcie w hero.
  *
- * **Adres jest kolorowy, nie formatowy** — gdy ruszą C6 i K4, ta sama strona
- * pokaże po jednym wariancie na format zamiast rozmnażać się na `czarny-c6`
- * i `czarny-k4`. Reguła i lista rzeczy do zmiany: `src/lib/color-pages.ts`.
+ * **Adres jest kolorowy, nie formatowy** — C6 jest wariantem na tej samej
+ * stronie: wiersz w tabeli, własna sekcja ze zdjęciami, własna oferta w danych
+ * strukturalnych i wybór formatu przy koszyku. Reguła: `src/lib/color-pages.ts`.
  */
 const FORMAT: FormatId = 'DL';
-const SPEC = FORMAT_MAP[FORMAT];
+const C6 = FORMAT_MAP.C6;
+const C6_MAX_INSERT = maxInsertSize(C6);
 
 export function generateStaticParams() {
   return COLOR_PAGE_IDS.map((kolor) => ({ kolor }));
@@ -135,6 +139,26 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
   };
   const plain = calculatePrice(baseConfig);
 
+  /* Formaty, w których ten odcień jest w ofercie. Cztery kolory są tylko w DL. */
+  const formats = formatsForColor(color.id).map((format) => format.id);
+  const offers = formats.map((id) => ({
+    id,
+    dimensions: FORMAT_MAP[id].dimensions,
+    price: calculatePrice({ ...baseConfig, format: id }),
+    colorCount: colorsInFormat(id).length,
+  }));
+  const inC6 = formats.includes('C6');
+  const c6 = calculatePrice({ ...baseConfig, format: 'C6' });
+  /* Cztery kadry C6, dokładnie te, które renderuje sekcja `#format-c6`. */
+  const c6Images = [
+    color.images?.C6,
+    color.printImages?.C6,
+    color.flapPrintImages?.C6,
+    color.personalizedImages?.C6,
+  ]
+    .filter((path): path is string => Boolean(path))
+    .map((path) => `${SITE_URL}${path}`);
+
   /* Zdjęcia do danych strukturalnych: trzy kadry katalogowe tego odcienia
      (gładki, z nadrukiem, z personalizacją) i kadry aranżacyjne, które strona
      faktycznie renderuje. Adresy bezwzględne — JSON-LD nie ma `metadataBase`. */
@@ -170,6 +194,18 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
           images: productImages,
         })}
       />
+      {inC6 && (
+        <JsonLd
+          data={colorEnvelopeProductJsonLd({
+            colorId: color.id,
+            colorName: color.name,
+            format: 'C6',
+            weight: color.weight,
+            finish: color.finish,
+            images: c6Images,
+          })}
+        />
+      )}
       <JsonLd data={faqJsonLd(content.faq)} />
       <JsonLd
         /* Nazwy okruszków muszą odpowiadać ścieżce widocznej pod nagłówkiem —
@@ -252,7 +288,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
                   : []),
                 {
                   title: `Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk`,
-                  note: `${formatPrice(plain.unitTotal)} brutto za sztukę — tyle samo co każdy z ${COLORS.length} odcieni`,
+                  note: `${offers.map((o) => `${o.id} ${formatPrice(o.price.unitTotal)}`).join(', ')} brutto za sztukę — cena nie zależy od koloru`,
                 },
                 {
                   title: `${DEFAULT_PRICING.leadDaysPlain} dni robocze`,
@@ -296,17 +332,30 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
           <div className="section-head">
             <span className="eyebrow">Specyfikacja</span>
             <h2>
-              {capitalize(content.phrase)} — parametry
+              {capitalize(inC6 ? content.phraseShort : content.phrase)} — parametry
             </h2>
           </div>
 
-          <table className="data">
+          {/* `table.data` ma `min-width: 720px` z myślą o tabelach w `.table-wrap`.
+              Tu są dwie kolumny bez opakowania, więc na telefonie to minimum
+              rozpychało całą stronę do 736 px. */}
+          <table className="data" style={{ minWidth: 0 }}>
             <tbody>
               <tr>
                 <th scope="row">Format i wymiary</th>
                 <td>
-                  {FORMAT} {SPEC.dimensions} —{' '}
-                  <Link href="/koperty-dl">co się mieści w kopercie DL</Link>
+                  {offers.map((offer) => (
+                    <span key={offer.id} style={{ display: 'block' }}>
+                      {offer.id} {offer.dimensions} —{' '}
+                      {offer.id === 'C6' ? (
+                        <Link href="/blog/wymiary-kopert#koperta-c6">
+                          co się mieści w kopercie C6
+                        </Link>
+                      ) : (
+                        <Link href="/koperty-dl">co się mieści w kopercie DL</Link>
+                      )}
+                    </span>
+                  ))}
                 </td>
               </tr>
               <tr>
@@ -334,8 +383,13 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
               <tr>
                 <th scope="row">Cena</th>
                 <td>
-                  {formatPrice(plain.unitTotal)} brutto ({formatPrice(plain.net)} netto) za sztukę,
-                  identyczna we wszystkich {COLORS.length} odcieniach
+                  {offers.map((offer) => (
+                    <span key={offer.id} style={{ display: 'block' }}>
+                      {offer.id}: {formatPrice(offer.price.unitTotal)} brutto (
+                      {formatPrice(offer.price.net)} netto) za sztukę, tyle samo w każdym
+                      z {offer.colorCount} kolorów
+                    </span>
+                  ))}
                 </td>
               </tr>
               <tr>
@@ -360,6 +414,51 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
           </table>
         </div>
       </section>
+
+      {/* ── Format C6 — ten sam papier w drugim wymiarze. Sekcja stoi tylko
+             przy odcieniach, które w C6 da się zamówić. Kadry pokazują cztery
+             konfiguracje z konfiguratora i każdy ma własny alt. ── */}
+      {inC6 && (
+        <section className="section" id="format-c6">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Format C6</span>
+              <h2>
+                {capitalize(content.phraseShort)} C6 {C6.dimensions}
+              </h2>
+              <p>
+                Ten sam papier w mniejszym, bardziej kwadratowym formacie. Do koperty C6 wchodzi
+                kartka A6 bez składania, kartka A5 złożona na pół i zdjęcie 10 × 15 cm.
+                Największa wkładka ma {C6_MAX_INSERT.short} × {C6_MAX_INSERT.long} mm. Koperta
+                gładka kosztuje {formatPrice(c6.unitTotal)} brutto za sztukę, a dopłaty za nadruk
+                i adresowanie są takie same jak w DL.
+              </p>
+            </div>
+
+            <div className="grid grid-4">
+              {[
+                { label: 'Gładka' },
+                { label: 'Nadruk na przodzie', hasPrint: true },
+                { label: 'Nadruk na zamknięciu', hasFlapPrint: true },
+                { label: 'Adresowanie', hasPersonalization: true },
+              ].map(({ label, ...variant }) => (
+                <div key={label}>
+                  <EnvelopePlaceholder format="C6" colorId={color.id} ratio="photo" {...variant} />
+                  <p className="small muted" style={{ margin: 'var(--space-2) 0 0' }}>
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="row" style={{ marginTop: 'var(--space-5)' }}>
+              <ConfigureLink format="C6" color={color.id} className="btn">
+                Skonfiguruj {content.phraseShort} C6
+              </ConfigureLink>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Nadruk i personalizacja — po jednej sekcji, reszta na filarach ── */}
       <section className="section" id="nadruk">
@@ -473,7 +572,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Zamówienie</span>
-            <h2>{capitalize(content.phrase)} — do koszyka</h2>
+            <h2>{capitalize(inC6 ? content.phraseShort : content.phrase)} — do koszyka</h2>
             <p>
               Koperta gładka nie wymaga pliku ani akceptacji projektu, więc dodają ją Państwo
               wprost tutaj. Nadruk logo i adresowanie ustawia się w konfiguratorze — odnośniki
@@ -482,12 +581,10 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
           </div>
 
           <div className="grid grid-2" style={{ gap: 'var(--space-6)', alignItems: 'start' }}>
-            <AddColorToCart colorId={color.id} format={FORMAT} phraseShort={content.phraseShort} />
-            <EnvelopePlaceholder
-              format={FORMAT}
+            <AddColorToCart
               colorId={color.id}
-              ratio="wide"
-              sizes="(max-width: 900px) calc(100vw - 48px), 588px"
+              formats={formats}
+              phraseShort={content.phraseShort}
             />
           </div>
         </div>

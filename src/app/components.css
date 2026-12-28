@@ -2053,6 +2053,41 @@
   }
 }
 
+/* Wybór formatu przy koszyku na stronie koloru */
+.format-choice {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.format-choice legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.format-choice-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.format-choice-option:has(input:checked) {
+  border-color: var(--color-ink);
+}
+
+.format-choice-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* Ilość — jedyne miejsce zmiany w konfiguratorze, więc wyeksponowana */
 .qty-block {
   display: flex;

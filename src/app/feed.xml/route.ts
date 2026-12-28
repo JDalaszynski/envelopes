@@ -1,4 +1,4 @@
-import { FORMAT_MAP, weightLabel, type FormatId } from '@/lib/catalog';
+import { AVAILABLE_FORMATS, formatsForColor, weightLabel } from '@/lib/catalog';
 import { colorPages } from '@/lib/color-pages';
 import { DEFAULT_PRICING, DELIVERY_COST } from '@/lib/pricing';
 import { SITE_URL, colorEnvelopeProductJsonLd } from '@/lib/seo';
@@ -20,8 +20,10 @@ import { plainShotsForColor, showcaseSrc } from '@/lib/showcase';
  *
  * Symbol grupy (`g:item_group_id`) to `ENV-DL`, czyli dokładnie ten symbol,
  * pod którym wcześniej szła oferta zbiorcza — zbieżność zamierzona i opisana
- * przy `colorGroupId()` w `seo.ts`. Kolor jest wariantem, format nie: koperta
- * C6 wejdzie jako osobna grupa `ENV-C6`, a nie jako rozmiar tej samej rodziny.
+ * przy `colorGroupId()` w `seo.ts`. Kolor jest wariantem, format nie: koperty
+ * C6 mają osobną grupę `ENV-C6`, a nie rozmiar w tej samej rodzinie. Oferta C6
+ * prowadzi na stronę tego samego koloru z `?format=C6`, który zaznacza format
+ * i pokazuje jego cenę przy przycisku koszyka.
  *
  * **Czego w feedzie nie ma.** Kopert z nadrukiem i z personalizacją: mają
  * minimum 10 sztuk, więc cena jednostkowa byłaby ofertą, której nie da się
@@ -58,14 +60,6 @@ import { plainShotsForColor, showcaseSrc } from '@/lib/showcase';
 export const dynamic = 'force-static';
 
 /**
- * Format wystawiony w feedzie. Dziś `DL` jest jedynym, który da się kupić —
- * C6 i K4 mają w katalogu status „Dostępne wkrótce", a oferta na produkt,
- * którego konfigurator nie przyjmuje, jest ofertą nieprawdziwą.
- */
-const FORMAT: FormatId = 'DL';
-const SPEC = FORMAT_MAP[FORMAT];
-
-/**
  * Kategoria z taksonomii produktów Google (pl-PL): „Artykuły biurowe >
  * Artykuły różne > Artykuły papiernicze > Koperty". Google przypisuje
  * kategorię także sam, ale przypisanie automatyczne bywa zgrubne, a od
@@ -84,14 +78,17 @@ function xml(value: string): string {
 }
 
 /**
- * Pozycje feedu — po jednej na opublikowany odcień, w kolejności katalogowej.
+ * Pozycje feedu — po jednej na opublikowany odcień w każdym formacie, w którym
+ * da się go zamówić (`formatsForColor()`). Format zapowiedziany i odcień spoza
+ * formatu do feedu nie wchodzą: konfigurator takiej pary nie przyjmie.
  *
  * Lista odcieni pochodzi z `colorPages()`, czyli z rejestru **opublikowanych
  * stron**. Feed nie może wyprzedzić treści: oferta wskazująca adres, którego
  * nie ma, kończy się odrzuceniem pozycji i wizytą crawlera na 404.
  */
 function feedItems(): string[] {
-  return colorPages().flatMap(({ color }) => {
+  return colorPages().flatMap(({ color }) => formatsForColor(color.id).flatMap((spec) => {
+    const format = spec.id;
     /*
      * Zdjęcia oferty: wyłącznie koperta **gładka** w tym odcieniu.
      *
@@ -107,9 +104,10 @@ function feedItems(): string[] {
      * strony docelowej — i kadr aranżacyjny odcienia, jeśli pokazuje kopertę
      * czystą (`plainShotsForColor()`).
      */
-    const plainShots = plainShotsForColor(color.id).map(showcaseSrc);
+    /* Kadry aranżacyjne pokazują kopertę DL, więc oferta C6 ich nie dostaje. */
+    const plainShots = format === 'DL' ? plainShotsForColor(color.id).map(showcaseSrc) : [];
 
-    const images = [color.images?.[FORMAT], ...plainShots]
+    const images = [color.images?.[format], ...plainShots]
       .filter((path): path is string => Boolean(path))
       .map((path) => `${SITE_URL}${path}`);
 
@@ -121,7 +119,7 @@ function feedItems(): string[] {
     const product = colorEnvelopeProductJsonLd({
       colorId: color.id,
       colorName: color.name,
-      format: FORMAT,
+      format,
       weight: color.weight,
       finish: color.finish,
       images,
@@ -145,7 +143,7 @@ function feedItems(): string[] {
      * w liczbie mnogiej przy kwocie 2,58 zł czytałby się jak cena opakowania.
      * (Minimum zakupu to dziś `moqWithoutPrint` sztuk — patrz nagłówek pliku.)
      */
-    const title = `Koperta ozdobna ${FORMAT} ${SPEC.dimensions}, kolor: ${color.name}${
+    const title = `Koperta ozdobna ${format} ${spec.dimensions}, kolor: ${color.name}${
       weight ? `, ${weight}` : ''
     }`;
 
@@ -177,7 +175,7 @@ ${extraImages.map((image) => `      <g:additional_image_link>${image}</g:additio
       <g:brand>Envelopes</g:brand>
       <g:mpn>${product.sku}</g:mpn>
       <g:google_product_category>${GOOGLE_PRODUCT_CATEGORY}</g:google_product_category>
-      <g:product_type>Koperty ozdobne &gt; Koperty ${FORMAT}</g:product_type>
+      <g:product_type>Koperty ozdobne &gt; Koperty ${format}</g:product_type>
       <g:color>${xml(color.name)}</g:color>
       <g:material>${xml(product.material)}</g:material>
       <g:size>${xml(product.size)}</g:size>
@@ -190,7 +188,7 @@ ${extraImages.map((image) => `      <g:additional_image_link>${image}</g:additio
       </g:shipping>
     </item>`,
     ];
-  });
+  }));
 }
 
 function body(): string {
@@ -199,7 +197,7 @@ function body(): string {
   <channel>
     <title>Envelopes — koperty ozdobne</title>
     <link>${SITE_URL}</link>
-    <description>Koperty ozdobne ${FORMAT} ${SPEC.dimensions} z papieru barwionego w masie, w odcieniach katalogowych. Ceny brutto w PLN, wysyłka kurierem na terenie Polski.</description>
+    <description>Koperty ozdobne ${AVAILABLE_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ')} z papieru barwionego w masie, w odcieniach katalogowych. Ceny brutto w PLN, wysyłka kurierem na terenie Polski.</description>
 ${feedItems().join('\n')}
   </channel>
 </rss>

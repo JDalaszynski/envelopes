@@ -6,6 +6,7 @@ import {
   PRINT_MIN_DPI,
   PRINT_SAFE_MARGIN_MM,
   UPCOMING_FORMATS,
+  colorsInFormat,
   maxInsertSize,
 } from '@/lib/catalog';
 import { getAllPosts } from '@/lib/blog';
@@ -32,7 +33,7 @@ import { SITE_URL } from '@/lib/seo';
  *
  * Sekcja „Czego Envelopes nie oferuje" jest tu celowo: modele wypełniają luki
  * w wiedzy tym, co typowe dla branży — okienkiem adresowym, odbiorem osobistym,
- * rabatem ilościowym, formatem C6 „bo każdy sklep z kopertami go ma". Jedno
+ * rabatem ilościowym, formatem C5 „bo każdy sklep z kopertami go ma". Jedno
  * zdanie zaprzeczenia działa lepiej niż dziesięć zdań o tym, co jest.
  */
 
@@ -46,6 +47,12 @@ function net(gross: number): string {
 const DL = FORMAT_MAP.DL;
 const MAX_INSERT = maxInsertSize(DL);
 const PLAIN = DEFAULT_PRICING.base.DL;
+const C6 = FORMAT_MAP.C6;
+const C6_MAX_INSERT = maxInsertSize(C6);
+const C6_COLORS = colorsInFormat('C6');
+const DL_ONLY = COLORS.filter((color) => !C6_COLORS.includes(color))
+  .map((color) => color.name)
+  .join(', ');
 const PRINTED = round2(PLAIN + DEFAULT_PRICING.print);
 const PERSONALIZED = round2(PLAIN + DEFAULT_PRICING.personalization);
 const FULL = round2(PLAIN + DEFAULT_PRICING.print + DEFAULT_PRICING.personalization);
@@ -163,7 +170,7 @@ function body(): string {
 
   return `# Envelopes — koperty ozdobne z nadrukiem i adresowaniem
 
-> Polski sklep internetowy z kopertami ozdobnymi w formacie DL ${DL.dimensions}, dostępnymi w ${COLORS.length} kolorach papieru barwionego w masie. Sprzedaż wyłącznie wysyłkowa, na terenie Polski. Do koperty można zamówić nadruk logo firmowego oraz personalizację, czyli nadruk indywidualnych danych odbiorcy. Cena jest widoczna w konfiguratorze przed złożeniem zamówienia i nie wymaga zapytania ofertowego.
+> Polski sklep internetowy z kopertami ozdobnymi z papieru barwionego w masie: format DL ${DL.dimensions} w ${COLORS.length} kolorach i format C6 ${C6.dimensions} w ${C6_COLORS.length} kolorach. Sprzedaż wyłącznie wysyłkowa, na terenie Polski. Do koperty można zamówić nadruk logo firmowego oraz personalizację, czyli nadruk indywidualnych danych odbiorcy. Cena jest widoczna w konfiguratorze przed złożeniem zamówienia i nie wymaga zapytania ofertowego.
 
 Adres serwisu: ${SITE_URL}
 Sprzedawca: ${CONTACT_DETAILS.company}, ${CONTACT_DETAILS.address}, NIP ${CONTACT_DETAILS.nip}
@@ -171,23 +178,26 @@ Kontakt: ${CONTACT_DETAILS.email}, tel. ${CONTACT_DETAILS.phone} (${CONTACT_DETA
 
 ## Produkt — fakty
 
-- Format w sprzedaży: DL ${DL.dimensions} (${(DL.width / 10).toFixed(0)} × ${(DL.height / 10).toFixed(0)} cm). To jedyny format, który można dziś zamówić.
+- Formaty w sprzedaży: DL ${DL.dimensions} (${(DL.width / 10).toFixed(0)} × ${(DL.height / 10).toFixed(0)} cm) i C6 ${C6.dimensions} (11,4 × 16,2 cm). Oba gładkie, z nadrukiem i z adresowaniem.
 - Formaty zapowiedziane, niedostępne do zamówienia: ${UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(', ')}.
-- Liczba kolorów: ${COLORS.length}. Wszystkie w tej samej cenie.
+- Liczba kolorów: ${COLORS.length} w formacie DL, ${C6_COLORS.length} w formacie C6 (bez odcieni: ${DL_ONLY}). W obrębie formatu wszystkie kosztują tyle samo.
 - Gramatura papieru: ${WEIGHTS}. Papier barwiony w masie — kolor sięga w głąb arkusza.
 - Wykończenia bez dopłaty: ${FINISHES}.
 - Okienko adresowe: brak na całej ofercie. Przednia ścianka jest jednolitą płaszczyzną papieru.
-- Największa wkładka mieszcząca się w kopercie DL: ${MAX_INSERT.short} × ${MAX_INSERT.long} mm.
-- Arkusz A4 mieści się po złożeniu na trzy (99 × 210 mm). Rozłożony płasko ani złożony na pół (148 × 210 mm) — nie mieści się.
+- Największa wkładka mieszcząca się w kopercie DL: ${MAX_INSERT.short} × ${MAX_INSERT.long} mm. W kopercie C6: ${C6_MAX_INSERT.short} × ${C6_MAX_INSERT.long} mm.
+- Koperta C6 mieści kartkę A6 bez składania, kartkę A5 złożoną na pół i zdjęcie 10 × 15 cm.
+- W kopercie DL arkusz A4 mieści się po złożeniu na trzy (99 × 210 mm). Rozłożony płasko ani złożony na pół (148 × 210 mm) — nie mieści się.
 
 ## Cennik (brutto za sztukę, PLN)
 
 - Koperta gładka DL: ${formatPrice(PLAIN)} (${net(PLAIN)} netto).
-- Nadruk logo firmowego: dopłata ${formatPrice(DEFAULT_PRICING.print)} za sztukę, razem ${formatPrice(PRINTED)} (${net(PRINTED)} netto).
-- Nadruk na zamknięciu (klapce z tyłu koperty): dopłata ${formatPrice(DEFAULT_PRICING.backPrint)} za sztukę, niezależna od nadruku na przodzie. Grafikę na klapkę (np. logo, sygnet albo adres zwrotny) klient przesyła osobnym plikiem. Nadruk na przodzie i na zamknięciu razem: ${formatPrice(BOTH_SIDES)} (${net(BOTH_SIDES)} netto).
-- Personalizacja, czyli nadruk danych odbiorcy: dopłata ${formatPrice(DEFAULT_PRICING.personalization)} za sztukę, razem ${formatPrice(PERSONALIZED)} (${net(PERSONALIZED)} netto).
-- Nadruk logo i personalizacja jednocześnie: ${formatPrice(FULL)} (${net(FULL)} netto).
+- Koperta gładka C6: ${formatPrice(DEFAULT_PRICING.base.C6)} (${net(DEFAULT_PRICING.base.C6)} netto).
+- Nadruk logo firmowego: dopłata ${formatPrice(DEFAULT_PRICING.print)} za sztukę, z kopertą DL razem ${formatPrice(PRINTED)} (${net(PRINTED)} netto).
+- Nadruk na zamknięciu (klapce z tyłu koperty): dopłata ${formatPrice(DEFAULT_PRICING.backPrint)} za sztukę, niezależna od nadruku na przodzie. Grafikę na klapkę (np. logo, sygnet albo adres zwrotny) klient przesyła osobnym plikiem. Koperta DL z nadrukiem na przodzie i na zamknięciu: ${formatPrice(BOTH_SIDES)} (${net(BOTH_SIDES)} netto).
+- Personalizacja, czyli nadruk danych odbiorcy: dopłata ${formatPrice(DEFAULT_PRICING.personalization)} za sztukę, z kopertą DL razem ${formatPrice(PERSONALIZED)} (${net(PERSONALIZED)} netto).
+- Koperta DL z nadrukiem logo i personalizacją jednocześnie: ${formatPrice(FULL)} (${net(FULL)} netto).
 - Tryb ekspresowy: dopłata ${formatPrice(DEFAULT_PRICING.express)} za sztukę.
+- Dopłaty za nadruk, personalizację i ekspres są takie same w DL i C6.
 - Dostawa: ${formatPrice(DELIVERY_COST)} (${net(DELIVERY_COST)} netto), naliczana raz na całe zamówienie, niezależnie od liczby kopert i liczby pozycji.
 - Cena jednostkowa nie zależy od nakładu. Rabatów ilościowych nie ma — koperta przy 10 i przy 1 000 sztuk kosztuje tyle samo.
 - Stawka VAT: ${(DEFAULT_PRICING.vatRate * 100).toFixed(0)} %.
@@ -249,7 +259,7 @@ Te punkty są tu po to, żeby nie trzeba było ich zgadywać z tego, co typowe d
 - Nie ma odbioru osobistego. Sprzedaż jest wyłącznie wysyłkowa.
 - Nie ma wysyłki zagranicznej w standardowej ofercie — wyłącznie po indywidualnym uzgodnieniu.
 - Nie ma kopert z okienkiem adresowym.
-- Nie ma formatów innych niż DL. C6 i K4 są zapowiedziane, ale nie można ich zamówić — ani gładkich, ani z nadrukiem.
+- Nie ma formatów innych niż DL i C6. K4 jest zapowiedziany, ale nie można go zamówić — ani gładkiego, ani z nadrukiem. Kopert C5, C4, B5 i B4 nie ma w katalogu.
 - Nie ma rabatów ilościowych ani progu darmowej dostawy.
 - Nie ma dopłat za kolor: wykończenia perłowe, metaliczne i papier eko kosztują tyle samo co biel.
 - Koperty z nadrukiem i z personalizacją nie podlegają zwrotowi z tytułu odstąpienia od umowy — są wykonywane na indywidualne zamówienie (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta). Koperty gładkie podlegają zwrotowi w ciągu 14 dni na zasadach ogólnych.

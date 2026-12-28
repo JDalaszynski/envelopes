@@ -558,10 +558,14 @@ export default function PrintedEnvelopesPage() {
               nadruku, więc zdjęcie ma tu wartość wyjaśniającą, a nie ozdobną. */}
           <div className="grid grid-2" style={{ alignItems: 'center' }}>
             <p style={{ maxWidth: '68ch', marginBottom: 0 }}>
-              Nadruk wykonujemy na kopercie DL o wymiarach {DL.dimensions}. To jedyny format dostępny
-              dziś w sprzedaży — koperty C6 {FORMAT_MAP.C6.dimensions} i K4{' '}
-              {FORMAT_MAP.K4.dimensions} mają w katalogu status „Dostępne wkrótce". Wszystkie koperty
-              Envelopes są bez okienka adresowego, więc nadruk może objąć całą przednią ściankę
+              Nadruk wykonujemy na kopertach DL {DL.dimensions} i C6 {FORMAT_MAP.C6.dimensions}, za
+              taką samą dopłatą w obu formatach. Parametry w tabeli dotyczą koperty DL, a cenę
+              i podgląd drugiego formatu pokaże konfigurator:{' '}
+              <ConfigureLink format="C6" print>
+                koperty C6 z nadrukiem
+              </ConfigureLink>
+              . Format K4 {FORMAT_MAP.K4.dimensions} ma w katalogu status „Dostępne wkrótce".
+              Wszystkie koperty Envelopes są bez okienka adresowego, więc nadruk może objąć całą przednią ściankę
               z zachowaniem {PRINT_SAFE_MARGIN_MM} mm marginesu od krawędzi. Co zmieści się w środku i jak format wypada
               na tle C6 i K4 — opisaliśmy na stronie{' '}
               <Link href="/koperty-dl">wymiary kopert DL</Link>.

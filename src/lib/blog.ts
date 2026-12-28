@@ -26,6 +26,7 @@ import {
   PRINT_SAFE_MARGIN_MM,
   STANDARD_INSERTS,
   UPCOMING_FORMATS,
+  colorsInFormat,
   fitsInFormat,
   formatMm,
   hasSurfaceFinish,
@@ -355,20 +356,22 @@ interface InsertVerdict {
 }
 
 /**
- * Format dla wkładki. Kolejność szukania jest sprzedażowa, nie geometryczna:
- * najpierw formaty, które da się dziś kupić, dopiero potem zapowiedziane.
- * Odwrotna kolejność podpowiadałaby kopertę C6 do wizytówki — mniejszą, ale
- * ze statusem „Dostępne wkrótce", czyli obietnicę bez pokrycia (brief pkt 4.2).
+ * Format dla wkładki. Najpierw formaty, które da się dziś kupić, dopiero potem
+ * zapowiedziane (brief pkt 4.2). Wśród sprzedawanych wygrywa mniejszy, bo tak
+ * brzmi zasada z wpisu: w mniejszej kopercie wkładka mniej się przesuwa.
  */
 function verdictForInsert(insert: StandardInsert): InsertVerdict {
-  const sellable = AVAILABLE_FORMATS.find((format) => fitsInFormat(insert, format).fits);
+  const sellable = [...AVAILABLE_FORMATS]
+    .sort((a, b) => a.width * a.height - b.width * b.height)
+    .find((format) => fitsInFormat(insert, format).fits);
   if (sellable) return { insert, format: sellable, available: true };
   const upcoming = UPCOMING_FORMATS.find((format) => fitsInFormat(insert, format).fits);
   return { insert, format: upcoming, available: false };
 }
 
 const INSERT_VERDICTS = STANDARD_INSERTS.map(verdictForInsert);
-const SELLABLE_INSERT_COUNT = INSERT_VERDICTS.filter((verdict) => verdict.available).length;
+/** Ile z tych wkładek wchodzi do DL — nie to samo, co „mieści się w którymś formacie”. */
+const DL_INSERT_COUNT = STANDARD_INSERTS.filter((insert) => fitsInFormat(insert, DL_FORMAT).fits).length;
 
 /** Stosunek dłuższego boku do krótszego — „2" dla DL, „1" dla K4. */
 function sideRatio(format: EnvelopeFormat): string {
@@ -390,7 +393,7 @@ const FORMAT_SHAPES: Record<FormatId, string> = {
   K4: `Kwadratowa i szeroka — zaproszenie ${insertMm(SQUARE_INVITE)}`,
 };
 
-/** Formaty zapowiedziane wypisane zdaniem: „C6 114 × 162 mm i K4 155 × 155 mm". */
+/** Formaty zapowiedziane wypisane zdaniem: „K4 155 × 155 mm". */
 const UPCOMING_FORMATS_LABEL = UPCOMING_FORMATS.map(
   (format) => `${format.id} ${format.dimensions}`
 ).join(' i ');
@@ -692,7 +695,7 @@ function alternativeLabel(items: string[]): string {
 const WEIGHT_NUMBERS_LABEL = listLabel(WEIGHT_GROUPS.map((group) => String(group.grams)));
 
 /**
- * Nazwa odcienia ze statusem z katalogu. Format DL jest jedynym sprzedawanym,
+ * Nazwa odcienia ze statusem z katalogu. Cała paleta jest w DL,
  * więc to on rozstrzyga o dostępności; wpis nie obiecuje odcienia, którego
  * chwilowo nie ma w magazynie.
  */
@@ -774,7 +777,7 @@ const WEIGHT_TRIAL = calculatePrice({
 });
 const WEIGHT_TRIAL_WITH_DELIVERY = round2(WEIGHT_TRIAL.gross + DELIVERY_COST);
 
-/** Formaty zapowiedziane samymi symbolami i wspólny status: „C6 i K4", „Dostępne wkrótce". */
+/** Formaty zapowiedziane samymi symbolami i wspólny status: „K4", „Dostępne wkrótce". */
 const UPCOMING_IDS_LABEL = UPCOMING_FORMATS.map((format) => format.id).join(' i ');
 const UPCOMING_BADGE = UPCOMING_FORMATS[0]?.badge ?? 'Dostępne wkrótce';
 
@@ -1231,8 +1234,9 @@ const POSTS: BlogPost[] = [
        zero terminów — należą do `/`, F1 i poz. 9. Wpis nie ma własnego
        `FAQPage`: dane strukturalne pytań zostają na filarze (zasada z poz. 7).
 
-       Żaden odnośnik i żadne CTA nie prowadzi do formatów C6 i K4 — mają
-       w katalogu `disabled: true` (brief pkt 4.2). */
+       C6 jest w sprzedaży od 28 grudnia 2026 i ma w tekście odnośnik do
+       konfiguratora. Do K4 nie prowadzi nic: ma w katalogu `disabled: true`
+       (brief pkt 4.2). */
     slug: 'jaki-format-koperty-wybrac-do-wkladki',
     title: 'Jaki format koperty wybrać do wkładki',
     /* Lead zasila `description`. Metoda, nie parametr — parametry stoją
@@ -1243,7 +1247,7 @@ const POSTS: BlogPost[] = [
     /* Akapit o dyplomach i certyfikatach — odsyła do LP poz. 27.
        24 września: odesłanie do wpisu o kopertach na zaproszenia (poz. 41). */
     /* 22 grudnia 2026: nowy opis */
-    updated: '2026-12-22',
+    updated: '2026-12-28',
     readingMinutes: 6,
     colorId: 'taupe',
     format: 'DL',
@@ -1257,7 +1261,7 @@ const POSTS: BlogPost[] = [
       'jaka koperta do wkładki',
       'dobór formatu koperty',
     ],
-    intro: `Format koperty dobiera się od wkładki, a nie odwrotnie. Mierzą Państwo wkład w tej postaci, w jakiej trafi do środka — już złożony — dokładają ${INSERT_CLEARANCE_MM} mm zapasu do każdego z dwóch wymiarów i wybierają najmniejszą kopertę, która obu tym wymiarom sprosta. Koperta DL ${DL_FORMAT.dimensions} przyjmuje wkładki do ${DL_MAX_INSERT.short} × ${DL_MAX_INSERT.long} mm, czyli ${SELLABLE_INSERT_COUNT} z ${STANDARD_INSERTS.length} wkładek, o które pytają Państwo najczęściej. Poniżej rozpisujemy tę metodę i mówimy, co zrobić z wkładką, która się w tym formacie nie mieści.`,
+    intro: `Format koperty dobiera się od wkładki, a nie odwrotnie. Mierzą Państwo wkład w tej postaci, w jakiej trafi do środka — już złożony — dokładają ${INSERT_CLEARANCE_MM} mm zapasu do każdego z dwóch wymiarów i wybierają najmniejszą kopertę, która obu tym wymiarom sprosta. Koperta DL ${DL_FORMAT.dimensions} przyjmuje wkładki do ${DL_MAX_INSERT.short} × ${DL_MAX_INSERT.long} mm, czyli ${DL_INSERT_COUNT} z ${STANDARD_INSERTS.length} wkładek, o które pytają Państwo najczęściej. Koperta C6 ${FORMAT_MAP.C6.dimensions} jest krótsza i lepiej trzyma kartkę A6, zdjęcie i małe karty. Poniżej rozpisujemy tę metodę i mówimy, co zrobić z wkładką, która się w tych formatach nie mieści.`,
     sections: [
       {
         id: 'od-wkladki-do-formatu',
@@ -1290,7 +1294,7 @@ const POSTS: BlogPost[] = [
           `Zapas ${INSERT_CLEARANCE_MM} mm w każdym wymiarze jest po to, żeby wkładkę dało się wsunąć jednym ruchem i wyjąć bez szarpania. Wkładka dopasowana co do milimetra teoretycznie wchodzi, w praktyce zahacza rogiem o brzeg i zagina się przy wkładaniu.`,
           'Przy jednej kopercie to drobiazg. Przy serii kilkuset ten sam luz decyduje o tym, ile trwa pakowanie i ile sztuk trzeba odłożyć, bo wkładka poszła krzywo albo róg się załamał.',
           `Granicę traktujemy dosłownie. Kartka A6 ${insertMm(A6_SHEET)} zostawia w kopercie DL dokładnie ${formatMm(A6_CLEARANCE)} mm na krótszym boku i to jest dolna granica, przy której uznajemy wkładkę za dopasowaną. Wszystko poniżej opisujemy jako niemieszczące się, nawet jeśli fizycznie da się to wcisnąć.`,
-          `Zbyt duży luz też ma swoją cenę, choć mniejszą. Wizytówka ${insertMm(BUSINESS_CARD)} przesuwa się w kopercie DL swobodnie i po otwarciu bywa nie tam, gdzie ją włożono — dlatego drobne wkładki wysyła się zwykle razem z listem, który wypełnia kopertę.`,
+          `Zbyt duży luz też ma swoją cenę, choć mniejszą. Wizytówka ${insertMm(BUSINESS_CARD)} przesuwa się i w kopercie DL, i w mniejszej C6, a po otwarciu bywa nie tam, gdzie ją włożono — dlatego drobne wkładki wysyła się zwykle razem z listem, który wypełnia kopertę.`,
         ],
       },
       {
@@ -1333,11 +1337,11 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'poza-formatem',
-        heading: 'Co zrobić, gdy wkładka nie mieści się w kopercie DL',
+        heading: 'Co zrobić, gdy wkładka nie mieści się w kopercie DL ani C6',
         paragraphs: [
-          `Dwie wkładki z tabeli nie wchodzą dziś do żadnej koperty, którą da się u nas zamówić: arkusz A4 złożony na pół ${insertMm(A4_HALF)} i arkusz A4 bez składania ${insertMm(A4_FLAT)}. Drogi wyjścia są trzy i warto je rozważyć w tej kolejności.`,
+          `Dwie wkładki z tabeli nie wchodzą do żadnej koperty z naszego katalogu: arkusz A4 złożony na pół ${insertMm(A4_HALF)} i arkusz A4 bez składania ${insertMm(A4_FLAT)}. Drogi wyjścia są trzy i warto je rozważyć w tej kolejności.`,
           'Pierwsza to inne złożenie. Arkusz złożony na trzy zamiast na pół rozwiązuje sprawę w większości korespondencji firmowej, nie wymaga zmiany po naszej stronie i nie przesuwa terminu wysyłki.',
-          `Druga to poczekanie na format. Koperty ${UPCOMING_FORMATS_LABEL} mają w katalogu status „Dostępne wkrótce" — nie da się ich zamówić ani gładkich, ani z nadrukiem, i żaden odnośnik w tym wpisie do nich nie prowadzi. Zaproszenie kwadratowe jest właśnie tym przypadkiem: przyjmie je format K4, którego dziś nie sprzedajemy. Jak w kopercie DL leżą zaproszenia o innych wymiarach — i które z nich się w niej przesuwają — pokazujemy w poradniku [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).`,
+          `Druga to inny format. Kartkę A6 i zdjęcie, które w DL się przesuwają, przyjmie [koperta C6](/?format=C6#konfigurator). Zaproszenie kwadratowe wymaga koperty ${UPCOMING_FORMATS_LABEL}, która ma w katalogu status „Dostępne wkrótce" i nie da się jej jeszcze zamówić. Jak w kopercie DL leżą zaproszenia o innych wymiarach — i które z nich się w niej przesuwają — pokazujemy w poradniku [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).`,
           'Trzecia to koperta spoza naszej oferty. Dyplomu A4, który nie może być zginany, nie zmieści żaden format z tego katalogu i mówimy to wprost, zamiast proponować złożenie, które zniszczy dokument.',
         ],
       },
@@ -1354,7 +1358,7 @@ const POSTS: BlogPost[] = [
           'Wymiar netto z pliku graficznego, po przycięciu, bez spadów',
           'Sprawdzone, czy wkładkę wolno złożyć inaczej, jeśli nie mieści się na szerokości',
           'Kształt wkładki, a nie sama jej powierzchnia — kwadrat wymaga innej koperty niż prostokąt',
-          `Format DL ${DL_FORMAT.dimensions} jako punkt wyjścia: to jedyny format, który zamówią Państwo dziś`,
+          `Format DL ${DL_FORMAT.dimensions} na arkusz złożony na trzy, C6 ${FORMAT_MAP.C6.dimensions} na kartkę A6 i zdjęcie`,
         ],
       },
     ],
@@ -3587,9 +3591,9 @@ const POSTS: BlogPost[] = [
          publikacji poz. 43 — jednym odsyłaczem do tego wpisu (sekcja
          `jak-wlozyc`).
 
-       Formaty C6 i K4 występują wyłącznie ze statusem z katalogu — żaden
-       odnośnik ani przycisk do nich nie prowadzi (brief pkt 4.2). Zapisu na
-       powiadomienie o dostępności nadal nie ma w kodzie, więc wpis — jak
+       C6 jest w sprzedaży od 28 grudnia 2026, więc karta A6 dostaje odnośnik
+       do konfiguratora. K4 występuje wyłącznie ze statusem z katalogu, bez
+       odnośnika i przycisku (brief pkt 4.2). Zapisu na powiadomienie o dostępności nadal nie ma w kodzie, więc wpis — jak
        poz. 25 — odsyła właściciela zaproszenia kwadratowego do formularza
        kontaktowego. `FAQPage` zostaje na filarze. */
     slug: 'koperty-na-zaproszenia-jak-dobrac-koperte-dl',
@@ -3604,7 +3608,7 @@ const POSTS: BlogPost[] = [
     category: 'Poradniki',
     date: '2026-09-24',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-12-22',
+    updated: '2026-12-28',
     readingMinutes: 6,
     colorId: 'blekit-lupkowy',
     format: 'DL',
@@ -3660,7 +3664,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           `Tak, zaproszenie A6 wejdzie do koperty DL, ale nie będzie w niej leżeć stabilnie. Na szerokości zostaje ${formatMm(A6_IN_DL.clearanceShort)} mm, a na długości aż ${formatMm(A6_IN_DL.clearanceLong)} mm wolnego miejsca. Karta zsuwa się do jednego końca koperty, a reszta zostaje pusta.`,
           'Pusta część koperty nie ma w środku nic sztywnego, więc zgina się łatwiej niż ta, w której leży karta. Zaproszeń wręczanych osobiście zwyczajowo się nie zakleja, a z niezaklejonej koperty przesuwająca się karta potrafi wysunąć się przy wręczaniu.',
-          `Kopertą projektowaną pod kartę A6 jest format C6 ${FORMAT_MAP.C6.dimensions}. W katalogu Envelopes ma dziś status „${FORMAT_MAP.C6.badge}" i nie da się go zamówić. W kopercie DL kartę A6 stabilizuje drugi element o długości koperty: jeśli do zaproszenia dołączają Państwo program albo mapkę dojazdu w formacie DL, położone za zaproszeniem wypełnią resztę miejsca. Gdy zaproszenia nie są jeszcze wydrukowane, prostszy jest wymiar DL — piszemy o nim w dalszej części.`,
+          `Kopertą projektowaną pod kartę A6 jest format C6 ${FORMAT_MAP.C6.dimensions}. Zamówią ją Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w ${colorsInFormat('C6').length} kolorach, gładką albo z nadrukiem: [skonfiguruj koperty C6](/?format=C6#konfigurator). Jeśli mają Państwo już koperty DL, kartę A6 stabilizuje w nich drugi element o długości koperty: program albo mapka dojazdu w formacie DL, położone za zaproszeniem, wypełnią resztę miejsca.`,
         ],
       },
       {
@@ -3668,8 +3672,8 @@ const POSTS: BlogPost[] = [
         heading: 'Czy zaproszenie kwadratowe lub A5 zmieści się w kopercie DL',
         paragraphs: [
           `Nie. Zaproszenie kwadratowe ${insertCm(INVITE_SQUARE)} jest o ${formatMm(SQUARE_OVERHANG)} mm szersze niż koperta DL, a karta A5 — o ${formatMm(A5_OVERHANG)} mm. W obu przypadkach przeszkodą jest szerokość, a tej nie nadrobi ani długość koperty, ani inne ułożenie karty.`,
-          `Zaproszenie kwadratowe wymaga koperty kwadratowej. W katalogu Envelopes jest nią format K4, który — tak jak C6 — ma dziś status „${FORMAT_MAP.K4.badge}". Jeśli zaproszenia są już wydrukowane w kwadracie, prosimy o wiadomość przez [formularz kontaktowy](/kontakt): odpowiemy, na jakim etapie jest uruchomienie tego formatu.`,
-          'Płaska karta A5 wymaga koperty C5, której w naszym katalogu nie ma. Jej wymiar i pozostałe formaty podaje poradnik [wymiary kopert](/blog/wymiary-kopert). Jeśli zaproszenie A5 jest składane na pół, po złożeniu ma wymiar A6 i wchodzi do koperty DL tak, jak opisaliśmy wyżej — z tym samym luzem na długości.',
+          `Zaproszenie kwadratowe wymaga koperty kwadratowej. W katalogu Envelopes jest nią format K4, który ma dziś status „${FORMAT_MAP.K4.badge}". Jeśli zaproszenia są już wydrukowane w kwadracie, prosimy o wiadomość przez [formularz kontaktowy](/kontakt): odpowiemy, na jakim etapie jest uruchomienie tego formatu.`,
+          'Płaska karta A5 wymaga koperty C5, której w naszym katalogu nie ma. Jej wymiar i pozostałe formaty podaje poradnik [wymiary kopert](/blog/wymiary-kopert). Jeśli zaproszenie A5 jest składane na pół, po złożeniu ma wymiar A6: wypełnia kopertę C6, a w DL ma ten sam luz na długości, co karta A6.',
         ],
       },
       {
@@ -3689,7 +3693,7 @@ const POSTS: BlogPost[] = [
           `Pod kopertę DL najlepiej zamówić zaproszenie o wymiarze netto ${insertCm(INVITE_DL)} — po przycięciu, bez spadów. Taka karta zostawia w kopercie luz ${slackLabel(INVITE_DL_FIT)}, więc wchodzi jednym ruchem i nie przesuwa się w środku.`,
           `Zaproszenie składane zamawia się w formacie otwartym dwa razy szerszym — ${insertCm(INVITE_DL_OPEN)} — który po złożeniu na pół daje ten sam wymiar. Tak samo działa arkusz A4 złożony na trzy. W obu przypadkach o kopercie decyduje wymiar po złożeniu i to on powinien stać w zamówieniu jako docelowy.`,
           'Orientacja projektu nie wpływa na dopasowanie. Zaproszenie pionowe i poziome o tym samym wymiarze wchodzą do koperty DL tak samo, bo kartę zawsze wsuwa się dłuższą krawędzią.',
-          'Jeśli projekt jest jeszcze otwarty, a do wyboru są karta A6 i format DL, wymiar DL od razu rozstrzyga sprawę koperty. Taką kopertę zamówią Państwo dziś — gładką albo z nadrukiem, w każdym kolorze z [palety na stronie głównej](/#kolory).',
+          `Jeśli projekt jest jeszcze otwarty, a do wyboru są karta A6 i format DL, o wyborze może zdecydować kolor. Kopertę DL zamówią Państwo w każdym kolorze z [palety na stronie głównej](/#kolory), a C6 w ${colorsInFormat('C6').length} z nich. Obie są gładkie albo z nadrukiem.`,
         ],
       },
       {
@@ -3711,7 +3715,7 @@ const POSTS: BlogPost[] = [
           `Zaproszenie po złożeniu i przycięciu nie przekracza ${DL_MAX_INSERT.short} × ${DL_MAX_INSERT.long} mm`,
           'Najszerszy punkt zmierzony razem z kokardą, zawieszką i opaską',
           'Karty dołączane do zaproszenia mieszczą się w jego obrysie, a cały komplet nie napina klapki',
-          'Karta A6 ma w kopercie drugi element w formacie DL albo akceptują Państwo, że będzie się przesuwać',
+          'Karta A6 jedzie w kopercie C6 albo ma w kopercie DL drugi element, który wypełnia resztę miejsca',
           'Zaproszenie kwadratowe i płaskie A5 czekają na inny format — do koperty DL nie wejdą',
           `Nowy projekt zaproszenia ma wymiar netto ${insertCm(INVITE_DL)}`,
         ],
@@ -3755,8 +3759,8 @@ const POSTS: BlogPost[] = [
          słownik doboru) nie należy do tego wpisu. Fraza `koperty na
          zaproszenia ślubne` nie wchodzi do `keywords`.
 
-       Zapis na powiadomienie o C6 i K4 nadal nie istnieje w kodzie, więc
-       właściciel zaproszeń w tych formatach dostaje odsyłacz do formularza
+       C6 jest w sprzedaży od 28 grudnia 2026. Zapis na powiadomienie o K4
+       nie istnieje w kodzie, więc właściciel zaproszeń kwadratowych dostaje odsyłacz do formularza
        kontaktowego — jak w poz. 25 i 41. Żaden odnośnik ani przycisk nie
        prowadzi do formatu spoza oferty (brief pkt 4.2). `FAQPage` zostaje
        na filarze. */
@@ -3771,7 +3775,7 @@ const POSTS: BlogPost[] = [
     category: 'Poradniki',
     date: '2026-09-24',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -3782,7 +3786,7 @@ const POSTS: BlogPost[] = [
        `co-daje-druk-adresow` mówi wprost, co widać na zdjęciu, i że każdy
        adres z listy jest inny. Ostrzeżenie z `showcase.ts` (kadr nie może
        obiecywać formatu spoza oferty) jest spełnione: to koperta DL,
-       a wpis nie prowadzi do C6 ani K4. Kadr z imieniem i nazwiskiem
+       a wpis nie prowadzi do K4. Kadr z imieniem i nazwiskiem
        (`niebieska-koperta-dl-personalizacja-odreczna`) jest okładką poz. 14
        i wpis, który stałby obok niej w „Powiązanych", dublowałby zdjęcie. */
     showcaseFile: 'biala-perlowa-koperta-dl-nadruk-w-dniu-slubu',
@@ -3843,11 +3847,11 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'zaproszenia-w-formacie-dl',
-        heading: 'Adresowanie zaproszeń ślubnych w formacie DL',
+        heading: 'Adresowanie zaproszeń ślubnych w formacie DL i A6',
         paragraphs: [
-          `Adresowanie drukiem wykonujemy dziś wyłącznie na kopertach DL, więc opisane korzyści dotyczą zaproszeń, które po złożeniu mieszczą się w tym formacie. Zaproszenie w formacie DL ma ${insertCm(INVITE_DL)} i wypełnia kopertę tak samo jak list złożony na trzy. Jak leżą zaproszenia o innych wymiarach, pokazujemy w poradniku [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).`,
-          `Formaty ${UPCOMING_IDS_LABEL}, w których często zamawia się zaproszenia ślubne, mają w katalogu status „${UPCOMING_BADGE}” — adresowanie drukiem ich nie obejmuje, a żaden odnośnik w tym poradniku do nich nie prowadzi. Jeśli zaproszenia są już wydrukowane w takim wymiarze, prosimy o wiadomość przez [formularz kontaktowy](/kontakt).`,
-          'Gdy projekt zaproszeń jest jeszcze otwarty, wymiar DL od razu rozstrzyga sprawę koperty: taką kopertę z adresami gości zamówią Państwo już dziś.',
+          `Adresowanie drukiem wykonujemy na kopertach DL i C6. Zaproszenie w formacie DL ma ${insertCm(INVITE_DL)} i wypełnia kopertę tak samo jak list złożony na trzy. Jak leżą zaproszenia o innych wymiarach, pokazujemy w poradniku [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).`,
+          `Zaproszenie A6 pasuje do koperty C6 ${FORMAT_MAP.C6.dimensions}, a dopłata za adresowanie jest taka sama jak w DL: [koperty C6 z adresami gości](/?format=C6&personalizacja=1#konfigurator). Zaproszenia kwadratowe wymagają formatu ${UPCOMING_IDS_LABEL}, który ma w katalogu status „${UPCOMING_BADGE}”. Jeśli są już wydrukowane w kwadracie, prosimy o wiadomość przez [formularz kontaktowy](/kontakt).`,
+          'Gdy projekt zaproszeń jest jeszcze otwarty, wymiar DL albo A6 od razu rozstrzyga sprawę koperty: do obu zamówią Państwo koperty z adresami gości.',
         ],
       },
       {
@@ -4447,8 +4451,8 @@ const POSTS: BlogPost[] = [
        - wobec poz. 16: liczba dni pada raz, arytmetyka kalendarza zostaje tam;
        - wobec K7: bony i vouchery nie występują.
 
-       Formaty C6 i K4 występują wyłącznie ze statusem z katalogu — bez
-       odnośnika i bez przycisku (brief pkt 4.2). Dane strukturalne: `Article`,
+       C6 jest w sprzedaży od 28 grudnia 2026; K4 występuje wyłącznie ze
+       statusem z katalogu, bez odnośnika i przycisku (brief pkt 4.2). Dane strukturalne: `Article`,
        `BreadcrumbList`, `WebPage` oraz — pierwszy raz we wpisie — `FAQPage`
        z pytaniami, których pillar nie zadaje (pole `faq`). */
     slug: 'koperty-na-pieniadze-na-slub-format-i-kolor',
@@ -4462,7 +4466,7 @@ const POSTS: BlogPost[] = [
     date: '2026-10-08',
     /* Złoty wrócił do sprzedaży — z tabeli kolorów zniknął status z katalogu */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-12-22',
+    updated: '2026-12-28',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -4506,7 +4510,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           `Na ślub wystarcza koperta DL, czyli podłużna koperta o wymiarach ${DL_FORMAT.dimensions}. Banknoty wchodzą do niej płasko, a obok mieści się kartka z życzeniami w formacie DL albo A6.`,
           'Większej koperty nie trzeba szukać. Kartka w formacie DL wypełnia kopertę tak jak list złożony na trzy, a mniejsza ma w niej luz i przesuwa się wzdłuż koperty. Zasady dopasowania kart do koperty DL rozpisujemy w poradniku [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl) — dotyczą także kartek z życzeniami.',
-          `Koperty ${UPCOMING_IDS_LABEL}, pod które projektuje się kartki A6 i kwadratowe, mają w katalogu status „${UPCOMING_BADGE}” i dziś nie da się ich zamówić. Do ślubu najprościej wybrać więc kartkę, która leży w kopercie DL.`,
+          `Gdy kartka z życzeniami ma format A6, dopasowaną kopertą jest C6 ${FORMAT_MAP.C6.dimensions}. Banknoty też wchodzą do niej płasko: [zobacz koperty C6](/?format=C6#konfigurator). Kartka kwadratowa wymaga formatu ${UPCOMING_IDS_LABEL}, który ma w katalogu status „${UPCOMING_BADGE}”.`,
         ],
         table: {
           caption:
@@ -4627,7 +4631,7 @@ const POSTS: BlogPost[] = [
         },
         {
           question: 'Czy koperty na ślub są dostępne w formacie C6?',
-          answer: `Dziś nie. Format C6 ma w katalogu status „${FORMAT_MAP.C6.badge}” i nie da się go zamówić. Na ślub wystarcza koperta DL, w której banknoty leżą płasko, a obok mieści się kartka z życzeniami w formacie DL albo A6.`,
+          answer: `Tak. Kopertę C6 ${FORMAT_MAP.C6.dimensions} zamówią Państwo w ${colorsInFormat('C6').length} kolorach, od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Banknoty leżą w niej płasko, a obok mieści się kartka z życzeniami w formacie A6. Na kartkę podłużną lepsza będzie koperta DL.`,
         },
       ],
     },
@@ -4894,9 +4898,9 @@ const POSTS: BlogPost[] = [
          znormalizowane i jedno zdanie z odnośnikiem;
        - wymiary zaproszeń ma wpis `koperty-na-zaproszenia…`.
 
-       C6 i K4 nie są dziś w sprzedaży, a C5, C4, B5 i B4 nie ma w katalogu.
-       Wpis mówi to wprost, nie podaje terminu i nie prowadzi do nich żadnym
-       przyciskiem (brief pkt 4.2). Zapisu na powiadomienie nie ma w kodzie,
+       DL i C6 są w sprzedaży (C6 od 28 grudnia 2026) i mają odnośniki. K4 ma
+       status „Dostępne wkrótce", a C5, C4, B5 i B4 nie ma w katalogu. Wpis mówi
+       to wprost i nie prowadzi do nich żadnym przyciskiem (brief pkt 4.2). Zapisu na powiadomienie nie ma w kodzie,
        więc wpis go nie obiecuje.
 
        Źródła, odczyt 27.12.2026: ISO 269:1985 (tabela 2, pkt 4.3 i 6), status
@@ -4907,6 +4911,8 @@ const POSTS: BlogPost[] = [
     lead: 'Wymiary kopert DL, C6, C5, C4, B5 i B4 w milimetrach i centymetrach oraz to, jaka kartka wchodzi do każdej z nich płasko, na pół i na trzy.',
     category: 'Poradniki',
     date: '2026-12-27',
+    /* 28 grudnia 2026: koperta C6 w sprzedaży */
+    updated: '2026-12-28',
     readingMinutes: 6,
     /* Zdjęcie katalogowe koperty gładkiej: wpis jest o geometrii, więc kadr
        z nadrukiem odciągałby uwagę od formatu. */
@@ -4951,6 +4957,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           `Koperta C6 ma wymiary ${FORMAT_MAP.C6.dimensions}, czyli ${insertCm(FORMAT_MAP.C6)}. Mieści kartkę A6 bez składania, kartkę A5 złożoną na pół albo arkusz A4 złożony dwa razy na pół. To format na pocztówki, kartki z życzeniami i zaproszenia A6.`,
           'Arkusz A4 złożony na trzy do koperty C6 nie wejdzie, bo jest od niej dłuższy. Gdy kartka A6 ma w środku wstążkę albo dodatkową wkładkę, wygodniejsza bywa koperta B6: jest szersza i dłuższa o ponad centymetr.',
+          `W Envelopes koperta C6 kosztuje ${formatPrice(DEFAULT_PRICING.base.C6)} brutto za sztukę i jest w ${colorsInFormat('C6').length} kolorach, od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze: [zobacz koperty C6](/?format=C6#konfigurator).`,
         ],
       },
       {
@@ -5027,13 +5034,13 @@ const POSTS: BlogPost[] = [
         id: 'rozmiary-w-envelopes',
         heading: 'Rozmiary kopert w sklepie Envelopes: co można dziś zamówić',
         paragraphs: [
-          `Envelopes sprzedaje dziś jeden rozmiar: kopertę DL, gładką albo z nadrukiem. Kopert C6 i kwadratowych K4 ${FORMAT_MAP.K4.dimensions} nie da się teraz u nas zamówić, a kopert C5, C4, B5 i B4 nie mamy w katalogu.`,
-          'Na płaską kartkę A5 albo dyplom A4 potrzebują Państwo koperty z innego sklepu. DL będzie dobrym wyborem na pismo A4 składane na trzy, voucher i zaproszenie w podłużnym formacie. Jeżeli zaproszenia nie są jeszcze wydrukowane, ich wymiar można dopasować do koperty: podpowiada to poradnik [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).',
+          `Envelopes sprzedaje dwa rozmiary: DL w ${COLORS.length} kolorach i C6 w ${colorsInFormat('C6').length}, gładkie albo z nadrukiem. Kwadratowych K4 ${FORMAT_MAP.K4.dimensions} nie da się teraz u nas zamówić, a kopert C5, C4, B5 i B4 nie mamy w katalogu.`,
+          'Na płaską kartkę A5 albo dyplom A4 potrzebują Państwo koperty z innego sklepu. DL będzie dobrym wyborem na pismo A4 składane na trzy, voucher i zaproszenie w podłużnym formacie, a C6 na kartkę A6, zdjęcie i kartkę A5 złożoną na pół. Jeżeli zaproszenia nie są jeszcze wydrukowane, ich wymiar można dopasować do koperty: podpowiada to poradnik [koperty na zaproszenia](/blog/koperty-na-zaproszenia-jak-dobrac-koperte-dl).',
         ],
       },
     ],
     /* Minimum nad przyciskiem (decyzja nr 4 w pliku agenta). */
-    cta: `Pismo A4 złożone na trzy, voucher albo podłużne zaproszenie wejdą do koperty DL. Najmniejsze zamówienie to ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
+    cta: `Pismo A4 złożone na trzy, voucher albo podłużne zaproszenie wejdą do koperty DL, a kartka A6 do koperty C6. Najmniejsze zamówienie to ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
     ctaConfigure: { label: `Zobacz koperty DL w ${COLORS.length} kolorach`, format: 'DL' },
     pillar: { href: '/koperty-dl', anchor: 'koperty DL' },
     faq: {

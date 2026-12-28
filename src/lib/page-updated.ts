@@ -24,6 +24,9 @@
  * i `updated`, więc nie ma czego tu powielać.
  */
 export const PAGE_UPDATED: Record<string, string> = {
+  /* 28 grudnia 2026: koperta C6 w sprzedaży (15 kolorów). Zmienione strony, które
+     mówiły „Dostępne wkrótce”, cennik na `/` i sekcja `#format-c6` ze zdjęciami
+     na stronach piętnastu kolorów. */
   /* 22 grudnia 2026: dopłata za ekspres 1,50 → 1,60 zł brutto/szt.
      (`DEFAULT_PRICING.express`). Data podbita wyłącznie na stronach, które
      tę kwotę pokazują: `/`, pięć filarów i siedem LP branżowych. */
@@ -45,7 +48,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu; dziesiąta pozycja rejestru branż
      (poz. 50 — salony fryzjerskie) */
-  '/': '2026-12-22',
+  '/': '2026-12-28',
   /* Karta „Hotele, resorty i pensjonaty" w sekcji „Dla kogo" dostała odnośnik
      do poz. 18; czwarta karta w sekcji „Poradniki" i odnośnik pod tabelą
      specyfikacji prowadzą do poz. 46; karta „Kliniki medycyny estetycznej
@@ -57,7 +60,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      „Poradniki” (siatka 3 + 2) oraz odnośnik w sekcji rozliczenia — poz. 45.
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu */
-  '/koperty-z-nadrukiem': '2026-12-22',
+  '/koperty-z-nadrukiem': '2026-12-28',
   /* Karta „Hotele, resorty i pensjonaty" w sekcji „Dla kogo" dostała odnośnik
      do poz. 18; pod cennikiem doszedł odnośnik do poz. 46 — ten sam próg
      obowiązuje przy adresowaniu; karta „Kliniki, gabinety i salony SPA" —
@@ -69,7 +72,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      sekcji i odnośnik w karcie „Wedding plannerzy i pary młode" — poz. 43.
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu */
-  '/koperty-personalizowane': '2026-12-22',
+  '/koperty-personalizowane': '2026-12-28',
   /* Sekcja „Poradniki" i odnośnik pod tabelą dopasowań — treść wspierająca
      z poz. 11 planu. 14 września karta „Biura rachunkowe i doradztwo
      podatkowe" w sekcji „Dla kogo" dostała odnośnik do poz. 21. 15 września
@@ -79,14 +82,14 @@ export const PAGE_UPDATED: Record<string, string> = {
      o rozkładzie gramatur. 8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu;
      `koperty bez okienka` wyszła z `keywords` (właściciel: poz. 13) */
-  '/koperty-dl': '2026-12-22',
+  '/koperty-dl': '2026-12-28',
   /* Karty „Hotele, resorty i pensjonaty butikowe" oraz „Salony SPA i kliniki
      medycyny estetycznej" w sekcji „Dla kogo" dostały odnośniki do poz. 18
      i poz. 22. 8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu; karta „Salony fryzjerskie i barber
      shopy" — odnośnik do poz. 50 */
   /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
-  '/koperty-na-vouchery': '2026-12-23',
+  '/koperty-na-vouchery': '2026-12-28',
   /* Doszły wpisy o personalizowanej kopercie na pieniądze (poz. 40),
      o kopertach na zaproszenia (poz. 41) i o personalizowanych kopertach
      ślubnych (poz. 43). 25 września: wpis o gramaturze papieru na koperty
@@ -106,11 +109,11 @@ export const PAGE_UPDATED: Record<string, string> = {
   /* Poz. 30–32 planu — druga partia stron kolorów. Karta „Hotele, pensjonaty
      i domy gościnne" dostała odnośnik do poz. 18, a karta „Biura, które nie
      chcą bieli" — do poz. 21 */
-  '/koperty/ecru': '2026-12-22',
+  '/koperty/ecru': '2026-12-28',
   /* Poz. 33–36 planu — Faza 3 stron kolorów. Karta „Gabinety lekarskie
      i kliniki" dostała odnośnik do poz. 22, a karta „Biura rachunkowe
      i audytorskie" — do poz. 21 */
-  '/koperty/bialy': '2026-12-22',
+  '/koperty/bialy': '2026-12-28',
   '/koperty/matcha': '2026-12-22',
   /* Karta „Hotele, resorty i apartamenty nadmorskie" — odnośnik do poz. 18 */
   '/koperty/blekit-lupkowy': '2026-12-22',
@@ -128,18 +131,18 @@ export const PAGE_UPDATED: Record<string, string> = {
   /* 22 grudnia 2026: nowy `description`, ton sekcji „Dla kogo” */
   '/koperty-premium': '2026-12-22',
   /* Czwarta partia stron kolorów z backlogu klastra K5 */
-  '/koperty/szara': '2026-12-22',
-  '/koperty/niebieski': '2026-12-22',
+  '/koperty/szara': '2026-12-28',
+  '/koperty/niebieski': '2026-12-28',
   /* Karta „Kliniki stomatologiczne, medyczne i laboratoria" — odnośnik do poz. 22 */
-  '/koperty/jasnoniebieska': '2026-12-22',
+  '/koperty/jasnoniebieska': '2026-12-28',
   /* Piąta partia stron kolorów — przegląd kompletu 19 odcieni z 19 sierpnia.
      Karta „Hotele i resorty w otoczeniu natury" dostała odnośnik do poz. 18 */
-  '/koperty/ciemnozielony': '2026-12-22',
-  '/koperty/jasnozielony': '2026-12-22',
+  '/koperty/ciemnozielony': '2026-12-28',
+  '/koperty/jasnozielony': '2026-12-28',
   /* Szósta partia — domknięcie palety (poz. 36g–36k planu) */
-  '/koperty/rozowa': '2026-12-22',
-  '/koperty/eko': '2026-12-22',
-  '/koperty/zolta': '2026-12-22',
+  '/koperty/rozowa': '2026-12-28',
+  '/koperty/eko': '2026-12-28',
+  '/koperty/zolta': '2026-12-28',
   /* Karta „Kliniki stomatologiczne i medycyny estetycznej" — odnośnik do poz. 22 */
   '/koperty/srebrna-perlowa': '2026-12-22',
   /* Karty „Dla kogo" na stronach kolorów dostały odnośniki do stron
@@ -150,15 +153,15 @@ export const PAGE_UPDATED: Record<string, string> = {
      i orkiestry" (Granatowy) i „Organizatorzy gal i eventów" (Złoty).
      8 października: karta „Studia tatuażu i barbershopy" (Czarny) —
      odnośnik do poz. 50 */
-  '/koperty/czarny': '2026-12-22',
-  '/koperty/granatowy': '2026-12-22',
+  '/koperty/czarny': '2026-12-28',
+  '/koperty/granatowy': '2026-12-28',
   '/koperty/taupe': '2026-12-22',
-  '/koperty/czerwony': '2026-12-22',
+  '/koperty/czerwony': '2026-12-28',
   /* Karta „Hotele i restauracje" dostała odnośnik do poz. 18 */
-  '/koperty/zloty': '2026-12-22',
+  '/koperty/zloty': '2026-12-28',
   /* Karta „Gabinety medycyny estetycznej i kliniki premium" — odnośnik do poz. 22.
      8 października: karta „Salony fryzjerskie i studia beauty" — odnośnik do poz. 50 */
-  '/koperty/biala-perlowa': '2026-12-22',
+  '/koperty/biala-perlowa': '2026-12-28',
   /* Wpisy blogowe wspierające filar K2 — poz. 14 i 15 planu. Poz. 14 dostała
      przy publikacji poz. 15 akapit odsyłający do przygotowania listy. */
   /* 22 grudnia 2026: wpis przepisany według zasad Poczty Polskiej */
@@ -194,7 +197,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/koperty-dla-biur-rachunkowych': '2026-12-22',
   /* Poz. 25 planu — siódma LP branżowa Fazy 2 i trzecia pod filarem F1.
      24 września: odnośnik do poz. 41 pod tabelą `#format` */
-  '/koperty-dla-agencji-eventowych': '2026-12-22',
+  '/koperty-dla-agencji-eventowych': '2026-12-28',
   /* Poz. 26 planu — ósma LP branżowa Fazy 2 i czwarta pod filarem F1 */
   '/koperty-dla-nieruchomosci': '2026-10-12',
   /* Poz. 27 planu — dziewiąta LP Fazy 2 i piąta pod filarem F1 */

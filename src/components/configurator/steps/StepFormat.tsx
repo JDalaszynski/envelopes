@@ -1,6 +1,6 @@
 'use client';
 
-import { COLOR_MAP, FORMATS, MAX_FORMAT_SIDE } from '@/lib/catalog';
+import { COLOR_MAP, FORMATS, MAX_FORMAT_SIDE, colorsInFormat } from '@/lib/catalog';
 import { DEFAULT_PRICING, formatPrice } from '@/lib/pricing';
 import type { EnvelopeFormat, FormatId } from '@/lib/catalog';
 
@@ -22,7 +22,7 @@ export function StepFormat({
         <span className="eyebrow">Krok 1 z 3</span>
         <h3>Wybierz format koperty</h3>
         <p className="muted" style={{ marginTop: 'var(--space-2)' }}>
-          Cena zależy wyłącznie od formatu — wszystkie 19 kolorów kosztuje tyle samo.
+          Cena zależy wyłącznie od formatu — w jego obrębie każdy kolor kosztuje tyle samo.
         </p>
       </div>
 
@@ -58,7 +58,9 @@ export function StepFormat({
                 produkcie, którego nie da się kupić, jest obietnicą bez pokrycia
                 i przeczy tabeli formatów na stronie głównej (pkt 4.5 briefu SEO). */}
             <span className="mono-sm">
-              {format.disabled ? '—' : `${formatPrice(DEFAULT_PRICING.base[format.id])} / szt.`}
+              {format.disabled
+                ? '—'
+                : `${formatPrice(DEFAULT_PRICING.base[format.id])} / szt. · ${colorsInFormat(format.id).length} kolorów`}
             </span>
             <span
               className={`btn btn-sm ${value === format.id ? '' : 'btn-secondary'} format-select-btn`}

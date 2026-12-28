@@ -11,6 +11,8 @@ export interface ConfigurePreselect {
   step?: number;
   /** Wchodzi do konfiguratora z włączoną opcją nadruku */
   print?: boolean;
+  /** Wchodzi do konfiguratora z włączonym nadrukiem na zamknięciu */
+  backPrint?: boolean;
   /** Wchodzi do konfiguratora z włączoną opcją personalizacji */
   personalization?: boolean;
   /** Ustawia zakres personalizacji — pełny adres albo samo imię i nazwisko */
@@ -28,6 +30,7 @@ function buildHref({
   format,
   color,
   print,
+  backPrint,
   personalization,
   personalizationScope,
 }: ConfigurePreselect): string {
@@ -35,6 +38,7 @@ function buildHref({
   if (format) params.set('format', format);
   if (color) params.set('kolor', color);
   if (print) params.set('nadruk', '1');
+  if (backPrint) params.set('zamkniecie', '1');
   if (personalization) params.set('personalizacja', '1');
   if (personalization && personalizationScope) params.set('zakres', personalizationScope);
   const query = params.toString();
@@ -55,6 +59,7 @@ export function ConfigureLink({
   color,
   step,
   print,
+  backPrint,
   personalization,
   personalizationScope,
   className,
@@ -71,7 +76,7 @@ export function ConfigureLink({
     event.preventDefault();
     window.dispatchEvent(
       new CustomEvent('envelopes:configure', {
-        detail: { format, color, step, print, personalization, personalizationScope },
+        detail: { format, color, step, print, backPrint, personalization, personalizationScope },
       })
     );
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -79,7 +84,7 @@ export function ConfigureLink({
 
   return (
     <Link
-      href={buildHref({ format, color, print, personalization, personalizationScope })}
+      href={buildHref({ format, color, print, backPrint, personalization, personalizationScope })}
       className={className}
       onClick={handleClick}
       title={title}

@@ -87,9 +87,10 @@ z numerem KRS, NIP i kapitał zakładowy (art. 206 § 1 KSH) — robi to stopka 
 treści tego nie powtarzają. Poznań to siedziba, nie punkt obsługi (pkt 4.9).
 
 ### 3.2 Produkt (stan na wejściu — zawsze weryfikuj w kodzie)
-- **Aktywny jest tylko format DL (110 × 220 mm, 2,58 zł brutto/szt.).** C6 i K4 mają
-  `disabled: true` — „Dostępne wkrótce". **To najważniejsze ograniczenie strategiczne w projekcie.**
-- **19 kolorów w identycznej cenie** — bez dopłat za perłę i metalik, bez rabatów ilościowych.
+- **Aktywne są dwa formaty: DL (110 × 220 mm, 2,58 zł brutto/szt.) i od 28 grudnia 2026 C6
+  (114 × 162 mm, 2,20 zł brutto/szt.).** K4 ma `disabled: true` — „Dostępne wkrótce".
+- **19 kolorów w DL, 15 w C6** (bez Jeansowego, Matcha, Szarobrązowego i Srebrnej Perłowej —
+  `unavailableIn` w `catalog.ts`). W obrębie formatu cena jest identyczna — bez dopłat za perłę i metalik, bez rabatów ilościowych.
 - **Usługi:** nadruk +1,99 zł/szt., personalizacja/adresowanie +2,99 zł/szt., ekspres +1,60 zł/szt.
 - **Nadruk ma dwa miejsca: przód koperty i zamknięcie (klapkę z tyłu)** — od 23 września 2026.
   Każda strona to osobna dopłata w tej samej wysokości (`DEFAULT_PRICING.print` za przód,
@@ -144,8 +145,8 @@ która musi **nie zaliczyć wpadki przed szefem**. Pełny profil 22 nisz klienck
 
 1. **Nie wymyślasz faktów.** Zero certyfikatów, nagród, liczby klientów, „lat doświadczenia",
    opinii i logotypów, których nie ma w repozytorium lub nie potwierdził właściciel.
-2. **Nie budujesz stron transakcyjnych na niedostępne formaty.** Dopóki C6 i K4 mają
-   `disabled: true`, klaster ślubny i zaproszeniowy obsługujesz **wyłącznie treścią
+2. **Nie budujesz stron transakcyjnych na niedostępne formaty.** Dopóki K4 ma
+   `disabled: true`, zaproszenia kwadratowe obsługujesz **wyłącznie treścią
    informacyjną** (blog, poradniki, tabele dopasowań) z zapisem na powiadomienie o dostępności.
    Treści przygotowawcze publikujesz **już teraz** — świadomie, z wyprzedzeniem, bo strona musi
    dojrzeć w indeksie zanim produkt ruszy. Ale żaden CTA w tym klastrze nie może prowadzić do
@@ -391,7 +392,7 @@ Ruch bez konwersji nie liczy się do celu. W każdej treści egzekwuj:
   termin dokładaj **tylko** w treściach dla instytucji publicznych i urzędów (pkt 3.2).
 - **Mikrokonwersje dla ruchu TOFU** (klastry K4, K9, część K8) — do dyspozycji masz **trzy**:
   zapis do newslettera, formularz wyceny B2B (powyżej 2 000 szt.) i zapis na powiadomienie
-  o dostępności formatów C6/K4. Wzornika i próbek **nie ma** — nie obiecuj ich.
+  o dostępności formatu K4. Wzornika i próbek **nie ma** — nie obiecuj ich.
 - **Zero rozpraszaczy między treścią a konfiguratorem.** Bez popupów, quizów i dodatkowych kroków.
   Konfigurator jest już zoptymalizowany (jeden ekran, sticky podsumowanie) — twoim zadaniem jest
   doprowadzić do niego użytkownika w jednym kliknięciu.

@@ -19,7 +19,7 @@ Planer słów kluczowych, Polska, grudzień 2025 - listopad 2026, odczyt 22.12.2
 | :--- | :--- | :--- |
 | Adresowanie koperty, jak zaadresować kopertę | 10-100 tys. | Wpis napisany od nowa 22.12 według zasad Poczty Polskiej |
 | Jak podpisać kopertę | 1-10 tys. | Brak. Pierwsza pozycja w kolejce |
-| Wymiary i rozmiary kopert, C5, C6 | 1-10 tys. | Tylko DL. Druga pozycja w kolejce |
+| Wymiary i rozmiary kopert, C5, C6 | 1-10 tys. | Wpis `/blog/wymiary-kopert` od 27.12, koperta C6 w sprzedaży od 28.12 |
 | Koperta na pieniądze, koperty na zaproszenia, koperty ozdobne, format DL | 1-10 tys. | Są strony |
 | Komunia, chrzest, ślub, wesele, 18 urodziny | po 100-1 tys. | Ślub i ogólna strona. Komunia i zaproszenia ślubne w kolejce |
 | Druk kopert, nadruk na kopertach, koperty firmowe, koperty z logo | po 100-1 tys. | `/koperty-z-nadrukiem` |

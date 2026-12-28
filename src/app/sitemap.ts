@@ -314,8 +314,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   /*
    * Strony kolorów (Faza 3). Lista pochodzi z `color-pages.ts`, czyli
    * z jedynego rejestru opublikowanych odcieni — sitemapa nie może wyprzedzić
-   * treści. Zdjęcia to trzy kadry katalogowe tego koloru (gładki, z nadrukiem,
-   * z personalizacją) i kadry aranżacyjne, które strona faktycznie renderuje.
+   * treści. Zdjęcia to trzy kadry katalogowe tego koloru w DL (gładki,
+   * z nadrukiem, z personalizacją), cztery kadry z sekcji `#format-c6`, jeśli
+   * odcień jest w tym formacie, i kadry aranżacyjne, które strona renderuje.
    */
   const colorPageEntries: MetadataRoute.Sitemap = colorPages().map(({ color, content }) => {
     const path = colorPagePath(color.id);
@@ -328,6 +329,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         color.images?.DL,
         color.printImages?.DL,
         color.personalizedImages?.DL,
+        color.images?.C6,
+        color.printImages?.C6,
+        color.flapPrintImages?.C6,
+        color.personalizedImages?.C6,
         ...content.shotFiles.map((file) => showcaseSrc(shotByFile(file))),
       ]
         .filter((image): image is string => Boolean(image))
