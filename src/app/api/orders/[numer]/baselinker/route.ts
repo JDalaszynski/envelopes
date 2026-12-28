@@ -6,7 +6,7 @@ import { baseLinkerState } from '@/lib/orders';
 import { getOrder } from '@/lib/store';
 
 export const runtime = 'nodejs';
-export const maxDuration = 60;
+export const maxDuration = 90;
 
 /**
  * POST — przycisk w szczegółach zamówienia. Wysyła zamówienie, którego nie ma

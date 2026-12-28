@@ -95,7 +95,6 @@ src/
     store.ts               warstwa danych (Firestore ↔ plik lokalny)
     brevo.ts               integracja e-mail
     baselinker.ts          wysyłka zamówień i wpłat do BaseLinkera
-    order-files.ts         stałe linki do plików klienta dla grafika
     dates.ts               dni w czasie polskim, dzień wpłaty
     pdf.ts, documents.ts   generator PDF (proforma, regulamin)
     visualization-pdf.ts   PDF wizualizacji do akceptacji — zakładka „Generator Wizualizacji” w panelu Admina
@@ -192,13 +191,17 @@ Każde nowe zamówienie trafia do BaseLinkera (konto COM2NET) ze statusem „Now
   w polu dodatkowym 1.
 - **Wpłata** — „Oznacz jako opłacone” zapisuje ją też w BaseLinkerze, cofnięcie ją zeruje.
 - **Nie przechodzą**: późniejsze zmiany danych klienta i pozycji, numer przesyłki, usunięcie zamówienia.
-- **Pliki** — pole „Projekt / Poprawki” zawiera linki `/api/orders/[numer]/pliki/[plik]?klucz=…`.
-  Działają bez logowania i nie wygasają; klucz otwiera tylko jeden plik.
+- **Miniatury** — `addOrder` nie przyjmuje obrazka, więc sklep zakłada w katalogu BaseLinkera po jednym
+  produkcie na format i kolor (SKU `KOP-DL-CZARNY`, zdjęcie ze sklepu) i wiąże z nim pozycję. Produkt
+  powstaje przy pierwszym zamówieniu danej koperty. Używany jest katalog o nazwie „envelopes.pl”, a gdy
+  go nie ma — domyślny. Błąd katalogu daje tylko ostrzeżenie, zamówienie przechodzi bez miniatury.
+- **Celowo puste**: uwagi klienta, uwagi sprzedawcy i pole „Projekt / Poprawki” — wypełniają je
+  pracownicy. Uwagi do nadruku i pliki klienta są w panelu sklepu i w e-mailu o nowym zamówieniu.
 
-Status, źródło i pola dodatkowe sklep znajduje na koncie **po nazwach** („Nowe zamówienia”,
-„envelopes.pl”, „Termin / Druk”, „Projekt / Poprawki”), więc zmiana nazwy w BaseLinkerze wymaga zmiany
-stałych na początku `baselinker.ts`. Bez źródła albo statusu wysyłka się zatrzymuje, bez pola
-dodatkowego zamówienie przechodzi z ostrzeżeniem w panelu.
+Status, źródło i pole dodatkowe sklep znajduje na koncie **po nazwach** („Nowe zamówienia”,
+„envelopes.pl”, „Termin / Druk”), więc zmiana nazwy w BaseLinkerze wymaga zmiany stałych na początku
+`baselinker.ts`. Bez źródła albo statusu wysyłka się zatrzymuje, bez pola „Termin / Druk” zamówienie
+przechodzi z ostrzeżeniem w panelu.
 
 ---
 

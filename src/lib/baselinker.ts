@@ -2,13 +2,18 @@ import 'server-only';
 
 import { COLOR_MAP, personalizationScope } from './catalog';
 import { orderPaidDay } from './dates';
-import { itemMaterials, materialUrl } from './order-files';
 import { baseLinkerState } from './orders';
 import { DEFAULT_PRICING, leadTimeDays, needsProduction, plural } from './pricing';
 import { printSides } from './print-sides';
 import { SITE_URL } from './seo';
 import { getOrder, mutateOrder } from './store';
-import type { BaseLinkerSync, CartItem, Order, PaymentMethod } from './types';
+import type {
+  BaseLinkerSync,
+  CartItem,
+  EnvelopeConfig,
+  Order,
+  PaymentMethod,
+} from './types';
 
 /**
  * BaseLinker (Base) — kopia zamówienia do obsługi: grafik, druk, wysyłka.
@@ -24,6 +29,8 @@ import type { BaseLinkerSync, CartItem, Order, PaymentMethod } from './types';
 const API_URL = 'https://api.baselinker.com/connector.php';
 const TOKEN = process.env.BASELINKER_TOKEN?.trim();
 const TIMEOUT_MS = 10_000;
+/** Miniatury to dodatek, więc zamówienie nie czeka na nie dłużej */
+const CATALOG_TIMEOUT_MS = 4_000;
 const RETRY_DELAY_MS = 3_000;
 
 export const isBaseLinkerConfigured = Boolean(TOKEN);
@@ -35,7 +42,6 @@ export const isBaseLinkerConfigured = Boolean(TOKEN);
 const STATUS_NEW = 'Nowe zamówienia';
 const SOURCE_ENVELOPES = 'envelopes.pl';
 const FIELD_DEADLINE = 'Termin / Druk';
-const FIELD_PROJECT = 'Projekt / Poprawki';
 
 /* ── Klient API ─────────────────────────────────────────────── */
 
@@ -49,14 +55,18 @@ class BaseLinkerError extends Error {
   }
 }
 
-async function call<T>(method: string, parameters: object): Promise<T> {
+async function call<T>(
+  method: string,
+  parameters: object,
+  timeoutMs = TIMEOUT_MS
+): Promise<T> {
   let json: { status?: string; error_code?: string; error_message?: string };
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'X-BLToken': TOKEN as string },
       body: new URLSearchParams({ method, parameters: JSON.stringify(parameters) }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
       cache: 'no-store',
     });
     json = await res.json();
@@ -79,9 +89,8 @@ async function call<T>(method: string, parameters: object): Promise<T> {
 interface Account {
   statusId: number;
   sourceId: number;
-  /** Numery pól dodatkowych; `null`, gdy pola nie ma albo nie przyjmuje tekstu */
+  /** Numer pola „Termin / Druk”; `null`, gdy go nie ma albo nie przyjmuje tekstu */
   deadlineField: string | null;
-  projectField: string | null;
   warning: string | null;
 }
 
@@ -127,26 +136,21 @@ async function readAccount(): Promise<Account> {
   }
 
   const fields = Object.values(fieldList.extra_fields ?? []);
-  const problems: string[] = [];
-  const fieldId = (name: string): string | null => {
-    const field = fields.find((entry) => sameName(entry.name, name));
-    if (field && !NON_TEXT_FIELDS.includes(field.editor_type ?? 'text')) {
-      return String(field.extra_field_id);
-    }
-    problems.push(field ? `pole „${name}” nie jest polem tekstowym` : `nie ma pola „${name}”`);
-    return null;
-  };
-  const deadlineField = fieldId(FIELD_DEADLINE);
-  const projectField = fieldId(FIELD_PROJECT);
+  const deadlineField = fields.find((entry) => sameName(entry.name, FIELD_DEADLINE));
+  const usable =
+    deadlineField && !NON_TEXT_FIELDS.includes(deadlineField.editor_type ?? 'text');
 
   return {
     statusId: status.id,
     sourceId: Number(source[0]),
-    deadlineField,
-    projectField,
-    warning: problems.length
-      ? `W BaseLinkerze ${problems.join(' i ')}, więc te dane nie przeszły. Pola na koncie: ${listNames(fields.map((entry) => entry.name))}.`
-      : null,
+    deadlineField: usable ? String(deadlineField.extra_field_id) : null,
+    warning: usable
+      ? null
+      : `W BaseLinkerze ${
+          deadlineField
+            ? `pole „${FIELD_DEADLINE}” nie jest polem tekstowym`
+            : `nie ma pola „${FIELD_DEADLINE}”`
+        }, więc termin nie przeszedł. Pola na koncie: ${listNames(fields.map((entry) => entry.name))}.`,
   };
 }
 
@@ -199,36 +203,102 @@ function deadline(order: Order): string {
   return `${mode}: ${days} ${plural(days, 'dzień roboczy', 'dni robocze', 'dni roboczych')}`;
 }
 
-/** Uwagi klienta do nadruku — zamówienie nie ma osobnego pola na komentarz */
-function buyerComments(order: Order): string {
-  const notes = order.items.flatMap((item, index) =>
-    printSides(item.config)
-      .filter((side) => side.notes)
-      .map((side) => `Poz. ${index + 1}, ${side.label.toLowerCase()}: ${side.notes}`)
+/* ── Miniatury ──────────────────────────────────────────────── */
+
+/** Jeden produkt na format i kolor; nadruk i personalizacja są w opisie pozycji */
+const productSku = ({ format, color }: EnvelopeConfig): string =>
+  `KOP-${format}-${color}`.toUpperCase();
+
+async function findOrCreateProduct(
+  inventoryId: number,
+  config: EnvelopeConfig
+): Promise<string | null> {
+  const color = COLOR_MAP[config.color];
+  const image = color?.images?.[config.format];
+  if (!image) return null;
+
+  const sku = productSku(config);
+  const { products } = await call<{ products: Record<string, { id: number; sku?: string }> }>(
+    'getInventoryProductsList',
+    { inventory_id: inventoryId, filter_sku: sku },
+    CATALOG_TIMEOUT_MS
   );
-  return cut(notes.join('\n'), 510);
+  const existing = Object.values(products ?? {}).find((product) => product.sku === sku);
+  if (existing) return String(existing.id);
+
+  const { product_id } = await call<{ product_id: number }>(
+    'addInventoryProduct',
+    {
+      inventory_id: inventoryId,
+      sku,
+      tax_rate: Math.round(DEFAULT_PRICING.vatRate * 100),
+      text_fields: { name: `Koperta ${config.format} ${color.name}` },
+      images: { '0': `url:${SITE_URL}${image.replace(/-1200\.webp$/, '-640.webp')}` },
+    },
+    CATALOG_TIMEOUT_MS
+  );
+  return String(product_id);
+}
+
+interface Thumbnails {
+  /** SKU → numer produktu w katalogu BaseLinkera */
+  productIds: Map<string, string>;
+  warning: string | null;
 }
 
 /**
- * Linki do plików dla grafika. Rozdziela je „ | ”, a nie nowa linia, żeby pole
- * jednowierszowe ich nie skleiło.
+ * `addOrder` nie przyjmuje obrazka. BaseLinker pokazuje przy pozycji zdjęcie
+ * produktu z katalogu, więc sklep zakłada tam brakujące koperty i podaje ich
+ * numery. Błąd katalogu nie zatrzymuje zamówienia: dociera bez miniatury.
  */
-function projectMaterials(order: Order): string {
-  return order.items
-    .flatMap((item, index) => {
-      if (!needsProduction(item.config)) return [];
-      const materials = itemMaterials(item, index);
-      if (materials.length === 0) return [`Poz. ${index + 1}: brak plików`];
-      return materials.map(
-        (material) =>
-          `Poz. ${index + 1}, ${material.label}: ${cut(material.name, 40)} ${materialUrl(order, material.id)}`
-      );
-    })
-    .join(' | ');
+async function prepareThumbnails(order: Order): Promise<Thumbnails> {
+  const productIds = new Map<string, string>();
+  try {
+    const { inventories } = await call<{
+      inventories: { inventory_id: number; name: string; is_default?: boolean }[];
+    }>('getInventories', {}, CATALOG_TIMEOUT_MS);
+    // Osobny katalog „envelopes.pl” ma pierwszeństwo przed domyślnym
+    const inventory =
+      inventories.find((entry) => sameName(entry.name, SOURCE_ENVELOPES)) ??
+      inventories.find((entry) => entry.is_default) ??
+      inventories[0];
+    if (!inventory) throw new BaseLinkerError('Na koncie nie ma katalogu produktów.', false);
+
+    const configs = new Map(order.items.map(({ config }) => [productSku(config), config]));
+    const results = await Promise.allSettled(
+      [...configs].map(async ([sku, config]) => {
+        const productId = await findOrCreateProduct(inventory.inventory_id, config);
+        if (productId) productIds.set(sku, productId);
+      })
+    );
+    const failed = results.find((result) => result.status === 'rejected');
+    if (failed) throw failed.reason;
+    return { productIds, warning: null };
+  } catch (error) {
+    if (!(error instanceof BaseLinkerError)) console.error('[BaseLinker] Błąd miniatur:', error);
+    const reason = error instanceof BaseLinkerError ? ` ${error.message}` : '';
+    return { productIds, warning: `Zamówienie dotarło bez części miniatur.${reason}` };
+  }
 }
 
-/** Parametry `addOrder`. Kwoty brutto, limity długości z dokumentacji API. */
-function buildOrderParameters(order: Order, account: Account) {
+/** Powiązanie pozycji z produktem w katalogu, skąd bierze się miniatura */
+const catalogLink = (productId: string | undefined) =>
+  productId ? { storage: 'db', storage_id: 0, product_id: productId } : {};
+
+/* ── Parametry zamówienia ───────────────────────────────────── */
+
+/**
+ * Parametry `addOrder`. Kwoty brutto, limity długości z dokumentacji API.
+ *
+ * Uwagi (klienta i sprzedawcy) oraz pole „Projekt / Poprawki” zostają puste —
+ * decyzja właściciela z 28.12.2026, prowadzą je pracownicy. Uwagi do nadruku
+ * i pliki klienta są w panelu sklepu i w e-mailu o nowym zamówieniu.
+ */
+function buildOrderParameters(
+  order: Order,
+  account: Account,
+  productIds: Thumbnails['productIds']
+) {
   const { customer, delivery } = order;
   const fullName = `${customer.imie ?? ''} ${customer.nazwisko ?? ''}`.trim();
   const company = customer.isCompany ? customer.firma : '';
@@ -257,12 +327,6 @@ function buildOrderParameters(order: Order, account: Account) {
     payment_method: PAYMENT_METHOD_NAME[order.paymentMethod],
     payment_method_cod: false,
     paid: order.paymentStatus === 'oplacone',
-    user_comments: buyerComments(order),
-    // Termin jest potrzebny do pracy, więc bez swojego pola trafia do uwag
-    admin_comments: cut(
-      `${account.deadlineField ? '' : `${deadline(order)}. `}Panel sklepu: ${SITE_URL}/admin/zamowienia/${order.number}`,
-      200
-    ),
     extra_field_1: order.number,
     email: cut(customer.email, 150),
     phone: cut(customer.telefon, 100),
@@ -295,11 +359,12 @@ function buildOrderParameters(order: Order, account: Account) {
     // §10 Regulaminu: fakturę VAT dostaje każde zamówienie, także bez NIP-u
     want_invoice: true,
 
-    custom_extra_fields: {
-      ...(account.deadlineField ? { [account.deadlineField]: deadline(order) } : {}),
-      ...(account.projectField ? { [account.projectField]: projectMaterials(order) } : {}),
-    },
+    ...(account.deadlineField
+      ? { custom_extra_fields: { [account.deadlineField]: deadline(order) } }
+      : {}),
     products: order.items.map((item) => ({
+      ...catalogLink(productIds.get(productSku(item.config))),
+      sku: productSku(item.config),
       name: item.name,
       attributes: itemAttributes(item),
       price_brutto: item.price.unitTotal,
@@ -329,10 +394,13 @@ async function findRemoteOrder(order: Order): Promise<RemoteOrder | null> {
 }
 
 async function createRemoteOrder(order: Order): Promise<RemoteOrder> {
+  // Kolejno, nie naraz: `readAccount()` zatrzymuje wysyłkę na obce konto
   const account = await readAccount();
-  const parameters = buildOrderParameters(order, account);
+  const thumbnails = await prepareThumbnails(order);
+  const parameters = buildOrderParameters(order, account, thumbnails.productIds);
   const { order_id } = await call<{ order_id: number }>('addOrder', parameters);
-  return { orderId: Number(order_id), paid: parameters.paid, warning: account.warning };
+  const warning = [account.warning, thumbnails.warning].filter(Boolean).join(' ') || null;
+  return { orderId: Number(order_id), paid: parameters.paid, warning };
 }
 
 /** Początkowy ślad wysyłki: blokada, dopóki nie ma wyniku. */

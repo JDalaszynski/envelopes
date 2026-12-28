@@ -24,7 +24,7 @@ import type { CartItem, EnvelopeConfig, Order, PaymentMethod } from '@/lib/types
 
 export const runtime = 'nodejs';
 /** Obejmuje też wysyłkę do BaseLinkera, która biegnie po odpowiedzi dla klienta */
-export const maxDuration = 60;
+export const maxDuration = 90;
 
 /** GET — lista zamówień: własne dla klienta, wszystkie dla roli admin. */
 export async function GET(request: Request) {
