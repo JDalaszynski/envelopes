@@ -123,6 +123,28 @@ export async function storeFile(
   };
 }
 
+/**
+ * Ścieżka pliku klienta w magazynie: `data/cel/plik`, a w starszych
+ * zamówieniach `cel/sesja/plik`. Wzorzec odcina resztę bucketa, bo ścieżka
+ * w zamówieniu pochodzi z przeglądarki klienta.
+ */
+const CLIENT_FILE_PATH =
+  /^(?:\d{4}-\d{2}-\d{2}\/(?:nadruk|personalizacja)|(?:nadruk|personalizacja)\/[\w-]+)\/[\w.\-() ]+$/;
+
+/** Świeży adres pliku klienta, ważny godzinę. `null`, gdy pliku nie ma. */
+export async function clientFileUrl(objectPath: string): Promise<string | null> {
+  if (!CLIENT_FILE_PATH.test(objectPath)) return null;
+  const bucket = getBucket();
+  if (!bucket) {
+    return `/api/uploads/${objectPath.split('/').map(encodeURIComponent).join('/')}`;
+  }
+  const blob = bucket.file(objectPath);
+  const [exists] = await blob.exists();
+  if (!exists) return null;
+  const [url] = await blob.getSignedUrl({ action: 'read', expires: Date.now() + 60 * 60 * 1000 });
+  return url;
+}
+
 export async function readLocalFile(objectPath: string): Promise<Buffer | null> {
   try {
     return await fs.readFile(path.join(UPLOAD_DIR, objectPath));

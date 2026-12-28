@@ -1,5 +1,6 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 
+import { isBaseLinkerConfigured, sendClaimedOrder, startedSync } from '@/lib/baselinker';
 import { verifyRequest } from '@/lib/firebase/admin';
 import { AVAILABLE_FORMATS, COLOR_MAP, isColorOrderable } from '@/lib/catalog';
 import { getPricing, listOrders, nextOrderNumber, saveOrder } from '@/lib/store';
@@ -22,6 +23,8 @@ import { adminNewOrderEmail, orderConfirmationEmail, sendEmail } from '@/lib/bre
 import type { CartItem, EnvelopeConfig, Order, PaymentMethod } from '@/lib/types';
 
 export const runtime = 'nodejs';
+/** Obejmuje też wysyłkę do BaseLinkera, która biegnie po odpowiedzi dla klienta */
+export const maxDuration = 60;
 
 /** GET — lista zamówień: własne dla klienta, wszystkie dla roli admin. */
 export async function GET(request: Request) {
@@ -226,9 +229,18 @@ async function createOrder(request: Request) {
     trackingNumber: null,
     marketingConsent: Boolean(body.marketingConsent),
     history: [{ at: now.toISOString(), by: 'system', action: 'Zamówienie złożone' }],
+    // Blokada wysyłki od pierwszego zapisu, żeby przycisk w panelu nie wysłał
+    // zamówienia drugi raz, zanim skończy to `after()`
+    ...(isBaseLinkerConfigured ? { baselinker: startedSync() } : {}),
   };
 
   await saveOrder(order);
+
+  // BaseLinker dostaje zamówienie dopiero po odpowiedzi dla klienta, więc jego
+  // awaria nie opóźnia ani nie blokuje zakupu. Nieudaną wysyłkę widać w panelu.
+  if (isBaseLinkerConfigured) {
+    after(() => sendClaimedOrder(number, { by: 'system', firstAttempt: true }));
+  }
 
   // Zawsze wysyłamy powiadomienie do obsługi sklepu o nowym zamówieniu.
   // Nie czekamy na webhook, aby sklep wiedział o każdym rozpoczętym zamówieniu.
@@ -257,5 +269,5 @@ async function createOrder(request: Request) {
 
   await saveOrder(order);
 
-  return NextResponse.json({ order });
+  return NextResponse.json({ order: customerView(order) });
 }

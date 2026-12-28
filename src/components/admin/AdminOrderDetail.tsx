@@ -11,7 +11,7 @@ import { formatBytes } from '@/components/ui/FileDropzone';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { formatDay, orderPaidDay, warsawDay } from '@/lib/dates';
 import { personalizationScope } from '@/lib/catalog';
-import { PAYMENT_METHOD_LABEL, isGatewayPayment } from '@/lib/orders';
+import { PAYMENT_METHOD_LABEL, baseLinkerState, isGatewayPayment } from '@/lib/orders';
 import { formatDate, formatDateTime, formatPrice } from '@/lib/pricing';
 import type { CustomerData, Order } from '@/lib/types';
 
@@ -69,6 +69,27 @@ export function AdminOrderDetail({ number }: { number: string }) {
     }
     setOrder(json.order);
     setNote('Zapisano zmiany.');
+  }
+
+  async function sendToBaseLinker() {
+    setBusy(true);
+    setError(null);
+    setNote(null);
+    try {
+      const token = await getToken();
+      const res = await fetch(`/api/orders/${number}/baselinker`, {
+        method: 'POST',
+        headers: token ? { authorization: `Bearer ${token}` } : {},
+      });
+      const json = await res.json().catch(() => ({}));
+      if (json.order) setOrder(json.order);
+      if (res.ok) setNote('BaseLinker ma aktualne zamówienie.');
+      // Błąd wysyłki jest zapisany w zamówieniu i pokazuje go karta BaseLinker
+      else if (!json.order) setError(json.error ?? 'Nie udało się wysłać zamówienia do BaseLinkera.');
+    } catch {
+      setError('Nie udało się połączyć z serwerem. Odśwież stronę przed ponowną próbą.');
+    }
+    setBusy(false);
   }
 
   async function uploadVisualization(file: File) {
@@ -243,6 +264,13 @@ export function AdminOrderDetail({ number }: { number: string }) {
               </div>
             </form>
           </div>
+
+          <BaseLinkerCard
+            order={order}
+            busy={busy}
+            onSend={() => void sendToBaseLinker()}
+            onRefresh={() => void load()}
+          />
         </div>
 
         {/* ── Kolumna danych ── */}
@@ -438,6 +466,86 @@ export function AdminOrderDetail({ number }: { number: string }) {
         </div>
       </div>
     </>
+  );
+}
+
+/** Stan zamówienia w BaseLinkerze i ręczna wysyłka, gdy automatyczna nie doszła do skutku. */
+function BaseLinkerCard({
+  order,
+  busy,
+  onSend,
+  onRefresh,
+}: {
+  order: Order;
+  busy: boolean;
+  onSend: () => void;
+  onRefresh: () => void;
+}) {
+  const state = baseLinkerState(order);
+  const sync = order.baselinker;
+
+  return (
+    <div className="card">
+      <h2 style={{ fontSize: 20, marginBottom: 'var(--space-3)' }}>BaseLinker</h2>
+
+      {sync?.orderId && (
+        <dl className="stack" style={{ gap: 'var(--space-2)' }}>
+          <Row label="Numer w BaseLinkerze" value={String(sync.orderId)} mono />
+          {sync.sentAt && (
+            <Row
+              label="Wysłano"
+              value={`${formatDateTime(sync.sentAt)} · ${sync.sentBy === 'system' ? 'automatycznie' : (sync.sentBy ?? '—')}`}
+            />
+          )}
+          <Row label="Wpłata w BaseLinkerze" value={sync.paid ? 'Zapisana' : 'Brak'} />
+        </dl>
+      )}
+
+      {state === 'brak' && (
+        <p className="small muted" style={{ margin: 0 }}>
+          Tego zamówienia nie wysłano jeszcze do BaseLinkera.
+        </p>
+      )}
+      {state === 'wysylanie' && (
+        <p className="small muted" style={{ margin: 0 }}>
+          Wysyłanie trwa.
+        </p>
+      )}
+      {state === 'blad' && (
+        <p className="notice notice-error" role="alert" style={{ margin: 0 }}>
+          Zamówienie nie trafiło do BaseLinkera.{' '}
+          {sync?.error ?? 'Wysyłka została przerwana.'}
+        </p>
+      )}
+      {state === 'wplata' && (
+        <p className="notice notice-error" role="alert" style={{ margin: 'var(--space-3) 0 0' }}>
+          Stan wpłaty w BaseLinkerze różni się od sklepu. {sync?.error}
+        </p>
+      )}
+
+      {state === 'wyslane' ? (
+        <p className="small muted" style={{ margin: 'var(--space-3) 0 0' }}>
+          Wpłata przekazuje się sama. Zmiany danych klienta i pozycji trzeba wpisać w BaseLinkerze
+          ręcznie.
+        </p>
+      ) : (
+        <button
+          type="button"
+          className={state === 'wysylanie' ? 'btn btn-secondary' : 'btn'}
+          style={{ marginTop: 'var(--space-4)' }}
+          disabled={busy}
+          onClick={state === 'wysylanie' ? onRefresh : onSend}
+        >
+          {state === 'wysylanie'
+            ? 'Odśwież'
+            : state === 'wplata'
+              ? 'Zaktualizuj wpłatę w BaseLinkerze'
+              : state === 'blad'
+                ? 'Wyślij ponownie do BaseLinkera'
+                : 'Wyślij do BaseLinkera'}
+        </button>
+      )}
+    </div>
   );
 }
 

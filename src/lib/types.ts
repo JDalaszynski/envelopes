@@ -144,6 +144,23 @@ export interface OrderHistoryEntry {
   detail?: string;
 }
 
+/**
+ * Ślad wysyłki do BaseLinkera. Zamówienie bez tego pola nigdy nie było
+ * wysyłane (sprzed integracji albo złożone na środowisku bez tokenu).
+ */
+export interface BaseLinkerSync {
+  /** Numer zamówienia w BaseLinkerze; `null`, dopóki wysyłka się nie uda */
+  orderId: number | null;
+  sentAt?: string;
+  /** `system` albo e-mail Admina, który kliknął przycisk */
+  sentBy?: string;
+  /** Czy BaseLinker ma zapisaną wpłatę */
+  paid?: boolean;
+  /** Początek trwającej wysyłki — blokada przed wysłaniem tego samego dwa razy */
+  startedAt?: string | null;
+  error?: string | null;
+}
+
 export interface Order {
   /** ENV-RRRRMMDD-XXXX, gdzie XXXX to losowy kod (pkt 1.8) */
   number: string;
@@ -183,6 +200,8 @@ export interface Order {
   trackingNumber?: string | null;
   history: OrderHistoryEntry[];
   marketingConsent: boolean;
+  /** Tylko dla obsługi sklepu — `customerView()` usuwa to pole */
+  baselinker?: BaseLinkerSync | null;
 }
 
 /* ── Konto użytkownika ──────────────────────────────────────── */

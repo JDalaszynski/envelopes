@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { PaymentPill } from '@/components/ui/StatusPill';
 import { useAuth } from '@/components/providers/AuthProvider';
-import { PAYMENT_STATUSES, PAYMENT_METHOD_LABEL } from '@/lib/orders';
+import { PAYMENT_STATUSES, PAYMENT_METHOD_LABEL, baseLinkerState } from '@/lib/orders';
 import { formatDate, formatPrice } from '@/lib/pricing';
 import type { Order } from '@/lib/types';
 
@@ -354,6 +354,11 @@ export function AdminOrders() {
                         {order.number}
                       </Link>
                       <span className="cell-sub">{formatDate(order.createdAt)}</span>
+                      {baseLinkerState(order) === 'blad' && (
+                        <span className="cell-sub" style={{ color: 'var(--color-error)' }}>
+                          Brak w BaseLinkerze
+                        </span>
+                      )}
                     </td>
                     <td className="cell-customer">
                       <span className="cell-main">{customerName(order)}</span>

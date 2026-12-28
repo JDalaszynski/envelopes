@@ -31,8 +31,8 @@ const RETRY_AFTER = '3600';
 const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 const ALLOWED_API_WRITES = [
-  // Panel admina: status, usunięcie i wizualizacja zamówienia
-  /^\/api\/orders\/[^/]+(?:\/wizualizacja)?\/?$/,
+  // Panel admina: status, usunięcie, wizualizacja zamówienia i wysyłka do BaseLinkera
+  /^\/api\/orders\/[^/]+(?:\/(?:wizualizacja|baselinker))?\/?$/,
 ];
 
 const MAINTENANCE_PAGE = `<!doctype html>

@@ -1,13 +1,15 @@
 import { NextResponse } from 'next/server';
 
+import { isBaseLinkerConfigured, syncPayment } from '@/lib/baselinker';
 import { verifyRequest } from '@/lib/firebase/admin';
 import { deleteOrder, getOrder, updateOrder } from '@/lib/store';
 import { paymentConfirmedEmail, sendEmail } from '@/lib/brevo';
 import { isValidDay, warsawDay } from '@/lib/dates';
-import { customerView } from '@/lib/orders';
+import { baseLinkerState, customerView } from '@/lib/orders';
 import type { Order } from '@/lib/types';
 
 export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 /** GET — szczegóły zamówienia. Klient widzi wyłącznie własne. */
 export async function GET(
@@ -111,7 +113,12 @@ export async function PATCH(
     history.push({ at: now, by: user.email ?? 'admin', action: 'Korekta pozycji zamówienia' });
   }
 
-  const updated = await updateOrder(numer, { ...patch, history });
+  let updated = await updateOrder(numer, { ...patch, history });
+
+  // Błąd zostaje w zamówieniu: wpłata w sklepie jest zapisana niezależnie od BaseLinkera
+  if (updated && patch.paymentStatus && isBaseLinkerConfigured && baseLinkerState(updated) === 'wplata') {
+    updated = await syncPayment(updated);
+  }
   return NextResponse.json({ order: updated });
 }
 

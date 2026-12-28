@@ -233,6 +233,37 @@ export async function updateOrder(
 }
 
 /**
+ * Zmienia wybrane pola na podstawie aktualnego stanu zamówienia, w jednej
+ * transakcji. W odróżnieniu od `updateOrder` nie zapisuje całego dokumentu,
+ * więc nie cofa zmian zrobionych równolegle. `change` może się wykonać więcej
+ * niż raz; `null` oznacza „nic nie zapisuj”.
+ */
+export async function mutateOrder(
+  number: string,
+  change: (order: Order) => Partial<Order> | null
+): Promise<Order | null> {
+  if (usingFirestore()) {
+    const db = getDb()!;
+    const ref = db.collection('orders').doc(number);
+    return db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists) return null;
+      const order = snap.data() as Order;
+      const patch = change(order);
+      if (!patch) return order;
+      const stamped = { ...patch, updatedAt: new Date().toISOString() };
+      tx.update(ref, stamped);
+      return { ...order, ...stamped };
+    });
+  }
+  const order = await getOrder(number);
+  if (!order) return null;
+  const patch = change(order);
+  if (!patch) return order;
+  return saveOrder({ ...order, ...patch, updatedAt: new Date().toISOString() });
+}
+
+/**
  * Trwale usuwa zamówienie. Zwraca `false`, gdy zamówienie nie istnieje.
  * Pliki klienta w Storage i wpisy rejestru `uploads` zostają — usuwamy
  * wyłącznie dokument zamówienia.

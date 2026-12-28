@@ -107,16 +107,47 @@ export function generateApprovalToken(): string {
 /**
  * Zamówienie w kształcie dla klienta. Starsze dokumenty w bazie niosą jeszcze
  * dane transakcji z wycofanej bramki Przelewy24 i faktur z inFakt — służyły
- * wyłącznie księgowości sklepu, więc nie wychodzą do klienta.
+ * wyłącznie księgowości sklepu, więc nie wychodzą do klienta. Tak samo ślad
+ * wysyłki do BaseLinkera.
  */
 export function customerView(order: Order): Order {
   const {
     p24: _p24,
     invoice: _invoice,
     invoiceTask: _invoiceTask,
+    baselinker: _baselinker,
     ...rest
   } = order as Order & Record<'p24' | 'invoice' | 'invoiceTask', unknown>;
   return rest as Order;
+}
+
+/* ── Wysyłka do BaseLinkera ─────────────────────────────────── */
+
+/**
+ * Po tym czasie rozpoczęta wysyłka bez wyniku uchodzi za przerwaną i wolno ją
+ * powtórzyć. Musi być dłuższy niż `maxDuration` tras, które wysyłają (60 s).
+ */
+const BASELINKER_SEND_TIMEOUT_MS = 2 * 60 * 1000;
+
+/**
+ * - `brak` — zamówienie nie było wysyłane
+ * - `wysylanie` — wysyłka trwa
+ * - `blad` — wysyłka się nie udała albo została przerwana
+ * - `wplata` — zamówienie jest w BaseLinkerze, ale z innym stanem wpłaty
+ * - `wyslane` — zamówienie i wpłata się zgadzają
+ */
+export type BaseLinkerState = 'brak' | 'wysylanie' | 'blad' | 'wplata' | 'wyslane';
+
+export function baseLinkerState(order: Order, now = Date.now()): BaseLinkerState {
+  const sync = order.baselinker;
+  if (!sync) return 'brak';
+  if (sync.orderId) {
+    return Boolean(sync.paid) === (order.paymentStatus === 'oplacone') ? 'wyslane' : 'wplata';
+  }
+  if (sync.startedAt && now - Date.parse(sync.startedAt) < BASELINKER_SEND_TIMEOUT_MS) {
+    return 'wysylanie';
+  }
+  return 'blad';
 }
 
 /* ── Dane do przelewu tradycyjnego (pkt 1.12 ścieżka B) ─────── */

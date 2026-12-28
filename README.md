@@ -36,6 +36,7 @@ Bez uzupełnionych zmiennych środowiskowych aplikacja pozostaje w pełni przeje
 | Firebase Storage | bucket projektu, podpisane URL-e | katalog `.data/uploads`, serwowany przez `/api/uploads/[...]` |
 | Firebase Auth | e-mail+hasło oraz Google OAuth, rola jako custom claim | sesja demonstracyjna w `localStorage`; adres zaczynający się od `admin@` dostaje rolę administratora |
 | Brevo | API `/smtp/email` i `/contacts` | pełna treść wiadomości trafia do logu serwera |
+| BaseLinker | kopia każdego zamówienia przez API | nic nie wychodzi; przycisk w panelu mówi, że brakuje tokenu |
 | InPost Geowidget | mapa punktów z oficjalnego widgetu | pole na kod paczkomatu + komunikat, czego brakuje |
 
 Każda z tych usług ma **realny punkt integracji w kodzie** — fallback jest wyłącznie ścieżką awaryjną,
@@ -93,6 +94,8 @@ src/
     orders.ts              numeracja, statusy, reguła bramkująca „Do druku”
     store.ts               warstwa danych (Firestore ↔ plik lokalny)
     brevo.ts               integracja e-mail
+    baselinker.ts          wysyłka zamówień i wpłat do BaseLinkera
+    order-files.ts         stałe linki do plików klienta dla grafika
     dates.ts               dni w czasie polskim, dzień wpłaty
     pdf.ts, documents.ts   generator PDF (proforma, regulamin)
     visualization-pdf.ts   PDF wizualizacji do akceptacji — zakładka „Generator Wizualizacji” w panelu Admina
@@ -171,6 +174,28 @@ pilnowane też przez `POST /api/orders`. Bramka Przelewy24 (z BLIK-iem) i integr
 wycofane od 18.12.2026: wpłatę Admin potwierdza ręcznie w szczegółach zamówienia, a fakturę VAT
 Sprzedawca wystawia poza sklepem. Starsze zamówienia mogą nadal nieść `paymentMethod` `p24`/`blik`
 i `p24Reference` — panel je tylko wyświetla.
+
+---
+
+## BaseLinker
+
+Każde nowe zamówienie trafia do BaseLinkera (konto COM2NET) ze statusem „Nowe zamówienia” i źródłem
+„envelopes.pl”. Dane płyną tylko ze sklepu do BaseLinkera. Kod: `src/lib/baselinker.ts`.
+
+- **Włączenie** — `BASELINKER_TOKEN` w Vercelu, wyłącznie dla Production, potem nowe wdrożenie.
+- **Wysyłka** biegnie po odpowiedzi dla klienta (`after()`), więc awaria BaseLinkera nie wstrzymuje
+  zakupu. Przy braku odpowiedzi serwer ponawia raz, po 3 sekundach.
+- **Przycisk** „Wyślij do BaseLinkera” jest w szczegółach zamówienia, także dla zamówień sprzed
+  integracji. Na liście nieudana wysyłka ma dopisek „Brak w BaseLinkerze”.
+- **Bez dubli** — `addOrder` tworzy nowe zamówienie przy każdym wywołaniu. Chroni przed tym blokada
+  w zamówieniu (`baselinker.startedAt`), a przed każdą ponowną próbą szukanie numeru `ENV-…`
+  w polu dodatkowym 1.
+- **Wpłata** — „Oznacz jako opłacone” zapisuje ją też w BaseLinkerze, cofnięcie ją zeruje.
+- **Nie przechodzą**: późniejsze zmiany danych klienta i pozycji, numer przesyłki, usunięcie zamówienia.
+- **Pliki** — pole „Projekt / Poprawki” zawiera linki `/api/orders/[numer]/pliki/[plik]?klucz=…`.
+  Działają bez logowania i nie wygasają; klucz otwiera tylko jeden plik.
+
+Numery statusu, źródła i pól dodatkowych są stałymi na początku `baselinker.ts`.
 
 ---
 
