@@ -523,6 +523,12 @@ function BaseLinkerCard({
         </p>
       )}
 
+      {sync?.orderId && sync.warning && (
+        <p className="small" style={{ margin: 'var(--space-3) 0 0', color: 'var(--color-error)' }}>
+          {sync.warning}
+        </p>
+      )}
+
       {state === 'wyslane' ? (
         <p className="small muted" style={{ margin: 'var(--space-3) 0 0' }}>
           Wpłata przekazuje się sama. Zmiany danych klienta i pozycji trzeba wpisać w BaseLinkerze

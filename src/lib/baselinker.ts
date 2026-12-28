@@ -28,13 +28,14 @@ const RETRY_DELAY_MS = 3_000;
 
 export const isBaseLinkerConfigured = Boolean(TOKEN);
 
-/** Identyfikatory z konta BaseLinker firmy COM2NET */
-const STATUS_NEW = 25590;
-const SOURCE_ENVELOPES = 4685;
-/** Pole dodatkowe „Termin / Druk” */
-const FIELD_DEADLINE = '10067';
-/** Pole dodatkowe „Projekt / Poprawki” */
-const FIELD_PROJECT = '10068';
+/**
+ * Nazwy z panelu BaseLinkera. Numery różnią się między kontami, więc sklep
+ * odczytuje je z konta, do którego należy token (`readAccount()`).
+ */
+const STATUS_NEW = 'Nowe zamówienia';
+const SOURCE_ENVELOPES = 'envelopes.pl';
+const FIELD_DEADLINE = 'Termin / Druk';
+const FIELD_PROJECT = 'Projekt / Poprawki';
 
 /* ── Klient API ─────────────────────────────────────────────── */
 
@@ -71,6 +72,82 @@ async function call<T>(method: string, parameters: object): Promise<T> {
   }
   console.error(`[BaseLinker] ${method}: niezrozumiała odpowiedź`, json);
   throw new BaseLinkerError('BaseLinker odpowiedział w nieznany sposób.', true);
+}
+
+/* ── Ustawienia konta ───────────────────────────────────────── */
+
+interface Account {
+  statusId: number;
+  sourceId: number;
+  /** Numery pól dodatkowych; `null`, gdy pola nie ma albo nie przyjmuje tekstu */
+  deadlineField: string | null;
+  projectField: string | null;
+  warning: string | null;
+}
+
+/** „Termin / Druk” i „termin/druk” to ta sama nazwa */
+const sameName = (a: string, b: string): boolean =>
+  a.replace(/\s/g, '').toLowerCase() === b.replace(/\s/g, '').toLowerCase();
+
+const listNames = (names: string[]): string => names.join(', ') || 'brak';
+
+/** Typy pól, do których nie da się wpisać dowolnego tekstu */
+const NON_TEXT_FIELDS = ['number', 'select', 'checkbox', 'radio', 'date', 'file'];
+
+/**
+ * Brak źródła „envelopes.pl” zatrzymuje wysyłkę: najpewniej token należy do
+ * innego konta, a dane klientów nie mogą tam trafić. Brak pola dodatkowego
+ * daje tylko ostrzeżenie, bo zamówienie jest bez niego kompletne.
+ */
+async function readAccount(): Promise<Account> {
+  const [sourceList, statusList, fieldList] = await Promise.all([
+    call<{ sources: { personal?: Record<string, string> } }>('getOrderSources', {}),
+    call<{ statuses: { id: number; name: string }[] }>('getOrderStatusList', {}),
+    call<{
+      extra_fields: { extra_field_id: number; name: string; editor_type?: string }[];
+    }>('getOrderExtraFields', {}),
+  ]);
+
+  const sources = Object.entries(sourceList.sources?.personal ?? {});
+  const source = sources.find(([, name]) => sameName(name, SOURCE_ENVELOPES));
+  if (!source) {
+    throw new BaseLinkerError(
+      `Konto, do którego należy token, nie ma źródła zamówień „${SOURCE_ENVELOPES}” (są: ${listNames(sources.map(([, name]) => name))}). Sprawdź, czy token jest z konta COM2NET.`,
+      false
+    );
+  }
+
+  const statuses = Object.values(statusList.statuses ?? []);
+  const status = statuses.find((entry) => sameName(entry.name, STATUS_NEW));
+  if (!status) {
+    throw new BaseLinkerError(
+      `Konto nie ma statusu „${STATUS_NEW}” (są: ${listNames(statuses.map((entry) => entry.name))}).`,
+      false
+    );
+  }
+
+  const fields = Object.values(fieldList.extra_fields ?? []);
+  const problems: string[] = [];
+  const fieldId = (name: string): string | null => {
+    const field = fields.find((entry) => sameName(entry.name, name));
+    if (field && !NON_TEXT_FIELDS.includes(field.editor_type ?? 'text')) {
+      return String(field.extra_field_id);
+    }
+    problems.push(field ? `pole „${name}” nie jest polem tekstowym` : `nie ma pola „${name}”`);
+    return null;
+  };
+  const deadlineField = fieldId(FIELD_DEADLINE);
+  const projectField = fieldId(FIELD_PROJECT);
+
+  return {
+    statusId: status.id,
+    sourceId: Number(source[0]),
+    deadlineField,
+    projectField,
+    warning: problems.length
+      ? `W BaseLinkerze ${problems.join(' i ')}, więc te dane nie przeszły. Pola na koncie: ${listNames(fields.map((entry) => entry.name))}.`
+      : null,
+  };
 }
 
 /* ── Zamówienie w kształcie BaseLinkera ─────────────────────── */
@@ -151,7 +228,7 @@ function projectMaterials(order: Order): string {
 }
 
 /** Parametry `addOrder`. Kwoty brutto, limity długości z dokumentacji API. */
-export function buildOrderParameters(order: Order) {
+function buildOrderParameters(order: Order, account: Account) {
   const { customer, delivery } = order;
   const fullName = `${customer.imie ?? ''} ${customer.nazwisko ?? ''}`.trim();
   const company = customer.isCompany ? customer.firma : '';
@@ -173,15 +250,19 @@ export function buildOrderParameters(order: Order) {
       };
 
   return {
-    order_status_id: STATUS_NEW,
-    custom_source_id: SOURCE_ENVELOPES,
+    order_status_id: account.statusId,
+    custom_source_id: account.sourceId,
     date_add: unix(order.createdAt),
     currency: 'PLN',
     payment_method: PAYMENT_METHOD_NAME[order.paymentMethod],
     payment_method_cod: false,
     paid: order.paymentStatus === 'oplacone',
     user_comments: buyerComments(order),
-    admin_comments: cut(`Panel sklepu: ${SITE_URL}/admin/zamowienia/${order.number}`, 200),
+    // Termin jest potrzebny do pracy, więc bez swojego pola trafia do uwag
+    admin_comments: cut(
+      `${account.deadlineField ? '' : `${deadline(order)}. `}Panel sklepu: ${SITE_URL}/admin/zamowienia/${order.number}`,
+      200
+    ),
     extra_field_1: order.number,
     email: cut(customer.email, 150),
     phone: cut(customer.telefon, 100),
@@ -215,8 +296,8 @@ export function buildOrderParameters(order: Order) {
     want_invoice: true,
 
     custom_extra_fields: {
-      [FIELD_DEADLINE]: deadline(order),
-      [FIELD_PROJECT]: projectMaterials(order),
+      ...(account.deadlineField ? { [account.deadlineField]: deadline(order) } : {}),
+      ...(account.projectField ? { [account.projectField]: projectMaterials(order) } : {}),
     },
     products: order.items.map((item) => ({
       name: item.name,
@@ -230,10 +311,7 @@ export function buildOrderParameters(order: Order) {
 
 /* ── Wysyłka ────────────────────────────────────────────────── */
 
-interface RemoteOrder {
-  orderId: number;
-  paid: boolean;
-}
+type RemoteOrder = Pick<BaseLinkerSync, 'warning'> & { orderId: number; paid: boolean };
 
 /** Szuka zamówienia, które dotarło mimo braku odpowiedzi na `addOrder`. */
 async function findRemoteOrder(order: Order): Promise<RemoteOrder | null> {
@@ -251,9 +329,10 @@ async function findRemoteOrder(order: Order): Promise<RemoteOrder | null> {
 }
 
 async function createRemoteOrder(order: Order): Promise<RemoteOrder> {
-  const parameters = buildOrderParameters(order);
+  const account = await readAccount();
+  const parameters = buildOrderParameters(order, account);
   const { order_id } = await call<{ order_id: number }>('addOrder', parameters);
-  return { orderId: Number(order_id), paid: parameters.paid };
+  return { orderId: Number(order_id), paid: parameters.paid, warning: account.warning };
 }
 
 /** Początkowy ślad wysyłki: blokada, dopóki nie ma wyniku. */

@@ -159,6 +159,8 @@ export interface BaseLinkerSync {
   /** Początek trwającej wysyłki — blokada przed wysłaniem tego samego dwa razy */
   startedAt?: string | null;
   error?: string | null;
+  /** Zamówienie dotarło, ale bez części danych, np. brakuje pola dodatkowego */
+  warning?: string | null;
 }
 
 export interface Order {

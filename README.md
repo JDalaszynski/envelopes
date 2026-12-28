@@ -195,7 +195,10 @@ Każde nowe zamówienie trafia do BaseLinkera (konto COM2NET) ze statusem „Now
 - **Pliki** — pole „Projekt / Poprawki” zawiera linki `/api/orders/[numer]/pliki/[plik]?klucz=…`.
   Działają bez logowania i nie wygasają; klucz otwiera tylko jeden plik.
 
-Numery statusu, źródła i pól dodatkowych są stałymi na początku `baselinker.ts`.
+Status, źródło i pola dodatkowe sklep znajduje na koncie **po nazwach** („Nowe zamówienia”,
+„envelopes.pl”, „Termin / Druk”, „Projekt / Poprawki”), więc zmiana nazwy w BaseLinkerze wymaga zmiany
+stałych na początku `baselinker.ts`. Bez źródła albo statusu wysyłka się zatrzymuje, bez pola
+dodatkowego zamówienie przechodzi z ostrzeżeniem w panelu.
 
 ---
 
