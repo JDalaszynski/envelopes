@@ -96,7 +96,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/blog': '2026-12-22',
   /* Odnośnik do strony „O nas" w karcie danych rejestrowych */
   /* 22 grudnia 2026: nowy `description` */
-  '/kontakt': '2026-12-22',
+  /* 28 grudnia 2026: nowy numer telefonu */
+  '/kontakt': '2026-12-28',
   /* Publikacja strony „O nas" */
   /* 22 grudnia 2026: krótszy `description` */
   '/o-nas': '2026-12-22',

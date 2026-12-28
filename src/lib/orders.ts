@@ -137,8 +137,8 @@ export const BANK_TRANSFER_DETAILS = {
  * i wysokość kapitału zakładowego (art. 206 § 1 KSH).
  */
 export const CONTACT_DETAILS = {
-  phone: '+48 500 702 201',
-  phoneHref: '+48500702201',
+  phone: '+48 695 527 166',
+  phoneHref: '+48695527166',
   email: 'kontakt@envelopes.pl',
   ordersEmail: 'kontakt@envelopes.pl',
   hours: 'pon.–pt. 8:00–16:00',
