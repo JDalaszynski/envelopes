@@ -58,7 +58,7 @@ export function StepPrint({
               format={config.format}
               colorId={config.color}
               ratio="wide"
-              fit={config.format === 'K4' ? 'contain' : 'cover'}
+              trueScale
               hideCaption
               hasPrint
               sizes="(max-width: 620px) 50vw, 360px"
@@ -82,7 +82,7 @@ export function StepPrint({
               format={config.format}
               colorId={config.color}
               ratio="wide"
-              fit={config.format === 'K4' ? 'contain' : 'cover'}
+              trueScale
               hideCaption
               hasFlapPrint
               sizes="(max-width: 620px) 50vw, 360px"

@@ -1904,7 +1904,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     phraseShort: 'granatowe perłowe koperty',
     eyebrow: 'Kolor · Granatowa Perłowa',
     h1: 'Granatowe perłowe koperty K4 155 × 155 mm',
-    lead: 'Granatowa Perłowa to kwadratowa koperta K4 z granatowego papieru z perłowym połyskiem. Mieści zaproszenie i kartkę 150 × 150 mm bez składania. W pełnym świetle, takim jak na zdjęciu, papier wygląda na jaśniejszy i wpada w stalowy błękit. Ten odcień jest u nas wyłącznie w formacie K4.',
+    lead: 'Granatowa Perłowa to kwadratowa koperta K4 z granatowego papieru z perłowym połyskiem. Mieści zaproszenie i kartkę 150 × 150 mm bez składania. Papier jest ciemny, a tam, gdzie pada na niego światło, błyszczy metalicznym błękitem. Ten odcień jest u nas wyłącznie w formacie K4.',
     paperUsp: {
       title: 'Wykończenie perłowe',
       note: 'Granatowy połysk na całym arkuszu, także na klapce, bez dopłaty',
@@ -1913,7 +1913,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     character: {
       heading: 'Czym Granatowa Perłowa różni się od matowego Granatowego',
       paragraphs: [
-        'Matowy Granatowy wygląda tak samo pod każdym kątem. Granatowa Perłowa odbija światło, więc jej jasność zmienia się, gdy obraca się kopertę w dłoni. Zdjęcie pokazuje papier mocno oświetlony, dlatego jest na nim jaśniejszy od matowego granatu.',
+        'Matowy Granatowy wygląda tak samo pod każdym kątem. Granatowa Perłowa odbija światło, więc jej jasność zmienia się, gdy obraca się kopertę w dłoni. Na zdjęciu widać to jako jaśniejszą plamę światła na ciemnym papierze.',
         'Od Srebrnej Perłowej jest wyraźnie ciemniejsza i ma w sobie błękit. Srebrna wymaga ciemnego nadruku, a Granatowa Perłowa jasnego.',
         'Połysk jest cechą powierzchni, więc przy tym papierze nie mówimy o barwieniu w masie. Wykończenie ma w tabeli specyfikacji własny wiersz.',
       ],

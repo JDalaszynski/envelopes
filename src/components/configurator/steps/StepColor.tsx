@@ -1,16 +1,18 @@
 'use client';
 
+import type { CSSProperties } from 'react';
+
 import {
-  COLORS,
   OUT_OF_STOCK_LABEL,
   colorImageSrcSet,
-  isColorOffered,
+  colorsInFormat,
+  formatImageScale,
   isColorOutOfStock,
-  unavailableLabel,
+  type FormatId,
 } from '@/lib/catalog';
 import { EnvelopeShape } from '@/components/ui/EnvelopeShape';
 
-/** Krok 2 — Kolor. Siatka 20 swatchy; odcień spoza wybranego formatu jest nieaktywny. */
+/** Krok 2 — Kolor. Siatka pokazuje tylko odcienie z oferty wybranego formatu. */
 export function StepColor({
   value,
   format,
@@ -30,24 +32,19 @@ export function StepColor({
         </p>
       </div>
 
-      <div className="swatch-grid" role="group" aria-label="Kolor koperty">
-        {COLORS.map((color) => {
+      <div
+        className="swatch-grid"
+        role="group"
+        aria-label="Kolor koperty"
+        style={{ '--envelope-scale': formatImageScale(format) } as CSSProperties}
+      >
+        {colorsInFormat(format as FormatId).map((color) => {
           const selected = value === color.id;
           /* Odcień bez stanu magazynowego zostaje w palecie, tak jak format
              „Dostępne wkrótce" zostaje w kroku 1 — klient widzi, że kolor
              istnieje i wróci, zamiast szukać go na próżno. */
-          const outOfStock = isColorOutOfStock(color.id, format);
-          const offered = isColorOffered(color.id, format);
-          const blockedLabel = !offered
-            ? unavailableLabel(color.id)
-            : outOfStock
-              ? OUT_OF_STOCK_LABEL
-              : null;
-          /* Odcień spoza formatu pokazujemy na zdjęciu z formatu, w którym jest
-             w ofercie. Plakietka mówi wprost, w którym. */
-          const image =
-            color.images?.[format as keyof typeof color.images] ??
-            (offered ? undefined : Object.values(color.images ?? {})[0]);
+          const blockedLabel = isColorOutOfStock(color.id, format) ? OUT_OF_STOCK_LABEL : null;
+          const image = color.images?.[format as keyof typeof color.images];
           return (
             <button
               key={color.id}

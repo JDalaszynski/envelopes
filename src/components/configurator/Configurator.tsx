@@ -124,8 +124,7 @@ export function Configurator() {
       const format =
         detail.format && !FORMAT_MAP[detail.format]?.disabled ? detail.format : undefined;
       /* Odcienia bez stanu magazynowego albo spoza oferty danego formatu nie
-         zaznaczamy — wejście ze strony takiego koloru kończy się w kroku 2,
-         gdzie widać plakietkę z powodem. */
+         zaznaczamy — wejście ze strony takiego koloru kończy się w kroku 2. */
       const targetFormat = format ?? configRef.current.format;
       const color =
         detail.color && isColorOrderable(detail.color, targetFormat) ? detail.color : undefined;

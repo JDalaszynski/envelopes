@@ -820,7 +820,11 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-12-28",
-      "zmieniono": "2026-12-28"
+      "zmieniono": "2026-12-28",
+      "zgloszenia": {
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-28"
+      }
     },
     {
       "id": "kolor-zloty",

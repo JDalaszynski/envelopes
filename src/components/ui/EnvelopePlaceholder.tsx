@@ -1,4 +1,4 @@
-import { COLOR_MAP, colorImageSrcSet } from '@/lib/catalog';
+import { COLOR_MAP, colorImageSrcSet, formatImageScale } from '@/lib/catalog';
 import { buildImageAlt } from '@/lib/product-name';
 
 /**
@@ -37,6 +37,13 @@ interface Props {
    */
   fit?: 'contain' | 'cover';
   /**
+   * Zdjęcie w skali wspólnej dla wszystkich formatów: C6 i K4 są wtedy tyle
+   * mniejsze od DL, ile w rzeczywistości. Włączać tam, gdzie klient zmienia
+   * format i porównuje kadry. Zdjęcie zajmuje wtedy szerokość ramki razy skala
+   * i jest wyśrodkowane, więc `fit` nie ma znaczenia.
+   */
+  trueScale?: boolean;
+  /**
    * Znacznik ramki. `span` pozwala umieścić kadr wewnątrz `<label>` albo
    * `<button>`, które przyjmują wyłącznie treść frazową.
    */
@@ -74,6 +81,7 @@ export function EnvelopePlaceholder({
   hasPersonalization = false,
   hasFlapPrint = false,
   fit = 'contain',
+  trueScale = false,
   as: Frame = 'figure',
   sizes = DEFAULT_SIZES,
   eager = false,
@@ -123,6 +131,7 @@ export function EnvelopePlaceholder({
           padding: 0,
           background: '#fff',
           overflow: 'hidden',
+          ...(trueScale ? { position: 'relative' as const } : {}),
         }}
       >
         {/* Zdjęcia gładkich kopert leżą w trzech szerokościach, więc karta
@@ -141,7 +150,19 @@ export function EnvelopePlaceholder({
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : undefined}
           decoding="async"
-          style={{ width: '100%', height: '100%', objectFit: fit }}
+          style={
+            trueScale
+              ? {
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  width: `${formatImageScale(format) * 100}%`,
+                  height: 'auto',
+                  aspectRatio: '1 / 1',
+                  transform: 'translate(-50%, -50%)',
+                }
+              : { width: '100%', height: '100%', objectFit: fit }
+          }
         />
       </Frame>
     );

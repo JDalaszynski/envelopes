@@ -1105,7 +1105,7 @@
 
 @media (min-width: 820px) {
   .swatch-grid {
-    /* 19 kolorów -> 5 kolumn = 4 rzędy na desktopie */
+    /* 15, 17 albo 19 kolorów -> 5 kolumn = 3 lub 4 rzędy na desktopie */
     grid-template-columns: repeat(5, 1fr);
   }
 }
@@ -1147,6 +1147,18 @@
   background: var(--color-paper);
   border-top-left-radius: calc(var(--radius-md) - 1px);
   border-top-right-radius: calc(var(--radius-md) - 1px);
+}
+
+/* Krok 2: koperty DL, C6 i K4 w zgodnych wielkościach. Skalę podaje siatka
+   (`formatImageScale()` w `catalog.ts`). Tło białe jak na zdjęciu, żeby
+   pomniejszony kadr nie odcinał się od kafelka. Osobna właściwość `scale`
+   nie wchodzi w drogę `transform` z najechania i nie jest animowana. */
+.swatch-grid .swatch-shape {
+  background: #fff;
+}
+
+.swatch-grid .swatch-shape img {
+  scale: var(--envelope-scale, 1);
 }
 
 .swatch-shape img {

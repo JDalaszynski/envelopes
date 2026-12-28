@@ -6,7 +6,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Decyzja właściciela z 28.12.2026:** kwadratowa koperta K4 155 × 155 mm wchodzi do sprzedaży po 2,45 zł brutto za sztukę, gładka, z nadrukiem na przodzie i na zamknięciu oraz z adresowaniem. Zasada nr 3 w pliku agenta zmieniona. W sprzedaży są już wszystkie trzy formaty z katalogu.
 
-**Kolory:** 17. Bez Jeansowego, Matcha i Szarobrązowego (decyzja właściciela). Srebrna Perłowa jest w DL i K4. Nowy kolor **Granatowa Perłowa** istnieje tylko w K4: na zdjęciu dostawcy papier wpada w stalowy błękit i tak go opisujemy. Gramatury nie znamy, więc jej nie podajemy.
+**Kolory:** 17. Bez Jeansowego, Matcha i Szarobrązowego (decyzja właściciela). Srebrna Perłowa jest w DL i K4. Nowy kolor **Granatowa Perłowa** istnieje tylko w K4: papier jest ciemny, a w miejscu odblasku błyszczy metalicznym błękitem, jak na zdjęciu dostawcy. Gramatury nie znamy, więc jej nie podajemy.
 
 **Zdjęcia:** 68 kadrów (17 kolorów × 4 konfiguracje) w trzech szerokościach, z tego samego skryptu co C6 (`scripts/koperty-c6/`, `--format K4`), w proporcji 155 × 155 mm.
 
@@ -19,7 +19,15 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 - `/feed.xml`: 17 pozycji `ENV-K4-…` z adresem `?format=K4`. `/llms.txt`: trzy formaty.
 - Teksty o DL liczą kolory z `DL_COLORS` (19), bo `COLORS` ma od dziś 20 pozycji.
 
-**Promocja i zgłoszenia:** po „Promote to Production”: kontrola na envelopes.pl, IndexNow, potem prośby w Search Console (limit 7 dziennie), zaczynając od `/koperty/granatowa-perlowa`.
+**Poprawki tego samego dnia (uwagi właściciela):**
+
+- Zdjęcia Granatowej Perłowej policzone od nowa: ciemniejszy papier, mocniejsze ziarno i plama światła jak na zdjęciu dostawcy. Poprawiony też opis i obraz do udostępniania.
+- Krok 2 konfiguratora pokazuje tylko kolory z oferty wybranego formatu. Wcześniej odcienie spoza formatu były wyszarzone.
+- Zdjęcia kopert w konfiguratorze i przy koszyku na stronie koloru mają wspólną skalę (`formatImageScale()` w `src/lib/catalog.ts`): C6 i K4 są mniejsze od DL tyle, ile w rzeczywistości.
+
+**Promocja i zgłoszenia:** wdrożenie `ed8835e` sprawdzone na envelopes.pl 28.12.2026: 64 adresy z sitemapy, 205 plików zdjęć, cena 2,45 zł, 17 pozycji K4 w feedzie. IndexNow: 30 adresów, odpowiedź 200. Search Console: prośba o `/koperty/granatowa-perlowa` przyjęta 28.12.2026.
+
+**GSC do zgłoszenia od 29.12.2026** (najwyżej 7 dziennie): `/`, `/koperty-dl`, `/koperty-personalizowane`, `/blog/wymiary-kopert`, `/koperty-dla-agencji-eventowych`, `/blog/jaki-format-koperty-wybrac-do-wkladki`, `/koperty-z-nadrukiem`, `/koperty-na-vouchery`, potem strony kolorów P1.
 
 **Kiedy ocenić:** po 28.03.2027.
 

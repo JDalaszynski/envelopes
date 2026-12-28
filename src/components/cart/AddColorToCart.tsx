@@ -176,6 +176,7 @@ export function AddColorToCart({
         format={format}
         colorId={colorId}
         ratio="wide"
+        trueScale
         sizes="(max-width: 900px) calc(100vw - 48px), 588px"
       />
     </>

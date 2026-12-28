@@ -267,8 +267,8 @@ export interface EnvelopeColor {
   /**
    * Formaty, w których tego odcienia **nie ma w ofercie**. To co innego niż
    * `outOfStock`: tamten kolor wróci do magazynu, a ten po prostu nie jest
-   * produkowany w danym formacie. W konfiguratorze zostaje w palecie
-   * z plakietką z `unavailableLabel()`, a strona koloru nie proponuje formatu.
+   * produkowany w danym formacie. Konfigurator go w tym formacie nie pokazuje,
+   * a strona koloru nie proponuje formatu.
    */
   unavailableIn?: FormatId[];
 }
@@ -292,7 +292,7 @@ export const COLORS: EnvelopeColor[] = [
 
   // Niebieskie
   { id: 'granatowy', name: 'Granatowy', hex: '#22314F', dark: true, bestseller: true, weight: '115g', images: { DL: '/images/colors/granatowe-koperty-ozdobne-dl-1200.webp', C6: '/images/colors/granatowe-koperty-ozdobne-c6-1200.webp', K4: '/images/colors/granatowe-koperty-ozdobne-k4-1200.webp' }, printImages: { DL: '/images/prints/granatowe-koperty-z-nadrukiem-dl-1200.webp', C6: '/images/prints/granatowe-koperty-z-nadrukiem-c6-1200.webp', K4: '/images/prints/granatowe-koperty-z-nadrukiem-k4-1200.webp' }, flapPrintImages: { DL: '/images/prints-flap/granatowe-koperty-z-nadrukiem-na-zamknieciu-dl-1200.webp', C6: '/images/prints-flap/granatowe-koperty-z-nadrukiem-na-zamknieciu-c6-1200.webp', K4: '/images/prints-flap/granatowe-koperty-z-nadrukiem-na-zamknieciu-k4-1200.webp' }, personalizedImages: { DL: '/images/personalized/granatowe-koperty-personalizowane-dl-1200.webp', C6: '/images/personalized/granatowe-koperty-personalizowane-c6-1200.webp', K4: '/images/personalized/granatowe-koperty-personalizowane-k4-1200.webp' } },
-  { id: 'granatowa-perlowa', name: 'Granatowa Perłowa', hex: '#566D7E', dark: true, finish: 'perłowe', images: { K4: '/images/colors/granatowe-perlowe-koperty-ozdobne-k4-1200.webp' }, printImages: { K4: '/images/prints/granatowe-perlowe-koperty-z-nadrukiem-k4-1200.webp' }, flapPrintImages: { K4: '/images/prints-flap/granatowe-perlowe-koperty-z-nadrukiem-na-zamknieciu-k4-1200.webp' }, personalizedImages: { K4: '/images/personalized/granatowe-perlowe-koperty-personalizowane-k4-1200.webp' }, unavailableIn: ['DL', 'C6'] },
+  { id: 'granatowa-perlowa', name: 'Granatowa Perłowa', hex: '#485F73', dark: true, finish: 'perłowe', images: { K4: '/images/colors/granatowe-perlowe-koperty-ozdobne-k4-1200.webp' }, printImages: { K4: '/images/prints/granatowe-perlowe-koperty-z-nadrukiem-k4-1200.webp' }, flapPrintImages: { K4: '/images/prints-flap/granatowe-perlowe-koperty-z-nadrukiem-na-zamknieciu-k4-1200.webp' }, personalizedImages: { K4: '/images/personalized/granatowe-perlowe-koperty-personalizowane-k4-1200.webp' }, unavailableIn: ['DL', 'C6'] },
   { id: 'niebieski', name: 'Niebieski', hex: '#3A5C8C', dark: true, weight: '115g', images: { DL: '/images/colors/niebieskie-koperty-ozdobne-dl-1200.webp', C6: '/images/colors/niebieskie-koperty-ozdobne-c6-1200.webp', K4: '/images/colors/niebieskie-koperty-ozdobne-k4-1200.webp' }, printImages: { DL: '/images/prints/niebieskie-koperty-z-nadrukiem-dl-1200.webp', C6: '/images/prints/niebieskie-koperty-z-nadrukiem-c6-1200.webp', K4: '/images/prints/niebieskie-koperty-z-nadrukiem-k4-1200.webp' }, flapPrintImages: { DL: '/images/prints-flap/niebieskie-koperty-z-nadrukiem-na-zamknieciu-dl-1200.webp', C6: '/images/prints-flap/niebieskie-koperty-z-nadrukiem-na-zamknieciu-c6-1200.webp', K4: '/images/prints-flap/niebieskie-koperty-z-nadrukiem-na-zamknieciu-k4-1200.webp' }, personalizedImages: { DL: '/images/personalized/niebieskie-koperty-personalizowane-dl-1200.webp', C6: '/images/personalized/niebieskie-koperty-personalizowane-c6-1200.webp', K4: '/images/personalized/niebieskie-koperty-personalizowane-k4-1200.webp' } },
   { id: 'blekit-lupkowy', name: 'Jeansowy', hex: '#6E8395', bestseller: true, weight: '120g', images: { DL: '/images/colors/jeansowe-koperty-ozdobne-dl-1200.webp' }, printImages: { DL: '/images/prints/jeansowe-koperty-z-nadrukiem-dl-1200.webp' }, flapPrintImages: { DL: '/images/prints-flap/jeansowe-koperty-z-nadrukiem-na-zamknieciu-dl-1200.webp' }, personalizedImages: { DL: '/images/personalized/jeansowe-koperty-personalizowane-dl-1200.webp' }, unavailableIn: ['C6', 'K4'] },
   { id: 'jasnoniebieska', name: 'Błękitna', hex: '#B9CBDD', weight: '115g', images: { DL: '/images/colors/blekitne-koperty-ozdobne-dl-1200.webp', C6: '/images/colors/blekitne-koperty-ozdobne-c6-1200.webp', K4: '/images/colors/blekitne-koperty-ozdobne-k4-1200.webp' }, printImages: { DL: '/images/prints/blekitne-koperty-z-nadrukiem-dl-1200.webp', C6: '/images/prints/blekitne-koperty-z-nadrukiem-c6-1200.webp', K4: '/images/prints/blekitne-koperty-z-nadrukiem-k4-1200.webp' }, flapPrintImages: { DL: '/images/prints-flap/blekitne-koperty-z-nadrukiem-na-zamknieciu-dl-1200.webp', C6: '/images/prints-flap/blekitne-koperty-z-nadrukiem-na-zamknieciu-c6-1200.webp', K4: '/images/prints-flap/blekitne-koperty-z-nadrukiem-na-zamknieciu-k4-1200.webp' }, personalizedImages: { DL: '/images/personalized/blekitne-koperty-personalizowane-dl-1200.webp', C6: '/images/personalized/blekitne-koperty-personalizowane-c6-1200.webp', K4: '/images/personalized/blekitne-koperty-personalizowane-k4-1200.webp' } },
@@ -386,10 +386,16 @@ export function formatsForColor(colorId: string): EnvelopeFormat[] {
   return AVAILABLE_FORMATS.filter((format) => isColorOffered(colorId, format.id));
 }
 
-/** Plakietka odcienia, którego nie ma w wybranym formacie: „Tylko w formacie DL", „Tylko w DL i K4". */
-export function unavailableLabel(colorId: string): string {
-  const ids = formatsForColor(colorId).map((format) => format.id);
-  return ids.length === 1 ? `Tylko w formacie ${ids[0]}` : `Tylko w ${joinPl(ids)}`;
+/**
+ * Ile pikseli kadru 1200 × 1200 przypada na milimetr przedniej koperty
+ * (średnia z szerokości i wysokości). Każdy format wypełnia swój kadr, więc
+ * bez wyrównania C6 wygląda na większą od DL.
+ */
+const IMAGE_PX_PER_MM: Record<FormatId, number> = { DL: 3.22, C6: 4.265, K4: 4.3 };
+
+/** Skala zdjęcia, przy której koperty różnych formatów mają zgodne wielkości. DL = 1. */
+export function formatImageScale(format: string): number {
+  return Math.round((IMAGE_PX_PER_MM.DL / (IMAGE_PX_PER_MM[format as FormatId] ?? IMAGE_PX_PER_MM.DL)) * 1000) / 1000;
 }
 
 export function getColorByName(name: string): EnvelopeColor | undefined {

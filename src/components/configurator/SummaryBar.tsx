@@ -79,6 +79,7 @@ export function SummaryBar({
                         colorId={config.color}
                         ratio="photo"
                         size="md"
+                        trueScale
                         hasPrint={view === 'nadruk'}
                         hasPersonalization={view === 'personalizacja'}
                         hasFlapPrint={view === 'zamkniecie'}
@@ -93,6 +94,7 @@ export function SummaryBar({
                     colorId={config.color}
                     ratio="photo"
                     size="lg"
+                    trueScale
                     hasPrint={config.print}
                     hasPersonalization={config.personalization}
                     hasFlapPrint={config.backPrint}
