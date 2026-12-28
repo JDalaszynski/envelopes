@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 /**
- * Zdjęcia kopert C6 (162 × 114 mm) w ustawieniu jak w sklepie, z kolorem i teksturą ze zdjęcia papieru.
+ * Zdjęcia kopert C6 (162 × 114 mm) i K4 (155 × 155 mm) w ustawieniu jak w sklepie, z kolorem
+ * i teksturą ze zdjęcia papieru.
  * Jeden kolor to komplet pięciu zdjęć: klapka gładka i z logo oraz przód gładki, z logo i z adresem.
  *
  *   node scripts/koperty-c6/generuj.mjs --wzory "Test koperty/Wzory kolorów kopert C6" --wynik <folder>
  *
- * Kolory i ich zdjęcia opisuje `kolory.json` (`polysk` 0–1 dla papierów perłowych i metalicznych).
+ *   node scripts/koperty-c6/generuj.mjs --format K4 --wzory "Test koperty" --wynik <folder>
+ *
+ * Kolory i ich zdjęcia opisuje `kolory.json`, osobno dla każdego formatu (`polysk` 0–1 dla papierów
+ * perłowych i metalicznych, `zapas` ogranicza najjaśniejszy odblask, a `jasnosc`
+ * wyrównuje średnią, którą to ograniczenie obniża, `ziarno` osłabia fakturę, `kadr` dla zdjęcia w innym układzie niż ZDJECIE_C6).
  * Światło liczy się raz na stronę koperty i jest wspólne dla wszystkich kolorów.
  *
- * Opcje: --kolory czarne,biale (domyślnie wszystkie), --strona klapka|przod|obie (domyślnie obie),
+ * Opcje: --format C6|K4 (domyślnie C6),
+ *        --kolory czarne,biale (domyślnie wszystkie), --strona klapka|przod|obie (domyślnie obie),
  *        --probki <n> (jakość, domyślnie 320), --rozmiar <px> (domyślnie 1200),
  *        --pamiec <folder> (zachowuje policzone światło, więc strojenie koloru trwa sekundy).
  */
@@ -16,7 +22,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
-import { zbudujScene, KAMERA, KADR } from './scena.mjs';
+import { zbudujScene, FORMATY, KAMERA, KADR } from './scena.mjs';
 import { licz, KANALY } from './licz.mjs';
 import { nadruki, KOLOR_NADRUKU } from './nadruk.mjs';
 import { papierZeZdjecia, naSrgb, hex } from './tekstura.mjs';
@@ -35,20 +41,22 @@ const ZDJECIE_C6 = {
  * Każda część dostaje inny fragment, a linia lustrzanego powielenia wypada poza widocznym polem.
  */
 const ulozenie = (W, H) => [[1, -1, -2, H - 4], [-1, -1, W - 2, H - 4], [1, 1, -2, 25], [-1, 1, W - 2, -20]];
-const FORMAT = 'C6';
 const K = KANALY;
 const stop = (tekst) => { console.error(tekst); process.exit(1); };
 const luminancja = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 const gladko = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 
 const { values: o } = parseArgs({ options: {
+  format: { type: 'string', default: 'C6' },
   wzory: { type: 'string' }, wynik: { type: 'string' }, kolory: { type: 'string' }, strona: { type: 'string', default: 'obie' },
   probki: { type: 'string', default: '320' }, rozmiar: { type: 'string', default: String(KADR) }, pamiec: { type: 'string' },
 } });
 if (!o.wzory || !o.wynik) stop('Podaj --wzory <folder ze zdjęciami papieru> i --wynik <folder>');
+if (!FORMATY[o.format]) stop(`--format przyjmuje ${Object.keys(FORMATY).join(' albo ')}`);
+const FORMAT = o.format;
 if (!['klapka', 'przod', 'obie'].includes(o.strona)) stop('--strona przyjmuje klapka, przod albo obie');
 
-const spis = JSON.parse(readFileSync(new URL('./kolory.json', import.meta.url), 'utf8'));
+const spis = JSON.parse(readFileSync(new URL('./kolory.json', import.meta.url), 'utf8'))[FORMAT];
 const wybrane = o.kolory ? o.kolory.split(',').map((n) => spis.find((k) => k.nazwa === n) ?? stop(`Nie ma koloru „${n}” w kolory.json`)) : spis;
 const { niebo, krzywa } = JSON.parse(readFileSync(new URL('./swiatlo.json', import.meta.url), 'utf8'));
 mkdirSync(o.wynik, { recursive: true });
@@ -58,11 +66,11 @@ const nasycenie = (c) => 1 - Math.min(...c) / Math.max(...c);
 
 const papiery = await Promise.all(wybrane.map(async (opis) => {
   const plik = path.join(o.wzory, opis.zdjecie), meta = await sharp(plik).metadata();
-  if (meta.width !== meta.height || meta.width < 900) stop(`${opis.zdjecie} ma ${meta.width} × ${meta.height} px, a kadr dostawcy to kwadrat ok. 1100 px. Dostosuj ZDJECIE_C6.`);
+  if (!opis.kadr && (meta.width !== meta.height || meta.width < 900)) stop(`${opis.zdjecie} ma ${meta.width} × ${meta.height} px, a kadr dostawcy to kwadrat ok. 1100 px. Dostosuj ZDJECIE_C6.`);
   const farba = Object.keys(KOLOR_NADRUKU).find((k) => KOLOR_NADRUKU[k].includes(opis.nazwa)) ?? stop(`Dopisz kolor nadruku dla „${opis.nazwa}” w nadruk.mjs`);
-  const skala = meta.width / 1100, px = (r) => r.map((v) => Math.round(v * skala));
-  const { tekstura, kolor, barwa } = await papierZeZdjecia(plik, { arkusz: px(ZDJECIE_C6.arkusz), naMm: ZDJECIE_C6.naMm * skala, probki: ZDJECIE_C6.probki.map(px) });
-  return { ...opis, farba, tekstura, cel: kolor, barwa: opis.polysk && nasycenie(kolor) > 0.2 ? barwa : [1, 1, 1] };
+  const kadr = opis.kadr ?? ZDJECIE_C6, skala = opis.kadr ? 1 : meta.width / 1100, px = (r) => r.map((v) => Math.round(v * skala));
+  const { tekstura, kolor, barwa } = await papierZeZdjecia(plik, { arkusz: px(kadr.arkusz), naMm: kadr.naMm * skala, probki: kadr.probki.map(px), rozsiew: kadr.rozsiew ?? FORMAT !== 'C6' });
+  return { ...opis, farba, tekstura, cel: kolor.map((c) => c * (opis.jasnosc ?? 1)), barwa: opis.polysk && nasycenie(kolor) > 0.2 ? barwa : [1, 1, 1] };
 }));
 
 async function zapisz(buf, N, nazwa, opis) {
@@ -75,7 +83,7 @@ async function zapisz(buf, N, nazwa, opis) {
 
 /** Światło sceny z pamięci albo z renderu. */
 async function swiatloSceny(strona, scena, farby, wspolne, N) {
-  const plik = o.pamiec && path.join(o.pamiec, `swiatlo-${strona}-${N}-${o.probki}.f32`);
+  const plik = o.pamiec && path.join(o.pamiec, `swiatlo-${FORMAT === 'C6' ? '' : `${FORMAT}-`}${strona}-${N}-${o.probki}.f32`);
   if (plik && existsSync(plik)) { const b = readFileSync(plik); return { dane: new Float32Array(b.buffer, b.byteOffset, b.length / 4), KAN: K.nadruki + farby.length }; }
   const wynik = await licz(scena, { ...wspolne, tryb: 'swiatlo', rozmiar: N, spp: Number(o.probki), nadruki: farby });
   if (plik) { mkdirSync(o.pamiec, { recursive: true }); writeFileSync(plik, wynik.dane); }
@@ -85,8 +93,9 @@ async function swiatloSceny(strona, scena, farby, wspolne, N) {
 for (const strona of o.strona === 'obie' ? ['klapka', 'przod'] : [o.strona]) await renderuj(strona);
 
 async function renderuj(strona) {
-  const scena = zbudujScene(FORMAT, strona), farby = await nadruki(strona), N = Number(o.rozmiar), P = N * N;
-  const wspolne = { kamera: KAMERA, podloze: 0.85, niebo: Float64Array.from(niebo), wariantyUV: ulozenie(scena.W, scena.H) };
+  const scena = zbudujScene(FORMAT, strona), farby = await nadruki(FORMAT, strona), N = Number(o.rozmiar), P = N * N;
+  const [px, py] = FORMATY[FORMAT].srodek ?? [0, 0], kamera = { ...KAMERA, cx: KAMERA.cx + px, cy: KAMERA.cy + py };
+  const wspolne = { kamera, podloze: 0.85, niebo: Float64Array.from(niebo), wariantyUV: ulozenie(scena.W, scena.H) };
   const { dane, KAN } = await swiatloSceny(strona, scena, farby, wspolne, N);
   const { dane: ziarna, KAN: KZ } = await licz(scena, { ...wspolne, tryb: 'ziarno', rozmiar: N, spp: 32, tekstury: papiery.map((p) => p.tekstura) });
 
@@ -135,7 +144,7 @@ async function renderuj(strona) {
     const albedo = cel.map((c) => { let a = c; for (let t = 0; t < 40; t++) a *= c / papier(a, srednie, 0); return a; });
     const cL = [1, 2, 3].map((n) => luminancja(albedo.map((a) => a ** n)));
     // Jasny papier nie ma zapasu do bieli, więc światła powyżej średniej ściskamy: koperta nie zlewa się z tłem.
-    const jasny = gladko((luminancja(cel) - 0.45) / 0.35), zapas = 0.045 + 0.95 * (1 - jasny);
+    const jasny = gladko((luminancja(cel) - 0.45) / 0.35), zapas = Math.min(papiery[nr].zapas ?? 1, 0.045 + 0.95 * (1 - jasny));
     // Kontrast zmierzony na papierze matowym i ciemnym. Na jasnym i na błyszczącym byłby za duży.
     const kontrast = polysk ? 1.15 : krzywa - 0.35 * jasny;
     const ton = (v, c, k) => { const t = Math.pow(Math.max(0, v) / c, kontrast * barwa[k]); return c * (t > 1 && zapas < 0.99 ? 1 + zapas * (1 - Math.exp(-(t - 1) / zapas)) : t); };

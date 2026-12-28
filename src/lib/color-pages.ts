@@ -1,4 +1,4 @@
-import { COLORS, COLOR_MAP, type EnvelopeColor } from './catalog';
+import { COLORS, COLOR_MAP, DL_COLORS, type EnvelopeColor } from './catalog';
 
 /**
  * Treść stron kolorów `/koperty/[kolor]` (content-plan.md, Faza 3).
@@ -24,7 +24,7 @@ import { COLORS, COLOR_MAP, type EnvelopeColor } from './catalog';
  *
  * `/koperty/czarny` opisuje kopertę w tym kolorze w każdym formacie, w którym
  * da się ją zamówić. Formatem wiodącym jest DL (tytuł, H1, zdjęcie w hero),
- * a C6 ma na tej samej stronie własną sekcję, zamiast rozmnażać adresy na
+ * a C6 i K4 mają na tej samej stronie własne sekcje, zamiast rozmnażać adresy na
  * `czarny-dl`, `czarny-c6` i `czarny-k4`.
  *
  * Powód jest wyszukiwarkowy: zapytania idą albo po kolorze („czarne koperty"),
@@ -41,9 +41,10 @@ import { COLORS, COLOR_MAP, type EnvelopeColor } from './catalog';
  * Szarobrązowy, Srebrna Perłowa) nie mają C6 i ich strony go nie pokazują —
  * decyduje `unavailableIn` w `catalog.ts`.
  *
- * **K4** wchodzi tą samą drogą: zdjęcia w `catalog.ts`, zdjęcie `disabled`
- * z formatu i sekcja na stronie koloru obok `#format-c6`. `phrase` i H1 trzymają
- * „DL", bo pod tą frazą strony są w wynikach wyszukiwania.
+ * **K4** działa tak samo: siedemnaście odcieni, sekcja `#format-k4`, pozycje
+ * `ENV-K4-<KOLOR>` w feedzie. `phrase` i H1 trzymają „DL", bo pod tą frazą
+ * strony są w wynikach wyszukiwania. Wyjątkiem jest `granatowa-perlowa`: odcień
+ * jest tylko w K4, więc strona ma „K4" w tytule i K4 jako format wiodący.
  *
  * Gdyby kiedyś Search Console pokazała realny wolumen na „kolor + format",
  * furtką jest podstrona `/koperty/czarny/c6`: strona koloru staje się hubem,
@@ -422,7 +423,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
       },
       {
         question: 'Czy złote koperty kosztują więcej niż białe?',
-        answer: `Nie. Cena zależy wyłącznie od formatu — wszystkie ${COLORS.length} odcieni kosztuje tyle samo, łącznie z wykończeniami metalicznymi i perłowymi. Dopłata za nadruk i za personalizację również nie zmienia się z kolorem papieru.`,
+        answer: `Nie. Cena zależy wyłącznie od formatu — wszystkie ${DL_COLORS.length} odcieni kosztuje tyle samo, łącznie z wykończeniami metalicznymi i perłowymi. Dopłata za nadruk i za personalizację również nie zmienia się z kolorem papieru.`,
       },
       {
         question: 'Czym złota koperta różni się od koperty ze złoceniem?',
@@ -1894,6 +1895,90 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
     ogImageSlug: 'koperty-biale-perlowe',
     ogImageAlt:
       'Dwie białe perłowe koperty ozdobne DL na jasnym tle — przednia klapką do góry, druga ustawiona pionowo za nią',
+  },
+  'granatowa-perlowa': {
+    title: 'Granatowe perłowe koperty kwadratowe K4',
+    description:
+      'Granatowe perłowe koperty K4 155 × 155 mm na kwadratowe zaproszenia. Papier z połyskiem bez dopłaty, jasny nadruk logo i adresy gości od 10 sztuk.',
+    phrase: 'granatowe perłowe koperty K4',
+    phraseShort: 'granatowe perłowe koperty',
+    eyebrow: 'Kolor · Granatowa Perłowa',
+    h1: 'Granatowe perłowe koperty K4 155 × 155 mm',
+    lead: 'Granatowa Perłowa to kwadratowa koperta K4 z granatowego papieru z perłowym połyskiem. Mieści zaproszenie i kartkę 150 × 150 mm bez składania. W pełnym świetle, takim jak na zdjęciu, papier wygląda na jaśniejszy i wpada w stalowy błękit. Ten odcień jest u nas wyłącznie w formacie K4.',
+    paperUsp: {
+      title: 'Wykończenie perłowe',
+      note: 'Granatowy połysk na całym arkuszu, także na klapce, bez dopłaty',
+    },
+    shotFiles: [],
+    character: {
+      heading: 'Czym Granatowa Perłowa różni się od matowego Granatowego',
+      paragraphs: [
+        'Matowy Granatowy wygląda tak samo pod każdym kątem. Granatowa Perłowa odbija światło, więc jej jasność zmienia się, gdy obraca się kopertę w dłoni. Zdjęcie pokazuje papier mocno oświetlony, dlatego jest na nim jaśniejszy od matowego granatu.',
+        'Od Srebrnej Perłowej jest wyraźnie ciemniejsza i ma w sobie błękit. Srebrna wymaga ciemnego nadruku, a Granatowa Perłowa jasnego.',
+        'Połysk jest cechą powierzchni, więc przy tym papierze nie mówimy o barwieniu w masie. Wykończenie ma w tabeli specyfikacji własny wiersz.',
+      ],
+    },
+    printing: {
+      heading: 'Nadruk na granatowej perłowej kopercie',
+      paragraphs: [
+        'Na tym papierze drukujemy jasnym kolorem: bielą albo kremem. Czerń, grafit i ciemna zieleń zlewają się z tłem, więc znak w takich barwach grafik pokaże na wizualizacji w wersji jasnej.',
+        'Cienkie linie i drobny tekst lepiej pogrubić. Połysk odbija światło wokół nadruku i najmniejsze elementy czyta się trudniej niż na papierze matowym.',
+        'Na klapce dobrze wygląda monogram albo inicjały pary. Koperta K4 jest kwadratowa, więc jej klapka jest szeroka, a znak na środku widać od razu po odwróceniu koperty.',
+      ],
+    },
+    audience: {
+      heading: 'Do czego zamawia się granatowe perłowe koperty K4',
+      intro: 'Kwadratowy format i połysk pasują do korespondencji, którą gość ogląda, zanim ją otworzy.',
+      items: [
+        {
+          name: 'Zaproszenia ślubne w kwadracie',
+          text: 'Zaproszenie 15 × 15 cm wchodzi bez składania. Nazwiska gości drukujemy jasnym kolorem, bo długopis na granacie jest nieczytelny.',
+          link: {
+            href: '/blog/personalizowane-koperty-slubne-adresy-gosci',
+            anchor: 'Personalizowane koperty ślubne',
+          },
+        },
+        {
+          name: 'Gale i jubileusze firmowe',
+          text: 'Zaproszenia dla partnerów i zarządu z logo na przodzie albo na klapce. Granat jest oficjalny, a połysk odróżnia zaproszenie od zwykłego pisma.',
+          link: {
+            href: '/koperty-dla-agencji-eventowych',
+            anchor: 'Koperty na zaproszenia firmowe',
+          },
+        },
+        {
+          name: 'Kartki świąteczne i noworoczne',
+          text: 'Kwadratowa kartka z życzeniami dla klientów i zespołu. Biały nadruk na granacie kojarzy się z zimą bez dodatkowych ozdób.',
+        },
+      ],
+    },
+    caution: {
+      heading: 'Kiedy wybrać inną kopertę',
+      paragraphs: [
+        'Gdy w środku ma być pismo A4 złożone na trzy, potrzebna jest koperta DL, a w niej najbliższym odcieniem jest matowy Granatowy. Kartka A6 wejdzie do K4, ale zostawi wolne miejsce z boku.',
+        'Gdy adres ma być wypisany ręcznie. Na ciemnym papierze z połyskiem czytelny jest tylko jasny marker, a tusz schnie wolniej niż na macie. Przy dłuższej liście gości prościej zamówić adresowanie.',
+      ],
+    },
+    faq: [
+      {
+        question: 'Czy granatowa perłowa koperta jest dostępna w formacie DL albo C6?',
+        answer:
+          'Nie, ten odcień jest wyłącznie w kwadratowym formacie K4 155 × 155 mm. W DL i C6 najbliższy jest Granatowy, czyli papier matowy bez połysku.',
+      },
+      {
+        question: 'Jaki nadruk widać na granatowym papierze perłowym?',
+        answer:
+          'Jasny: biały albo kremowy. Logo w ciemnych barwach sprowadzamy do jednego jasnego koloru i pokazujemy na wizualizacji, zanim zamówienie trafi do druku.',
+      },
+      {
+        question: 'Jakie zaproszenie zmieści się w tej kopercie?',
+        answer:
+          'Kwadratowe do 150 × 150 mm, bez składania. Kokardę, zawieszkę i opaskę trzeba zmierzyć razem z zaproszeniem, bo to one często wyznaczają jego największy wymiar.',
+      },
+    ],
+    ogImageSlug: 'koperty-granatowe-perlowe',
+    ogImageAlt:
+      'Dwie kwadratowe granatowe koperty perłowe K4 na białym tle, przednia klapką do widza',
   },
 };
 

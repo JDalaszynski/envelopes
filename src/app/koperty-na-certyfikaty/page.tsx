@@ -26,8 +26,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  *
  * **Warunek brzegowy z planu: ograniczenie formatu A4 składanego na trzy.**
  * Tradycyjny dyplom A4 na sztywnym kartonie wręczany na płasko (210 × 297 mm)
- * wymaga formatu C4, którego nie ma w naszym katalogu (w sprzedaży są DL i C6, a K4 ma
- * status `disabled: true`, a format DL mierzy 110 × 220 mm).
+ * wymaga formatu C4, którego nie ma w naszym katalogu (w sprzedaży są DL 110 × 220 mm,
+ * C6 i kwadratowy K4).
  *
  * Strona mówi o tym wprost od pierwszych akapitów i w tabeli dopasowań:
  * - Koperta DL idealnie mieści **certyfikat / dyplom A4 złożony na trzy**
@@ -393,7 +393,12 @@ export default function CertificateEnvelopesPage() {
                             Mieści się idealnie
                           </strong>
                         ) : fitsK4 ? (
-                          `Za szeroka o ${formatMm(Math.abs(fit.clearanceShort))} mm — wymaga formatu ${K4.id} ${K4.dimensions}, dziś ze statusem „${K4.badge}”`
+                          <>
+                            Za szeroka o {formatMm(Math.abs(fit.clearanceShort))} mm — pasuje{' '}
+                            <ConfigureLink format="K4">
+                              koperta {K4.id} {K4.dimensions}
+                            </ConfigureLink>
+                          </>
                         ) : (
                           `Za szeroka o ${formatMm(Math.abs(fit.clearanceShort))} mm — wymaga koperty C4 (poza naszą ofertą)`
                         )}

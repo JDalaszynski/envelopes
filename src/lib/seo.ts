@@ -2,11 +2,13 @@ import { CONTACT_DETAILS, SOCIAL_PROFILES } from './orders';
 import { DEFAULT_PRICING, DELIVERY_COST, round2 } from './pricing';
 import {
   AVAILABLE_FORMATS,
-  COLORS,
+  DL_COLORS,
   FORMATS,
   FORMAT_MAP,
   UPCOMING_FORMATS,
   colorsInFormat,
+  formatsForColor,
+  joinPl,
   hasSurfaceFinish,
   maxInsertSize,
   weightLabel,
@@ -126,7 +128,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
     description:
-      'Producent i dystrybutor kopert ozdobnych z nadrukiem firmowym i adresowaniem. Formaty DL i C6, gładkie albo z nadrukiem.',
+      'Producent i dystrybutor kopert ozdobnych z nadrukiem firmowym i adresowaniem. Formaty DL, C6 i K4, gładkie albo z nadrukiem.',
     telephone: CONTACT_DETAILS.phoneHref,
     email: CONTACT_DETAILS.email,
     taxID: CONTACT_DETAILS.nip,
@@ -308,7 +310,7 @@ export function webSiteJsonLd() {
     url: SITE_URL,
     inLanguage: 'pl-PL',
     description:
-      'Sklep z kopertami ozdobnymi DL i C6 w 19 kolorach, z nadrukiem logo firmowego i adresowaniem. Wysyłka na terenie Polski.',
+      'Sklep z kopertami ozdobnymi DL, C6 i K4, z nadrukiem logo firmowego i adresowaniem. Wysyłka na terenie Polski.',
     publisher: organizationRef,
   };
 }
@@ -333,7 +335,7 @@ export function productJsonLd() {
       DEFAULT_PRICING.personalization +
       DEFAULT_PRICING.express
   );
-  const images = COLORS.filter((color) => color.images?.DL)
+  const images = DL_COLORS.filter((color) => color.images?.DL)
     .slice(0, 8)
     .map((color) => `${SITE_URL}${color.images?.DL}`);
 
@@ -341,8 +343,8 @@ export function productJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': `${SITE_URL}/#product`,
-    name: `Koperty ozdobne ${AVAILABLE_FORMATS.map((f) => f.id).join(' i ')}`,
-    description: `Koperty ozdobne z papieru barwionego w masie: ${AVAILABLE_FORMATS.map((f) => `format ${f.id} ${f.dimensions} w ${colorsInFormat(f.id).length} kolorach`).join(' i ')}. W obrębie formatu każdy kolor kosztuje tyle samo. Gramatura 115–140 g/m², bez okienka adresowego. Opcjonalny nadruk logo firmowego i personalizacja, czyli nadruk adresu odbiorcy.`,
+    name: `Koperty ozdobne ${joinPl(AVAILABLE_FORMATS.map((f) => f.id))}`,
+    description: `Koperty ozdobne z papieru barwionego w masie: ${joinPl(AVAILABLE_FORMATS.map((f) => `format ${f.id} ${f.dimensions} w ${colorsInFormat(f.id).length} kolorach`))}. W obrębie formatu każdy kolor kosztuje tyle samo. Gramatura 115–140 g/m², bez okienka adresowego. Opcjonalny nadruk logo firmowego i personalizacja, czyli nadruk adresu odbiorcy.`,
     brand: brandRef,
     category: 'Koperty ozdobne',
     material: 'Papier ozdobny 115–140 g/m²',
@@ -394,11 +396,11 @@ export function colorPaletteJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `Kolory kopert ozdobnych DL — paleta ${COLORS.length} odcieni`,
-    description: `Paleta ${COLORS.length} kolorów kopert ozdobnych DL ${FORMAT_MAP.DL.dimensions} w sklepie Envelopes. Każdy kolor kosztuje tyle samo — ${DEFAULT_PRICING.base.DL.toFixed(2)} PLN brutto za sztukę.`,
-    numberOfItems: COLORS.length,
+    name: `Kolory kopert ozdobnych DL — paleta ${DL_COLORS.length} odcieni`,
+    description: `Paleta ${DL_COLORS.length} kolorów kopert ozdobnych DL ${FORMAT_MAP.DL.dimensions} w sklepie Envelopes. Każdy kolor kosztuje tyle samo — ${DEFAULT_PRICING.base.DL.toFixed(2)} PLN brutto za sztukę.`,
+    numberOfItems: DL_COLORS.length,
     itemListOrder: 'https://schema.org/ItemListUnordered',
-    itemListElement: COLORS.map((color, index) => ({
+    itemListElement: DL_COLORS.map((color, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: `Koperta DL ${color.name}`,
@@ -423,7 +425,7 @@ export function printedEnvelopeProductJsonLd() {
   const unitPrice = round2(DEFAULT_PRICING.base.DL + DEFAULT_PRICING.print);
   const url = `${SITE_URL}/koperty-z-nadrukiem`;
   const images = [
-    ...COLORS.filter((color) => color.printImages?.DL)
+    ...DL_COLORS.filter((color) => color.printImages?.DL)
       .slice(0, 6)
       .map((color) => `${SITE_URL}${color.printImages?.DL}`),
     ...INDUSTRY_SHOTS.map((shot) => `${SITE_URL}${showcaseSrc(shot)}`),
@@ -488,7 +490,7 @@ export function dlEnvelopeProductJsonLd() {
   const dl = FORMAT_MAP.DL;
   const maxInsert = maxInsertSize(dl);
   const url = `${SITE_URL}/koperty-dl`;
-  const images = COLORS.filter((color) => color.images?.DL)
+  const images = DL_COLORS.filter((color) => color.images?.DL)
     .slice(0, 6)
     .map((color) => `${SITE_URL}${color.images?.DL}`);
 
@@ -497,7 +499,7 @@ export function dlEnvelopeProductJsonLd() {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: `Koperta DL ${dl.dimensions}`,
-    description: `Koperta ozdobna w formacie DL o wymiarach ${dl.dimensions}. Papier barwiony w masie 115–140 g/m², bez okienka adresowego. Mieści kartkę A4 złożoną na trzy (99 × 210 mm) oraz voucher w tym samym wymiarze. Największa wkładka: ${maxInsert.short} × ${maxInsert.long} mm. Dostępna w ${COLORS.length} kolorach w jednej cenie.`,
+    description: `Koperta ozdobna w formacie DL o wymiarach ${dl.dimensions}. Papier barwiony w masie 115–140 g/m², bez okienka adresowego. Mieści kartkę A4 złożoną na trzy (99 × 210 mm) oraz voucher w tym samym wymiarze. Największa wkładka: ${maxInsert.short} × ${maxInsert.long} mm. Dostępna w ${DL_COLORS.length} kolorach w jednej cenie.`,
     brand: brandRef,
     sku: SKU.plain,
     category: 'Koperty DL',
@@ -517,7 +519,7 @@ export function dlEnvelopeProductJsonLd() {
       },
       { '@type': 'PropertyValue', name: 'Okienko adresowe', value: 'Brak' },
       { '@type': 'PropertyValue', name: 'Gramatura papieru', value: '115–140 g/m²' },
-      { '@type': 'PropertyValue', name: 'Liczba kolorów', value: String(COLORS.length) },
+      { '@type': 'PropertyValue', name: 'Liczba kolorów', value: String(DL_COLORS.length) },
     ],
     offers: {
       '@type': 'Offer',
@@ -594,9 +596,10 @@ export function colorSku(colorId: string, format: FormatId): string {
  * **Format jest parametrem, nie założeniem.** Strona koloru wystawia po jednym
  * bloku na format, w którym odcień jest w ofercie: adres pozostaje kolorowy
  * (reguła w `src/lib/color-pages.ts`), a cena, wymiary i symbol handlowy schodzą
- * z parametru. DL jest formatem wiodącym i trzyma identyfikator `#product`;
- * oferta C6 ma własny identyfikator i adres z `?format=C6`, który otwiera
- * stronę z zaznaczonym formatem i jego ceną.
+ * z parametru. Formatem wiodącym jest pierwszy z `formatsForColor()`, czyli DL,
+ * a przy odcieniu spoza DL — K4. Trzyma identyfikator `#product`; oferty
+ * w pozostałych formatach mają własny identyfikator i adres z `?format=`,
+ * który otwiera stronę z zaznaczonym formatem i jego ceną.
  */
 export function colorEnvelopeProductJsonLd(input: {
   colorId: string;
@@ -608,7 +611,7 @@ export function colorEnvelopeProductJsonLd(input: {
 }) {
   const spec = FORMAT_MAP[input.format];
   const page = `${SITE_URL}/koperty/${input.colorId}`;
-  const leading = input.format === 'DL';
+  const leading = formatsForColor(input.colorId)[0]?.id === input.format;
   const url = leading ? page : `${page}?format=${input.format}`;
   const weight = input.weight ? weightLabel(input.weight) : undefined;
 
@@ -711,7 +714,7 @@ export function envelopeFormatsJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Formaty kopert w Envelopes — wymiary i dostępność',
-    description: `Porównanie formatów kopert oferowanych przez Envelopes. W sprzedaży: ${AVAILABLE_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ')}. Status „Dostępne wkrótce" ma format ${UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ')}.`,
+    description: `Porównanie formatów kopert oferowanych przez Envelopes. W sprzedaży: ${joinPl(AVAILABLE_FORMATS.map((f) => `${f.id} ${f.dimensions}`))}.${UPCOMING_FORMATS.length > 0 ? ` Status „Dostępne wkrótce" ma format ${joinPl(UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`))}.` : ''}`,
     numberOfItems: FORMATS.length,
     itemListOrder: 'https://schema.org/ItemListUnordered',
     itemListElement: FORMATS.map((format, index) => ({
@@ -741,7 +744,7 @@ export function personalizedEnvelopeProductJsonLd() {
   const unitPrice = round2(DEFAULT_PRICING.base.DL + DEFAULT_PRICING.personalization);
   const url = `${SITE_URL}/koperty-personalizowane`;
   const images = [
-    ...COLORS.filter((color) => color.personalizedImages?.DL)
+    ...DL_COLORS.filter((color) => color.personalizedImages?.DL)
       .slice(0, 6)
       .map((color) => `${SITE_URL}${color.personalizedImages?.DL}`),
     ...PERSONALIZATION_SHOTS.map((shot) => `${SITE_URL}${showcaseSrc(shot)}`),
@@ -752,7 +755,7 @@ export function personalizedEnvelopeProductJsonLd() {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: 'Personalizowane koperty DL z adresowaniem',
-    description: `Koperta DL ${FORMAT_MAP.DL.dimensions} z personalizacją, czyli nadrukiem indywidualnych danych odbiorcy: imienia i nazwiska, pełnego adresu albo dedykacji. Dostępna w ${COLORS.length} kolorach papieru ozdobnego. Minimalna ilość ${DEFAULT_PRICING.moqWithPrint} sztuk, realizacja ${DEFAULT_PRICING.leadDaysStandard} dni roboczych lub ${DEFAULT_PRICING.leadDaysExpress} dni w trybie ekspresowym.`,
+    description: `Koperta DL ${FORMAT_MAP.DL.dimensions} z personalizacją, czyli nadrukiem indywidualnych danych odbiorcy: imienia i nazwiska, pełnego adresu albo dedykacji. Dostępna w ${DL_COLORS.length} kolorach papieru ozdobnego. Minimalna ilość ${DEFAULT_PRICING.moqWithPrint} sztuk, realizacja ${DEFAULT_PRICING.leadDaysStandard} dni roboczych lub ${DEFAULT_PRICING.leadDaysExpress} dni w trybie ekspresowym.`,
     brand: brandRef,
     sku: SKU.personalization,
     category: 'Koperty personalizowane z adresowaniem',
@@ -806,7 +809,7 @@ export function voucherEnvelopeProductJsonLd() {
     DEFAULT_PRICING.base.DL + DEFAULT_PRICING.print + DEFAULT_PRICING.personalization
   );
   const url = `${SITE_URL}/koperty-na-vouchery`;
-  const images = COLORS.filter((color) => color.printImages?.DL)
+  const images = DL_COLORS.filter((color) => color.printImages?.DL)
     .slice(0, 6)
     .map((color) => `${SITE_URL}${color.printImages?.DL}`);
 
@@ -815,7 +818,7 @@ export function voucherEnvelopeProductJsonLd() {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: 'Koperty DL na vouchery i bony podarunkowe',
-    description: `Koperty ozdobne DL ${FORMAT_MAP.DL.dimensions} do pakowania bonów podarunkowych i voucherów na usługi. Voucher drukowany na jednej trzeciej arkusza A4, czyli 99 × 210 mm, wchodzi płasko, bez zaginania. Dostępne w ${COLORS.length} kolorach, opcjonalnie z nadrukiem logo firmy i z imieniem obdarowanego. Minimalna ilość ${DEFAULT_PRICING.moqWithPrint} sztuk przy nadruku, ${DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku.`,
+    description: `Koperty ozdobne DL ${FORMAT_MAP.DL.dimensions} do pakowania bonów podarunkowych i voucherów na usługi. Voucher drukowany na jednej trzeciej arkusza A4, czyli 99 × 210 mm, wchodzi płasko, bez zaginania. Dostępne w ${DL_COLORS.length} kolorach, opcjonalnie z nadrukiem logo firmy i z imieniem obdarowanego. Minimalna ilość ${DEFAULT_PRICING.moqWithPrint} sztuk przy nadruku, ${DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku.`,
     brand: brandRef,
     category: 'Koperty na vouchery i bony podarunkowe',
     material: 'Papier ozdobny 115–140 g/m²',
@@ -827,7 +830,7 @@ export function voucherEnvelopeProductJsonLd() {
       priceCurrency: 'PLN',
       lowPrice: lowPrice.toFixed(2),
       highPrice: highPrice.toFixed(2),
-      offerCount: COLORS.length,
+      offerCount: DL_COLORS.length,
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       url,
@@ -866,7 +869,7 @@ export function premiumEnvelopeProductJsonLd() {
   );
   const url = `${SITE_URL}/koperty-premium`;
   const images = [
-    ...COLORS.filter(
+    ...DL_COLORS.filter(
       (color) =>
         color.finish === 'metaliczne' ||
         color.finish === 'perłowe' ||
@@ -884,7 +887,7 @@ export function premiumEnvelopeProductJsonLd() {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: 'Eleganckie koperty premium DL 110 × 220 mm',
-    description: `Koperty ozdobne premium DL ${FORMAT_MAP.DL.dimensions} o gramaturze 115–140 g/m² z papieru barwionego w masie oraz z wykończeniem perłowym i metalicznym. Bez okienka adresowego i wewnętrznego poddruku. Dostępne w ${COLORS.length} kolorach w równej cenie, z opcjonalnym nadrukiem logo i personalizacją od ${DEFAULT_PRICING.moqWithPrint} sztuk.`,
+    description: `Koperty ozdobne premium DL ${FORMAT_MAP.DL.dimensions} o gramaturze 115–140 g/m² z papieru barwionego w masie oraz z wykończeniem perłowym i metalicznym. Bez okienka adresowego i wewnętrznego poddruku. Dostępne w ${DL_COLORS.length} kolorach w równej cenie, z opcjonalnym nadrukiem logo i personalizacją od ${DEFAULT_PRICING.moqWithPrint} sztuk.`,
     brand: brandRef,
     category: 'Eleganckie koperty premium',
     material: 'Papier ozdobny 115–140 g/m², wykończenia perłowe i metaliczne, barwienie w masie',
@@ -896,7 +899,7 @@ export function premiumEnvelopeProductJsonLd() {
       priceCurrency: 'PLN',
       lowPrice: lowPrice.toFixed(2),
       highPrice: highPrice.toFixed(2),
-      offerCount: COLORS.length,
+      offerCount: DL_COLORS.length,
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       url,
@@ -936,7 +939,7 @@ export function moneyEnvelopeProductJsonLd() {
   const url = `${SITE_URL}/koperty-na-pieniadze`;
   const images = [
     ...['biala-perlowa', 'zloty', 'srebrna-perlowa', 'ecru']
-      .map((id) => COLORS.find((color) => color.id === id))
+      .map((id) => DL_COLORS.find((color) => color.id === id))
       .filter((color): color is EnvelopeColor => Boolean(color?.images?.DL))
       .map((color) => `${SITE_URL}${color.images?.DL}`),
     `${SITE_URL}${showcaseSrc(shotByFile('biala-perlowa-koperta-dl-nadruk-w-dniu-slubu'))}`,
@@ -947,7 +950,7 @@ export function moneyEnvelopeProductJsonLd() {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: 'Koperty DL na pieniądze',
-    description: `Ozdobna koperta DL ${FORMAT_MAP.DL.dimensions} na pieniądze wręczane w prezencie — na wesele, komunię, chrzciny lub jako nagrodę. Banknot mieści się płasko, bez składania. Dostępna w ${COLORS.length} kolorach od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, opcjonalnie z nadrukiem okolicznościowym lub personalizacją imienia obdarowanego.`,
+    description: `Ozdobna koperta DL ${FORMAT_MAP.DL.dimensions} na pieniądze wręczane w prezencie — na wesele, komunię, chrzciny lub jako nagrodę. Banknot mieści się płasko, bez składania. Dostępna w ${DL_COLORS.length} kolorach od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, opcjonalnie z nadrukiem okolicznościowym lub personalizacją imienia obdarowanego.`,
     brand: brandRef,
     category: 'Koperty na pieniądze',
     material: 'Papier ozdobny 115–140 g/m²',
@@ -959,7 +962,7 @@ export function moneyEnvelopeProductJsonLd() {
       priceCurrency: 'PLN',
       lowPrice: lowPrice.toFixed(2),
       highPrice: highPrice.toFixed(2),
-      offerCount: COLORS.length,
+      offerCount: DL_COLORS.length,
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       url,

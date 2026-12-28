@@ -10,7 +10,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { getPost } from '@/lib/blog';
 import {
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   COLOR_MAP,
   FORMAT_MAP,
   PRINT_SAFE_MARGIN_MM,
@@ -512,7 +512,7 @@ export default function KopertyPremiumPage() {
           </div>
 
           <p className="small muted" style={{ marginTop: 'var(--space-5)', textAlign: 'center' }}>
-            W ofercie posiadamy łącznie {COLORS.length} kolorów.{' '}
+            W ofercie posiadamy łącznie {DL_COLORS.length} kolorów.{' '}
             <Link href="/#kolory">Zobacz pełną paletę na stronie głównej</Link>.
           </p>
 

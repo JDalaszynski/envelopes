@@ -2,7 +2,7 @@
  * Przykładowy nadruk na kopercie: ikona „tu będzie logo” i adres, jak na zdjęciach DL
  * z `public/images/prints`, `prints-flap` i `personalized`.
  *
- * Nadruk leży w scenie na papierze (współrzędne w mm od lewej i od góry koperty C6),
+ * Nadruk leży w scenie na papierze (współrzędne w mm od lewej i od góry koperty),
  * więc perspektywę, pochylenie klapki i światło dostaje z renderu.
  */
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ const NA_MM = 16; // rozdzielczość maski, pikseli na milimetr
 
 /** Kolor nadruku dla każdego papieru, przepisany ze zdjęć DL. */
 export const KOLOR_NADRUKU = {
-  bialy: ['ciemnozielone', 'czarne', 'eko', 'granatowe', 'matcha', 'niebieskie', 'rozowe', 'szare', 'szarobrazowe'],
+  bialy: ['ciemnozielone', 'czarne', 'eko', 'granatowe', 'granatowe-perlowe', 'matcha', 'niebieskie', 'rozowe', 'szare', 'szarobrazowe'],
   czarny: ['biale', 'biale-perlowe', 'blekitne', 'czerwone', 'ecru', 'jeansowe', 'srebrne-perlowe', 'zielone', 'zlote', 'zolte'],
 };
 
@@ -24,11 +24,20 @@ const PISMO = { rozmiar: 4.5, odstep: 5.8 }; // mm
 
 /** Materiały sceny: 0 to gładka koperta, 3 to klapka zamykająca. */
 const MIEJSCA = {
-  klapka: [{ plik: 'z-nadrukiem-na-zamknieciu', mat: 3, srodek: [81, 30], bok: 31 }],
-  przod: [
-    { plik: 'z-nadrukiem', mat: 0, srodek: [81, 58], bok: 46 },
-    { plik: 'personalizowane', mat: 0, lewy: [97, 75], pole: [58, 26] },
-  ],
+  C6: {
+    klapka: [{ plik: 'z-nadrukiem-na-zamknieciu', mat: 3, srodek: [81, 30], bok: 31 }],
+    przod: [
+      { plik: 'z-nadrukiem', mat: 0, srodek: [81, 58], bok: 46 },
+      { plik: 'personalizowane', mat: 0, lewy: [97, 75], pole: [58, 26] },
+    ],
+  },
+  K4: {
+    klapka: [{ plik: 'z-nadrukiem-na-zamknieciu', mat: 3, srodek: [77.5, 40], bok: 36 }],
+    przod: [
+      { plik: 'z-nadrukiem', mat: 0, srodek: [77.5, 78], bok: 52 },
+      { plik: 'personalizowane', mat: 0, lewy: [90, 116], pole: [58, 26] },
+    ],
+  },
 };
 
 async function maska(svg, w, h) {
@@ -37,8 +46,8 @@ async function maska(svg, w, h) {
 }
 
 /** Maski nadruków dla koperty stojącej z przodu. */
-export async function nadruki(strona) {
-  return Promise.all(MIEJSCA[strona].map(async (m) => {
+export async function nadruki(format, strona) {
+  return Promise.all(MIEJSCA[format][strona].map(async (m) => {
     const [w, h] = m.pole ?? [m.bok, m.bok], pw = Math.round(w * NA_MM), ph = Math.round(h * NA_MM);
     const [x, y] = m.lewy ?? [m.srodek[0] - m.bok / 2, m.srodek[1] - m.bok / 2];
     const tekst = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${ADRES.map(([t, waga], i) =>

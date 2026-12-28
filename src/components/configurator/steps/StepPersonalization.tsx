@@ -166,7 +166,7 @@ export function StepPersonalization({
                 format={format}
                 colorId={colorId}
                 ratio="wide"
-                fit="cover"
+                fit={format === 'K4' ? 'contain' : 'cover'}
                 hideCaption
                 hasPersonalization
                 sizes="(max-width: 620px) 144px, 280px"

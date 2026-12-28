@@ -26,7 +26,9 @@
 export const PAGE_UPDATED: Record<string, string> = {
   /* 28 grudnia 2026: koperta C6 w sprzedaży (15 kolorów). Zmienione strony, które
      mówiły „Dostępne wkrótce”, cennik na `/` i sekcja `#format-c6` ze zdjęciami
-     na stronach piętnastu kolorów. */
+     na stronach piętnastu kolorów. Tego samego dnia kwadratowa koperta K4
+     (17 kolorów): te same strony, sekcja `#format-k4` i nowa strona odcienia
+     Granatowa Perłowa, który jest tylko w tym formacie. */
   /* 22 grudnia 2026: dopłata za ekspres 1,50 → 1,60 zł brutto/szt.
      (`DEFAULT_PRICING.express`). Data podbita wyłącznie na stronach, które
      tę kwotę pokazują: `/`, pięć filarów i siedem LP branżowych. */
@@ -144,7 +146,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/koperty/eko': '2026-12-28',
   '/koperty/zolta': '2026-12-28',
   /* Karta „Kliniki stomatologiczne i medycyny estetycznej" — odnośnik do poz. 22 */
-  '/koperty/srebrna-perlowa': '2026-12-22',
+  '/koperty/srebrna-perlowa': '2026-12-28',
+  '/koperty/granatowa-perlowa': '2026-12-28',
   /* Karty „Dla kogo" na stronach kolorów dostały odnośniki do stron
      branżowych i filara K8, które ten odcień rekomendują: Czarny, Granatowy
      i Szarobrązowy → poz. 17, Szarobrązowy → poz. 19, Czerwony → poz. 23,
@@ -202,7 +205,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/koperty-dla-nieruchomosci': '2026-10-12',
   /* Poz. 27 planu — dziewiąta LP Fazy 2 i piąta pod filarem F1 */
   /* 22 grudnia 2026: naprawione dwa martwe odnośniki, nowy `description` */
-  '/koperty-na-certyfikaty': '2026-12-22',
+  '/koperty-na-certyfikaty': '2026-12-28',
   /* Poz. 50 planu — pierwsza LP Fazy 5, piąta pod filarem F4 */
   '/koperty-dla-salonow-fryzjerskich': '2026-10-12',
 };

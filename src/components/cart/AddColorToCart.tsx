@@ -171,7 +171,7 @@ export function AddColorToCart({
         </p>
       </div>
 
-      {/* Zdjęcie idzie za wybranym formatem: przy C6 pokazuje kopertę C6. */}
+      {/* Zdjęcie idzie za wybranym formatem: przy K4 pokazuje kopertę kwadratową. */}
       <EnvelopePlaceholder
         format={format}
         colorId={colorId}

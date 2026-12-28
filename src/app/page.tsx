@@ -16,7 +16,7 @@ import { OCCASION_SHOTS, shotByFile, type ShowcaseShot } from '@/lib/showcase';
 import {
   AVAILABLE_FORMATS,
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   COLOR_MAP,
   FORMAT_MAP,
   UPCOMING_FORMATS,
@@ -80,6 +80,7 @@ const greatVibes = Great_Vibes({
 
 const DL = FORMAT_MAP.DL;
 const C6 = FORMAT_MAP.C6;
+const K4 = FORMAT_MAP.K4;
 
 /** Wspólna baza konfiguracji do wyliczeń cenowych na tej stronie. */
 const BASE_CONFIG: EnvelopeConfig = {
@@ -94,6 +95,7 @@ const BASE_CONFIG: EnvelopeConfig = {
 
 const plain = calculatePrice({ ...BASE_CONFIG });
 const plainC6 = calculatePrice({ ...BASE_CONFIG, format: 'C6' });
+const plainK4 = calculatePrice({ ...BASE_CONFIG, format: 'K4' });
 
 /** Cena netto pojedynczego składnika — ta sama stawka VAT co w kalkulatorze. */
 function net(gross: number): number {
@@ -103,7 +105,7 @@ function net(gross: number): number {
 
 /** Gramatury papieru w podziale na kolory — dane wprost z katalogu. */
 const WEIGHT_GROUPS = Object.entries(
-  COLORS.reduce<Record<string, string[]>>((acc, color) => {
+  DL_COLORS.reduce<Record<string, string[]>>((acc, color) => {
     if (!color.weight) return acc;
     acc[color.weight] = [...(acc[color.weight] ?? []), color.name];
     return acc;
@@ -115,18 +117,16 @@ const WEIGHT_SUMMARY = WEIGHT_GROUPS.map(([weight, names]) => {
   return names.length > 3 ? `${label} — ${names.length} kolorów` : `${label} — ${names.join(', ')}`;
 }).join(' · ');
 
-const BESTSELLERS = COLORS.filter((color) => color.bestseller);
+const BESTSELLERS = DL_COLORS.filter((color) => color.bestseller);
 
 function weightLabel(colorId: string): string {
   return COLOR_MAP[colorId]?.weight?.replace('g', ' g/m²') ?? '';
 }
 
 
-/** Formaty zapowiedziane, wypisane zdaniem: „K4 155 × 155 mm". */
-const UPCOMING_LABEL = UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ');
-
-/** Liczba kolorów w C6 — cztery odcienie z palety są tylko w DL. */
+/** Liczba kolorów w C6 i K4 — paleta zależy od formatu (`unavailableIn` w katalogu). */
 const C6_COLOR_COUNT = colorsInFormat('C6').length;
+const K4_COLOR_COUNT = colorsInFormat('K4').length;
 
 const HOW_TO_STEPS = [
   {
@@ -185,7 +185,7 @@ const USE_CASES: {
     },
     {
       heading: 'Zaproszenia i programy wydarzeń',
-      text: 'Zaproszenie składane i program wydarzenia wchodzą do koperty DL, a zaproszenie i kartka A6 do koperty C6. Na zaproszenie kwadratowe potrzebny jest format K4, który ma w katalogu status „Dostępne wkrótce".',
+      text: 'Zaproszenie składane i program wydarzenia wchodzą do koperty DL, a zaproszenie i kartka A6 do koperty C6. Zaproszenie kwadratowe 150 × 150 mm pasuje do koperty K4.',
       shot: shotByFile('granatowa-koperta-dl-nadruk-logo-orkiestry'),
     },
     {
@@ -280,7 +280,7 @@ const SHOWCASE: { colorId: string; variant: 'nadruk' | 'personalizacja'; note: s
    forma „Państwo”. Liczbę odcieni niesie tytuł, więc opis dokłada próg zamówienia
    i termin kopert gładkich; kwota zostaje w cenniku i w pasku faktów. Przy
    dzisiejszym cenniku 151 znaków. */
-const homeDescription = `Koperty ozdobne DL i C6 bez dopłaty za kolor, także perłowy. Zamówią je Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, a koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze od wpłaty.`;
+const homeDescription = `Koperty ozdobne DL, C6 i K4 bez dopłaty za kolor, także perłowy. Zamówią je Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, a koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze od wpłaty.`;
 
 export const metadata: Metadata = {
   /* Szablon `%s | Envelopes` z `layout.tsx` obejmuje wyłącznie segmenty
@@ -288,7 +288,7 @@ export const metadata: Metadata = {
      musi znaleźć się w tytule wprost. */
   /* Bez kwoty w tytule — decyzja właściciela z 17 sierpnia 2026: cena należy
      do cennika i paska faktów, nie do nagłówka wyniku wyszukiwania. */
-  title: `Koperty ozdobne i kolorowe DL w ${COLORS.length} kolorach | Envelopes`,
+  title: `Koperty ozdobne i kolorowe DL w ${DL_COLORS.length} kolorach | Envelopes`,
   description: homeDescription,
   keywords: [
     'koperty ozdobne',
@@ -395,7 +395,7 @@ export default function HomePage() {
               {
                 icon: 'kolory.svg',
                 title: `Dopasuj kopertę do marki`,
-                note: `Masz do wyboru ${COLORS.length} odcieni w tej samej cenie - matowe, perłowe, eko`,
+                note: `Masz do wyboru ${DL_COLORS.length} odcieni w tej samej cenie - matowe, perłowe, eko`,
               },
               {
                 icon: 'nadruk.svg',
@@ -549,10 +549,9 @@ export default function HomePage() {
               <div className="chapter-head">
                 <h2>Formaty kopert — co da się zamówić dziś</h2>
                 <p className="chapter-lead">
-                  W sprzedaży są dwa formaty: DL {DL.dimensions} w {COLORS.length} kolorach i C6{' '}
-                  {C6.dimensions} w {C6_COLOR_COUNT} kolorach, oba gładkie albo z nadrukiem.
-                  Format {UPCOMING_LABEL} ma w katalogu Envelopes status „Dostępne wkrótce" i nie
-                  można go jeszcze zamówić. Wszystkie nasze koperty są bez
+                  W sprzedaży są trzy formaty: DL {DL.dimensions} w {DL_COLORS.length} kolorach, C6{' '}
+                  {C6.dimensions} w {C6_COLOR_COUNT} kolorach i kwadratowy K4 {K4.dimensions} w{' '}
+                  {K4_COLOR_COUNT} kolorach, gładkie albo z nadrukiem. Wszystkie nasze koperty są bez
                   okienka adresowego, więc nadruk i adres mogą objąć całą przednią ściankę.
                 </p>
               </div>
@@ -623,7 +622,8 @@ export default function HomePage() {
                 wymiarze oraz złożony program wydarzenia. To wymiar, który obsługuje zdecydowaną
                 większość korespondencji firmowej — pisma, umowy, faktury i bony podarunkowe.
                 Format C6 jest krótszy i szerszy: mieści kartkę A6 bez składania, kartkę A5 złożoną
-                na pół i zdjęcie 10 × 15 cm. Pełną tabelę dopasowań i porównanie formatów znajdą
+                na pół i zdjęcie 10 × 15 cm. Format K4 jest kwadratowy: mieści zaproszenie i kartkę
+                150 × 150 mm. Pełną tabelę dopasowań i porównanie formatów znajdą
                 Państwo na stronie <Link href="/koperty-dl">wymiary kopert DL</Link>.
               </p>
             </div>
@@ -667,7 +667,11 @@ export default function HomePage() {
                       <span>brutto za sztukę, format C6</span>
                     </li>
                     <li>
-                      <span className="figure">{COLORS.length}</span>
+                      <span className="figure">{formatPrice(DEFAULT_PRICING.base.K4)}</span>
+                      <span>brutto za sztukę, format K4</span>
+                    </li>
+                    <li>
+                      <span className="figure">{DL_COLORS.length}</span>
                       <span>kolorów bez dopłaty za odcień</span>
                     </li>
                     <li>
@@ -690,11 +694,12 @@ export default function HomePage() {
                 <p>
                   Gładka koperta ozdobna DL kosztuje{' '}
                   <strong>{formatPrice(plain.unitTotal)} brutto</strong> ({formatPrice(plain.net)}{' '}
-                  netto) za sztukę, a C6{' '}
+                  netto) za sztukę, C6{' '}
                   <strong>{formatPrice(DEFAULT_PRICING.base.C6)} brutto</strong> (
-                  {formatPrice(plainC6.net)} netto). W obrębie formatu każdy kolor kosztuje tyle
-                  samo. Rabatów
-                  ilościowych nie stosujemy, więc cena za sztukę przy dziesięciu kopertach i przy
+                  {formatPrice(plainC6.net)} netto), a K4{' '}
+                  <strong>{formatPrice(DEFAULT_PRICING.base.K4)} brutto</strong> (
+                  {formatPrice(plainK4.net)} netto). W obrębie formatu każdy kolor kosztuje tyle
+                  samo. Rabatów ilościowych nie stosujemy, więc cena za sztukę przy dziesięciu kopertach i przy
                   tysiącu jest ta sama; do zamówienia dochodzi jednorazowo{' '}
                   {formatPrice(DELIVERY_COST)} brutto za kuriera.
                 </p>
@@ -1108,14 +1113,15 @@ export default function HomePage() {
 
             <div className="chapter-main">
               <div className="chapter-head">
-                <h2>Koperty ozdobne w {COLORS.length} kolorach — jedna cena za każdy odcień</h2>
+                <h2>Koperty ozdobne w {DL_COLORS.length} kolorach — jedna cena za każdy odcień</h2>
                 <p className="chapter-lead">
                   Koperty ozdobne różnią się od pocztowych papierem: zamiast białego offsetu jest
                   papier barwiony w masie, więc kolor sięga w głąb arkusza i nie znika na zagięciu
-                  klapki. Wszystkie {COLORS.length} odcieni kosztuje tyle samo — również te
-                  perłowe, metaliczne i eko. W formacie DL jest cała paleta, a w C6{' '}
-                  {C6_COLOR_COUNT} z tych kolorów. Kolor wybierają Państwo pod markę albo pod okazję, nie
-                  pod budżet.
+                  klapki. Wszystkie {DL_COLORS.length} odcieni kosztuje tyle samo — również te
+                  perłowe, metaliczne i eko. W formacie DL są wszystkie, a w C6 {C6_COLOR_COUNT} z nich.
+                  Kwadratowe koperty K4 mają {K4_COLOR_COUNT} kolorów, w tym Granatową Perłową,
+                  której w innych formatach nie ma. Kolor wybierają Państwo pod markę albo pod
+                  okazję, nie pod budżet.
                 </p>
               </div>
 
@@ -1127,7 +1133,7 @@ export default function HomePage() {
               </p>
 
               <div className="palette-board" style={{ marginTop: 'var(--space-5)' }}>
-                {COLORS.map((color) =>
+                {DL_COLORS.map((color) =>
                   /* Kolor z opublikowaną stroną przejmuje klik od konfiguratora
                      (content-plan.md, Faza 3): strona koloru niesie ten sam
                      wybór, a przy okazji treść, dane strukturalne i koszyk. */
@@ -1161,7 +1167,7 @@ export default function HomePage() {
               </div>
 
               <div className="subhead">
-                <h3>Gramatura i wykończenie {COLORS.length} kolorów kopert DL</h3>
+                <h3>Gramatura i wykończenie {DL_COLORS.length} kolorów kopert DL</h3>
                 <p>
                   Im grubszy papier, tym lepiej koperta znosi drogę w przesyłce zbiorczej.
                   Najgrubszy w ofercie jest Taupe ({weightLabel('taupe')}), a cała paleta rozkłada

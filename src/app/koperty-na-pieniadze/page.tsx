@@ -9,7 +9,7 @@ import { StickyCta } from '@/components/ui/StickyCta';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getPost } from '@/lib/blog';
 import { colorPagePath, hasColorPage } from '@/lib/color-pages';
-import { COLORS, COLOR_MAP, FORMAT_MAP, maxInsertSize } from '@/lib/catalog';
+import { DL_COLORS, COLOR_MAP, FORMAT_MAP, maxInsertSize } from '@/lib/catalog';
 import { MONEY_FAQ_ITEMS } from '@/lib/faq';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice } from '@/lib/pricing';
 import {
@@ -59,7 +59,7 @@ import type { EnvelopeConfig } from '@/lib/types';
  * (`biala-perlowa-koperta-dl-nadruk-w-dniu-slubu`, `USE_CASE_SHOTS`). Treść
  * wokół niego musi trzymać się pieniędzy, nie zaproszeń — kadr pokazuje
  * kopertę na prezent pieniężny wręczaną na weselu, a zaproszenie kwadratowe
- * wymagałoby formatu K4 ze statusem „Dostępne wkrótce" (ostrzeżenie
+ * wymagałoby formatu K4 (ostrzeżenie
  * w `showcase.ts`).
  */
 
@@ -164,7 +164,7 @@ const GUIDES = [
   leadTimeGuide,
 ].filter((post) => post !== undefined);
 
-const moneyTitle = `Koperty na pieniądze — ozdobne, w ${COLORS.length} kolorach`;
+const moneyTitle = `Koperty na pieniądze — ozdobne, w ${DL_COLORS.length} kolorach`;
 const moneyDescription = `Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny — banknot wchodzi płasko. Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, ${formatPrice(plain.unitTotal)} brutto za sztukę. Wysyłka w ${DEFAULT_PRICING.leadDaysPlain} dni robocze.`;
 
 export const metadata: Metadata = {

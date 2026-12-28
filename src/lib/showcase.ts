@@ -235,7 +235,7 @@ export const OCCASION_SHOTS: ShowcaseShot[] = [
  * ⚠ Kadr „W dniu Ślubu" pokazuje kopertę **na pieniądze**, którą wręcza się
  * na weselu — nie kopertę na zaproszenie ślubne. Banknot mieści się w DL
  * płasko, więc to zastosowanie jest realizowalne dziś; zaproszenie kwadratowe
- * wymagałoby formatu K4 ze statusem „Dostępne wkrótce". Treść wokół tego
+ * wymagałoby formatu K4. Treść wokół tego
  * kadru musi trzymać się pieniędzy, inaczej obiecuje format spoza oferty.
  */
 export const USE_CASE_SHOTS: ShowcaseShot[] = [

@@ -45,11 +45,32 @@ function barwaCienia(d, tlo) {
 }
 
 /**
+ * Rozsiewa ziarno małego fragmentu papieru na płat `bok` × `bok` mm bez powtórzeń i bez linii odbicia.
+ * Kafle biorą losowe miejsca fragmentu i zachodzą na siebie do połowy, a wagi mają sumę kwadratów
+ * równą 1, więc ziarno zachowuje siłę. Potrzebne, gdy gładkie pole na zdjęciu jest mniejsze niż koperta, czyli przy każdym papierze K4.
+ */
+function rozsiej({ dane, w, h, naMm }, bok = 200, kafel = Math.min(44, (0.24 * Math.min(w, h)) / naMm)) {
+  const k = Math.round((kafel * naMm) / 2), n = Math.ceil((bok * naMm) / k), N = n * k, D = 2 * k;
+  const out = new Float32Array(new SharedArrayBuffer(N * N * 4)).fill(1);
+  let s = 12345; const los = () => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  const okno = Float64Array.from({ length: D }, (_, i) => Math.sin((Math.PI * (i + 0.5)) / D));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x0 = Math.floor(los() * (w - D)), y0 = Math.floor(los() * (h - D)), lustro = los() < 0.5;
+    for (let y = 0; y < D; y++) for (let x = 0; x < D; x++) {
+      const z = dane[(y0 + y) * w + x0 + (lustro ? D - 1 - x : x)] - 1;
+      out[((j * k + y) % N) * N + ((i * k + x) % N)] += okno[x] * okno[y] * z;
+    }
+  }
+  return { dane: out, w: N, h: N, naMm };
+}
+
+/**
  * @param plik zdjęcie koperty
  * @param opis `arkusz`: gładki fragment papieru [x, y, szer., wys.], `naMm`: ile pikseli
- *             zdjęcia przypada na milimetr, `probki`: fragmenty, z których liczymy kolor
+ *             zdjęcia przypada na milimetr, `probki`: fragmenty, z których liczymy kolor,
+ *             `rozsiew`: true, gdy `arkusz` nie pokrywa całej koperty
  */
-export async function papierZeZdjecia(plik, { arkusz, naMm, probki }) {
+export async function papierZeZdjecia(plik, { arkusz, naMm, probki, rozsiew = false }) {
   const [, , w, h] = arkusz, d = await wytnij(plik, arkusz);
   const L = new Float64Array(w * h); for (let i = 0; i < w * h; i++) L[i] = lum(lin(d[i * 3]), lin(d[i * 3 + 1]), lin(d[i * 3 + 2]));
   const tlo = rozmyj(L, w, h, 7), szerokie = rozmyj(L, w, h, 40);
@@ -61,7 +82,8 @@ export async function papierZeZdjecia(plik, { arkusz, naMm, probki }) {
   }
   const kolory = await Promise.all(probki.map(async (p) => sredniKolor(await wytnij(plik, p))));
   const kolor = [0, 1, 2].map((k) => kolory.reduce((s, c) => s + c[k], 0) / kolory.length);
-  return { tekstura: { dane, w: W2, h: H2, naMm }, kolor, barwa: barwaCienia(d, tlo) };
+  const tekstura = { dane, w: W2, h: H2, naMm };
+  return { tekstura: rozsiew ? rozsiej(tekstura) : tekstura, kolor, barwa: barwaCienia(d, tlo) };
 }
 
 export const naSrgb = (v) => { v = Math.max(0, Math.min(1, v)); return 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055); };

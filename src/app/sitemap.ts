@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { getAllPosts, type BlogPost } from '@/lib/blog';
-import { COLORS, COLOR_MAP } from '@/lib/catalog';
+import { DL_COLORS, COLOR_MAP } from '@/lib/catalog';
 import { TERMS, PRIVACY, COOKIES } from '@/lib/legal';
 import { colorPagePath, colorPages } from '@/lib/color-pages';
 import {
@@ -55,22 +55,22 @@ function shotUrls(shots: ShowcaseShot[]): string[] {
  * i ich lista mieszka w komponencie strony głównej, więc powielenie jej tutaj
  * rozjechałoby się przy pierwszej zmianie kadru.
  */
-const BESTSELLERS = COLORS.filter((color) => color.bestseller);
+const BESTSELLERS = DL_COLORS.filter((color) => color.bestseller);
 
 const PAGE_IMAGES: Record<string, string[]> = {
   '/': [
-    ...COLORS.filter((color) => color.images?.DL).map((color) => abs(color.images!.DL!)),
+    ...DL_COLORS.filter((color) => color.images?.DL).map((color) => abs(color.images!.DL!)),
     ...shotUrls(OCCASION_SHOTS),
     /* Dwa kadry ze spisu zastosowań — powstały pod tę stronę i nie wiszą
        nigdzie indziej, więc bez nich nie trafiłyby do Grafiki Google wcale. */
     ...shotUrls(USE_CASE_SHOTS),
   ],
   '/koperty-z-nadrukiem': [
-    ...COLORS.filter((color) => color.printImages?.DL).map((color) => abs(color.printImages!.DL!)),
+    ...DL_COLORS.filter((color) => color.printImages?.DL).map((color) => abs(color.printImages!.DL!)),
     ...shotUrls([...INDUSTRY_SHOTS, PRINT_AREA_SHOT]),
   ],
   '/koperty-personalizowane': [
-    ...COLORS.filter((color) => color.personalizedImages?.DL).map((color) =>
+    ...DL_COLORS.filter((color) => color.personalizedImages?.DL).map((color) =>
       abs(color.personalizedImages!.DL!)
     ),
     ...shotUrls(PERSONALIZATION_SHOTS),
@@ -315,8 +315,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
    * Strony kolorów (Faza 3). Lista pochodzi z `color-pages.ts`, czyli
    * z jedynego rejestru opublikowanych odcieni — sitemapa nie może wyprzedzić
    * treści. Zdjęcia to trzy kadry katalogowe tego koloru w DL (gładki,
-   * z nadrukiem, z personalizacją), cztery kadry z sekcji `#format-c6`, jeśli
-   * odcień jest w tym formacie, i kadry aranżacyjne, które strona renderuje.
+   * z nadrukiem, z personalizacją), po cztery kadry z sekcji `#format-c6` i `#format-k4`,
+   * jeśli odcień jest w tym formacie, i kadry aranżacyjne, które strona renderuje.
    */
   const colorPageEntries: MetadataRoute.Sitemap = colorPages().map(({ color, content }) => {
     const path = colorPagePath(color.id);
@@ -333,6 +333,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         color.printImages?.C6,
         color.flapPrintImages?.C6,
         color.personalizedImages?.C6,
+        color.images?.K4,
+        color.printImages?.K4,
+        color.flapPrintImages?.K4,
+        color.personalizedImages?.K4,
         ...content.shotFiles.map((file) => showcaseSrc(shotByFile(file))),
       ]
         .filter((image): image is string => Boolean(image))

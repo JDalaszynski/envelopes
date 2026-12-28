@@ -118,9 +118,9 @@ realizacji dotyczy całej przesyłki, więc jest osobnym atrybutem zamówienia, 
 Nadruk na samym przodzie to „z nadrukiem"; zamknięcie dopisujemy: „z nadrukiem na zamknięciu"
 albo „z nadrukiem na przodzie i zamknięciu".
 
-**Cennik** — DL 2,58 zł, C6 2,12 zł, K4 2,15 zł brutto za sztukę; nadruk na przodzie +1,99 zł,
-nadruk na zamknięciu (klapka z tyłu) +1,99 zł, personalizacja +2,99 zł, ekspres +1,60 zł. Cena zależy wyłącznie od formatu — wszystkie 19 kolorów
-kosztuje tyle samo, bez rabatów ilościowych.
+**Cennik** — DL 2,58 zł, C6 2,20 zł, K4 2,45 zł brutto za sztukę; nadruk na przodzie +1,99 zł,
+nadruk na zamknięciu (klapka z tyłu) +1,99 zł, personalizacja +2,99 zł, ekspres +1,60 zł. Cena zależy wyłącznie od formatu — w jego obrębie
+wszystkie kolory kosztują tyle samo, bez rabatów ilościowych.
 
 **Klient płaci tyle, ile zobaczył** — `DEFAULT_PRICING` w `src/lib/pricing.ts` jest jedynym
 źródłem ceny dla konfiguratora, koszyka, cenników na stronach, danych strukturalnych `Offer`,

@@ -10,7 +10,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { colorPagePath, hasColorPage } from '@/lib/color-pages';
 import {
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   COLOR_MAP,
   FORMAT_MAP,
   STANDARD_INSERTS,
@@ -267,7 +267,7 @@ export default function HairSalonEnvelopesPage() {
                 },
                 {
                   title: 'Perła albo odcień ciemny',
-                  note: `Biała Perłowa, Czarny i Butelkowa Zieleń — w palecie ${COLORS.length} kolorów`,
+                  note: `Biała Perłowa, Czarny i Butelkowa Zieleń — w palecie ${DL_COLORS.length} kolorów`,
                 },
               ].map((usp) => (
                 <div className="usp" key={usp.title}>

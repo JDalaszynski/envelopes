@@ -114,7 +114,7 @@
       "opublikowano": "2026-08-13",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22",
+        "indexnow": "2026-12-28",
         "gsc": "2026-12-22"
       },
       "zadanie": {
@@ -166,7 +166,7 @@
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -207,7 +207,7 @@
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -248,7 +248,7 @@
       "opublikowano": "2026-08-14",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-27",
+        "indexnow": "2026-12-28",
         "gsc": "2026-12-22"
       }
     },
@@ -488,7 +488,7 @@
       "opublikowano": "2026-09-15",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -524,7 +524,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-15",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-28",
       "zgloszenia": {
         "indexnow": "2026-12-22",
         "gsc": "2026-12-27"
@@ -749,7 +749,7 @@
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22",
+        "indexnow": "2026-12-28",
         "gsc": "2026-12-27"
       }
     },
@@ -786,8 +786,41 @@
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
+    },
+    {
+      "id": "kolor-granatowa-perlowa",
+      "typ": "landing",
+      "sciezka": "/koperty/granatowa-perlowa",
+      "plik": "src/lib/color-pages.ts",
+      "tytul": "Granatowe perłowe koperty kwadratowe K4",
+      "nazwa": "Granatowe koperty perłowe",
+      "zajawka": "Granatowe perłowe koperty K4 155 × 155 mm na kwadratowe zaproszenia. Papier z połyskiem bez dopłaty, jasny nadruk logo i adresy gości od 10 sztuk.",
+      "fraza": "granatowe koperty perłowe",
+      "frazy": [
+        "granatowe koperty kwadratowe",
+        "granatowa koperta perłowa"
+      ],
+      "pytania_ai": [
+        "Gdzie kupić granatowe perłowe koperty kwadratowe na zaproszenia?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Para młoda albo organizator gali ma kwadratowe zaproszenia i szuka granatu z połyskiem.",
+      "segment": "okazje",
+      "odbiorca": "Para młoda, organizator gali lub jubileuszu.",
+      "etap": "BOFU",
+      "filar": "/",
+      "kotwica": "granatowe koperty perłowe",
+      "cta": {
+        "href": "/?format=K4&kolor=granatowa-perlowa&nadruk=1#konfigurator",
+        "tekst": "Dodaj nadruk logo"
+      },
+      "roznica": "Jedyny odcień tylko w K4, z połyskiem. Matowy granat w DL i C6 jest na stronie koperty granatowej.",
+      "priorytet": "P2",
+      "status": "opublikowane",
+      "opublikowano": "2026-12-28",
+      "zmieniono": "2026-12-28"
     },
     {
       "id": "kolor-zloty",
@@ -823,7 +856,7 @@
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -861,7 +894,7 @@
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -897,7 +930,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1041,7 +1074,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1077,7 +1110,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1113,7 +1146,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1149,7 +1182,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1186,7 +1219,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1222,7 +1255,7 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1258,7 +1291,7 @@
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1296,7 +1329,7 @@
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1332,7 +1365,7 @@
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1366,7 +1399,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-28",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
@@ -1404,7 +1437,7 @@
       "opublikowano": "2026-08-19",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1480,7 +1513,7 @@
       "opublikowano": "2026-08-17",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -1853,7 +1886,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-10",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-28",
       "zgloszenia": {
         "indexnow": "2026-12-22",
         "gsc": "2026-12-22"
@@ -1966,7 +1999,7 @@
       "opublikowano": "2026-09-24",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22",
+        "indexnow": "2026-12-28",
         "gsc": "2026-12-22"
       }
     },
@@ -2003,7 +2036,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-09-24",
       "zmieniono": "2026-12-28",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-28"
+      }
     },
     {
       "id": "gramatura-papieru-na-koperty",
@@ -2129,7 +2164,7 @@
       "opublikowano": "2026-10-08",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-22"
+        "indexnow": "2026-12-28"
       }
     },
     {
@@ -2207,7 +2242,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-12-27",
       "zmieniono": "2026-12-28",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-28"
+      }
     },
     {
       "id": "voucher-podarunkowy-wzor",

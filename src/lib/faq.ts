@@ -1,6 +1,6 @@
 import {
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   FORMAT_MAP,
   INSERT_CLEARANCE_MM,
   PERSONALIZATION_REQUIRED_COLUMNS,
@@ -10,7 +10,6 @@ import {
   PRINT_FILE_MAX_COUNT,
   PRINT_MIN_DPI,
   PRINT_SAFE_MARGIN_MM,
-  UPCOMING_FORMATS,
   colorsInFormat,
   fitsInFormat,
   maxInsertSize,
@@ -29,11 +28,9 @@ function net(gross: number): number {
 
 const PLAIN_DL = DEFAULT_PRICING.base.DL;
 
-/** Lista zapowiedzianych formatów w formie zdania: „K4 155 × 155 mm". */
-const UPCOMING_LABEL = UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ');
-
-/** Liczba kolorów w C6 — cztery odcienie z palety są tylko w DL. */
+/** Liczba kolorów w C6 i K4 — paleta zależy od formatu (`unavailableIn` w katalogu). */
 const C6_COLOR_COUNT = colorsInFormat('C6').length;
+const K4_COLOR_COUNT = colorsInFormat('K4').length;
 
 /**
  * FAQ ze strony głównej — jedno źródło dla akordeonu i danych
@@ -52,11 +49,11 @@ const C6_COLOR_COUNT = colorsInFormat('C6').length;
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Czym są koperty ozdobne?',
-    answer: `Koperty ozdobne to koperty z papieru barwionego w masie, używane zamiast standardowej białej koperty pocztowej wtedy, gdy przesyłka ma budować wizerunek nadawcy. W Envelopes koperta ozdobna ma format DL ${FORMAT_MAP.DL.dimensions} albo C6 ${FORMAT_MAP.C6.dimensions}, gramaturę 115–140 g/m² i nie ma okienka adresowego. Do wyboru jest ${COLORS.length} kolorów w DL i ${C6_COLOR_COUNT} w C6, w tym wykończenia perłowe, metaliczne i papier eko.`,
+    answer: `Koperty ozdobne to koperty z papieru barwionego w masie, używane zamiast standardowej białej koperty pocztowej wtedy, gdy przesyłka ma budować wizerunek nadawcy. W Envelopes koperta ozdobna ma format DL ${FORMAT_MAP.DL.dimensions}, C6 ${FORMAT_MAP.C6.dimensions} albo K4 ${FORMAT_MAP.K4.dimensions}, gramaturę 115–140 g/m² i nie ma okienka adresowego. Do wyboru jest ${DL_COLORS.length} kolorów w DL, ${C6_COLOR_COUNT} w C6 i ${K4_COLOR_COUNT} w K4, w tym wykończenia perłowe, metaliczne i papier eko.`,
   },
   {
     question: 'Ile kosztuje koperta ozdobna?',
-    answer: `Koperta ozdobna DL ${FORMAT_MAP.DL.dimensions} kosztuje ${formatPrice(PLAIN_DL)} brutto (${formatPrice(net(PLAIN_DL))} netto) za sztukę, a C6 ${FORMAT_MAP.C6.dimensions} ${formatPrice(DEFAULT_PRICING.base.C6)} brutto (${formatPrice(net(DEFAULT_PRICING.base.C6))} netto). W obrębie formatu każdy kolor kosztuje tyle samo — za wykończenie perłowe, metaliczne i papier eko nie ma dopłaty. Rabatów ilościowych nie stosujemy, więc cena jednostkowa przy 10 i przy 1 000 sztuk jest taka sama.`,
+    answer: `Koperta ozdobna DL ${FORMAT_MAP.DL.dimensions} kosztuje ${formatPrice(PLAIN_DL)} brutto (${formatPrice(net(PLAIN_DL))} netto) za sztukę, C6 ${FORMAT_MAP.C6.dimensions} ${formatPrice(DEFAULT_PRICING.base.C6)} brutto (${formatPrice(net(DEFAULT_PRICING.base.C6))} netto), a K4 ${FORMAT_MAP.K4.dimensions} ${formatPrice(DEFAULT_PRICING.base.K4)} brutto (${formatPrice(net(DEFAULT_PRICING.base.K4))} netto). W obrębie formatu każdy kolor kosztuje tyle samo — za wykończenie perłowe, metaliczne i papier eko nie ma dopłaty. Rabatów ilościowych nie stosujemy, więc cena jednostkowa przy 10 i przy 1 000 sztuk jest taka sama.`,
   },
   {
     question: 'Od ilu sztuk można zamówić koperty?',
@@ -64,7 +61,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Jakie formaty kopert są dostępne w Envelopes?',
-    answer: `W sprzedaży są dwa formaty: koperta DL ${FORMAT_MAP.DL.dimensions} w ${COLORS.length} kolorach i koperta C6 ${FORMAT_MAP.C6.dimensions} w ${C6_COLOR_COUNT} kolorach. Oba zamówią Państwo gładkie, z nadrukiem i z adresowaniem. DL mieści kartkę A4 złożoną na trzy, czyli 99 × 210 mm, oraz voucher w tym samym wymiarze. C6 mieści kartkę A6 bez składania i kartkę A5 złożoną na pół. Format ${UPCOMING_LABEL} ma w katalogu status „Dostępne wkrótce" i nie można go jeszcze zamówić.`,
+    answer: `W sprzedaży są trzy formaty: koperta DL ${FORMAT_MAP.DL.dimensions} w ${DL_COLORS.length} kolorach, koperta C6 ${FORMAT_MAP.C6.dimensions} w ${C6_COLOR_COUNT} kolorach i kwadratowa koperta K4 ${FORMAT_MAP.K4.dimensions} w ${K4_COLOR_COUNT} kolorach. Każdą zamówią Państwo gładką, z nadrukiem i z adresowaniem. DL mieści kartkę A4 złożoną na trzy, czyli 99 × 210 mm, oraz voucher w tym samym wymiarze. C6 mieści kartkę A6 bez składania i kartkę A5 złożoną na pół. K4 mieści kwadratowe zaproszenie i kartkę 150 × 150 mm.`,
   },
   {
     question: 'Ile trwa realizacja zamówienia?',
@@ -141,7 +138,7 @@ const PRINT_FILE_MAX_MB = Math.round(PRINT_FILE_MAX_BYTES / (1024 * 1024));
 export const PRINT_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Ile kosztuje nadruk logo na kopertach?',
-    answer: `Nadruk logo kosztuje ${formatPrice(DEFAULT_PRICING.print)} brutto za sztukę i doliczamy go do ceny koperty. Koperta DL ${FORMAT_MAP.DL.dimensions} kosztuje ${formatPrice(DEFAULT_PRICING.base.DL)} brutto, więc koperta DL z nadrukiem to ${formatPrice(PRINTED_DL.unitTotal)} brutto (${formatPrice(PRINTED_DL.net)} netto) za sztukę. Koperta C6 z nadrukiem kosztuje ${formatPrice(round2(DEFAULT_PRICING.base.C6 + DEFAULT_PRICING.print))} brutto. Kolor nie zmienia ceny — nadruk na czarnej kopercie kosztuje tyle samo, co na białej. Taką samą dopłatę liczymy osobno za nadruk na zamknięciu, czyli na klapce z tyłu koperty.`,
+    answer: `Nadruk logo kosztuje ${formatPrice(DEFAULT_PRICING.print)} brutto za sztukę i doliczamy go do ceny koperty. Koperta DL ${FORMAT_MAP.DL.dimensions} kosztuje ${formatPrice(DEFAULT_PRICING.base.DL)} brutto, więc koperta DL z nadrukiem to ${formatPrice(PRINTED_DL.unitTotal)} brutto (${formatPrice(PRINTED_DL.net)} netto) za sztukę. Koperta C6 z nadrukiem kosztuje ${formatPrice(round2(DEFAULT_PRICING.base.C6 + DEFAULT_PRICING.print))} brutto, a K4 ${formatPrice(round2(DEFAULT_PRICING.base.K4 + DEFAULT_PRICING.print))} brutto. Kolor nie zmienia ceny — nadruk na czarnej kopercie kosztuje tyle samo, co na białej. Taką samą dopłatę liczymy osobno za nadruk na zamknięciu, czyli na klapce z tyłu koperty.`,
   },
   {
     question: 'Czy można nadrukować logo na zamknięciu koperty?',
@@ -166,7 +163,7 @@ export const PRINT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Czy nadruk jest dostępny na formatach C6 i K4?',
-    answer: `Na C6 tak. Nadruk na przodzie, nadruk na zamknięciu i adresowanie wykonujemy na kopertach DL ${FORMAT_MAP.DL.dimensions} i C6 ${FORMAT_MAP.C6.dimensions}, w obu formatach za taką samą dopłatą i od ${DEFAULT_PRICING.moqWithPrint} sztuk. Format K4 ${FORMAT_MAP.K4.dimensions} ma w katalogu Envelopes status „Dostępne wkrótce" i nie można go zamówić — ani gładkiego, ani z nadrukiem.`,
+    answer: `Tak. Nadruk na przodzie, nadruk na zamknięciu i adresowanie wykonujemy na kopertach DL ${FORMAT_MAP.DL.dimensions}, C6 ${FORMAT_MAP.C6.dimensions} i K4 ${FORMAT_MAP.K4.dimensions}. Dopłata za każdą z tych usług jest w trzech formatach taka sama, a minimalna ilość to ${DEFAULT_PRICING.moqWithPrint} sztuk.`,
   },
 ];
 
@@ -210,7 +207,7 @@ function dimensionsInCm(width: number, height: number): string {
 export const DL_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Jakie wymiary ma koperta DL?',
-    answer: `Koperta DL ma wymiary ${DL_FORMAT.dimensions}, czyli ${dimensionsInCm(DL_FORMAT.width, DL_FORMAT.height)}. To koperta prostokątna, podłużna, o dłuższym boku ${DL_FORMAT.height} mm — wymiar odpowiada arkuszowi A4 złożonemu na trzy. DL jest formatem znormalizowanym, więc koperta ma ten sam wymiar niezależnie od producenta. W Envelopes format DL dostępny jest w ${COLORS.length} kolorach papieru ozdobnego.`,
+    answer: `Koperta DL ma wymiary ${DL_FORMAT.dimensions}, czyli ${dimensionsInCm(DL_FORMAT.width, DL_FORMAT.height)}. To koperta prostokątna, podłużna, o dłuższym boku ${DL_FORMAT.height} mm — wymiar odpowiada arkuszowi A4 złożonemu na trzy. DL jest formatem znormalizowanym, więc koperta ma ten sam wymiar niezależnie od producenta. W Envelopes format DL dostępny jest w ${DL_COLORS.length} kolorach papieru ozdobnego.`,
   },
   {
     question: 'Czy kartka A4 zmieści się w kopercie DL?',
@@ -222,7 +219,7 @@ export const DL_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Czym różni się koperta DL od koperty C6?',
-    answer: `Koperta DL ma wymiary ${DL_FORMAT.dimensions}, a koperta C6 — ${FORMAT_MAP.C6.dimensions}. DL jest o ${DL_VS_C6.longer} mm dłuższa i o ${DL_VS_C6.narrower} mm węższa, więc mieści arkusz A4 złożony na trzy (${A4_IN_THREE.width} × ${A4_IN_THREE.height} mm), którego C6 nie przyjmie. C6 jest formatem pod kartkę A6 105 × 148 mm, czyli pod zaproszenia i kartki okolicznościowe. W Envelopes zamówią Państwo oba formaty: DL w ${COLORS.length} kolorach, C6 w ${C6_COLOR_COUNT}.`,
+    answer: `Koperta DL ma wymiary ${DL_FORMAT.dimensions}, a koperta C6 — ${FORMAT_MAP.C6.dimensions}. DL jest o ${DL_VS_C6.longer} mm dłuższa i o ${DL_VS_C6.narrower} mm węższa, więc mieści arkusz A4 złożony na trzy (${A4_IN_THREE.width} × ${A4_IN_THREE.height} mm), którego C6 nie przyjmie. C6 jest formatem pod kartkę A6 105 × 148 mm, czyli pod zaproszenia i kartki okolicznościowe. W Envelopes DL jest w ${DL_COLORS.length} kolorach, a C6 w ${C6_COLOR_COUNT}.`,
   },
   {
     question: 'Czy koperty DL mają okienko adresowe?',
@@ -277,7 +274,7 @@ const REQUIRED_COLUMNS_LABEL = PERSONALIZATION_REQUIRED_COLUMNS.map((column) =>
 export const PERSONALIZATION_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Ile kosztuje personalizacja kopert?',
-    answer: `Personalizacja kosztuje ${formatPrice(DEFAULT_PRICING.personalization)} brutto za sztukę i doliczamy ją do ceny koperty. Koperta DL ${FORMAT_MAP.DL.dimensions} kosztuje ${formatPrice(PLAIN_DL)} brutto, więc personalizowana koperta DL to ${formatPrice(PERSONALIZED_DL.unitTotal)} brutto (${formatPrice(PERSONALIZED_DL.net)} netto) za sztukę. Cena jest identyczna we wszystkich ${COLORS.length} kolorach i nie zależy od długości nadrukowanego tekstu.`,
+    answer: `Personalizacja kosztuje ${formatPrice(DEFAULT_PRICING.personalization)} brutto za sztukę i doliczamy ją do ceny koperty. Koperta DL ${FORMAT_MAP.DL.dimensions} kosztuje ${formatPrice(PLAIN_DL)} brutto, więc personalizowana koperta DL to ${formatPrice(PERSONALIZED_DL.unitTotal)} brutto (${formatPrice(PERSONALIZED_DL.net)} netto) za sztukę. Cena jest identyczna we wszystkich ${DL_COLORS.length} kolorach i nie zależy od długości nadrukowanego tekstu.`,
   },
   {
     question: 'Czym różni się personalizacja od nadruku logo?',
@@ -395,7 +392,7 @@ export const PREMIUM_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Czy koperty premium z metalicznym połyskiem lub perłowe kosztują więcej?',
-    answer: `Nie. Wszystkie ${COLORS.length} odcieni oferujemy w równej cenie ${formatPrice(PLAIN_DL)} brutto za sztukę w formacie DL. Za wykończenie metaliczne (Złoty), perłowe (Biała Perłowa, Srebrna Perłowa) ani za najwyższą gramaturę 140 g/m² nie pobieramy żadnych dopłat.`,
+    answer: `Nie. Wszystkie ${DL_COLORS.length} odcieni oferujemy w równej cenie ${formatPrice(PLAIN_DL)} brutto za sztukę w formacie DL. Za wykończenie metaliczne (Złoty), perłowe (Biała Perłowa, Srebrna Perłowa) ani za najwyższą gramaturę 140 g/m² nie pobieramy żadnych dopłat.`,
   },
   {
     question: 'Od ilu sztuk można zamówić koperty premium z własnym nadrukiem logo?',

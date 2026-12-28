@@ -8,9 +8,15 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { silnik, POLA, AZ, EL } from './promienie.mjs';
 import { KANALY } from './licz.mjs';
+import { linia } from './scena.mjs';
 
-const { scena, bvh, kamera, rozmiar, spp, tryb, podloze, niebo, tekstury = [], wariantyUV, nadruki = [], szorstkosc = 0.4, KAN } = workerData;
-const { trafienie, dane, h } = silnik(scena, bvh);
+const { scena, bvh, tylna, bvhTylna, kamera, rozmiar, spp, tryb, podloze, niebo, tekstury = [], wariantyUV, nadruki = [], szorstkosc = 0.4, KAN } = workerData;
+const calosc = silnik(scena, bvh), samTyl = tylna ? silnik(tylna, bvhTylna) : null;
+const { trafienie, dane } = calosc;
+/** Ile cienia przedniej koperty dostaje tylna na wysokości v (mm od dołu). */
+const cienTylu = (v) => { const [pelny, znika, sila] = scena.tyl.cien, t = Math.max(0, Math.min(1, (znika - v / scena.H) / (znika - pelny))); return sila * t * t * (3 - 2 * t); };
+/** Przyciemnienie papieru tuż przy prawej krawędzi dolnej klapki (materiał 2). */
+const szew = (m, u, v) => { const k = scena.szew.kreska; if (!k || m !== 2 || u < scena.W / 2) return 1; const d = (linia(scena.szew, scena.W, u) - v) / 0.45; return d < 1 ? 1 - k * (1 - Math.max(0, d)) : 1; };
 const skala = 1200 / rozmiar;
 const cr = Math.cos(kamera.roll), sr = Math.sin(kamera.roll), cp = Math.cos(kamera.pitch), sp_ = Math.sin(kamera.pitch);
 // R = Rz(roll)·Rx(pitch); promień w świecie = Rᵀ·q
@@ -69,16 +75,18 @@ function piksel(ix, iy, out, o) {
     let ox = kamera.poz[0], oy = kamera.poz[1], oz = kamera.poz[2];
     if (tryb === 'ziarno') {
       if (!trafienie(ox, oy, oz, dx, dy, dz, dy < -1e-9 ? -oy / dy : 1e9, false)) continue;
-      dane(S, dx, dy, dz); out[o] += 1;
-      for (let t = 0; t < tekstury.length; t++) out[o + 1 + t] += ziarnoPapieru(tekstury[t], S.mat, S.tu, S.tv);
+      dane(S, dx, dy, dz); out[o] += 1; const cien = szew(S.mat, S.tu, S.tv);
+      for (let t = 0; t < tekstury.length; t++) out[o + 1 + t] += cien * ziarnoPapieru(tekstury[t], S.mat, S.tu, S.tv);
       continue;
     }
-    let waga = 1, n = 0, koperta = false; // n: ile razy promień odbił się od koperty
+    let sil = calosc, waga = 1, n = 0, koperta = false; // n: ile razy promień odbił się od koperty
     for (let odb = 0; odb < 4; odb++) {
       const tz = dy < -1e-9 ? -oy / dy : 1e9;
-      if (trafienie(ox, oy, oz, dx, dy, dz, tz, false)) {
-        const t = h.t; dane(S, dx, dy, dz); ox += t * dx; oy += t * dy; oz += t * dz; n++;
-        if (odb === 0) { koperta = true; out[o + K.krycie] += 1; out[o + K.material] += S.mat; for (let d = 0; d < nadruki.length; d++) if (nadruki[d].mat === S.mat) out[o + K.nadruki + d] += farba(nadruki[d], S.tu, S.tv); }
+      if (sil.trafienie(ox, oy, oz, dx, dy, dz, tz, false)) {
+        const t = sil.h.t; sil.dane(S, dx, dy, dz); ox += t * dx; oy += t * dy; oz += t * dz; n++;
+        if (odb === 0) { koperta = true; out[o + K.krycie] += 1; out[o + K.material] += S.mat; for (let d = 0; d < nadruki.length; d++) if (nadruki[d].mat === S.mat) out[o + K.nadruki + d] += farba(nadruki[d], S.tu, S.tv);
+          // część promieni z tylnej koperty nie widzi przedniej, tym więcej, im wyżej
+          if (samTyl && scena.tyl.materialy.includes(S.mat) && los() > cienTylu(S.tv)) sil = samTyl; }
       } else if (tz < 1e8) {
         ox += tz * dx; oy = 0; oz += tz * dz; S.gx = S.gz = S.nx = S.nz = 0; S.gy = S.ny = 1; S.mat = 255;
         if (odb > 0) waga *= podloze; // podłoże widziane wprost: samo oświetlenie, bez jego koloru
@@ -88,7 +96,7 @@ function piksel(ix, iy, out, o) {
       const ra = (a0 - dyst[lo]) / (niebo[lo] || 1), rb = odb === 0 ? Q[3] : los();
       const el = ((lo / AZ) | 0), az = lo % AZ, sy = (el + rb) / EL, cy = Math.sqrt(1 - sy * sy), fi = ((az + ra) / AZ - 0.5) * 2 * Math.PI;
       const lx = cy * Math.cos(fi), lz = cy * Math.sin(fi), c0 = lx * S.nx + sy * S.ny + lz * S.nz;
-      if (c0 > 0 && lx * S.gx + sy * S.gy + lz * S.gz > 0 && !trafienie(ox, oy, oz, lx, sy, lz, 1e9, true)) {
+      if (c0 > 0 && lx * S.gx + sy * S.gy + lz * S.gz > 0 && !sil.trafienie(ox, oy, oz, lx, sy, lz, 1e9, true)) {
         out[o + (koperta ? K.swiatlo + n - 1 : K.podloze + n)] += waga * (c0 / Math.PI) * suma * OMEGA;
         if (odb === 0 && koperta) out[o + K.polysk] += polysk(lx, sy, lz, dx, dy, dz) * suma * OMEGA;
       }

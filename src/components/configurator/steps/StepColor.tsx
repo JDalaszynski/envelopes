@@ -10,7 +10,7 @@ import {
 } from '@/lib/catalog';
 import { EnvelopeShape } from '@/components/ui/EnvelopeShape';
 
-/** Krok 2 — Kolor. Siatka 19 swatchy; odcień spoza wybranego formatu jest nieaktywny. */
+/** Krok 2 — Kolor. Siatka 20 swatchy; odcień spoza wybranego formatu jest nieaktywny. */
 export function StepColor({
   value,
   format,
@@ -43,11 +43,11 @@ export function StepColor({
             : outOfStock
               ? OUT_OF_STOCK_LABEL
               : null;
-          /* Odcień spoza formatu pokazujemy na zdjęciu DL, bo tylko takie ma.
-             Plakietka mówi wprost, że wchodzi wyłącznie w tym formacie. */
+          /* Odcień spoza formatu pokazujemy na zdjęciu z formatu, w którym jest
+             w ofercie. Plakietka mówi wprost, w którym. */
           const image =
             color.images?.[format as keyof typeof color.images] ??
-            (offered ? undefined : color.images?.DL);
+            (offered ? undefined : Object.values(color.images ?? {})[0]);
           return (
             <button
               key={color.id}

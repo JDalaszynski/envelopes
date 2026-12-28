@@ -12,7 +12,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { VOUCHER_COLOR_IDS, VOUCHER_SHOTS } from '@/lib/showcase';
 import { getPost } from '@/lib/blog';
 import type { BlogPost } from '@/lib/blog';
-import { BULK_QUOTE_THRESHOLD, COLORS, COLOR_MAP, FORMAT_MAP } from '@/lib/catalog';
+import { BULK_QUOTE_THRESHOLD, DL_COLORS, COLOR_MAP, FORMAT_MAP } from '@/lib/catalog';
 import { VOUCHER_FAQ_ITEMS } from '@/lib/faq';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice, round2 } from '@/lib/pricing';
 import {
@@ -115,7 +115,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: 'Konfiguracja kopert',
-    text: `W konfiguratorze wybierają Państwo format DL, kolor spośród ${COLORS.length} odcieni i nakład. Każdy kolor zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk — gładki albo z nadrukiem logo. Cena przelicza się przy każdej zmianie.`,
+    text: `W konfiguratorze wybierają Państwo format DL, kolor spośród ${DL_COLORS.length} odcieni i nakład. Każdy kolor zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk — gładki albo z nadrukiem logo. Cena przelicza się przy każdej zmianie.`,
   },
   {
     name: 'Akceptacja wizualizacji',
@@ -214,7 +214,7 @@ const INDUSTRIES: { heading: string; text: ReactNode }[] = [
    tytuł nie mieści: próg nadruku i liczba odcieni. Mówi językiem firmy
    sprzedającej bon (salon, restauracja, hotel), nie językiem poligrafii.
    Przy dzisiejszym cenniku i katalogu 152 znaki. */
-const voucherDescription = `Koperty na vouchery z logo salonu, restauracji czy hotelu drukujemy od ${DEFAULT_PRICING.moqWithPrint} sztuk. Bon w formacie DL wchodzi płasko, a kolor wybiorą Państwo z ${COLORS.length} odcieni.`;
+const voucherDescription = `Koperty na vouchery z logo salonu, restauracji czy hotelu drukujemy od ${DEFAULT_PRICING.moqWithPrint} sztuk. Bon w formacie DL wchodzi płasko, a kolor wybiorą Państwo z ${DL_COLORS.length} odcieni.`;
 
 export const metadata: Metadata = {
   /* Tytuł bez liczby: „Koperty na vouchery i bony podarunkowe od 10 szt."
@@ -348,7 +348,7 @@ export default function VoucherEnvelopesPage() {
                   note: 'Cena jednostkowa stała — przy 10 i przy 1 000 sztuk taka sama',
                 },
                 {
-                  title: `${COLORS.length} kolorów`,
+                  title: `${DL_COLORS.length} kolorów`,
                   note: 'Perła, metalik i papier eko w tej samej cenie co biel',
                 },
               ].map((usp) => (
@@ -560,8 +560,8 @@ export default function VoucherEnvelopesPage() {
             Pełną tabelę dopasowań — dziesięć standardowych wkładek z wymiarami i zapasem
             w milimetrach — oraz porównanie formatu DL z C6 i K4 zebraliśmy na stronie{' '}
             <Link href="/koperty-dl">wymiary kopert DL</Link>. Na bon w formacie
-            A6 zamówią Państwo <ConfigureLink format="C6">koperty C6</ConfigureLink>. Format K4 ma
-            w katalogu status „Dostępne wkrótce".
+            A6 zamówią Państwo <ConfigureLink format="C6">koperty C6</ConfigureLink>, a na bon
+            kwadratowy <ConfigureLink format="K4">koperty K4</ConfigureLink>.
           </p>
         </div>
       </section>
@@ -611,7 +611,7 @@ export default function VoucherEnvelopesPage() {
           </div>
 
           <p className="small muted" style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
-            Pozostałe kolory z palety {COLORS.length} odcieni — w tym Srebrna Perłowa
+            Pozostałe kolory z palety {DL_COLORS.length} odcieni — w tym Srebrna Perłowa
             i Szarobrązowy o gramaturze {COLOR_MAP['taupe']?.weight?.replace('g', ' g/m²')} —
             również przyjmują nadruk i kosztują tyle samo; wybiorą je Państwo{' '}
             <Link href="/#kolory">w pełnej palecie kolorów</Link>. Jak dobrać odcień do branży

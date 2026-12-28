@@ -9,14 +9,13 @@ import { StickyCta } from '@/components/ui/StickyCta';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   FORMATS,
   FORMAT_MAP,
   INSERT_CLEARANCE_MM,
   MAX_FORMAT_SIDE,
   PRINT_SAFE_MARGIN_MM,
   STANDARD_INSERTS,
-  UPCOMING_FORMATS,
   colorsInFormat,
   fitsInFormat,
   formatMm,
@@ -101,7 +100,7 @@ function dimensionsInCm(format: EnvelopeFormat): string {
 
 /** Gramatury papieru w podziale na kolory — dane wprost z katalogu. */
 const WEIGHT_GROUPS = Object.entries(
-  COLORS.reduce<Record<string, string[]>>((acc, color) => {
+  DL_COLORS.reduce<Record<string, string[]>>((acc, color) => {
     if (!color.weight) return acc;
     acc[color.weight] = [...(acc[color.weight] ?? []), color.name];
     return acc;
@@ -114,7 +113,7 @@ const WEIGHT_SUMMARY = WEIGHT_GROUPS.map(([weight, names]) => {
 }).join(' · ');
 
 /** Kolory oznaczone plakietką „Bestseller" — sześć kadrów zamiast całej palety. */
-const BESTSELLERS = COLORS.filter((color) => color.bestseller);
+const BESTSELLERS = DL_COLORS.filter((color) => color.bestseller);
 
 /**
  * Treści wspierające filar (content-plan.md poz. 10, 11 i 41). Sekcja została
@@ -139,9 +138,6 @@ const GUIDES = [
  */
 const weightGuide = getPost('gramatura-papieru-na-koperty');
 
-/** Formaty zapowiedziane, wypisane zdaniem: „K4 155 × 155 mm". */
-const UPCOMING_LABEL = UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ');
-
 /**
  * Ścieżka zamówienia koperty gładkiej — trzy kroki, bez akceptacji
  * wizualizacji. Świadomie inna niż `HowTo` na `/` (cztery kroki, wspólne dla
@@ -151,7 +147,7 @@ const UPCOMING_LABEL = UPCOMING_FORMATS.map((f) => `${f.id} ${f.dimensions}`).jo
 const HOW_TO_STEPS = [
   {
     name: 'Wybór koperty DL w konfiguratorze',
-    text: `Wybierają Państwo format DL ${DL.dimensions}, jeden z ${COLORS.length} kolorów i ilość od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Koperta DL kosztuje ${formatPrice(plain.unitTotal)} brutto za sztukę w każdym kolorze, a cena przelicza się przy każdej zmianie ilości.`,
+    text: `Wybierają Państwo format DL ${DL.dimensions}, jeden z ${DL_COLORS.length} kolorów i ilość od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Koperta DL kosztuje ${formatPrice(plain.unitTotal)} brutto za sztukę w każdym kolorze, a cena przelicza się przy każdej zmianie ilości.`,
   },
   {
     name: 'Płatność',
@@ -229,9 +225,8 @@ const INDUSTRIES: { heading: string; text: ReactNode }[] = [
     text: (
       <>
         Program wydarzenia i zaproszenie składane do wymiaru DL mieszczą się w kopercie{' '}
-        {DL.dimensions}. Zaproszenie kwadratowe 150 × 150 mm wymaga formatu K4{' '}
-        {FORMAT_MAP.K4.dimensions}, który ma dziś w katalogu status „Dostępne wkrótce" — tego
-        wariantu nie da się jeszcze zamówić. Komplet materiałów eventowych i ich dopasowanie do
+        {DL.dimensions}. Zaproszenie kwadratowe 150 × 150 mm pasuje do koperty K4{' '}
+        {FORMAT_MAP.K4.dimensions}. Komplet materiałów eventowych i ich dopasowanie do
         koperty zebraliśmy na stronie{' '}
         <Link href="/koperty-dla-agencji-eventowych">koperty na zaproszenia firmowe</Link>.
       </>
@@ -420,7 +415,7 @@ export default function DlEnvelopesPage() {
                 },
                 {
                   title: `Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk`,
-                  note: `${formatPrice(plain.unitTotal)} brutto za sztukę w każdym z ${COLORS.length} kolorów`,
+                  note: `${formatPrice(plain.unitTotal)} brutto za sztukę w każdym z ${DL_COLORS.length} kolorów`,
                 },
                 {
                   title: `${DEFAULT_PRICING.leadDaysPlain} dni robocze`,
@@ -502,7 +497,7 @@ export default function DlEnvelopesPage() {
                 <tr>
                   <th scope="row">Kolory</th>
                   <td>
-                    {COLORS.length} odcieni w jednej cenie, w tym wykończenia perłowe, metaliczne
+                    {DL_COLORS.length} odcieni w jednej cenie, w tym wykończenia perłowe, metaliczne
                     i eko
                   </td>
                 </tr>
@@ -651,7 +646,7 @@ export default function DlEnvelopesPage() {
         </div>
       </section>
 
-      {/* ── Porównanie formatów — CTA na C6, bez CTA na formaty `disabled` (pkt 4.2 briefu) ── */}
+      {/* ── Porównanie formatów — CTA na C6 i K4, bez CTA na formaty `disabled` (pkt 4.2 briefu) ── */}
       <section className="section section-surface" id="formaty">
         <div className="container">
           <div className="section-head">
@@ -713,13 +708,13 @@ export default function DlEnvelopesPage() {
           </div>
 
           <p style={{ maxWidth: '68ch', marginTop: 'var(--space-5)' }}>
-            Zamówić można DL i C6. Koperta C6 {FORMAT_MAP.C6.dimensions} kosztuje{' '}
-            {formatPrice(DEFAULT_PRICING.base.C6)} brutto za sztukę i jest w{' '}
-            {colorsInFormat('C6').length} kolorach, gładka albo z nadrukiem:{' '}
-            <ConfigureLink format="C6">skonfiguruj koperty C6</ConfigureLink>. Format{' '}
-            {UPCOMING_LABEL} ma w katalogu Envelopes status „Dostępne wkrótce" i nie da się go
-            jeszcze kupić. Formaty
-            C5, C4, B5 i B4, których nie mamy w katalogu, zestawia poradnik{' '}
+            Zamówić można wszystkie trzy, gładkie albo z nadrukiem. Koperta C6{' '}
+            {FORMAT_MAP.C6.dimensions} kosztuje {formatPrice(DEFAULT_PRICING.base.C6)} brutto za
+            sztukę i jest w {colorsInFormat('C6').length} kolorach:{' '}
+            <ConfigureLink format="C6">skonfiguruj koperty C6</ConfigureLink>. Kwadratowa koperta K4{' '}
+            {FORMAT_MAP.K4.dimensions} kosztuje {formatPrice(DEFAULT_PRICING.base.K4)} brutto za
+            sztukę i jest w {colorsInFormat('K4').length} kolorach:{' '}
+            <ConfigureLink format="K4">skonfiguruj koperty K4</ConfigureLink>. Formaty C5, C4, B5 i B4, których nie mamy w katalogu, zestawia poradnik{' '}
             <Link href="/blog/wymiary-kopert">wymiary kopert</Link>.
           </p>
         </div>
@@ -795,7 +790,7 @@ export default function DlEnvelopesPage() {
             <span className="eyebrow">Kolory</span>
             <h2>W jakich kolorach dostępna jest koperta DL</h2>
             <p>
-              Format DL dostępny jest we wszystkich {COLORS.length} kolorach z naszego katalogu,
+              Format DL dostępny jest we wszystkich {DL_COLORS.length} kolorach z naszego katalogu,
               każdy w tej samej cenie {formatPrice(plain.unitTotal)} brutto za sztukę. Poniżej
               {' '}
               {BESTSELLERS.length} odcieni oznaczonych plakietką „Bestseller" — pełną paletę
@@ -843,7 +838,7 @@ export default function DlEnvelopesPage() {
                 <Link href={`/blog/${weightGuide.slug}`}>gramatura papieru na koperty</Link>
               </>
             )}
-            . Wszystkie {COLORS.length} odcieni obejrzą Państwo w{' '}
+            . Wszystkie {DL_COLORS.length} odcieni obejrzą Państwo w{' '}
             <Link href="/#kolory">palecie kolorów kopert ozdobnych</Link>.
           </p>
 

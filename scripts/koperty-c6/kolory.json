@@ -1,4 +1,5 @@
-[
+{
+"C6": [
   { "nazwa": "czarne", "zdjecie": "koperta-c6-prostokatna-czarna-letica.jpg" },
   { "nazwa": "szare", "zdjecie": "koperta-c6-prostokatna-szara-letica.jpg" },
   { "nazwa": "granatowe", "zdjecie": "koperta-c6-prostokatna-ciemnogranatowa-letica.jpg" },
@@ -14,4 +15,27 @@
   { "nazwa": "biale-perlowe", "zdjecie": "koperta-c6-prostokatna-biala-perlowa-letica.jpg", "polysk": 0.3 },
   { "nazwa": "ecru", "zdjecie": "koperta-c6-prostokatna-ecru-letica.jpg" },
   { "nazwa": "biale", "zdjecie": "koperta-c6-prostokatna-biala-letica.jpg" }
+],
+"K4": [
+  { "nazwa": "czarne", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-czarna-letica.jpg" },
+  { "nazwa": "szare", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-szara-letica.jpg" },
+  { "nazwa": "granatowe", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-ciemnogranatowa-letica.jpg" },
+  { "nazwa": "niebieskie", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-granatowy-letica.jpg" },
+  { "nazwa": "blekitne", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-blekitna-letica.jpg" },
+  { "nazwa": "ciemnozielone", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-ciemnozielony-letica-1.jpg" },
+  { "nazwa": "zielone", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-zielona.jpg" },
+  { "nazwa": "czerwone", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-czerwony-letica.jpg" },
+  { "nazwa": "rozowe", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-rozowa-letica.jpg" },
+  { "nazwa": "eko", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-eko-letica.jpg" },
+  { "nazwa": "zolte", "zdjecie": "Wzory kolorów kopert C6/koperta-dl-prostokatna-gladka-ozdobna-kolorowa-letica.jpg" },
+  { "nazwa": "biale-perlowe", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-biala-perlowa-letica.jpg", "polysk": 0.3 },
+  { "nazwa": "ecru", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-ecru-letica.jpg" },
+  { "nazwa": "biale", "zdjecie": "Wzory kolorów kopert C6/koperta-c6-prostokatna-biala-letica.jpg" },
+  { "nazwa": "srebrne-perlowe", "zdjecie": "Wzory kolorów kopert K4/koperta-srebrna-szara-perlowa-kwadratowa-155x155-k4-ozdobna-letica-2.png", "polysk": 0.4, "zapas": 0.3, "jasnosc": 1.13,
+    "kadr": { "arkusz": [332, 604, 336, 208], "naMm": 4.187, "probki": [[332, 604, 336, 208], [200, 330, 90, 250], [710, 330, 90, 250], [330, 195, 340, 130]], "rozsiew": true } },
+  { "nazwa": "granatowe-perlowe", "zdjecie": "Wzory kolorów kopert K4/koperty-granatowe-perlowe-144x144mm-k4-premium-elegancka-przod-tyl.jpg", "polysk": 0.3, "zapas": 0.35, "jasnosc": 1.1, "ziarno": 0.7,
+    "kadr": { "arkusz": [440, 330, 215, 440], "naMm": 3.35, "probki": [[185, 320, 465, 465], [700, 440, 70, 200], [520, 190, 220, 80]] } },
+  { "nazwa": "zlote", "zdjecie": "Wzory kolorów kopert K4/koperty-zlota-letica.jpg", "polysk": 0.45, "zapas": 0.5, "jasnosc": 1.02, "ziarno": 0.75,
+    "kadr": { "arkusz": [200, 360, 515, 250], "naMm": 3.65, "probki": [[200, 350, 515, 510], [780, 430, 120, 200], [560, 200, 250, 90]] } }
 ]
+}

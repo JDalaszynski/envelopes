@@ -11,6 +11,7 @@ import { colorPagePath, hasColorPage } from '@/lib/color-pages';
 import {
   BULK_QUOTE_THRESHOLD,
   COLOR_MAP,
+  colorsInFormat,
   FORMAT_MAP,
   fitsInFormat,
   formatMm,
@@ -26,9 +27,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  *
  * **Format.** Strona prowadzi do DL: zaproszenia składane, programy, karty
  * wstępu. Od 28 grudnia 2026 w sprzedaży jest też C6, więc karta A6 dostaje
- * w sekcji `#format` własny odnośnik do konfiguratora. K4 ma w katalogu
- * `disabled: true` i występuje wyłącznie ze statusem, bez przycisku
- * (pkt 4.2 briefu SEO/GEO).
+ * w sekcji `#format` własny odnośnik do konfiguratora. Tak samo K4, który
+ * przyjmuje zaproszenie kwadratowe.
  *
  * **Rozgraniczenie wobec poz. 41 i 42, które czekają w planie.** Fraza
  * `koperty na zaproszenia` należy do poz. 41 (wpis pod F3), a `koperty na
@@ -395,9 +395,8 @@ export default function EventAgencyEnvelopesPage() {
         </div>
       </section>
 
-      {/* ── Format: co się mieści, a co wymaga formatu spoza sprzedaży ──
-          Sekcja jest miejscem, w którym ograniczenie K4 zostaje powiedziane
-          wprost. Tabela liczy dopasowanie z wymiarów katalogowych, więc status
+      {/* ── Format: co się mieści w DL, a co wymaga innej koperty ──
+          Tabela liczy dopasowanie z wymiarów katalogowych, więc status
           nie może rozjechać się z ofertą. */}
       <section className="section" id="format">
         <div className="container">
@@ -448,7 +447,7 @@ export default function EventAgencyEnvelopesPage() {
                         {fit.fits
                           ? 'Mieści się'
                           : fitsK4
-                            ? `Za szeroka o ${formatMm(Math.abs(fit.clearanceShort))} mm — potrzebny format ${K4.id} ${K4.dimensions}, dziś ze statusem „${K4.badge}"`
+                            ? `Za szeroka o ${formatMm(Math.abs(fit.clearanceShort))} mm — pasuje koperta ${K4.id} ${K4.dimensions}`
                             : `Za szeroka o ${formatMm(Math.abs(fit.clearanceShort))} mm — do wysyłki trzeba ją złożyć`}
                       </td>
                     </tr>
@@ -459,13 +458,13 @@ export default function EventAgencyEnvelopesPage() {
           </div>
 
           <p style={{ maxWidth: '68ch', marginTop: 'var(--space-5)' }}>
-            Zaproszenia kwadratowego nie wyślemy dziś w żadnej kopercie z naszego katalogu. Format{' '}
-            {K4.id} {K4.dimensions} ma status „{K4.badge}" i nie da się go zamówić ani gładkiego,
-            ani z nadrukiem — piszemy o tym, zamiast przyjmować zamówienie, którego nie
-            zrealizujemy. Jeśli scenariusz wydarzenia jest już zamknięty na kwadracie, prosimy
-            o wiadomość przez <Link href="/kontakt">formularz kontaktowy</Link>: odpowiemy, na
-            jakim etapie jest uruchomienie tego formatu, i nie proponujemy w zamian niczego
-            na siłę.
+            Zaproszenie kwadratowe 150 × 150 mm wchodzi do koperty {K4.id} {K4.dimensions}. Jest
+            w {colorsInFormat('K4').length} kolorach, a dopłaty za nadruk logo i nazwisko gościa są
+            takie same jak w DL:{' '}
+            <ConfigureLink format="K4" print>
+              skonfiguruj koperty K4 z nadrukiem
+            </ConfigureLink>
+            .
           </p>
 
           <p className="small muted" style={{ marginTop: 'var(--space-4)', maxWidth: '68ch' }}>

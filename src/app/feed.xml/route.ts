@@ -1,4 +1,4 @@
-import { AVAILABLE_FORMATS, formatsForColor, weightLabel } from '@/lib/catalog';
+import { AVAILABLE_FORMATS, formatsForColor, joinPl, weightLabel } from '@/lib/catalog';
 import { colorPages } from '@/lib/color-pages';
 import { DEFAULT_PRICING, DELIVERY_COST } from '@/lib/pricing';
 import { SITE_URL, colorEnvelopeProductJsonLd } from '@/lib/seo';
@@ -21,9 +21,9 @@ import { plainShotsForColor, showcaseSrc } from '@/lib/showcase';
  * Symbol grupy (`g:item_group_id`) to `ENV-DL`, czyli dokładnie ten symbol,
  * pod którym wcześniej szła oferta zbiorcza — zbieżność zamierzona i opisana
  * przy `colorGroupId()` w `seo.ts`. Kolor jest wariantem, format nie: koperty
- * C6 mają osobną grupę `ENV-C6`, a nie rozmiar w tej samej rodzinie. Oferta C6
- * prowadzi na stronę tego samego koloru z `?format=C6`, który zaznacza format
- * i pokazuje jego cenę przy przycisku koszyka.
+ * C6 i K4 mają osobne grupy `ENV-C6` i `ENV-K4`, a nie rozmiar w tej samej
+ * rodzinie. Ich oferty prowadzą na stronę tego samego koloru z `?format=`, który
+ * zaznacza format i pokazuje jego cenę przy przycisku koszyka.
  *
  * **Czego w feedzie nie ma.** Kopert z nadrukiem i z personalizacją: mają
  * minimum 10 sztuk, więc cena jednostkowa byłaby ofertą, której nie da się
@@ -104,7 +104,7 @@ function feedItems(): string[] {
      * strony docelowej — i kadr aranżacyjny odcienia, jeśli pokazuje kopertę
      * czystą (`plainShotsForColor()`).
      */
-    /* Kadry aranżacyjne pokazują kopertę DL, więc oferta C6 ich nie dostaje. */
+    /* Kadry aranżacyjne pokazują kopertę DL, więc oferty C6 i K4 ich nie dostają. */
     const plainShots = format === 'DL' ? plainShotsForColor(color.id).map(showcaseSrc) : [];
 
     const images = [color.images?.[format], ...plainShots]
@@ -197,7 +197,7 @@ function body(): string {
   <channel>
     <title>Envelopes — koperty ozdobne</title>
     <link>${SITE_URL}</link>
-    <description>Koperty ozdobne ${AVAILABLE_FORMATS.map((f) => `${f.id} ${f.dimensions}`).join(' i ')} z papieru barwionego w masie, w odcieniach katalogowych. Ceny brutto w PLN, wysyłka kurierem na terenie Polski.</description>
+    <description>Koperty ozdobne ${joinPl(AVAILABLE_FORMATS.map((f) => `${f.id} ${f.dimensions}`))} z papieru barwionego w masie, w odcieniach katalogowych. Ceny brutto w PLN, wysyłka kurierem na terenie Polski.</description>
 ${feedItems().join('\n')}
   </channel>
 </rss>

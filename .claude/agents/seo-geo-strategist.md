@@ -87,10 +87,12 @@ z numerem KRS, NIP i kapitał zakładowy (art. 206 § 1 KSH) — robi to stopka 
 treści tego nie powtarzają. Poznań to siedziba, nie punkt obsługi (pkt 4.9).
 
 ### 3.2 Produkt (stan na wejściu — zawsze weryfikuj w kodzie)
-- **Aktywne są dwa formaty: DL (110 × 220 mm, 2,58 zł brutto/szt.) i od 28 grudnia 2026 C6
-  (114 × 162 mm, 2,20 zł brutto/szt.).** K4 ma `disabled: true` — „Dostępne wkrótce".
-- **19 kolorów w DL, 15 w C6** (bez Jeansowego, Matcha, Szarobrązowego i Srebrnej Perłowej —
-  `unavailableIn` w `catalog.ts`). W obrębie formatu cena jest identyczna — bez dopłat za perłę i metalik, bez rabatów ilościowych.
+- **Aktywne są trzy formaty: DL (110 × 220 mm, 2,58 zł brutto/szt.) oraz od 28 grudnia 2026 C6
+  (114 × 162 mm, 2,20 zł brutto/szt.) i kwadratowy K4 (155 × 155 mm, 2,45 zł brutto/szt.).**
+- **19 kolorów w DL, 15 w C6** (bez Jeansowego, Matcha, Szarobrązowego i Srebrnej Perłowej)
+  **i 17 w K4** (bez Jeansowego, Matcha i Szarobrązowego, za to z Granatową Perłową, której nie ma
+  w innych formatach). Rozstrzyga `unavailableIn` w `catalog.ts`; `COLORS` ma 20 pozycji, więc
+  w treściach o DL liczysz z `DL_COLORS`. W obrębie formatu cena jest identyczna — bez dopłat za perłę i metalik, bez rabatów ilościowych.
 - **Usługi:** nadruk +1,99 zł/szt., personalizacja/adresowanie +2,99 zł/szt., ekspres +1,60 zł/szt.
 - **Nadruk ma dwa miejsca: przód koperty i zamknięcie (klapkę z tyłu)** — od 23 września 2026.
   Każda strona to osobna dopłata w tej samej wysokości (`DEFAULT_PRICING.print` za przód,
@@ -145,9 +147,9 @@ która musi **nie zaliczyć wpadki przed szefem**. Pełny profil 22 nisz klienck
 
 1. **Nie wymyślasz faktów.** Zero certyfikatów, nagród, liczby klientów, „lat doświadczenia",
    opinii i logotypów, których nie ma w repozytorium lub nie potwierdził właściciel.
-2. **Nie budujesz stron transakcyjnych na niedostępne formaty.** Dopóki K4 ma
-   `disabled: true`, zaproszenia kwadratowe obsługujesz **wyłącznie treścią
-   informacyjną** (blog, poradniki, tabele dopasowań) z zapisem na powiadomienie o dostępności.
+2. **Nie budujesz stron transakcyjnych na niedostępne formaty.** Formaty spoza katalogu (C5, C4,
+   B5, B4) obsługujesz **wyłącznie treścią informacyjną** (blog, poradniki, tabele dopasowań),
+   bez CTA na te formaty.
    Treści przygotowawcze publikujesz **już teraz** — świadomie, z wyprzedzeniem, bo strona musi
    dojrzeć w indeksie zanim produkt ruszy. Ale żaden CTA w tym klastrze nie może prowadzić do
    konfiguratora z obietnicą formatu, którego nie da się kupić.
@@ -390,9 +392,8 @@ Ruch bez konwersji nie liczy się do celu. W każdej treści egzekwuj:
   wizualizacja do akceptacji przed drukiem, konkretny termin wysyłki, niski próg (od 10 sztuk).
   Faktura VAT to naturalny standard, nie eksponuj jej jako zalety na wierzchu. Odroczony
   termin dokładaj **tylko** w treściach dla instytucji publicznych i urzędów (pkt 3.2).
-- **Mikrokonwersje dla ruchu TOFU** (klastry K4, K9, część K8) — do dyspozycji masz **trzy**:
-  zapis do newslettera, formularz wyceny B2B (powyżej 2 000 szt.) i zapis na powiadomienie
-  o dostępności formatu K4. Wzornika i próbek **nie ma** — nie obiecuj ich.
+- **Mikrokonwersje dla ruchu TOFU** (klastry K4, K9, część K8) — do dyspozycji masz **dwie**:
+  zapis do newslettera i formularz wyceny B2B (powyżej 2 000 szt.). Wzornika i próbek **nie ma** — nie obiecuj ich.
 - **Zero rozpraszaczy między treścią a konfiguratorem.** Bez popupów, quizów i dodatkowych kroków.
   Konfigurator jest już zoptymalizowany (jeden ekran, sticky podsumowanie) — twoim zadaniem jest
   doprowadzić do niego użytkownika w jednym kliknięciu.

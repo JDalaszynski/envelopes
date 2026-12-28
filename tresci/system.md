@@ -82,7 +82,7 @@ Nowa strona ma **co najmniej 3 linki przychodzące w dniu publikacji**, w tym li
 
 - **Wpis:** obiekt w `src/lib/blog.ts`. Pola i układ jak w ostatnim wpisie; opis w briefie, pkt 5.2. `faq` tylko z pytaniami, których nie zadaje żadna inna strona.
 - **Strona sprzedażowa:** `src/app/<adres>/page.tsx`, wzór: `src/app/koperty-na-pieniadze/page.tsx`. Schemat `FAQPage`, `BreadcrumbList` i `Product` z ceną z `src/lib/pricing.ts`, wpis w `PAGE_UPDATED`, sitemapa dopisuje się według zasad z briefu.
-- **Kolor:** wpis w `src/lib/color-pages.ts`. Paleta jest zamknięta (19 odcieni), nowych nie dodajesz bez zmiany w katalogu.
+- **Kolor:** wpis w `src/lib/color-pages.ts`. Paleta jest zamknięta (19 odcieni w DL i Granatowa Perłowa tylko w K4), nowych nie dodajesz bez zmiany w katalogu.
 - **Zdjęcia:** ścieżka z briefu, pkt 5.6. Podpis nadruku na zdjęciu: „przykładowy nadruk”, nigdy „realizacja”.
 - Zanim napiszesz kod Next.js, przeczytaj właściwy rozdział w `node_modules/next/dist/docs/` (AGENTS.md).
 
@@ -92,7 +92,7 @@ Nowa strona ma **co najmniej 3 linki przychodzące w dniu publikacji**, w tym li
 
 - Pierwszy ekran odpowiada na `potrzeba` językiem osoby z `odbiorca`.
 - TOFU: jeden przycisk w środku i jeden na końcu. MOFU: po tabeli i na końcu. BOFU: w pierwszym ekranie, po tabeli i na końcu.
-- Link do konfiguratora ustawia kolor i usługę z tematu. CTA na DL i C6 (`?format=C6`), bez CTA na K4. W C6 jest 15 kolorów z 19: lista z `colorsInFormat('C6')`, nie z pamięci.
+- Link do konfiguratora ustawia kolor i usługę z tematu. CTA na DL, C6 (`?format=C6`) i K4 (`?format=K4`). W C6 jest 15 kolorów, w K4 17: lista z `colorsInFormat('C6')` i `colorsInFormat('K4')`, nie z pamięci.
 - „Od 10 sztuk” pada przed przyciskiem. Gość z jednym prezentem dowiaduje się o minimum ze strony, nie z koszyka.
 - Strona nie odpowiada na intencję innej strony. Wspólny temat oddaje linkiem.
 

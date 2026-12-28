@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import {
-  COLORS,
+  DL_COLORS,
   COLOR_MAP,
   FORMAT_MAP,
   colorsInFormat,
@@ -50,7 +50,7 @@ import type { EnvelopeConfig } from '@/lib/types';
  * 2. Wobec `/` (K3): paleta wszystkich odcieni i cennik kopert gładkich stoją
  *    na stronie głównej. Tutaj pojawia się cena **tego wariantu** — bo to jest
  *    strona produktowa i strona docelowa oferty w Merchant Center, a oferta bez
- *    widocznej ceny jest odrzucana. Dotyczy to obu formatów, DL i C6.
+ *    widocznej ceny jest odrzucana. Dotyczy to każdego formatu odcienia.
  * 3. Wobec F1 i F2: nadruk i personalizacja to po jednej sekcji z odesłaniem.
  *    Wymagania plikowe, proces akceptacji i cennik usług zostają na filarach.
  *
@@ -60,16 +60,33 @@ import type { EnvelopeConfig } from '@/lib/types';
  */
 
 /**
- * Format wiodący strony koloru: DL jest w każdym odcieniu, a pod nim stoją
- * tytuł, H1 i zdjęcie w hero.
+ * **Adres jest kolorowy, nie formatowy.** Formatem wiodącym jest pierwszy
+ * z `formatsForColor()`: pod nim stoją tytuł, H1 i zdjęcie w hero. To DL
+ * w każdym odcieniu poza Granatową Perłową, która jest tylko w K4.
  *
- * **Adres jest kolorowy, nie formatowy** — C6 jest wariantem na tej samej
- * stronie: wiersz w tabeli, własna sekcja ze zdjęciami, własna oferta w danych
- * strukturalnych i wybór formatu przy koszyku. Reguła: `src/lib/color-pages.ts`.
+ * C6 i K4 są wariantami na tej samej stronie: wiersz w tabeli, własna sekcja
+ * ze zdjęciami, własna oferta w danych strukturalnych i wybór formatu przy
+ * koszyku. Reguła: `src/lib/color-pages.ts`.
  */
-const FORMAT: FormatId = 'DL';
-const C6 = FORMAT_MAP.C6;
-const C6_MAX_INSERT = maxInsertSize(C6);
+const FORMAT_SECTIONS: { id: FormatId; intro: string }[] = [
+  {
+    id: 'C6',
+    intro:
+      'Do koperty C6 wchodzi kartka A6 bez składania, kartka A5 złożona na pół i zdjęcie 10 × 15 cm.',
+  },
+  {
+    id: 'K4',
+    intro:
+      'Koperta K4 jest kwadratowa. Wchodzi do niej kwadratowe zaproszenie i kwadratowa kartka z życzeniami.',
+  },
+];
+
+/** Gdzie opisujemy, co wchodzi do koperty w danym formacie. */
+const FORMAT_GUIDE: Record<FormatId, string> = {
+  DL: '/koperty-dl',
+  C6: '/blog/wymiary-kopert#koperta-c6',
+  K4: '/blog/wymiary-kopert#koperta-k4',
+};
 
 export function generateStaticParams() {
   return COLOR_PAGE_IDS.map((kolor) => ({ kolor }));
@@ -128,8 +145,10 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
   /* Cena tego wariantu. Liczona z `DEFAULT_PRICING`, czyli z tego samego
      źródła co konfigurator, koszyk, dane strukturalne i feed produktowy —
      kwota widoczna w tabeli nie może różnić się od naliczanej. */
+  const formats = formatsForColor(color.id).map((format) => format.id);
+  const lead = formats[0];
   const baseConfig: EnvelopeConfig = {
-    format: FORMAT,
+    format: lead,
     color: color.id,
     quantity: 1,
     print: false,
@@ -137,35 +156,31 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
     personalization: false,
     shippingSpeed: 'standard',
   };
-  const plain = calculatePrice(baseConfig);
-
-  /* Formaty, w których ten odcień jest w ofercie. Cztery kolory są tylko w DL. */
-  const formats = formatsForColor(color.id).map((format) => format.id);
   const offers = formats.map((id) => ({
     id,
     dimensions: FORMAT_MAP[id].dimensions,
     price: calculatePrice({ ...baseConfig, format: id }),
     colorCount: colorsInFormat(id).length,
   }));
-  const inC6 = formats.includes('C6');
-  const c6 = calculatePrice({ ...baseConfig, format: 'C6' });
-  /* Cztery kadry C6, dokładnie te, które renderuje sekcja `#format-c6`. */
-  const c6Images = [
-    color.images?.C6,
-    color.printImages?.C6,
-    color.flapPrintImages?.C6,
-    color.personalizedImages?.C6,
-  ]
-    .filter((path): path is string => Boolean(path))
-    .map((path) => `${SITE_URL}${path}`);
+  const sections = FORMAT_SECTIONS.filter((section) => formats.includes(section.id));
+  /** Cztery kadry formatu, dokładnie te, które renderuje jego sekcja `#format-…`. */
+  const formatImages = (id: FormatId) =>
+    [
+      color.images?.[id],
+      color.printImages?.[id],
+      color.flapPrintImages?.[id],
+      color.personalizedImages?.[id],
+    ]
+      .filter((path): path is string => Boolean(path))
+      .map((path) => `${SITE_URL}${path}`);
 
   /* Zdjęcia do danych strukturalnych: trzy kadry katalogowe tego odcienia
      (gładki, z nadrukiem, z personalizacją) i kadry aranżacyjne, które strona
      faktycznie renderuje. Adresy bezwzględne — JSON-LD nie ma `metadataBase`. */
   const productImages = [
-    color.images?.[FORMAT],
-    color.printImages?.[FORMAT],
-    color.personalizedImages?.[FORMAT],
+    color.images?.[lead],
+    color.printImages?.[lead],
+    color.personalizedImages?.[lead],
     ...shots.map(showcaseSrc),
   ]
     .filter((path): path is string => Boolean(path))
@@ -188,24 +203,27 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
         data={colorEnvelopeProductJsonLd({
           colorId: color.id,
           colorName: color.name,
-          format: FORMAT,
+          format: lead,
           weight: color.weight,
           finish: color.finish,
           images: productImages,
         })}
       />
-      {inC6 && (
-        <JsonLd
-          data={colorEnvelopeProductJsonLd({
-            colorId: color.id,
-            colorName: color.name,
-            format: 'C6',
-            weight: color.weight,
-            finish: color.finish,
-            images: c6Images,
-          })}
-        />
-      )}
+      {formats
+        .filter((id) => id !== lead)
+        .map((id) => (
+          <JsonLd
+            key={id}
+            data={colorEnvelopeProductJsonLd({
+              colorId: color.id,
+              colorName: color.name,
+              format: id,
+              weight: color.weight,
+              finish: color.finish,
+              images: formatImages(id),
+            })}
+          />
+        ))}
       <JsonLd data={faqJsonLd(content.faq)} />
       <JsonLd
         /* Nazwy okruszków muszą odpowiadać ścieżce widocznej pod nagłówkiem —
@@ -213,7 +231,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
            katalogowa koloru, a nie odmieniona fraza strony. */
         data={breadcrumbJsonLd([
           { name: 'Strona główna', url: '/' },
-          { name: `Koperty ${FORMAT}`, url: '/koperty-dl' },
+          ...(lead === 'DL' ? [{ name: 'Koperty DL', url: '/koperty-dl' }] : []),
           { name: color.name, url: colorPagePath(color.id) },
         ])}
       />
@@ -227,7 +245,11 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
             style={{ marginBottom: 'var(--space-4)' }}
           >
             <Link href="/">Strona główna</Link> <span aria-hidden="true">›</span>{' '}
-            <Link href="/koperty-dl">Koperty DL</Link> <span aria-hidden="true">›</span>{' '}
+            {lead === 'DL' && (
+              <>
+                <Link href="/koperty-dl">Koperty DL</Link> <span aria-hidden="true">›</span>{' '}
+              </>
+            )}
             {color.name}
           </nav>
 
@@ -249,14 +271,14 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
                 <Link href="#zamow" className="btn btn-lg">
                   Zamów {content.phrase}
                 </Link>
-                <ConfigureLink format={FORMAT} color={color.id} print className="btn btn-secondary">
+                <ConfigureLink format={lead} color={color.id} print className="btn btn-secondary">
                   Dodaj nadruk logo
                 </ConfigureLink>
               </div>
             </div>
 
             <EnvelopePlaceholder
-              format={FORMAT}
+              format={lead}
               colorId={color.id}
               ratio="photo"
               eager
@@ -332,7 +354,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
           <div className="section-head">
             <span className="eyebrow">Specyfikacja</span>
             <h2>
-              {capitalize(inC6 ? content.phraseShort : content.phrase)} — parametry
+              {capitalize(formats.length > 1 ? content.phraseShort : content.phrase)} — parametry
             </h2>
           </div>
 
@@ -347,13 +369,9 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
                   {offers.map((offer) => (
                     <span key={offer.id} style={{ display: 'block' }}>
                       {offer.id} {offer.dimensions} —{' '}
-                      {offer.id === 'C6' ? (
-                        <Link href="/blog/wymiary-kopert#koperta-c6">
-                          co się mieści w kopercie C6
-                        </Link>
-                      ) : (
-                        <Link href="/koperty-dl">co się mieści w kopercie DL</Link>
-                      )}
+                      <Link href={FORMAT_GUIDE[offer.id]}>
+                        co się mieści w kopercie {offer.id}
+                      </Link>
                     </span>
                   ))}
                 </td>
@@ -415,50 +433,53 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
         </div>
       </section>
 
-      {/* ── Format C6 — ten sam papier w drugim wymiarze. Sekcja stoi tylko
-             przy odcieniach, które w C6 da się zamówić. Kadry pokazują cztery
-             konfiguracje z konfiguratora i każdy ma własny alt. ── */}
-      {inC6 && (
-        <section className="section" id="format-c6">
-          <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">Format C6</span>
-              <h2>
-                {capitalize(content.phraseShort)} C6 {C6.dimensions}
-              </h2>
-              <p>
-                Ten sam papier w mniejszym, bardziej kwadratowym formacie. Do koperty C6 wchodzi
-                kartka A6 bez składania, kartka A5 złożona na pół i zdjęcie 10 × 15 cm.
-                Największa wkładka ma {C6_MAX_INSERT.short} × {C6_MAX_INSERT.long} mm. Koperta
-                gładka kosztuje {formatPrice(c6.unitTotal)} brutto za sztukę, a dopłaty za nadruk
-                i adresowanie są takie same jak w DL.
-              </p>
-            </div>
+      {/* ── Formaty C6 i K4 — ten sam papier w innym wymiarze. Sekcja stoi tylko
+             przy odcieniach, które w danym formacie da się zamówić. Kadry pokazują
+             cztery konfiguracje z konfiguratora i każdy ma własny alt. ── */}
+      {sections.map(({ id, intro }) => {
+        const spec = FORMAT_MAP[id];
+        const max = maxInsertSize(spec);
+        const price = calculatePrice({ ...baseConfig, format: id });
+        return (
+          <section className="section" id={`format-${id.toLowerCase()}`} key={id}>
+            <div className="container">
+              <div className="section-head">
+                <span className="eyebrow">Format {id}</span>
+                <h2>
+                  {capitalize(content.phraseShort)} {id} {spec.dimensions}
+                </h2>
+                <p>
+                  {intro} Największa wkładka ma {max.short} × {max.long} mm. Koperta gładka
+                  kosztuje {formatPrice(price.unitTotal)} brutto za sztukę
+                  {lead === 'DL' && ', a dopłaty za nadruk i adresowanie są takie same jak w DL'}.
+                </p>
+              </div>
 
-            <div className="grid grid-4">
-              {[
-                { label: 'Gładka' },
-                { label: 'Nadruk na przodzie', hasPrint: true },
-                { label: 'Nadruk na zamknięciu', hasFlapPrint: true },
-                { label: 'Adresowanie', hasPersonalization: true },
-              ].map(({ label, ...variant }) => (
-                <div key={label}>
-                  <EnvelopePlaceholder format="C6" colorId={color.id} ratio="photo" {...variant} />
-                  <p className="small muted" style={{ margin: 'var(--space-2) 0 0' }}>
-                    {label}
-                  </p>
-                </div>
-              ))}
-            </div>
+              <div className="grid grid-4">
+                {[
+                  { label: 'Gładka' },
+                  { label: 'Nadruk na przodzie', hasPrint: true },
+                  { label: 'Nadruk na zamknięciu', hasFlapPrint: true },
+                  { label: 'Adresowanie', hasPersonalization: true },
+                ].map(({ label, ...variant }) => (
+                  <div key={label}>
+                    <EnvelopePlaceholder format={id} colorId={color.id} ratio="photo" {...variant} />
+                    <p className="small muted" style={{ margin: 'var(--space-2) 0 0' }}>
+                      {label}
+                    </p>
+                  </div>
+                ))}
+              </div>
 
-            <div className="row" style={{ marginTop: 'var(--space-5)' }}>
-              <ConfigureLink format="C6" color={color.id} className="btn">
-                Skonfiguruj {content.phraseShort} C6
-              </ConfigureLink>
+              <div className="row" style={{ marginTop: 'var(--space-5)' }}>
+                <ConfigureLink format={id} color={color.id} className="btn">
+                  Skonfiguruj {content.phraseShort} {id}
+                </ConfigureLink>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })}
 
       {/* ── Nadruk i personalizacja — po jednej sekcji, reszta na filarach ── */}
       <section className="section" id="nadruk">
@@ -494,7 +515,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
                 <Link href="/koperty-z-nadrukiem">koperty z nadrukiem</Link>.
               </p>
               <div className="row" style={{ marginTop: 'var(--space-4)' }}>
-                <ConfigureLink format={FORMAT} color={color.id} print className="btn btn-sm">
+                <ConfigureLink format={lead} color={color.id} print className="btn btn-sm">
                   Wyceń z nadrukiem
                 </ConfigureLink>
               </div>
@@ -512,7 +533,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
                 <Link href="/koperty-personalizowane">koperty personalizowane</Link>.
               </p>
               <div className="row" style={{ marginTop: 'var(--space-4)' }}>
-                <ConfigureLink format={FORMAT} color={color.id} personalization className="btn btn-sm">
+                <ConfigureLink format={lead} color={color.id} personalization className="btn btn-sm">
                   Wyceń z adresowaniem
                 </ConfigureLink>
               </div>
@@ -560,7 +581,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
           <p>
-            Pełną paletę {COLORS.length} odcieni z gramaturami i wykończeniami pokazujemy na{' '}
+            Pełną paletę {DL_COLORS.length} odcieni z gramaturami i wykończeniami pokazujemy na{' '}
             <Link href="/">stronie z kopertami ozdobnymi</Link> — kliknięcie w kolor otwiera
             konfigurator z zaznaczonym odcieniem.
           </p>
@@ -572,7 +593,9 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Zamówienie</span>
-            <h2>{capitalize(inC6 ? content.phraseShort : content.phrase)} — do koszyka</h2>
+            <h2>
+              {capitalize(formats.length > 1 ? content.phraseShort : content.phrase)} — do koszyka
+            </h2>
             <p>
               Koperta gładka nie wymaga pliku ani akceptacji projektu, więc dodają ją Państwo
               wprost tutaj. Nadruk logo i adresowanie ustawia się w konfiguratorze — odnośniki
@@ -610,7 +633,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
           ))}
         </div>
       </section>
-      <StickyCta format={FORMAT} color={kolor} />
+      <StickyCta format={lead} color={kolor} />
     </>
   );
 }

@@ -21,7 +21,7 @@ import {
 } from '@/lib/showcase';
 import {
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   FORMAT_MAP,
   PRINT_FILE_EXTENSIONS_LABEL,
   PRINT_FILE_MAX_BYTES,
@@ -77,11 +77,11 @@ function net(gross: number): number {
 const EXAMPLE_QUANTITIES = [DEFAULT_PRICING.moqWithPrint, 100, 500, 1000];
 
 /** Kolory, dla których mamy realne zdjęcie koperty z nadrukiem (pkt 3.3 briefu). */
-const PRINT_COLORS = COLORS.filter((color) => color.printImages?.DL);
+const PRINT_COLORS = DL_COLORS.filter((color) => color.printImages?.DL);
 
 /** Gramatury papieru w podziale na kolory — dane wprost z katalogu. */
 const WEIGHT_GROUPS = Object.entries(
-  COLORS.reduce<Record<string, string[]>>((acc, color) => {
+  DL_COLORS.reduce<Record<string, string[]>>((acc, color) => {
     if (!color.weight) return acc;
     acc[color.weight] = [...(acc[color.weight] ?? []), color.name];
     return acc;
@@ -326,7 +326,7 @@ export default function PrintedEnvelopesPage() {
             <span className="eyebrow">Koperty firmowe</span>
             <h1>Koperty z nadrukiem logo firmowego</h1>
             <p className="hero-lead">
-              Drukujemy logo firmowe na kopertach ozdobnych w {COLORS.length} kolorach, od{' '}
+              Drukujemy logo firmowe na kopertach ozdobnych w {DL_COLORS.length} kolorach, od{' '}
               {DEFAULT_PRICING.moqWithPrint} sztuk. Koperta z nadrukiem kosztuje{' '}
               {formatPrice(printed.unitTotal)} brutto za sztukę — na każdym odcieniu tyle samo.
               Zanim cokolwiek pójdzie do druku, dostają Państwo wizualizację do akceptacji.
@@ -393,7 +393,7 @@ export default function PrintedEnvelopesPage() {
             Koperta z nadrukiem logo kosztuje{' '}
             <strong>{formatPrice(printed.unitTotal)} brutto</strong> ({formatPrice(printed.net)}{' '}
             netto) za sztukę. Składają się na to dwie pozycje — sama koperta i nadruk — rozpisane
-            w tabeli niżej. Cena jest ta sama we wszystkich {COLORS.length} kolorach i nie zmienia
+            w tabeli niżej. Cena jest ta sama we wszystkich {DL_COLORS.length} kolorach i nie zmienia
             się wraz z ilością; rabatów ilościowych nie stosujemy, więc nie ma progu, od którego
             nagle opłaca się zamówić więcej.
           </p>
@@ -558,13 +558,17 @@ export default function PrintedEnvelopesPage() {
               nadruku, więc zdjęcie ma tu wartość wyjaśniającą, a nie ozdobną. */}
           <div className="grid grid-2" style={{ alignItems: 'center' }}>
             <p style={{ maxWidth: '68ch', marginBottom: 0 }}>
-              Nadruk wykonujemy na kopertach DL {DL.dimensions} i C6 {FORMAT_MAP.C6.dimensions}, za
-              taką samą dopłatą w obu formatach. Parametry w tabeli dotyczą koperty DL, a cenę
-              i podgląd drugiego formatu pokaże konfigurator:{' '}
+              Nadruk wykonujemy na kopertach DL {DL.dimensions}, C6 {FORMAT_MAP.C6.dimensions} i K4{' '}
+              {FORMAT_MAP.K4.dimensions}, za taką samą dopłatą w każdym formacie. Parametry w tabeli
+              dotyczą koperty DL, a cenę i podgląd pozostałych pokaże konfigurator:{' '}
               <ConfigureLink format="C6" print>
                 koperty C6 z nadrukiem
+              </ConfigureLink>{' '}
+              i{' '}
+              <ConfigureLink format="K4" print>
+                koperty K4 z nadrukiem
               </ConfigureLink>
-              . Format K4 {FORMAT_MAP.K4.dimensions} ma w katalogu status „Dostępne wkrótce".
+              .
               Wszystkie koperty Envelopes są bez okienka adresowego, więc nadruk może objąć całą przednią ściankę
               z zachowaniem {PRINT_SAFE_MARGIN_MM} mm marginesu od krawędzi. Co zmieści się w środku i jak format wypada
               na tle C6 i K4 — opisaliśmy na stronie{' '}

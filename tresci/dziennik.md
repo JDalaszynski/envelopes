@@ -2,6 +2,27 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2026-12-28 - Koperta kwadratowa K4 w sprzedaży
+
+**Decyzja właściciela z 28.12.2026:** kwadratowa koperta K4 155 × 155 mm wchodzi do sprzedaży po 2,45 zł brutto za sztukę, gładka, z nadrukiem na przodzie i na zamknięciu oraz z adresowaniem. Zasada nr 3 w pliku agenta zmieniona. W sprzedaży są już wszystkie trzy formaty z katalogu.
+
+**Kolory:** 17. Bez Jeansowego, Matcha i Szarobrązowego (decyzja właściciela). Srebrna Perłowa jest w DL i K4. Nowy kolor **Granatowa Perłowa** istnieje tylko w K4: na zdjęciu dostawcy papier wpada w stalowy błękit i tak go opisujemy. Gramatury nie znamy, więc jej nie podajemy.
+
+**Zdjęcia:** 68 kadrów (17 kolorów × 4 konfiguracje) w trzech szerokościach, z tego samego skryptu co C6 (`scripts/koperty-c6/`, `--format K4`), w proporcji 155 × 155 mm.
+
+**Co się zmieniło na stronach:**
+
+- Nowa strona `/koperty/granatowa-perlowa` („Granatowe perłowe koperty kwadratowe K4”) z własnym obrazem do udostępniania.
+- 16 stron kolorów: sekcja „… koperty K4 155 × 155 mm” ze zdjęciami, cena i wymiary trzeciego formatu, osobny `Product` w danych strukturalnych. H1, tytuły i opisy bez zmian.
+- `/`, `/koperty-z-nadrukiem`, `/koperty-personalizowane`, `/koperty-dl`, `/koperty-na-vouchery`, `/koperty-na-certyfikaty`, `/koperty-dla-agencji-eventowych`: zdania „K4 wkrótce” zastąpione ofertą, cennik na `/` z ceną K4.
+- Wpisy o wymiarach kopert, o formacie do wkładki, o zaproszeniach, o kopertach ślubnych, o voucherach i o pieniądzach na ślub: kwadratowa karta prowadzi do koperty K4.
+- `/feed.xml`: 17 pozycji `ENV-K4-…` z adresem `?format=K4`. `/llms.txt`: trzy formaty.
+- Teksty o DL liczą kolory z `DL_COLORS` (19), bo `COLORS` ma od dziś 20 pozycji.
+
+**Promocja i zgłoszenia:** po „Promote to Production”: kontrola na envelopes.pl, IndexNow, potem prośby w Search Console (limit 7 dziennie), zaczynając od `/koperty/granatowa-perlowa`.
+
+**Kiedy ocenić:** po 28.03.2027.
+
 ## 2026-12-28 - Koperta C6 w sprzedaży
 
 **Decyzja właściciela z 28.12.2026:** koperta C6 114 × 162 mm wchodzi do sprzedaży po 2,20 zł brutto za sztukę, gładka, z nadrukiem na przodzie i na zamknięciu oraz z adresowaniem. Zasada nr 3 w pliku agenta zmieniona. K4 zostaje „Dostępne wkrótce”.
@@ -19,7 +40,9 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Do decyzji:** strona sprzedażowa `/koperty-c6`. Frazy „koperty c6” i „koperty c6 kolorowe” mają w bazie status „na później”.
 
-**Zgłoszenia:** po promocji na produkcję. IndexNow: strony z datą 2026-12-28. Search Console: limit 7 próśb dziennie.
+**Promocja i zgłoszenia:** wdrożenie `7c230b2` wypromowane 28.12.2026. Sprawdzone na envelopes.pl: 63 adresy z sitemapy, 180 plików zdjęć C6, sekcja C6 na 15 stronach kolorów, 15 pozycji C6 w feedzie. IndexNow: 26 adresów, odpowiedź 200.
+
+**Search Console:** prośby jeszcze niewysłane. Te same strony zmienią się przy wejściu formatu K4, a prośbę wolno ponowić dopiero po 7 dniach, więc idą po promocji K4.
 
 **Kiedy ocenić:** po 28.03.2027.
 

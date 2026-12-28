@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { PERSONALIZATION_SHOTS } from '@/lib/showcase';
 import {
   BULK_QUOTE_THRESHOLD,
-  COLORS,
+  DL_COLORS,
   FORMAT_MAP,
   PERSONALIZATION_SCOPES,
   PERSONALIZATION_SHEET_EXTENSIONS_LABEL,
@@ -85,7 +85,7 @@ function net(gross: number): number {
 const EXAMPLE_QUANTITIES = [DEFAULT_PRICING.moqWithPrint, 100, 300, 1000];
 
 /** Kolory, dla których mamy realne zdjęcie koperty z personalizacją (pkt 3.3). */
-const PERSONALIZED_COLORS = COLORS.filter((color) => color.personalizedImages?.DL);
+const PERSONALIZED_COLORS = DL_COLORS.filter((color) => color.personalizedImages?.DL);
 
 /**
  * Treści wspierające filar K2. Lista rośnie razem z planem (poz. 8, 14, 15,
@@ -112,7 +112,7 @@ const moqGuide = getPost('dlaczego-koperty-z-nadrukiem-od-10-sztuk');
 
 /** Gramatury papieru w podziale na kolory — dane wprost z katalogu. */
 const WEIGHT_GROUPS = Object.entries(
-  COLORS.reduce<Record<string, string[]>>((acc, color) => {
+  DL_COLORS.reduce<Record<string, string[]>>((acc, color) => {
     if (!color.weight) return acc;
     acc[color.weight] = [...(acc[color.weight] ?? []), color.name];
     return acc;
@@ -258,8 +258,8 @@ const INDUSTRIES: { heading: string; text: ReactNode }[] = [
     text: (
       <>
         Zaproszenia adresowane drukiem wychodzą jednolicie, niezależnie od tego, ile osób
-        wypisywało listę gości. Zaproszenie w formacie DL jedzie w kopercie DL, a karta A6 w kopercie
-        C6 — adresujemy oba formaty. Koperta kwadratowa K4 ma status „Dostępne wkrótce".
+        wypisywało listę gości. Zaproszenie w formacie DL jedzie w kopercie DL, karta A6 w kopercie
+        C6, a zaproszenie kwadratowe w kopercie K4 — adresujemy wszystkie trzy.
         {weddingGuide && (
           <>
             {' '}
@@ -450,7 +450,7 @@ export default function PersonalizedEnvelopesPage() {
                   <td>Koperta DL {DL.dimensions}</td>
                   <td className="mono-sm">{formatPrice(plain.unitTotal)}</td>
                   <td className="mono-sm">{formatPrice(net(plain.unitTotal))}</td>
-                  <td>Za sztukę, ten sam koszt w każdym z {COLORS.length} kolorów</td>
+                  <td>Za sztukę, ten sam koszt w każdym z {DL_COLORS.length} kolorów</td>
                 </tr>
                 <tr>
                   <td>Personalizacja (adresowanie)</td>
@@ -826,15 +826,18 @@ export default function PersonalizedEnvelopesPage() {
           </div>
 
           <p style={{ maxWidth: '68ch' }}>
-            Personalizację wykonujemy na kopertach DL {DL.dimensions} i C6{' '}
-            {FORMAT_MAP.C6.dimensions}, za taką samą dopłatą w obu formatach. Parametry w tabeli
-            dotyczą koperty DL, a cenę i podgląd drugiego formatu pokaże konfigurator:{' '}
+            Personalizację wykonujemy na kopertach DL {DL.dimensions}, C6{' '}
+            {FORMAT_MAP.C6.dimensions} i K4 {FORMAT_MAP.K4.dimensions}, za taką samą dopłatą
+            w każdym formacie. Parametry w tabeli dotyczą koperty DL, a cenę i podgląd pozostałych
+            pokaże konfigurator:{' '}
             <ConfigureLink format="C6" personalization>
               koperty C6 z adresowaniem
+            </ConfigureLink>{' '}
+            i{' '}
+            <ConfigureLink format="K4" personalization>
+              koperty K4 z adresowaniem
             </ConfigureLink>
-            . Format K4 {FORMAT_MAP.K4.dimensions} ma w katalogu status „Dostępne wkrótce". Tabelę
-            dopasowań
-            wkładek i porównanie formatów zebraliśmy na stronie{' '}
+            . Tabelę dopasowań wkładek i porównanie formatów zebraliśmy na stronie{' '}
             <Link href="/koperty-dl">wymiary kopert DL</Link>.
           </p>
 
@@ -855,7 +858,7 @@ export default function PersonalizedEnvelopesPage() {
                 <tr>
                   <th scope="row">Kolory</th>
                   <td>
-                    {COLORS.length} odcieni w jednej cenie, w tym wykończenia perłowe, metaliczne
+                    {DL_COLORS.length} odcieni w jednej cenie, w tym wykończenia perłowe, metaliczne
                     i eko
                   </td>
                 </tr>

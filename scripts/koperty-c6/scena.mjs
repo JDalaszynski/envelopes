@@ -1,7 +1,7 @@
 /**
  * Geometria sceny: dwie stojące koperty, jedna klapką, druga przodem do widza.
  *
- * Wszystko jest w prawdziwych milimetrach, a wymiary koperty to dokładnie 162 × 114 mm.
+ * Wszystko jest w prawdziwych milimetrach: C6 ma dokładnie 162 × 114 mm, a K4 155 × 155 mm.
  * Ze zdjęć DL w sklepie pochodzi tylko pomysł na ustawienie: tamte koperty nie trzymają
  * proporcji 220 × 110, więc nie wolno z nich brać ani wymiarów, ani perspektywy.
  */
@@ -19,10 +19,14 @@ const OBROT = (18.4 * Math.PI) / 180;
 export const UKLAD = { przod: { x: -39.96, z: 0, yaw: OBROT }, tyl: { x: -114.92, z: -27.05, yaw: OBROT } };
 
 /**
- * Wymiary i wykrój klapek w mm, zmierzone na zdjęciu prawdziwej koperty C6.
+ * Wymiary i wykrój klapek w mm, zmierzone na zdjęciach prawdziwych kopert C6 i K4.
  *  klapka: linia boczna d(u) = ramie + skos·u, `promien` zaokrągla czubek,
  *          `ramieK` mówi, jak szybko linia odchodzi od narożnika.
  *  szew:   krawędź dolnej klapki, liczona od dołu koperty.
+ *          `kreska` przyciemnia prawą krawędź klapki, bo światło pada z tej strony i szew by zniknął.
+ *  srodek: przesunięcie kadru w pikselach (cx, cy), żeby para kopert stała pośrodku.
+ *  cienTylu: na jakiej części wysokości cień przedniej koperty na tylnej jest pełny, a na jakiej
+ *          znika, na końcu jego siła. Bez tego przednia koperta zaciemnia tylną aż po górny róg, czego nie ma na zdjęciach DL.
  */
 export const FORMATY = {
   C6: {
@@ -30,11 +34,17 @@ export const FORMATY = {
     klapka: { ramie: 5.0, skos: 0.852, promien: 4, ramieK: 1.6 },
     szew: { ramie: 7.2, skos: 0.817, promien: 5, ramieK: 1.8 },
   },
+  K4: {
+    W: 155, H: 155, grubosc: 0.45, wypuklosc: 1.0, odstajeKlapka: 5.5,
+    klapka: { ramie: 8.35, skos: 1.173, promien: 3.3, ramieK: 1.85 },
+    szew: { ramie: 9.5, skos: 1.17, promien: 5, ramieK: 1.8, kreska: 0.2 },
+    cienTylu: [0.35, 0.82, 0.8], srodek: [23, 86],
+  },
 };
 
 const PAPIER = 0.24; // grubość arkusza 115 g/m² z lekkim odstępem, mm
 
-function linia(k, W, u) {
+export function linia(k, W, u) {
   const x = Math.min(u, W - u);
   const doSrodka = W / 2 - x;
   const prosta = k.ramie + k.skos * (W / 2 - Math.sqrt(doSrodka * doSrodka + k.promien * k.promien));
@@ -136,8 +146,17 @@ export function zbudujScene(format, strona = 'klapka', uklad = UKLAD) {
   const [zKlapka, gladka] = strona === 'przod' ? [uklad.tyl, uklad.przod] : [uklad.przod, uklad.tyl];
   koperta(S, F, gladka, false, { korpus: 0 });
   koperta(S, F, zKlapka, true, { korpus: 1, dol: 2, klapka: 3 });
-  return {
+  const scena = {
     p: Float64Array.from(S.p), n: Float64Array.from(S.n), uv: Float64Array.from(S.uv),
-    tri: Uint32Array.from(S.tri), mat: Uint8Array.from(S.mat), W: F.W, H: F.H,
+    tri: Uint32Array.from(S.tri), mat: Uint8Array.from(S.mat), W: F.W, H: F.H, szew: F.szew,
   };
+  if (F.cienTylu) scena.tyl = { materialy: strona === 'przod' ? [1, 2, 3] : [0], cien: F.cienTylu };
+  return scena;
+}
+
+/** Sama tylna koperta: na niej liczymy światło tam, gdzie cień przedniej ma już nie sięgać. */
+export function tylkoTyl(scena) {
+  const tri = [], mat = [];
+  for (let t = 0; t < scena.mat.length; t++) if (scena.tyl.materialy.includes(scena.mat[t])) { tri.push(...scena.tri.subarray(t * 3, t * 3 + 3)); mat.push(scena.mat[t]); }
+  return { ...scena, tri: Uint32Array.from(tri), mat: Uint8Array.from(mat) };
 }
