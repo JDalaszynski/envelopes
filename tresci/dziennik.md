@@ -14,6 +14,10 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Do sprawdzenia przy następnej poprawce:** opis Srebrnej Perłowej mówi o „chłodnej szarości”, a na nowym zdjęciu, zrobionym z papieru dostawcy, srebro jest neutralne, bez niebieskiego odcienia.
 
+**Promocja i zgłoszenia:** wdrożenie `13e7523` sprawdzone na envelopes.pl 28.12.2026: 64 adresy z sitemapy, wszystkie zdjęcia zgodne z repozytorium, cena DL bez zmian. IndexNow: 25 adresów, odpowiedź 200. Search Console, prośby przyjęte 28.12.2026: `/`, `/koperty-dl`, `/koperty-personalizowane`. Potem „Przekroczono limit”.
+
+**GSC do zgłoszenia od 29.12.2026** (zastępuje listę z wpisu o K4): `/blog/wymiary-kopert` (Google jej jeszcze nie ma w indeksie), `/koperty-dla-agencji-eventowych`, `/blog/jaki-format-koperty-wybrac-do-wkladki`, `/koperty-z-nadrukiem`, `/koperty-na-vouchery`, potem strony kolorów P1.
+
 **Kiedy ocenić:** razem z C6 i K4, po 28.03.2027.
 
 ## 2026-12-28 - Koperta kwadratowa K4 w sprzedaży
