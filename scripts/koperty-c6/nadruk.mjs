@@ -24,6 +24,13 @@ const PISMO = { rozmiar: 4.5, odstep: 5.8 }; // mm
 
 /** Materiały sceny: 0 to gładka koperta, 3 to klapka zamykająca. */
 const MIEJSCA = {
+  DL: {
+    klapka: [{ plik: 'z-nadrukiem-na-zamknieciu', mat: 3, srodek: [110, 27], bok: 29 }],
+    przod: [
+      { plik: 'z-nadrukiem', mat: 0, srodek: [110, 56], bok: 48 },
+      { plik: 'personalizowane', mat: 0, lewy: [148, 72], pole: [58, 26] },
+    ],
+  },
   C6: {
     klapka: [{ plik: 'z-nadrukiem-na-zamknieciu', mat: 3, srodek: [81, 30], bok: 31 }],
     przod: [

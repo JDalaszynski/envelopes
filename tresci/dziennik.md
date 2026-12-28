@@ -2,6 +2,20 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2026-12-28 - Nowe zdjęcia kopert DL
+
+**Decyzja właściciela z 28.12.2026:** koperty DL mają wyglądać tak samo jak C6 i K4. Zmieniły się tylko zdjęcia. Kolory (19) i cena bez zmian.
+
+**Zdjęcia:** 76 kadrów (19 kolorów × 4 konfiguracje) w trzech szerokościach ze skryptu `scripts/koperty-c6/` (`--format DL`), w proporcji 110 × 220 mm. Wykrój klapki i szew zmierzone na zdjęciach prawdziwych kopert DL. Matcha, Jeansowy i Szarobrązowy mają własne zdjęcia papieru, pozostałe kolory biorą papier z tych samych zdjęć co C6 i K4. Nazwy plików i alty bez zmian.
+
+**Obrazy do udostępniania:** 15 kart zbudowanych na zdjęciach DL i siatka na karcie strony głównej, z tymi samymi tekstami.
+
+**Skala w konfiguratorze:** `IMAGE_PX_PER_MM` w `src/lib/catalog.ts` policzone od nowa dla trzech formatów.
+
+**Do sprawdzenia przy następnej poprawce:** opis Srebrnej Perłowej mówi o „chłodnej szarości”, a na nowym zdjęciu, zrobionym z papieru dostawcy, srebro jest neutralne, bez niebieskiego odcienia.
+
+**Kiedy ocenić:** razem z C6 i K4, po 28.03.2027.
+
 ## 2026-12-28 - Koperta kwadratowa K4 w sprzedaży
 
 **Decyzja właściciela z 28.12.2026:** kwadratowa koperta K4 155 × 155 mm wchodzi do sprzedaży po 2,45 zł brutto za sztukę, gładka, z nadrukiem na przodzie i na zamknięciu oraz z adresowaniem. Zasada nr 3 w pliku agenta zmieniona. W sprzedaży są już wszystkie trzy formaty z katalogu.

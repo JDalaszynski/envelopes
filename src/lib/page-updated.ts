@@ -28,7 +28,9 @@ export const PAGE_UPDATED: Record<string, string> = {
      mówiły „Dostępne wkrótce”, cennik na `/` i sekcja `#format-c6` ze zdjęciami
      na stronach piętnastu kolorów. Tego samego dnia kwadratowa koperta K4
      (17 kolorów): te same strony, sekcja `#format-k4` i nowa strona odcienia
-     Granatowa Perłowa, który jest tylko w tym formacie. */
+     Granatowa Perłowa, który jest tylko w tym formacie. Tego samego dnia nowe
+     zdjęcia wszystkich 19 kopert DL, stąd ta data także przy odcieniach
+     Matcha, Jeansowy i Szarobrązowy. */
   /* 22 grudnia 2026: dopłata za ekspres 1,50 → 1,60 zł brutto/szt.
      (`DEFAULT_PRICING.express`). Data podbita wyłącznie na stronach, które
      tę kwotę pokazują: `/`, pięć filarów i siedem LP branżowych. */
@@ -116,9 +118,9 @@ export const PAGE_UPDATED: Record<string, string> = {
      i kliniki" dostała odnośnik do poz. 22, a karta „Biura rachunkowe
      i audytorskie" — do poz. 21 */
   '/koperty/bialy': '2026-12-28',
-  '/koperty/matcha': '2026-12-22',
+  '/koperty/matcha': '2026-12-28',
   /* Karta „Hotele, resorty i apartamenty nadmorskie" — odnośnik do poz. 18 */
-  '/koperty/blekit-lupkowy': '2026-12-22',
+  '/koperty/blekit-lupkowy': '2026-12-28',
   /* Filar K6 — Eleganckie koperty premium (content-plan.md poz. 37).
      Karty „Kliniki medycyny estetycznej i SPA", „Kancelarie prawne
      i notarialne" i „Uroczystości ślubne i jubileusze VIP" dostały
@@ -158,7 +160,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      odnośnik do poz. 50 */
   '/koperty/czarny': '2026-12-28',
   '/koperty/granatowy': '2026-12-28',
-  '/koperty/taupe': '2026-12-22',
+  '/koperty/taupe': '2026-12-28',
   '/koperty/czerwony': '2026-12-28',
   /* Karta „Hotele i restauracje" dostała odnośnik do poz. 18 */
   '/koperty/zloty': '2026-12-28',

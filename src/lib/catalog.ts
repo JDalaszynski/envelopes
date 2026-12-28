@@ -388,10 +388,11 @@ export function formatsForColor(colorId: string): EnvelopeFormat[] {
 
 /**
  * Ile pikseli kadru 1200 × 1200 przypada na milimetr przedniej koperty
- * (średnia z szerokości i wysokości). Każdy format wypełnia swój kadr, więc
+ * (średnia z szerokości i wysokości, policzona z kamery renderera
+ * `scripts/koperty-c6/scena.mjs`). Każdy format wypełnia swój kadr, więc
  * bez wyrównania C6 wygląda na większą od DL.
  */
-const IMAGE_PX_PER_MM: Record<FormatId, number> = { DL: 3.22, C6: 4.265, K4: 4.3 };
+const IMAGE_PX_PER_MM: Record<FormatId, number> = { DL: 3.12, C6: 4.28, K4: 4.32 };
 
 /** Skala zdjęcia, przy której koperty różnych formatów mają zgodne wielkości. DL = 1. */
 export function formatImageScale(format: string): number {

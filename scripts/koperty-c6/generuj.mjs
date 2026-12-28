@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Zdjęcia kopert C6 (162 × 114 mm) i K4 (155 × 155 mm) w ustawieniu jak w sklepie, z kolorem
- * i teksturą ze zdjęcia papieru.
+ * Zdjęcia kopert DL (220 × 110 mm), C6 (162 × 114 mm) i K4 (155 × 155 mm) w ustawieniu jak
+ * w sklepie, z kolorem i teksturą ze zdjęcia papieru.
  * Jeden kolor to komplet pięciu zdjęć: klapka gładka i z logo oraz przód gładki, z logo i z adresem.
  *
  *   node scripts/koperty-c6/generuj.mjs --wzory "Test koperty/Wzory kolorów kopert C6" --wynik <folder>
  *
+ *   node scripts/koperty-c6/generuj.mjs --format DL --wzory "Test koperty" --wynik <folder>
  *   node scripts/koperty-c6/generuj.mjs --format K4 --wzory "Test koperty" --wynik <folder>
  *
  * Kolory i ich zdjęcia opisuje `kolory.json`, osobno dla każdego formatu (`polysk` 0–1 dla papierów
@@ -14,7 +15,7 @@
  * `odblask` dokłada plamę światła na metalicznym papierze, `balans` koryguje biel zdjęcia zrobionego na ciepłym tle, `kadr` dla zdjęcia w innym układzie niż ZDJECIE_C6).
  * Światło liczy się raz na stronę koperty i jest wspólne dla wszystkich kolorów.
  *
- * Opcje: --format C6|K4 (domyślnie C6),
+ * Opcje: --format DL|C6|K4 (domyślnie C6),
  *        --kolory czarne,biale (domyślnie wszystkie), --strona klapka|przod|obie (domyślnie obie),
  *        --probki <n> (jakość, domyślnie 320), --rozmiar <px> (domyślnie 1200),
  *        --pamiec <folder> (zachowuje policzone światło, więc strojenie koloru trwa sekundy).
@@ -75,7 +76,7 @@ const papiery = await Promise.all(wybrane.map(async (opis) => {
   if (!opis.kadr && (meta.width !== meta.height || meta.width < 900)) stop(`${opis.zdjecie} ma ${meta.width} × ${meta.height} px, a kadr dostawcy to kwadrat ok. 1100 px. Dostosuj ZDJECIE_C6.`);
   const farba = Object.keys(KOLOR_NADRUKU).find((k) => KOLOR_NADRUKU[k].includes(opis.nazwa)) ?? stop(`Dopisz kolor nadruku dla „${opis.nazwa}” w nadruk.mjs`);
   const kadr = opis.kadr ?? ZDJECIE_C6, skala = opis.kadr ? 1 : meta.width / 1100, px = (r) => r.map((v) => Math.round(v * skala));
-  const { tekstura, kolor, barwa } = await papierZeZdjecia(plik, { arkusz: px(kadr.arkusz), naMm: kadr.naMm * skala, probki: kadr.probki.map(px), rozsiew: kadr.rozsiew ?? FORMAT !== 'C6' });
+  const { tekstura, kolor, barwa } = await papierZeZdjecia(plik, { arkusz: px(kadr.arkusz), naMm: kadr.naMm * skala, probki: kadr.probki.map(px), rozsiew: kadr.rozsiew ?? FORMAT !== 'C6', bok: Math.max(200, FORMATY[FORMAT].W + 20) });
   return { ...opis, farba, tekstura, cel: kolor.map((c, k) => c * (opis.jasnosc ?? 1) * (opis.balans?.[k] ?? 1)), barwa: opis.polysk && nasycenie(kolor) > 0.2 ? barwa : [1, 1, 1] };
 }));
 
@@ -100,7 +101,7 @@ for (const strona of o.strona === 'obie' ? ['klapka', 'przod'] : [o.strona]) awa
 
 async function renderuj(strona) {
   const scena = zbudujScene(FORMAT, strona), farby = await nadruki(FORMAT, strona), N = Number(o.rozmiar), P = N * N;
-  const [px, py] = FORMATY[FORMAT].srodek ?? [0, 0], kamera = { ...KAMERA, cx: KAMERA.cx + px, cy: KAMERA.cy + py };
+  const [px, py] = FORMATY[FORMAT].srodek ?? [0, 0], kamera = { ...KAMERA, f: KAMERA.f / (FORMATY[FORMAT].powiekszenie ?? 1), cx: KAMERA.cx + px, cy: KAMERA.cy + py };
   const wspolne = { kamera, podloze: 0.85, niebo: Float64Array.from(niebo), wariantyUV: ulozenie(scena.W, scena.H) };
   const { dane, KAN } = await swiatloSceny(strona, scena, farby, wspolne, N);
   const { dane: ziarna, KAN: KZ } = await licz(scena, { ...wspolne, tryb: 'ziarno', rozmiar: N, spp: 32, tekstury: papiery.map((p) => p.tekstura) });

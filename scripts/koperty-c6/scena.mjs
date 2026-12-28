@@ -1,9 +1,8 @@
 /**
  * Geometria sceny: dwie stojące koperty, jedna klapką, druga przodem do widza.
  *
- * Wszystko jest w prawdziwych milimetrach: C6 ma dokładnie 162 × 114 mm, a K4 155 × 155 mm.
- * Ze zdjęć DL w sklepie pochodzi tylko pomysł na ustawienie: tamte koperty nie trzymają
- * proporcji 220 × 110, więc nie wolno z nich brać ani wymiarów, ani perspektywy.
+ * Wszystko jest w prawdziwych milimetrach: DL ma dokładnie 220 × 110 mm, C6 162 × 114 mm,
+ * a K4 155 × 155 mm. Ustawienie pary kopert pochodzi z pierwszych zdjęć DL w sklepie.
  */
 export const KADR = 1200;
 
@@ -19,16 +18,24 @@ const OBROT = (18.4 * Math.PI) / 180;
 export const UKLAD = { przod: { x: -39.96, z: 0, yaw: OBROT }, tyl: { x: -114.92, z: -27.05, yaw: OBROT } };
 
 /**
- * Wymiary i wykrój klapek w mm, zmierzone na zdjęciach prawdziwych kopert C6 i K4.
+ * Wymiary i wykrój klapek w mm, zmierzone na zdjęciach prawdziwych kopert DL, C6 i K4.
  *  klapka: linia boczna d(u) = ramie + skos·u, `promien` zaokrągla czubek,
  *          `ramieK` mówi, jak szybko linia odchodzi od narożnika.
  *  szew:   krawędź dolnej klapki, liczona od dołu koperty.
  *          `kreska` przyciemnia prawą krawędź klapki, bo światło pada z tej strony i szew by zniknął.
  *  srodek: przesunięcie kadru w pikselach (cx, cy), żeby para kopert stała pośrodku.
+ *  powiekszenie: ile razy koperta jest dłuższa od C6. O tyle rozsuwa się para i oddala kadr,
+ *          więc koperty każdego formatu stoją na zdjęciu w tym samym miejscu.
  *  cienTylu: na jakiej części wysokości cień przedniej koperty na tylnej jest pełny, a na jakiej
  *          znika, na końcu jego siła. Bez tego przednia koperta zaciemnia tylną aż po górny róg, czego nie ma na zdjęciach DL.
  */
 export const FORMATY = {
+  DL: {
+    W: 220, H: 110, grubosc: 0.45, wypuklosc: 1.0, odstajeKlapka: 5,
+    klapka: { ramie: 4.73, skos: 0.522, promien: 2.2, ramieK: 1.1 },
+    szew: { ramie: 5.2, skos: 0.493, promien: 5, ramieK: 3.5, kreska: 0.2 },
+    cienTylu: [0.35, 0.82, 0.8], powiekszenie: 220 / 162, srodek: [2, 6],
+  },
   C6: {
     W: 162, H: 114, grubosc: 0.45, wypuklosc: 1.0, odstajeKlapka: 5,
     klapka: { ramie: 5.0, skos: 0.852, promien: 4, ramieK: 1.6 },
@@ -142,8 +149,9 @@ function koperta(S, F, poz, stronaKlapki, tekstury) {
  * `strona` mówi, co stoi na pierwszym planie: `klapka` jak na zdjęciach kopert gładkich
  * albo `przod` jak na zdjęciach z nadrukiem (gładki przód, z tyłu koperta z klapką).
  */
-export function zbudujScene(format, strona = 'klapka', uklad = UKLAD) {
-  const F = FORMATY[format], S = new Siatka();
+export function zbudujScene(format, strona = 'klapka') {
+  const F = FORMATY[format], S = new Siatka(), s = F.powiekszenie ?? 1;
+  const uklad = Object.fromEntries(Object.entries(UKLAD).map(([k, u]) => [k, { x: u.x * s, z: u.z * s, yaw: u.yaw }]));
   const [zKlapka, gladka] = strona === 'przod' ? [uklad.tyl, uklad.przod] : [uklad.przod, uklad.tyl];
   koperta(S, F, gladka, false, { korpus: 0 });
   koperta(S, F, zKlapka, true, { korpus: 1, dol: 2, klapka: 3 });
