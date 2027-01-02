@@ -11,8 +11,8 @@ import { FORMATY, linia } from '../koperty-c6/scena.mjs';
 export const MATERIAL = { przod: 0, tyl: 1, dolnaKlapka: 2, klapka: 3 };
 
 const ARKUSZ = 0.2; // grubość papieru 115 g/m² z odstępem na klej
-const WYPUKLOSC = 0.9; // ile pusta koperta puchnie w środku
-const PROMIEN = 0.24; // promień zagięcia na krawędzi
+export const WYPUKLOSC = 0.9; // ile pusta koperta puchnie w środku
+export const PROMIEN = 0.24; // promień zagięcia na krawędzi
 
 const gladko = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -33,7 +33,7 @@ function falowanie(ziarno) {
   return (u, v) => fale.reduce((z, [a, kx, ky, f]) => z + a * Math.sin(kx * u + ky * v + f), 0);
 }
 
-class Siatka {
+export class Siatka {
   constructor() { this.p = []; this.n = []; this.uv = []; this.tri = []; this.mat = []; }
   plat(us, vs, fn, mat, T) {
     const baza = this.p.length / 3, nx = us.length, P = [], N = [];
@@ -64,7 +64,7 @@ function podzialU(W) {
  * Koperta w układzie własnym: u w prawo, v w górę, w do widza. `uchylenie` klapki w mm
  * na jej czubku; brak uchylenia oznacza kopertę odwróconą przodem.
  */
-function koperta(S, F, T, uchylenie, ziarno) {
+export function koperta(S, F, T, uchylenie, ziarno) {
   const { W, H } = F, r = PROMIEN, fala = falowanie(ziarno), zKlapka = uchylenie !== undefined;
   const korpus = zKlapka ? MATERIAL.tyl : MATERIAL.przod;
   const wyp = (u, v) => {

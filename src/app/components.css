@@ -811,13 +811,15 @@
   position: absolute;
   margin: 0;
   will-change: transform, translate;
+  /* Plik jest większy od koperty, bo mieści jej cień. Przezroczysty brzeg nie może
+     zasłaniać tekstu i przycisków, a ruch myszy i tak łapie `.hero-stage`. */
+  pointer-events: none;
 }
 
-/* Dwa cienie: styk z podłożem i rozmyta poświata, która pracuje przy lewitacji. */
+/* Cień jest w kanale alfa pliku, policzony razem z kopertą (`scripts/koperty-hero/`). */
 .hero-envelope img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 2px 4px rgba(31, 36, 48, 0.08)) drop-shadow(0 18px 28px rgba(31, 36, 48, 0.11));
   animation: home-hero-settle var(--duration-seal) var(--ease-standard) both;
 }
 
@@ -826,9 +828,8 @@
    działa nawet gdy to SĄSIEDNIA koperta fizycznie „złapała" kursor.
 
    UWAGA: żadnego `will-change: transform` na tej warstwie. W połączeniu
-   z transformacją 3D (`perspective()`) i `filter: drop-shadow` na obrazku
-   przeglądarka rasteryzuje całą warstwę RAZ, do tekstury o skali 1x, i
-   dopiero ją rozciąga — na ekranach HiDPI koperta traci połowę
+   z transformacją 3D (`perspective()`) przeglądarka rasteryzuje całą
+   warstwę RAZ, do tekstury o skali 1x, i dopiero ją rozciąga — na ekranach HiDPI koperta traci połowę
    rozdzielczości. Najmocniej widać to na kopercie z nadrukiem, bo tylko
    ona ma drobny detal (szeryfowy napis „Envelopes" i logo), który przy
    1x robi się rozmyty. Bez `will-change` warstwa rasteryzuje się w skali
@@ -844,16 +845,15 @@
 }
 
 /* Koperta ze stroną klapki — górna w stosie, zostaje w tyle mocniej.
-   Bez dodatkowego `rotate`: przechył jest już wpisany w kadr zdjęcia.
-   Powiększenie o 8% jest wpisane wprost w `width`/`top`/`left` (środek
-   kadru bez zmian), a nie w `transform: scale()` — na niektórych
-   silnikach (WebKit) skalowanie transformem rastrowego PNG z `filter:
-   drop-shadow` potrafi wprowadzać widoczny szum/ziarno przy renderze. */
+   Bez dodatkowego `rotate`: przechył jest już wpisany w kadr.
+   Szerokość i przesunięcie dotyczą całego pliku razem z miejscem na cień:
+   sama koperta zajmuje 89% szerokości sceny i zaczyna się przy jej
+   lewej krawędzi. */
 .hero-envelope-back {
   z-index: 2;
-  width: 99.4%;
-  top: 5.8%;
-  left: -1.9%;
+  width: 116.85%;
+  top: -2.3%;
+  left: -10.67%;
   transform: translate3d(0, calc(var(--drift, 0) * 34px), 0);
   animation: hero-levitate 7s ease-in-out infinite;
 }
@@ -862,9 +862,9 @@
    pod górną mniej więcej jedną dziesiątą wysokości kadru. */
 .hero-envelope-front {
   z-index: 1;
-  width: 97.8%;
-  top: 44.6%;
-  left: 4%;
+  width: 120.98%;
+  top: 35.54%;
+  left: -7.52%;
   transform: translate3d(0, calc(var(--drift, 0) * 13px), 0);
   animation: hero-levitate 9s ease-in-out infinite;
   animation-delay: -2s;

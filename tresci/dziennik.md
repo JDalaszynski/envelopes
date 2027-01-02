@@ -2,6 +2,12 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2027-01-02 - Nowe koperty w hero strony głównej
+
+**Zlecenie właściciela:** zdjęcia kopert w hero na `/` zastąpić renderami wysokiej jakości, bez zmiany układu.
+
+**Co się zmieniło:** dwa obrazy w `public/images/hero/` (tył z zamknięciem i przód z logo) z generatora `scripts/koperty-hero/`, w prawdziwych proporcjach DL. Teksty alternatywne mówiły o czarnej kopercie, a koperta jest niebieska. Treść strony bez zmian, więc bez zgłoszeń do IndexNow i GSC.
+
 ## 2027-01-02 - Zdjęcia kopert z logo
 
 **Zlecenie właściciela:** wstawić na strony 75 nowych zdjęć kopert z przykładowym logo (DL, C6 i K4) i przygotować je pod Grafikę Google.

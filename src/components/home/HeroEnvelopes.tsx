@@ -2,6 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 
+const BACK = '/images/hero/niebieska-koperta-dl-zamkniecie';
+const FRONT = '/images/hero/niebieska-koperta-dl-z-logo-envelopes';
+const srcSet = (base: string) => [480, 800, 1200, 1600].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+/* Plik jest o ok. 20% szerszy od `.hero-stage`, której szerokość ma pułap na każdym układzie. */
+const SIZES = '(max-width: 720px) 360px, (max-width: 980px) 620px, (max-width: 1240px) 43vw, 540px';
+
 type AlphaMap = { width: number; height: number; data: Uint8ClampedArray };
 
 /* Mapa przezroczystości obrazka, przeskalowana do małej siatki — potrzebna
@@ -31,9 +37,13 @@ function alphaAt(map: AlphaMap, u: number, v: number): number {
 }
 
 /**
- * Kompozycja produktowa hero: dwie koperty DL ułożone jak na biurku —
- * `koperta-gorna` (strona klapki) w głębi kadru, `koperta-dolna` (strona
- * z nadrukiem logo) na wierzchu, żeby nadruk pozostał w całości widoczny.
+ * Kompozycja produktowa hero: dwie niebieskie koperty DL, u góry strona
+ * z zamknięciem, pod nią przód z logo, odsłonięty tak, żeby nadruk był
+ * w całości widoczny.
+ *
+ * Obrazy to rendery z `scripts/koperty-hero/`. Cień jest policzony razem
+ * z kopertą i zapisany w kanale alfa pliku, więc CSS go nie dokłada, a plik
+ * jest większy od samej koperty.
  *
  * Warstwy przesuwają się przy przewijaniu z różną prędkością: dalsza koperta
  * zostaje w tyle mocniej niż bliższa, co daje głębię bez efekciarstwa.
@@ -84,9 +94,9 @@ export function HeroEnvelopes() {
     };
   }, []);
 
-  /* Zdjęcia mają przezroczyste, ukośne narożniki (koperta leży pod kątem
-     w kadrze) — sam prostokąt `getBoundingClientRect` obejmuje więc też
-     puste tło. Bez sprawdzenia kanału alfa koperta górna (wyższy z-index)
+  /* Obrazy mają przezroczyste brzegi (koperta leży pod kątem w kadrze,
+     a wokół niej jest miejsce na cień) — sam prostokąt
+     `getBoundingClientRect` obejmuje więc też puste tło. Bez sprawdzenia kanału alfa koperta górna (wyższy z-index)
      „łapałaby" kursor nad swoim przezroczystym narożnikiem i blokowała
      przechył koperty dolnej pod spodem, mimo że wizualnie nic tam nie ma. */
   useEffect(() => {
@@ -135,7 +145,8 @@ export function HeroEnvelopes() {
     if (u < 0 || u > 1 || v < 0 || v > 1) return false;
     /* Mapa jeszcze niegotowa (np. pierwsza klatka) — nie blokujmy interakcji. */
     if (!map) return true;
-    return alphaAt(map, u, v) > 24;
+    /* Próg wysoko, bo cień wokół koperty też nie jest w pełni przezroczysty. */
+    return alphaAt(map, u, v) > 200;
   };
 
   return (
@@ -168,12 +179,12 @@ export function HeroEnvelopes() {
         <div className="hero-envelope-3d" ref={backTiltRef}>
           <img
             ref={backImgRef}
-            src="/images/koperta-gorna-1127.png"
-            srcSet="/images/koperta-gorna-564.png 564w, /images/koperta-gorna-1127.png 1127w"
-            sizes="(max-width: 980px) 76vw, 41vw"
-            width={1127}
-            height={763}
-            alt="Czarna koperta ozdobna DL od strony klapki — papier barwiony w masie, wykończenie matowe"
+            src={`${BACK}-1200.webp`}
+            srcSet={srcSet(BACK)}
+            sizes={SIZES}
+            width={1200}
+            height={875}
+            alt="Niebieska koperta ozdobna DL od strony zamknięcia, z uchyloną trójkątną klapką i matowym papierem"
             fetchPriority="high"
             decoding="async"
           />
@@ -184,12 +195,12 @@ export function HeroEnvelopes() {
         <div className="hero-envelope-3d" ref={frontTiltRef}>
           <img
             ref={frontImgRef}
-            src="/images/koperta-dolna-1036.png"
-            srcSet="/images/koperta-dolna-518.png 518w, /images/koperta-dolna-1036.png 1036w"
-            sizes="(max-width: 980px) 70vw, 38vw"
-            width={1036}
-            height={671}
-            alt="Czarna koperta ozdobna DL z białym nadrukiem logo Envelopes na przedniej ściance"
+            src={`${FRONT}-1200.webp`}
+            srcSet={srcSet(FRONT)}
+            sizes={SIZES}
+            width={1200}
+            height={825}
+            alt="Niebieska koperta ozdobna DL z białym nadrukiem logo Envelopes na przodzie"
             fetchPriority="high"
             decoding="async"
           />
