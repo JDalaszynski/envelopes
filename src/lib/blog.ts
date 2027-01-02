@@ -2997,8 +2997,9 @@ const POSTS: BlogPost[] = [
     category: 'Poradniki',
     date: '2026-09-10',
     /* Akapit o branżach opisanych osobno dostał odnośnik do poz. 50.
-       28 grudnia 2026: bon A6 w C6, bon kwadratowy w K4 */
-    updated: '2026-12-28',
+       28 grudnia 2026: bon A6 w C6. 2 stycznia 2027: bez K4, bo voucherów
+       nie pakuje się w kwadratowe koperty (decyzja właściciela) */
+    updated: '2027-01-02',
     readingMinutes: 6,
     colorId: 'zloty',
     format: 'DL',
@@ -3024,7 +3025,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           'Na voucher wybiera się kopertę DL. To format zaprojektowany pod arkusz A4 złożony na trzy, więc bon drukowany na jednej trzeciej arkusza A4 wchodzi do niej płasko i z zapasem po każdej stronie. Mieszczą się w niej także bon A6 i karta podarunkowa w rozmiarze karty płatniczej — wymiary wszystkich trzech zestawiamy na stronie [koperty na vouchery](/koperty-na-vouchery#wymiar-bonu).',
           'Jeśli bon dopiero powstaje, lepiej od razu zaprojektować go w formacie DL niż A6. Bon A6 zmieści się w kopercie DL, ale zostaje wokół niego dużo wolnego miejsca: przesuwa się przy wręczaniu i wygląda na włożony do koperty dobranej przypadkiem.',
-          'Dobór koloru w dalszej części opisujemy na kopercie DL. Bon A6 leży równo w kopercie C6, a bon kwadratowy w kopercie K4. Porównanie formatów dla innych wkładek prowadzimy w poradniku [jaki format koperty wybrać do wkładki](/blog/jaki-format-koperty-wybrac-do-wkladki).',
+          'Dobór koloru w dalszej części opisujemy na kopercie DL. Bon A6 leży równo w kopercie C6. Porównanie formatów dla innych wkładek prowadzimy w poradniku [jaki format koperty wybrać do wkładki](/blog/jaki-format-koperty-wybrac-do-wkladki).',
         ],
       },
       {

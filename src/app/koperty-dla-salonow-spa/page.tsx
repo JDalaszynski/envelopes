@@ -240,8 +240,8 @@ export default function SpaEnvelopesPage() {
       >
         Logo z cienkich linii drukujemy w bieli na Szarobrązowej i Matcha, a w czerni na Różowej
         i Złotej. Kolorowy znak wygląda najwierniej na Białej Perłowej. Na Różowej wychodzi o ton
-        jaśniejszy, bo pod grafiką leży biała warstwa. Koperta C6 i kwadratowa K4 na zdjęciach mają
-        logo salonu także na zamknięciu.
+        jaśniejszy, bo pod grafiką leży biała warstwa. Bon w formacie DL wkłada się do koperty DL,
+        a kartę A6 do C6. Na połowie zdjęć znak salonu stoi także na zamknięciu.
       </LogoShotSection>
 
       {/* ── Dlaczego bon na zabieg wymaga koperty — kąt specyficzny dla SPA ── */}

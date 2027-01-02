@@ -93,6 +93,8 @@ treści tego nie powtarzają. Poznań to siedziba, nie punkt obsługi (pkt 4.9).
   **i 17 w K4** (bez Jeansowego, Matcha i Szarobrązowego, za to z Granatową Perłową, której nie ma
   w innych formatach). Rozstrzyga `unavailableIn` w `catalog.ts`; `COLORS` ma 20 pozycji, więc
   w treściach o DL liczysz z `DL_COLORS`. W obrębie formatu cena jest identyczna — bez dopłat za perłę i metalik, bez rabatów ilościowych.
+- **Koperta na voucher albo bon to DL, ewentualnie C6 na kartę A6. Nigdy K4** (właściciel,
+  2 stycznia 2027): dotyczy tekstów, linków do konfiguratora i zdjęć na stronach o voucherach.
 - **Usługi:** nadruk +1,99 zł/szt., personalizacja/adresowanie +2,99 zł/szt., ekspres +1,60 zł/szt.
 - **Nadruk ma dwa miejsca: przód koperty i zamknięcie (klapkę z tyłu)** — od 23 września 2026.
   Każda strona to osobna dopłata w tej samej wysokości (`DEFAULT_PRICING.print` za przód,

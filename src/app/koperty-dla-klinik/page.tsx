@@ -281,7 +281,7 @@ export default function ClinicEnvelopesPage() {
         Kolorowe logo kliniki wygląda najwierniej na Białej i Białej Perłowej, bo jasny papier nie
         zmienia odcienia farby. Na Błękitnej pod grafiką leży biała warstwa, więc kolory wychodzą
         o ton jaśniejsze, a znak w jednym ciemnym kolorze jest tam wyraźniejszy. Na Niebieskiej
-        czytelne jest logo w jasnych barwach.
+        czytelne jest logo w jasnych barwach, a na Jeansowej w bieli.
       </LogoShotSection>
 
       {/* ── Dlaczego bon z kliniki wymaga koperty — kąt zakupowy, nie prezentowy ── */}

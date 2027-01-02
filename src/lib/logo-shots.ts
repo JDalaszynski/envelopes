@@ -139,10 +139,10 @@ export const KLINIKA_LOGO_SHOTS: LogoShot[] = [
     alt: 'Błękitna koperta C6 z kolorowym logo kliniki, tył z gładkim zamknięciem',
   },
   {
-    file: 'biala-koperta-k4-z-logo-kliniki',
-    format: 'K4',
-    colorId: 'bialy',
-    alt: 'Kwadratowa biała koperta K4 z kolorowym logo kliniki, tył ze znakiem na zamknięciu',
+    file: 'jeansowa-koperta-dl-z-logo-kliniki',
+    format: 'DL',
+    colorId: 'blekit-lupkowy',
+    alt: 'Jeansowa koperta DL z białym logo kliniki, tył ze znakiem na zamknięciu',
     flap: true,
   },
 ];
@@ -182,10 +182,10 @@ export const RESTAURACJA_LOGO_SHOTS: LogoShot[] = [
     alt: 'Koperta C6 Ecru z kolorowym logo restauracji, tył z gładkim zamknięciem',
   },
   {
-    file: 'czarna-koperta-k4-z-logo-restauracji',
-    format: 'K4',
-    colorId: 'czarny',
-    alt: 'Kwadratowa czarna koperta K4 z kolorowym logo restauracji, tył ze znakiem na zamknięciu',
+    file: 'ciemnozielona-koperta-dl-z-logo-restauracji',
+    format: 'DL',
+    colorId: 'ciemnozielony',
+    alt: 'Ciemnozielona koperta DL z białym logo restauracji, tył ze znakiem na zamknięciu',
     flap: true,
   },
 ];
@@ -225,10 +225,10 @@ export const SPA_LOGO_SHOTS: LogoShot[] = [
     flap: true,
   },
   {
-    file: 'biala-perlowa-koperta-k4-z-logo-salonu-spa',
-    format: 'K4',
+    file: 'biala-perlowa-koperta-dl-z-logo-salonu-spa',
+    format: 'DL',
     colorId: 'biala-perlowa',
-    alt: 'Kwadratowa koperta K4 Biała Perłowa z kolorowym logo salonu SPA, tył ze znakiem na zamknięciu',
+    alt: 'Koperta DL Biała Perłowa z kolorowym logo salonu SPA, tył ze znakiem na zamknięciu',
     flap: true,
   },
 ];
@@ -397,10 +397,10 @@ export const FRYZJER_LOGO_SHOTS: LogoShot[] = [
     alt: 'Szara koperta C6 z kolorowym logo salonu fryzjerskiego, tył z gładkim zamknięciem',
   },
   {
-    file: 'ciemnozielona-koperta-k4-z-logo-salonu-fryzjerskiego',
-    format: 'K4',
+    file: 'ciemnozielona-koperta-dl-z-logo-salonu-fryzjerskiego',
+    format: 'DL',
     colorId: 'ciemnozielony',
-    alt: 'Kwadratowa ciemnozielona koperta K4 z kolorowym logo salonu fryzjerskiego, tył ze znakiem na zamknięciu',
+    alt: 'Ciemnozielona koperta DL z kolorowym logo salonu fryzjerskiego, tył ze znakiem na zamknięciu',
     flap: true,
   },
 ];
@@ -537,6 +537,34 @@ export const GOLD_ON_BLACK_LOGO_SHOTS: LogoShot[] = [
   },
 ];
 
+/**
+ * Kwadratowe K4 z logo kliniki, salonu SPA i fryzjera. Tylko na strony kolorów:
+ * koperta na voucher to DL albo C6 na kartę A6, nigdy K4 (właściciel, 2.01.2027).
+ */
+export const SQUARE_LOGO_SHOTS: LogoShot[] = [
+  {
+    file: 'biala-koperta-k4-z-logo-kliniki',
+    format: 'K4',
+    colorId: 'bialy',
+    alt: 'Kwadratowa biała koperta K4 z kolorowym logo kliniki, tył ze znakiem na zamknięciu',
+    flap: true,
+  },
+  {
+    file: 'biala-perlowa-koperta-k4-z-logo-salonu-spa',
+    format: 'K4',
+    colorId: 'biala-perlowa',
+    alt: 'Kwadratowa koperta K4 Biała Perłowa z kolorowym logo salonu SPA, tył ze znakiem na zamknięciu',
+    flap: true,
+  },
+  {
+    file: 'ciemnozielona-koperta-k4-z-logo-salonu-fryzjerskiego',
+    format: 'K4',
+    colorId: 'ciemnozielony',
+    alt: 'Kwadratowa ciemnozielona koperta K4 z kolorowym logo salonu fryzjerskiego, tył ze znakiem na zamknięciu',
+    flap: true,
+  },
+];
+
 export const LOGO_SHOTS: LogoShot[] = [
   ...HOTEL_LOGO_SHOTS,
   ...KANCELARIA_LOGO_SHOTS,
@@ -550,6 +578,7 @@ export const LOGO_SHOTS: LogoShot[] = [
   ...CUKIERNIA_LOGO_SHOTS,
   ...FOTOGRAF_LOGO_SHOTS,
   ...GOLD_ON_BLACK_LOGO_SHOTS,
+  ...SQUARE_LOGO_SHOTS,
 ];
 
 /* ── Adresy plików ──────────────────────────────────────── */
@@ -636,14 +665,15 @@ export const LOGO_SHOTS_BY_PAGE: Record<string, LogoShot[]> = {
     'srebrna-perlowa-koperta-k4-z-logo-biura-rachunkowego',
     'granatowa-perlowa-koperta-k4-z-logo-kancelarii',
   ]),
-  /* Wszystkie z logo także na zamknięciu, bo o nim mówi akapit obok */
+  /* Wszystkie z logo także na zamknięciu, bo o nim mówi akapit obok.
+     Tylko DL i C6 (na kartę A6): voucherów nie pakuje się w K4 */
   '/koperty-na-vouchery': byFiles([
     'ecru-koperta-dl-z-logo-salonu-fryzjerskiego',
-    'rozowa-koperta-c6-z-logo-salonu-spa',
-    'czarna-koperta-k4-z-logo-restauracji',
+    'czarna-koperta-dl-z-logo-restauracji',
     'rozowa-koperta-dl-z-logo-cukierni',
+    'ciemnozielona-koperta-dl-z-logo-hotelu',
+    'szarobrazowa-koperta-dl-z-logo-salonu-spa',
     'biala-perlowa-koperta-c6-z-logo-kliniki',
-    'zlota-koperta-k4-z-logo-hotelu',
   ]),
   '/koperty-dl': byFiles([
     'biala-perlowa-koperta-dl-z-logo-hotelu',

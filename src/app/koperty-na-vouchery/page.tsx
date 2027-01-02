@@ -560,10 +560,9 @@ export default function VoucherEnvelopesPage() {
 
           <p className="small muted" style={{ marginTop: 'var(--space-5)', maxWidth: '68ch' }}>
             Pełną tabelę dopasowań — dziesięć standardowych wkładek z wymiarami i zapasem
-            w milimetrach — oraz porównanie formatu DL z C6 i K4 zebraliśmy na stronie{' '}
+            w milimetrach — zebraliśmy na stronie{' '}
             <Link href="/koperty-dl">wymiary kopert DL</Link>. Na bon w formacie
-            A6 zamówią Państwo <ConfigureLink format="C6">koperty C6</ConfigureLink>, a na bon
-            kwadratowy <ConfigureLink format="K4">koperty K4</ConfigureLink>.
+            A6 zamówią Państwo <ConfigureLink format="C6">koperty C6</ConfigureLink>.
           </p>
         </div>
       </section>
@@ -714,7 +713,7 @@ export default function VoucherEnvelopesPage() {
           <h3 style={{ marginTop: 'var(--space-7)' }}>Koperty na bon z logo na zamknięciu</h3>
           <p style={{ maxWidth: '68ch' }}>
             Na każdym zdjęciu znak stoi na przodzie i na klapce. Podłużny bon wkłada się do koperty
-            DL, kartę A6 do C6, a kwadratową do K4.
+            DL, a kartę A6 do C6.
           </p>
           <LogoShotGrid shots={LOGO_SHOTS_BY_PAGE['/koperty-na-vouchery']} />
         </div>

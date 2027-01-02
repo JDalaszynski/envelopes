@@ -4,7 +4,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 ## 2027-01-02 - Zdjęcia kopert z logo
 
-**Zlecenie właściciela:** wstawić na strony 72 nowe zdjęcia kopert z przykładowym logo (DL, C6 i K4) i przygotować je pod Grafikę Google.
+**Zlecenie właściciela:** wstawić na strony 75 nowych zdjęć kopert z przykładowym logo (DL, C6 i K4) i przygotować je pod Grafikę Google.
 
 **Gdzie:**
 - 9 stron branżowych: nowa sekcja pod nagłówkiem, sześć zdjęć z logo wymyślonej firmy z tej branży,
@@ -16,6 +16,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 **Zasady zdjęć:** logo zawsze na przodzie, na zamknięciu w połowie ujęć. Podpis „przykładowy nadruk”, firmy są wymyślone. Każde zdjęcie otwiera konfigurator z tym formatem, kolorem i stroną nadruku. Lista i opisy: `src/lib/logo-shots.ts`. Ta sama lista zasila stronę, mapę witryny i dane `ImageObject`.
 
 **Poprawiony fakt:** wpis o palecie mówił o nadruku „metalicznie złotym/srebrnym”. Złoty kolor powstaje z farb CMYK i jest matowy, folii nie ma w ofercie. Pod grafiką na kolorowym i ciemnym papierze drukujemy białą warstwę, więc kolory są o ton jaśniejsze (informacja od właściciela).
+
+**Vouchery bez K4 (uwaga właściciela):** koperta na voucher to DL, ewentualnie C6 na kartę A6. Na `/koperty-na-vouchery`, `/koperty-dla-klinik`, `/koperty-dla-restauracji`, `/koperty-dla-salonow-spa` i `/koperty-dla-salonow-fryzjerskich` zdjęcia K4 zastąpiły koperty DL. Zdania o bonie kwadratowym w K4 zniknęły z `/koperty-na-vouchery` i z wpisu `koperta-ozdobna-na-voucher-jaki-format-i-kolor`.
 
 **Bez zmian:** strona główna.
 

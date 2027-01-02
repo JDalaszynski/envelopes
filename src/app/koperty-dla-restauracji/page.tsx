@@ -226,10 +226,9 @@ export default function RestaurantEnvelopesPage() {
         path="/koperty-dla-restauracji"
         heading="Koperty z logo restauracji: przykłady na ciemnym i naturalnym papierze"
       >
-        Na czarnej i czerwonej kopercie logo restauracji jest najczytelniejsze w bieli, na Eko
-        w ciemnym kolorze, a na Ecru może zostać w pełnych barwach. Voucher na kolację wkłada się do
-        koperty DL, kartę A6 do C6, a kwadratowe zaproszenie do K4. Znak na zamknięciu widać w chwili
-        otwierania prezentu.
+        Na Czarnej, Czerwonej i Butelkowej Zieleni logo restauracji jest najczytelniejsze w bieli,
+        na Eko w ciemnym kolorze, a na Ecru może zostać w pełnych barwach. Voucher na kolację wkłada
+        się do koperty DL, a kartę A6 do C6. Znak na zamknięciu widać w chwili otwierania prezentu.
       </LogoShotSection>
 
       {/* ── Dlaczego voucher na kolację wymaga koperty — kąt specyficzny dla gastronomii ── */}
