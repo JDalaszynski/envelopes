@@ -42,6 +42,15 @@ const EMPTY_CUSTOMER: CustomerData = {
   deliveryDifferent: false,
 };
 
+/**
+ * Płatności online, które mają wrócić: widoczne, ale wyłączone. Nie są metodami
+ * do wyboru — o tym decyduje `AVAILABLE_PAYMENT_METHODS`, którego pilnuje też API.
+ */
+const UPCOMING_PAYMENTS = [
+  { name: 'Przelewy24', logo: '/images/platnosci/przelewy24.webp', width: 256, height: 90 },
+  { name: 'BLIK', logo: '/images/platnosci/blik.webp', width: 256, height: 120 },
+];
+
 type FieldName =
   | 'email'
   | 'telefon'
@@ -312,8 +321,8 @@ export function CheckoutView() {
     }
   }
 
-  /* Płatności online (Przelewy24, BLIK) są wycofane — zostają przelew
-     tradycyjny i faktura z odroczonym terminem. */
+  /* Dziś działają przelew tradycyjny i faktura z odroczonym terminem.
+     Przelewy24 i BLIK pokazuje osobno UPCOMING_PAYMENTS. */
   const paymentOptions: {
     id: PaymentMethod;
     note: string;
@@ -685,6 +694,24 @@ export function CheckoutView() {
                   <span>
                     <strong>{PAYMENT_METHOD_LABEL[option.id]}</strong>
                     <small>{option.note}</small>
+                  </span>
+                </button>
+              ))}
+              {UPCOMING_PAYMENTS.map((option) => (
+                <button key={option.name} type="button" className="option-card" disabled>
+                  <span className="payment-mark" aria-hidden="true">
+                    <img
+                      src={option.logo}
+                      alt=""
+                      width={option.width}
+                      height={option.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span>
+                    <strong>{option.name}</strong>
+                    <small>Niedługo wróci</small>
                   </span>
                 </button>
               ))}

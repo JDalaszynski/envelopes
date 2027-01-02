@@ -65,7 +65,8 @@ export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
 /**
  * Metody, które Klient może dziś wybrać w zamówieniu. Przelewy24 i BLIK
  * (obsługiwany przez tę samą bramkę) są wycofane: zostają w typie i etykietach
- * tylko dlatego, że noszą je zamówienia złożone wcześniej.
+ * tylko dlatego, że noszą je zamówienia złożone wcześniej. W zamówieniu widać
+ * je jako wyłączone, z podpisem „Niedługo wróci” (CheckoutView).
  */
 export const AVAILABLE_PAYMENT_METHODS: readonly PaymentMethod[] = [
   'przelew',

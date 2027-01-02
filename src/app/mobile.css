@@ -151,7 +151,7 @@
   /* Odpowiedź na dotknięcie — jedyny stan, który na dotyku niesie sens. */
   .swatch:not(:disabled):active,
   .format-card:not(:disabled):active,
-  .option-card:active {
+  .option-card:not(:disabled):active {
     transform: scale(0.97);
   }
 

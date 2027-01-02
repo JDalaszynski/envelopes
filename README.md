@@ -174,6 +174,9 @@ wycofane od 18.12.2026: wpłatę Admin potwierdza ręcznie w szczegółach zamó
 Sprzedawca wystawia poza sklepem. Starsze zamówienia mogą nadal nieść `paymentMethod` `p24`/`blik`
 i `p24Reference` — panel je tylko wyświetla.
 
+Od 2.01.2027 zamówienie pokazuje Przelewy24 i BLIK jako wyszarzone kafelki z podpisem „Niedługo
+wróci” (`UPCOMING_PAYMENTS` w `CheckoutView.tsx`). Nie da się ich wybrać, a API nadal je odrzuca.
+
 ---
 
 ## BaseLinker
