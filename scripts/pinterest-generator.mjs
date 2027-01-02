@@ -1,6 +1,7 @@
 import sharp from 'sharp';
 import path from 'path';
 import fs from 'fs';
+import { pathToFileURL } from 'url';
 
 const WIDTH = 1080;
 const HEIGHT = 1350; // Pionowy format 4:5 (rekomendowany standard Pinterest / Instagram)
@@ -24,12 +25,17 @@ function getFrauncesBase64() {
 
 /**
  * Generuje pin Pinterest w formacie pionowym 4:5 (1080x1350 px).
+ *
+ * `onWhite`: zdjęcie na czysto białym tle w proporcji innej niż 1:1
+ * (np. `koperty-z-logo/`, 3:2). Koperty są wtedy w całości i powiększone
+ * do szerokości kadru, zamiast tracić boki przy kadrowaniu do kwadratu.
  */
 export async function generatePin({
   photoPath,
   outputPath,
   ctaText = 'Zamów Koperty Ozdobne',
-  quality = 96
+  quality = 96,
+  onWhite = false
 }) {
   const frauncesBase64 = getFrauncesBase64();
 
@@ -55,9 +61,11 @@ export async function generatePin({
   const logoTop = Math.round((TOP_BAR_HEIGHT - targetLogoHeight) / 2);
 
   // 3. Zdjęcie w pełnym kadrze 1080x1080
-  const photo = await sharp(photoPath)
-    .resize(WIDTH, PHOTO_HEIGHT, { fit: 'cover', position: 'centre' })
-    .toBuffer();
+  const photo = onWhite
+    ? await photoOnWhite(photoPath)
+    : await sharp(photoPath)
+        .resize(WIDTH, PHOTO_HEIGHT, { fit: 'cover', position: 'centre' })
+        .toBuffer();
 
   // 4. Dolny pasek: solidny prostokąt primary na całą szerokość z fontem Fraunces
   const bottomBarY = TOP_BAR_HEIGHT + PHOTO_HEIGHT;
@@ -103,6 +111,19 @@ export async function generatePin({
     .toFile(outputPath);
 
   console.log(`✓ Wygenerowano pin: ${outputPath}`);
+}
+
+/** Przycina biały margines i wstawia koperty w kwadrat 1080x1080 z równym odstępem. */
+async function photoOnWhite(photoPath) {
+  const margin = 50;
+  const trimmed = await sharp(photoPath)
+    .flatten({ background: '#ffffff' })
+    .trim({ background: '#ffffff', threshold: 3 })
+    .toBuffer();
+  return sharp(trimmed)
+    .resize(WIDTH - 2 * margin, PHOTO_HEIGHT - 2 * margin, { fit: 'contain', background: '#ffffff' })
+    .extend({ top: margin, bottom: margin, left: margin, right: margin, background: '#ffffff' })
+    .toBuffer();
 }
 
 export const ALL_PINS = [
@@ -170,7 +191,7 @@ export const ALL_PINS = [
     id: 11,
     photo: 'eko-koperta-dl-nadruk-logo-palarni-kawy-1024.webp',
     output: 'pin-11-eko-kraft-palarnia-kawy.jpg',
-    title: 'Koperty Eko Kraft z Nadrukiem Logo | Ekologiczne Koperty DL dla Palarni'
+    title: 'Koperty Eko Kraft z Nadrukiem Logo | Kraftowe Koperty DL dla Palarni Kawy'
   },
   {
     id: 12,
@@ -260,7 +281,7 @@ export const ALL_PINS = [
     id: 26,
     photo: 'socials/Bez nazwy-1-09.jpg',
     output: 'pin-26-matcha-miejsce-na-logo.jpg',
-    title: 'Szałwiowe Koperty Matcha z Nadrukiem Logo | Ekologiczne Koperty Firmowe DL'
+    title: 'Szałwiowe Koperty Matcha z Nadrukiem Logo | Koperty Firmowe DL na Vouchery'
   },
   {
     id: 27,
@@ -285,33 +306,113 @@ export const ALL_PINS = [
     photo: 'socials/3.jpg',
     output: 'pin-30-granatowa-adresowanie-odbiorcy.jpg',
     title: 'Granatowe Koperty DL z Adresowaniem Odbiorcy | Personalizowana Korespondencja B2B'
+  },
+  {
+    id: 31,
+    photo: 'public/images/koperty-z-logo/czarna-koperta-dl-ze-zlotym-logo-hotelu-1600.webp',
+    output: 'pin-31-czarna-zlote-logo-hotelu.jpg',
+    title: 'Czarne Koperty ze Złotym Logo | Koperty DL dla Hoteli na Vouchery Pobytowe',
+    onWhite: true
+  },
+  {
+    id: 32,
+    photo: 'public/images/koperty-z-logo/granatowa-perlowa-koperta-k4-z-logo-kancelarii-1600.webp',
+    output: 'pin-32-granatowa-perlowa-k4-logo-kancelarii.jpg',
+    title: 'Granatowe Koperty Kwadratowe z Logo Kancelarii | Perłowe Koperty Firmowe K4',
+    onWhite: true
+  },
+  {
+    id: 33,
+    photo: 'public/images/koperty-z-logo/blekitna-koperta-dl-z-logo-kliniki-1600.webp',
+    output: 'pin-33-blekitna-logo-kliniki.jpg',
+    title: 'Błękitne Koperty z Logo Kliniki | Koperty Firmowe DL z Nadrukiem',
+    onWhite: true
+  },
+  {
+    id: 34,
+    photo: 'public/images/koperty-z-logo/eko-koperta-c6-z-logo-restauracji-1600.webp',
+    output: 'pin-34-eko-c6-logo-restauracji.jpg',
+    title: 'Koperty Eko Kraft C6 z Logo Restauracji | Koperty na Vouchery i Zaproszenia',
+    onWhite: true
+  },
+  {
+    id: 35,
+    photo: 'public/images/koperty-z-logo/zlota-koperta-c6-z-logo-salonu-spa-1600.webp',
+    output: 'pin-35-zlota-c6-logo-salonu-spa.jpg',
+    title: 'Złote Koperty C6 z Logo Salonu SPA | Koperty na Bony Podarunkowe',
+    onWhite: true
+  },
+  {
+    id: 36,
+    photo: 'public/images/koperty-z-logo/ciemnozielona-koperta-c6-z-logo-biura-nieruchomosci-1600.webp',
+    output: 'pin-36-ciemnozielona-c6-logo-biura-nieruchomosci.jpg',
+    title: 'Ciemnozielone Koperty C6 z Logo | Koperty dla Biura Nieruchomości',
+    onWhite: true
+  },
+  {
+    id: 37,
+    photo: 'public/images/koperty-z-logo/jeansowa-koperta-dl-z-logo-biura-rachunkowego-1600.webp',
+    output: 'pin-37-jeansowa-logo-biura-rachunkowego.jpg',
+    title: 'Jeansowe Koperty DL z Logo Firmy | Koperty dla Biura Rachunkowego',
+    onWhite: true
+  },
+  {
+    id: 38,
+    photo: 'public/images/koperty-z-logo/czarna-koperta-dl-z-logo-agencji-eventowej-1600.webp',
+    output: 'pin-38-czarna-logo-agencji-eventowej.jpg',
+    title: 'Czarne Koperty z Kolorowym Logo | Koperty na Zaproszenia na Galę i Event',
+    onWhite: true
+  },
+  {
+    id: 39,
+    photo: 'public/images/koperty-z-logo/ciemnozielona-koperta-dl-z-logo-salonu-fryzjerskiego-1600.webp',
+    output: 'pin-39-ciemnozielona-logo-salonu-fryzjerskiego.jpg',
+    title: 'Ciemnozielone Koperty DL z Logo Salonu | Koperty na Bon do Fryzjera',
+    onWhite: true
+  },
+  {
+    id: 40,
+    photo: 'public/images/koperty-z-logo/rozowa-koperta-dl-z-logo-cukierni-1600.webp',
+    output: 'pin-40-rozowa-logo-cukierni.jpg',
+    title: 'Różowe Koperty DL z Logo Cukierni | Koperty na Vouchery z Nadrukiem',
+    onWhite: true
   }
 ];
 
+/** Numery pinów z wiersza poleceń, np. `31-40` albo `7 12`. Bez argumentów: wszystkie. */
+function selectedPins(args) {
+  if (args.length === 0) return ALL_PINS;
+  const ids = new Set();
+  for (const arg of args) {
+    const match = /^(\d+)(?:-(\d+))?$/.exec(arg);
+    if (!match) throw new Error(`Nieznany numer pina: ${arg}`);
+    for (let id = Number(match[1]); id <= Number(match[2] ?? match[1]); id++) ids.add(id);
+  }
+  return ALL_PINS.filter((pin) => ids.has(pin.id));
+}
+
 async function main() {
-  console.log(`Generowanie ${ALL_PINS.length} pinów Pinterest w formacie 4:5...`);
+  const pins = selectedPins(process.argv.slice(2));
+  console.log(`Generowanie ${pins.length} pinów Pinterest w formacie 4:5...`);
   const inputDir = 'public/images/zastosowania';
   const outputDir = 'socials/pinterest';
 
-  for (const item of ALL_PINS) {
+  for (const item of pins) {
     const photoPath = fs.existsSync(item.photo) ? item.photo : path.join(inputDir, item.photo);
     const outputPath = path.join(outputDir, item.output);
     await generatePin({
       photoPath,
       outputPath,
+      onWhite: item.onWhite,
       ctaText: 'Zamów Koperty Ozdobne'
     });
   }
 
-  // Zachowaj również plik testowy dla kompatybilności wstecznej
-  const testPhoto = path.join(inputDir, 'czerwona-koperta-dl-nadruk-logo-restauracji-1024.webp');
-  await generatePin({
-    photoPath: testPhoto,
-    outputPath: path.join(outputDir, 'pin-test-czerwona-koperta-dl-restauracja.jpg'),
-    ctaText: 'Zamów Koperty Ozdobne'
-  });
-
-  console.log('✓ Zakończono generowanie wszystkich pinów!');
+  console.log('✓ Zakończono generowanie pinów!');
 }
 
-main().catch(console.error);
+// Całą serię generujemy tylko przy bezpośrednim uruchomieniu skryptu.
+// Import `generatePin` nie może nadpisywać gotowych pinów.
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
+  main().catch(console.error);
+}

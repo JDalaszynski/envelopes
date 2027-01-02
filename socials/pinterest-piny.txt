@@ -3,14 +3,14 @@ PINTEREST — PINY PRODUKTOWE ENVELOPES (FORMAT 4:5)
 STANDARD GRAFICZNY:
 - Wymiary: 1080 × 1350 px (proporcja pionowa 4:5, format JPG, mozjpeg jakość 96%).
 - Górny pasek: wysokość 140 px, tło #FFFFFE, powiększone logo Envelopes (h=74px).
-- Środek: pełne, nieprzycięte zdjęcie 1080 × 1080 px z public/images/zastosowania/.
+- Środek: pełne, nieprzycięte zdjęcie 1080 × 1080 px z public/images/zastosowania/ albo koperty w całości na bieli z public/images/koperty-z-logo/ (piny 31-40).
 - Dolny pasek: wysokość 130 px, pełny prostokąt w kolorze primary (#2a4e7e) bez białego tła.
 - Tekst na dole: "Zamów Koperty Ozdobne", duży font szeryfowy Fraunces (42px, 600, biały #ffffff).
 - Generator: scripts/pinterest-generator.mjs (uruchomienie: `node scripts/pinterest-generator.mjs`).
 
 STANDARD TREŚCI (SEO PINTEREST):
 - Tytuł (60-90 znaków): nasycony słowami kluczowymi (koperty ozdobne, z nadrukiem, z logo, format DL, zastosowanie).
-- Opis (350-500 znaków): hak branżowy + lista kluczowych cech (papier, nadruk od 10 szt., bez okienka) + mocne CTA ze słowami kluczowymi + tagi z keywords.md.
+- Opis (350-500 znaków): hak branżowy + lista kluczowych cech (papier, nadruk od 10 szt., bez okienka) + mocne CTA ze słowami kluczowymi + tagi z tresci/slowa-kluczowe.csv.
 - Link docelowy: dedykowany landing page branżowy, strona filarowa lub konfigurator envelopes.pl/#konfigurator.
 
 Instrukcja: odznacz [x] przy pinie po jego opublikowaniu na profilu Pinterest.
@@ -58,7 +58,7 @@ Szukasz klasycznej, luksusowej bazy pod zaproszenia ślubne, vouchery lub karty 
 
 ✨ Cechy białych kopert perłowych DL:
 • Format DL (110 × 220 mm) — mieści arkusze A4 składane na 3 części
-• Szlachetny papier perłowy barwiony w masie o gramaturze premium
+• Szlachetny papier z perłowym wykończeniem, 115 g/m²
 • Czyste, gładkie wykończenie przód i tył — idealne do pism odręcznych
 • Eleganckie zamykanie w szpic podkreślające tradycyjny charakter listu
 • Dostępne od ręki już od 10 sztuk
@@ -144,7 +144,7 @@ TREŚĆ / OPIS PINA:
 Zwykła biała koperta biurowa wręczona Młodej Parze wygląda nijako i ginie wśród prezentów. 💍 Biała perłowa koperta DL z kaligraficznym nadrukiem „W Dniu Ślubu” to pamiątka z klasą, która idealnie dopełnia życzenia i prezent pieniężny.
 
 ✨ Dlaczego warto wybrać perłowe koperty ślubne DL:
-• Perłowy, opalizujący papier najwyższej jakości barwiony w masie
+• Opalizujący papier z perłowym wykończeniem
 • Wymiar DL (110 × 220 mm) — banknoty mieszczą się płasko, bez zaginania
 • Subtelny, gotowy nadruk okolicznościowy w eleganckim stylu
 • Dyskretne, szczelne zamykanie gwarantujące bezpieczeństwo zawartości
@@ -202,7 +202,7 @@ TREŚĆ / OPIS PINA:
 Głęboka, butelkowa zieleń to synonim prestiżu, stabilności i najwyższej jakości. 🌲 Ciemnozielone koperty ozdobne DL z miejscem na logo Twojej marki są bezkonkurencyjnym wyborem dla firm konsultingowych, luksusowych hoteli i marek premium.
 
 ✨ Co wyróżnia ciemnozielone koperty DL Envelopes:
-• Intensywny odcień leśnej zieleni barwiony w masie (120 g/m²)
+• Intensywny odcień leśnej zieleni barwiony w masie (115 g/m²)
 • Dedykowana przestrzeń na nadruk logo firmy w bieli, złocie lub kolorze
 • Format DL (110 × 220 mm) — idealny na vouchery, zaproszenia i pisma zarządu
 • Szlachetna faktura papieru odczuwalna pod palcami
@@ -312,16 +312,16 @@ Plik graficzny: socials/pinterest/pin-11-eko-kraft-palarnia-kawy.jpg
 Zdjęcie źródłowe: public/images/zastosowania/eko-koperta-dl-nadruk-logo-palarni-kawy-1024.webp
 
 TYTUŁ PINA:
-Koperty Eko Kraft z Nadrukiem Logo | Ekologiczne Koperty DL dla Palarni
+Koperty Eko Kraft z Nadrukiem Logo | Kraftowe Koperty DL dla Palarni Kawy
 
 TREŚĆ / OPIS PINA:
-Prowadzisz palarnię kawy, manufakturę lub markę zrównoważoną? ☕ Koperty ekologiczne z papieru kraftowego DL z nadrukiem logo idealnie oddają rzemieślniczy charakter Twoich produktów i podkreślają troskę o środowisko.
+Prowadzisz palarnię kawy, manufakturę lub markę rzemieślniczą? ☕ Koperty DL z papieru kraftowego z nadrukiem logo oddają charakter Twoich produktów, zanim klient zajrzy do środka.
 
 ✨ Zalety kopert kraftowych z nadrukiem logo:
 • Naturalny, brązowy papier kraft o wyczuwalnej, surowej strukturze
 • Format DL (110 × 220 mm) — idealny na vouchery, podziękowania i karty lojalnościowe
-• Ostry, precyzyjny nadruk logo firmy harmonizujący z ekologicznym tłem
-• Ekologiczny charakter korespondencji bez plastiku i okienek
+• Ostry, precyzyjny nadruk logo firmy na kraftowym tle
+• Bez okienka — cały przód na logo lub adres odbiorcy
 • Realizacja od 10 sztuk — idealna dla małych palarni i manufaktur
 
 Zbuduj autentyczną i spójną identyfikację wizualną, która trafia do świadomych odbiorców.
@@ -332,7 +332,7 @@ LINK DOCELOWY:
 https://envelopes.pl/koperty-z-nadrukiem
 
 SŁOWA KLUCZOWE I TAGI:
-#kopertykraft #kopertyeko #ekokoperty #palarniakawy #kopertyzlogo #kopertydl #brandingekologiczny #kraftpaper #envelopes #kopertyznadrukiem #rekodzielo #manufaktura
+#kopertykraft #kopertyeko #ekokoperty #palarniakawy #kopertyzlogo #kopertydl #papierkraftowy #kraftpaper #envelopes #kopertyznadrukiem #rekodzielo #manufaktura
 
 -------------------------------------------------------------------
 
@@ -348,7 +348,7 @@ W korespondencji prawnej i notarialnej powaga i zaufanie to fundament. ⚖️ Gr
 
 ✨ Dlaczego kancelarie prawne wybierają granatowe koperty DL:
 • Biznesowy, głęboki granat — tradycyjny kolor zaufania i autorytetu
-• Gramatura 120 g/m² — solidna, sztywna koperta chroniąca ważne pisma
+• Gramatura 115 g/m² — solidna, sztywna koperta chroniąca ważne pisma
 • Format DL (110 × 220 mm) — mieści dokumenty A4 składane na 3 części
 • Trwały nadruk logo i danych adresowych kancelarii
 • Możliwość zamawiania partii próbnych od 10 sztuk lub nakładów seryjnych
@@ -747,7 +747,7 @@ Plik graficzny: socials/pinterest/pin-26-matcha-miejsce-na-logo.jpg
 Zdjęcie źródłowe: socials/Bez nazwy-1-09.jpg
 
 TYTUŁ PINA:
-Szałwiowe Koperty Matcha z Nadrukiem Logo | Ekologiczne Koperty Firmowe DL
+Szałwiowe Koperty Matcha z Nadrukiem Logo | Koperty Firmowe DL na Vouchery
 
 TREŚĆ / OPIS PINA:
 Gdy Twoja marka promuje naturę, ekologię i holistyczny spokój, biała koperta biurowa nie pasuje do Twojej filozofii. 🌱 Szałwiowe koperty DL w odcieniu Matcha z nadrukiem logo budują wizerunek marki świadomej, zrównoważonej i autentycznej.
@@ -756,7 +756,7 @@ Gdy Twoja marka promuje naturę, ekologię i holistyczny spokój, biała koperta
 • Precyzyjny nadruk logo (w bieli, czerni lub barwach firmowych) o wysokiej trwałości
 • Modny odcień szałwii Matcha budujący skojarzenia ze świeżością i naturą
 • Format DL (110 × 220 mm) — niezastąpiony na vouchery kwotowe, karty podarunkowe i podziękowania
-• Sztywny, ekologiczny papier barwiony w masie z eleganckim zamknięciem w szpic
+• Sztywny papier 120 g/m² barwiony w masie, z eleganckim zamknięciem w szpic
 • Dostępne już od 10 sztuk bez konieczności zamawiania hurtowych nakładów
 
 Wyróżnij swoją markę i podkreśl jej zielony charakter w oczach klientów.
@@ -767,7 +767,7 @@ LINK DOCELOWY:
 https://envelopes.pl/koperty-z-nadrukiem
 
 SŁOWA KLUCZOWE I TAGI:
-#kopertyzlogo #kopertyznadrukiem #kopertymatcha #szalwia #ekobranding #kopertydl #kopertynavouchery #envelopes #marketingorganiczny #zielonekoperty #brandingb2b #kopertyfirmowe
+#kopertyzlogo #kopertyznadrukiem #kopertymatcha #szalwia #kopertyszalwiowe #kopertydl #kopertynavouchery #envelopes #marketingorganiczny #zielonekoperty #brandingb2b #kopertyfirmowe
 
 -------------------------------------------------------------------
 
@@ -885,3 +885,184 @@ https://envelopes.pl/koperty-personalizowane
 SŁOWA KLUCZOWE I TAGI:
 #kopertypersonalizowane #adresowaniekopert #granatowekoperty #korespondencjab2b #kopertydl #jubileuszfirmy #zaproszeniabiznesowe #envelopes #adresowanielistow #drukb2b #personalizacjakopert #eleganckabiuro
 
+-------------------------------------------------------------------
+
+[ ] PIN 31 — Branża: Hotele / Vouchery Pobytowe
+Plik graficzny: socials/pinterest/pin-31-czarna-zlote-logo-hotelu.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/czarna-koperta-dl-ze-zlotym-logo-hotelu-1600.webp
+
+TYTUŁ PINA:
+Czarne Koperty ze Złotym Logo | Koperty DL dla Hoteli na Vouchery Pobytowe
+
+TREŚĆ / OPIS PINA:
+Voucher pobytowy albo karta powitalna w czarnej kopercie ze złotym logo hotelu wygląda jak część pobytu, a nie dodatek do rachunku. Koperta DL 110 × 220 mm mieści voucher i arkusz A4 złożony na trzy. Logo drukujemy na przodzie i na zamknięciu, w matowym złotym kolorze. Zamówisz je od 10 sztuk, a przed drukiem dostaniesz wizualizację do akceptacji. Na zdjęciu przykładowy nadruk. Skonfiguruj koperty z logo hotelu na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-hoteli
+
+SŁOWA KLUCZOWE I TAGI:
+koperty dla hoteli, czarne koperty, koperty ze złotym logo, koperty na vouchery, koperty z logo, koperty DL, koperty firmowe, karta powitalna hotel
+
+-------------------------------------------------------------------
+
+[ ] PIN 32 — Branża: Kancelarie Prawne / Zaproszenia i Życzenia
+Plik graficzny: socials/pinterest/pin-32-granatowa-perlowa-k4-logo-kancelarii.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/granatowa-perlowa-koperta-k4-z-logo-kancelarii-1600.webp
+
+TYTUŁ PINA:
+Granatowe Koperty Kwadratowe z Logo Kancelarii | Perłowe Koperty Firmowe K4
+
+TREŚĆ / OPIS PINA:
+Zaproszenie na jubileusz kancelarii, życzenia albo podziękowanie dla klienta: kwadratowa koperta K4 155 × 155 mm od razu odróżnia się od zwykłej korespondencji. Granatowy papier z perłowym wykończeniem i białe logo wyglądają spokojnie i poważnie. Nadruk może być na przodzie, na zamknięciu albo w obu miejscach, już od 10 sztuk. Na zdjęciu przykładowy nadruk. Zamów koperty z logo kancelarii na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-kancelarii
+
+SŁOWA KLUCZOWE I TAGI:
+koperty dla kancelarii, granatowe koperty, koperty kwadratowe, koperty perłowe, koperty z logo, koperty firmowe, kancelaria prawna, zaproszenia firmowe
+
+-------------------------------------------------------------------
+
+[ ] PIN 33 — Branża: Kliniki i Gabinety
+Plik graficzny: socials/pinterest/pin-33-blekitna-logo-kliniki.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/blekitna-koperta-dl-z-logo-kliniki-1600.webp
+
+TYTUŁ PINA:
+Błękitne Koperty z Logo Kliniki | Koperty Firmowe DL z Nadrukiem
+
+TREŚĆ / OPIS PINA:
+Zalecenia po wizycie, plan leczenia albo bon na zabieg: pacjent dostaje je w kopercie, którą od razu kojarzy z Twoją kliniką. Błękitny papier i ciemne logo są spokojne i czytelne, a arkusz A4 złożony na trzy mieści się w formacie DL 110 × 220 mm. Koperta nie ma okienka, więc cały przód zostaje na logo i adres. Zamówienia od 10 sztuk. Na zdjęciu przykładowy nadruk. Wybierz kolor i wgraj logo kliniki na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-klinik
+
+SŁOWA KLUCZOWE I TAGI:
+koperty dla klinik, błękitne koperty, koperty z logo, koperty firmowe, koperty DL, koperty z nadrukiem, bon na zabieg, gabinet lekarski
+
+-------------------------------------------------------------------
+
+[ ] PIN 34 — Branża: Restauracje / Gastronomia
+Plik graficzny: socials/pinterest/pin-34-eko-c6-logo-restauracji.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/eko-koperta-c6-z-logo-restauracji-1600.webp
+
+TYTUŁ PINA:
+Koperty Eko Kraft C6 z Logo Restauracji | Koperty na Vouchery i Zaproszenia
+
+TREŚĆ / OPIS PINA:
+Voucher na kolację, zaproszenie na degustację albo podziękowanie dla stałego gościa. Koperta C6 114 × 162 mm z papieru kraftowego mieści kartę A6, a czarne logo pasuje do restauracji, która stawia na prostotę. Znak na przodzie i na zamknięciu sprawia, że koperta wygląda dobrze z obu stron. Nadruk zamówisz od 10 sztuk, z wizualizacją do akceptacji. Na zdjęciu przykładowy nadruk. Skonfiguruj koperty na vouchery do restauracji na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-restauracji
+
+SŁOWA KLUCZOWE I TAGI:
+koperty dla restauracji, koperty kraft, koperty eko, koperty na vouchery, koperty C6, koperty z logo, voucher na kolację, zaproszenie na degustację
+
+-------------------------------------------------------------------
+
+[ ] PIN 35 — Branża: Salony SPA / Bony Podarunkowe
+Plik graficzny: socials/pinterest/pin-35-zlota-c6-logo-salonu-spa.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/zlota-koperta-c6-z-logo-salonu-spa-1600.webp
+
+TYTUŁ PINA:
+Złote Koperty C6 z Logo Salonu SPA | Koperty na Bony Podarunkowe
+
+TREŚĆ / OPIS PINA:
+Bon do SPA najczęściej jest prezentem, więc koperta to pierwsza rzecz, którą widzi obdarowana osoba. Złoty papier z metalicznym połyskiem i czarne logo salonu nie potrzebują już wstążki ani pudełka. Format C6 114 × 162 mm mieści kartę A6, więc pasuje do bonów i małych zaproszeń. Koperty z logo zamówisz od 10 sztuk. Na zdjęciu przykładowy nadruk. Zaprojektuj koperty na bony do swojego salonu SPA na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-salonow-spa
+
+SŁOWA KLUCZOWE I TAGI:
+koperty na bony podarunkowe, koperta na bon do spa, złote koperty, koperty z logo, koperty C6, salon spa, voucher spa, koperty ozdobne
+
+-------------------------------------------------------------------
+
+[ ] PIN 36 — Branża: Biura Nieruchomości / Deweloperzy
+Plik graficzny: socials/pinterest/pin-36-ciemnozielona-c6-logo-biura-nieruchomosci.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/ciemnozielona-koperta-c6-z-logo-biura-nieruchomosci-1600.webp
+
+TYTUŁ PINA:
+Ciemnozielone Koperty C6 z Logo | Koperty dla Biura Nieruchomości
+
+TREŚĆ / OPIS PINA:
+Podziękowanie po podpisaniu umowy, życzenia na nowe mieszkanie albo zaproszenie na dzień otwarty. Mała koperta C6 114 × 162 mm z logo biura to osobisty gest, którego nie zastąpi e-mail. Białe logo jest dobrze widoczne na butelkowej zieleni. Nadruk zamówisz od 10 sztuk i zaakceptujesz wizualizację przed drukiem. Na zdjęciu przykładowy nadruk. Skonfiguruj koperty dla biura nieruchomości na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-nieruchomosci
+
+SŁOWA KLUCZOWE I TAGI:
+koperty dla biura nieruchomości, ciemnozielone koperty, butelkowa zieleń, koperty z logo, koperty C6, koperty firmowe, koperty dla dewelopera, agent nieruchomości
+
+-------------------------------------------------------------------
+
+[ ] PIN 37 — Branża: Biura Rachunkowe / Księgowość
+Plik graficzny: socials/pinterest/pin-37-jeansowa-logo-biura-rachunkowego.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/jeansowa-koperta-dl-z-logo-biura-rachunkowego-1600.webp
+
+TYTUŁ PINA:
+Jeansowe Koperty DL z Logo Firmy | Koperty dla Biura Rachunkowego
+
+TREŚĆ / OPIS PINA:
+Umowa, roczne podsumowanie albo pismo do klienta: koperta DL 110 × 220 mm mieści arkusz A4 złożony na trzy. Stonowany jeansowy odcień i czarne logo wyróżniają przesyłkę wśród białych kopert, a nadal wyglądają rzeczowo. Na przodzie możemy też wydrukować adresy z Twojej listy, bez ręcznego wypisywania. Zamówienia od 10 sztuk. Na zdjęciu przykładowy nadruk. Zamów koperty dla biura rachunkowego na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-biur-rachunkowych
+
+SŁOWA KLUCZOWE I TAGI:
+koperty dla biura rachunkowego, koperty firmowe, koperty z logo, koperty DL, jeansowe koperty, adresowanie kopert, biuro rachunkowe, księgowość
+
+-------------------------------------------------------------------
+
+[ ] PIN 38 — Branża: Agencje Eventowe / Gale
+Plik graficzny: socials/pinterest/pin-38-czarna-logo-agencji-eventowej.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/czarna-koperta-dl-z-logo-agencji-eventowej-1600.webp
+
+TYTUŁ PINA:
+Czarne Koperty z Kolorowym Logo | Koperty na Zaproszenia na Galę i Event
+
+TREŚĆ / OPIS PINA:
+Zaproszenie na galę zaczyna się od koperty. Na czarnym papierze kolorowe logo widać jako pierwsze, a znak na zamknięciu powtarza je z tyłu. Format DL 110 × 220 mm mieści zaproszenie i program wydarzenia. Na przodzie możemy wydrukować też imiona i nazwiska gości z Twojej listy. Zamówienia od 10 sztuk, z wizualizacją przed drukiem. Na zdjęciu przykładowy nadruk. Przygotuj koperty na swój event na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-agencji-eventowych
+
+SŁOWA KLUCZOWE I TAGI:
+koperty na zaproszenia, zaproszenie na galę, czarne koperty, koperty z logo, koperty z nadrukiem, agencja eventowa, koperty DL, koperty personalizowane
+
+-------------------------------------------------------------------
+
+[ ] PIN 39 — Branża: Salony Fryzjerskie / Bony
+Plik graficzny: socials/pinterest/pin-39-ciemnozielona-logo-salonu-fryzjerskiego.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/ciemnozielona-koperta-dl-z-logo-salonu-fryzjerskiego-1600.webp
+
+TYTUŁ PINA:
+Ciemnozielone Koperty DL z Logo Salonu | Koperty na Bon do Fryzjera
+
+TREŚĆ / OPIS PINA:
+Bon do fryzjera w eleganckiej kopercie wygląda jak gotowy prezent: wystarczy wpisać imię i wręczyć. Format DL 110 × 220 mm pasuje do podłużnych bonów i voucherów. Kolorowe logo salonu jest tu na przodzie i na zamknięciu, a butelkowa zieleń dobrze je podkreśla. Koperty z logo zamówisz od 10 sztuk, więc wystarczy mała partia na start. Na zdjęciu przykładowy nadruk. Skonfiguruj koperty na bony do salonu na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-dla-salonow-fryzjerskich
+
+SŁOWA KLUCZOWE I TAGI:
+koperta na bon do fryzjera, koperty DL, ciemnozielone koperty, koperty z logo, bon podarunkowy, salon fryzjerski, koperty na bony, koperty ozdobne
+
+-------------------------------------------------------------------
+
+[ ] PIN 40 — Branża: Cukiernie / Kawiarnie
+Plik graficzny: socials/pinterest/pin-40-rozowa-logo-cukierni.jpg
+Zdjęcie źródłowe: public/images/koperty-z-logo/rozowa-koperta-dl-z-logo-cukierni-1600.webp
+
+TYTUŁ PINA:
+Różowe Koperty DL z Logo Cukierni | Koperty na Vouchery z Nadrukiem
+
+TREŚĆ / OPIS PINA:
+Voucher na tort, zaproszenie na warsztaty albo liścik do zamówienia: różowa koperta z kolorowym logo cukierni od razu mówi, od kogo jest. Format DL 110 × 220 mm pasuje do podłużnych voucherów i kart podarunkowych. Logo może być na przodzie, na zamknięciu albo w obu miejscach. Zamówienia od 10 sztuk, z wizualizacją do akceptacji. Na zdjęciu przykładowy nadruk. Wgraj logo i zamów koperty z nadrukiem na envelopes.pl.
+
+LINK DOCELOWY:
+https://envelopes.pl/koperty-z-nadrukiem
+
+SŁOWA KLUCZOWE I TAGI:
+różowe koperty, koperty z logo, koperty na vouchery, koperty z nadrukiem, koperty DL, cukiernia, voucher na tort, koperty ozdobne
+
+-------------------------------------------------------------------
