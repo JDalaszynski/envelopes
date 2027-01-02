@@ -636,7 +636,9 @@ export default function PrintedEnvelopesPage() {
                   <th scope="row">Minimalna ilość</th>
                   <td>
                     {DEFAULT_PRICING.moqWithPrint} sztuk z nadrukiem,{' '}
-                    {DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku
+                    {DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku,{' '}
+                    1 sztuka <Link href="/koperta-indywidualna">koperty indywidualnej</Link>,
+                    projektowanej samodzielnie
                   </td>
                 </tr>
                 <tr>

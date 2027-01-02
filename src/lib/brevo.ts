@@ -1,7 +1,8 @@
 import 'server-only';
 
 import { personalizationScope } from './catalog';
-import { formatPrice, formatDate } from './pricing';
+import { designLabel } from './individual/design';
+import { formatPrice, formatDate, formatPriceLines, isIndividual } from './pricing';
 import { printSides } from './print-sides';
 import {
   BANK_TRANSFER_DETAILS,
@@ -11,7 +12,7 @@ import {
 } from './orders';
 import { SITE_URL } from './seo';
 import { readLocalFile } from './storage';
-import type { Order } from './types';
+import type { Order, UploadedFile } from './types';
 
 /**
  * Brevo — wyłącznie e-maile transakcyjne (pkt 8.1): potwierdzenie zamówienia,
@@ -75,7 +76,17 @@ export async function sendEmail(payload: EmailPayload): Promise<{ sent: boolean;
       body.attachment = payload.attachment;
     }
 
-    const res = await brevoFetch('/smtp/email', body);
+    let res = await brevoFetch('/smtp/email', body);
+    if (!res.ok && body.attachment) {
+      /* Jeden niedostępny albo za duży plik odrzuca całą wiadomość. Ta ma dojść
+         zawsze, a linki do plików są też w jej treści. */
+      console.error('[Brevo] Błąd wysyłki z załącznikami:', res.status, await res.text());
+      const { attachment: _attachment, ...plain } = body;
+      res = await brevoFetch('/smtp/email', plain);
+      if (res.ok) {
+        return { sent: true, reason: 'Bez załączników, pliki są pod linkami w wiadomości.' };
+      }
+    }
     if (!res.ok) {
       console.error('[Brevo] Błąd wysyłki:', res.status, await res.text());
       return { sent: false, reason: `Brevo zwróciło status ${res.status}` };
@@ -115,10 +126,13 @@ function itemsTable(order: Order): string {
   const rows = order.items
     .map((item) => {
       const speed = item.config.shippingSpeed === 'ekspres' ? 'Tryb ekspresowy' : 'Tryb standardowy';
+      const design = designLabel(item.config.design);
       return `<tr>
-<td style="padding:8px 0;border-bottom:1px solid #dcd8cc">${item.name}<br>
-<span style="font-family:monospace;font-size:13px;color:#575e6e">${item.price.quantity} szt. × ${formatPrice(
-        item.price.unitTotal
+<td style="padding:8px 0;border-bottom:1px solid #dcd8cc">${item.name}${
+        design ? ` („${escapeHtml(design)}”)` : ''
+      }<br>
+<span style="font-family:monospace;font-size:13px;color:#575e6e">${formatPriceLines(
+        item.price
       )} | Czas realizacji: ${speed}</span></td>
 <td align="right" style="padding:8px 0;border-bottom:1px solid #dcd8cc;font-family:monospace">${formatPrice(
         item.price.gross
@@ -269,6 +283,34 @@ function escapeHtml(value: string): string {
 /** Część nazwy załącznika dla strony nadruku — grafik od razu widzi, gdzie idzie plik. */
 const PRINT_SIDE_FILE_TAG = { przod: 'Nadruk_przod', zamkniecie: 'Nadruk_zamkniecie' } as const;
 
+/**
+ * Brevo przyjmuje wiadomość do 20 MB razem z załącznikami, a zapis base64
+ * powiększa je o jedną trzecią.
+ */
+const MAX_ATTACHMENTS_BYTES = 14 * 1024 * 1024;
+
+const fileLink = (file: UploadedFile): string =>
+  file.url?.startsWith('/') ? `${siteUrl}${file.url}` : (file.url ?? '');
+
+/** Załączniki w podanej kolejności, aż do limitu. Reszta zostaje w linkach. */
+async function buildAttachments(files: { file: UploadedFile; name: string }[]) {
+  const attachment: NonNullable<EmailPayload['attachment']> = [];
+  let bytes = 0;
+  for (const { file, name } of files) {
+    const size = Number(file.size) || 0;
+    if (bytes + size > MAX_ATTACHMENTS_BYTES) continue;
+    if (file.url?.startsWith('https://')) {
+      attachment.push({ url: file.url, name });
+    } else {
+      const buffer = file.path ? await readLocalFile(file.path) : null;
+      if (!buffer) continue;
+      attachment.push({ content: buffer.toString('base64'), name });
+    }
+    bytes += size;
+  }
+  return attachment;
+}
+
 /** Powiadomienie do obsługi sklepu o nowym zamówieniu. */
 export async function adminNewOrderEmail(order: Order): Promise<EmailPayload> {
   const isPaid = order.paymentStatus === 'oplacone';
@@ -276,7 +318,9 @@ export async function adminNewOrderEmail(order: Order): Promise<EmailPayload> {
     ? '<strong style="color: green;">Opłacone</strong>'
     : '<strong style="color: #d9534f;">Nieopłacone (oczekuje)</strong>';
 
-  const attachment: { url?: string; content?: string; name: string }[] = [];
+  const files: { file: UploadedFile; name: string }[] = [];
+  /* Podglądy idą za plikami do druku, żeby to one zmieściły się w limicie */
+  const previews: typeof files = [];
   let filesHtml = '';
 
   for (const [index, item] of order.items.entries()) {
@@ -284,6 +328,21 @@ export async function adminNewOrderEmail(order: Order): Promise<EmailPayload> {
     const safeName = item.name.replace(/[^a-zA-Z0-9_]/g, '_');
     let hasFiles = false;
     let itemHtml = `<h4 style="margin: 16px 0 8px;">Pozycja ${posNum}: ${item.name}</h4><ul style="margin:0 0 16px;padding-left:20px;">`;
+
+    if (isIndividual(item.config)) {
+      itemHtml += `<li><strong>Koperta indywidualna „${escapeHtml(
+        designLabel(item.config.design) ?? ''
+      )}”, ${item.price.quantity} szt.:</strong> klient zaakceptował projekt przy zamówieniu, drukujemy bez wizualizacji. Pliki PDF mają rozmiar koperty i zawierają sam nadruk na przezroczystym tle.</li>`;
+      const preview = item.config.design?.preview;
+      if (preview?.url) {
+        const name = `Pozycja_${posNum}_Podglad_${safeName}.${preview.ext}`;
+        previews.push({ file: preview, name });
+        itemHtml += `<li><strong>Zaakceptowany podgląd:</strong> <a href="${fileLink(preview)}">${name}</a></li>`;
+      }
+      if (!item.config.print) itemHtml += '<li><strong>Przód:</strong> bez nadruku</li>';
+      if (!item.config.backPrint) itemHtml += '<li><strong>Zamknięcie:</strong> bez nadruku</li>';
+      hasFiles = true;
+    }
 
     /* Przód i zamknięcie opisujemy osobno, a nazwa załącznika niesie stronę:
        grafik od razu widzi, który plik idzie na klapkę. */
@@ -294,16 +353,8 @@ export async function adminNewOrderEmail(order: Order): Promise<EmailPayload> {
       for (const [fIdx, file] of spec.files.entries()) {
         if (!file.url) continue;
         const name = `Pozycja_${posNum}_${PRINT_SIDE_FILE_TAG[spec.side]}_${fIdx + 1}_${safeName}.${file.ext}`;
-        const absoluteUrl = file.url.startsWith('/') ? `${siteUrl}${file.url}` : file.url;
-        if (absoluteUrl.startsWith('https://')) {
-          attachment.push({ url: absoluteUrl, name });
-        } else if (file.path) {
-          const buffer = await readLocalFile(file.path);
-          if (buffer) {
-            attachment.push({ content: buffer.toString('base64'), name });
-          }
-        }
-        sideHtml += `<li><a href="${absoluteUrl}">Plik ${fIdx + 1} (${name})</a></li>`;
+        files.push({ file, name });
+        sideHtml += `<li><a href="${fileLink(file)}">Plik ${fIdx + 1} (${name})</a></li>`;
       }
 
       if (spec.notes) {
@@ -317,16 +368,8 @@ export async function adminNewOrderEmail(order: Order): Promise<EmailPayload> {
     const pFile = item.config.personalizationFile;
     if (pFile && pFile.url) {
       const name = `Pozycja_${posNum}_Personalizacja_${safeName}.${pFile.ext}`;
-      const absoluteUrl = pFile.url.startsWith('/') ? `${siteUrl}${pFile.url}` : pFile.url;
-      if (absoluteUrl.startsWith('https://')) {
-        attachment.push({ url: absoluteUrl, name });
-      } else if (pFile.path) {
-        const buffer = await readLocalFile(pFile.path);
-        if (buffer) {
-          attachment.push({ content: buffer.toString('base64'), name });
-        }
-      }
-      itemHtml += `<li><a href="${absoluteUrl}">Plik personalizacji (${name})</a></li>`;
+      files.push({ file: pFile, name });
+      itemHtml += `<li><a href="${fileLink(pFile)}">Plik personalizacji (${name})</a></li>`;
       hasFiles = true;
     }
 
@@ -350,10 +393,17 @@ export async function adminNewOrderEmail(order: Order): Promise<EmailPayload> {
     }
   }
 
+  const attachment = await buildAttachments([...files, ...previews]);
+  const missing = files.length + previews.length - attachment.length;
+
   const filesSection = filesHtml
     ? `<div style="margin-top:32px;border-top:1px solid #dcd8cc;padding-top:16px;">
          <h3 style="margin:0 0 8px;">Pliki do zamówienia (nadruki / personalizacja)</h3>
-         <p style="font-size:13px;color:#575e6e;margin-bottom:16px;">Pliki zostały dołączone jako załączniki do tego e-maila. W przypadku bardzo dużych plików lub problemów z załącznikami, użyj poniższych bezpiecznych linków do bezpośredniego pobrania z serwera.</p>
+         <p style="font-size:13px;color:#575e6e;margin-bottom:16px;">${
+           missing > 0
+             ? `<strong>Nie wszystkie pliki zmieściły się w załącznikach (brakuje: ${missing}).</strong> Prosimy pobrać je z linków poniżej.`
+             : 'Pliki są w załącznikach i pod linkami poniżej.'
+         } Linki działają 7 dni, później pliki są w panelu administracyjnym, w szczegółach zamówienia.</p>
          ${filesHtml}
        </div>`
     : '';

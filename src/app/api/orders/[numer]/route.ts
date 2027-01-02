@@ -6,6 +6,7 @@ import { deleteOrder, getOrder, updateOrder } from '@/lib/store';
 import { paymentConfirmedEmail, sendEmail } from '@/lib/brevo';
 import { isValidDay, warsawDay } from '@/lib/dates';
 import { baseLinkerState, customerView } from '@/lib/orders';
+import { withFreshFileUrls } from '@/lib/storage';
 import type { Order } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -33,7 +34,8 @@ export async function GET(
     return NextResponse.json({ error: 'Brak dostępu do tego zamówienia.' }, { status: 403 });
   }
 
-  return NextResponse.json({ order: user?.role === 'admin' ? order : customerView(order) });
+  const fresh = await withFreshFileUrls(order);
+  return NextResponse.json({ order: user?.role === 'admin' ? fresh : customerView(fresh) });
 }
 
 interface PatchBody {
@@ -119,7 +121,7 @@ export async function PATCH(
   if (updated && patch.paymentStatus && isBaseLinkerConfigured && baseLinkerState(updated) === 'wplata') {
     updated = await syncPayment(updated);
   }
-  return NextResponse.json({ order: updated });
+  return NextResponse.json({ order: updated && (await withFreshFileUrls(updated)) });
 }
 
 /** DELETE — trwałe usunięcie zamówienia, wyłącznie dla roli admin. */

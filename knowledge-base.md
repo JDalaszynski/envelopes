@@ -20,7 +20,8 @@ Sklep charakteryzuje się precyzyjną, zwartą i wysoce przewidywalną ofertą. 
     *   Personalizacja/adresowanie (+2,99 zł/szt.)
 *   **Zasady minimalnego zamówienia (MOQ):**
     *   Od 10 sztuk dla kopert z nadrukiem/personalizacją (optymalizacja kosztów przygotowania).
-    *   Od 10 sztuk dla kopert gładkich — od 12 października 2026 (wcześniej od 1 sztuki). Minimum dotyczy pozycji zamówienia, czyli jednego koloru; pojedynczych kopert sklep nie sprzedaje.
+    *   Od 10 sztuk dla kopert gładkich — od 12 października 2026 (wcześniej od 1 sztuki). Minimum dotyczy pozycji zamówienia, czyli jednego koloru.
+    *   Od 1 sztuki każdego wzoru dla koperty indywidualnej, projektowanej samodzielnie w konfiguratorze (`/koperta-indywidualna`) — od 30 grudnia 2026.
 *   **Czas:** Zamówienia gładkich kopert wysyłane są w **2 dni robocze**. Przy nadruku standardowa wysyłka to 5 dni roboczych, z możliwością ekspresu (2 dni) za dopłatą +1,60 zł/szt. Koszt dostawy to stałe 19,99 zł.
 
 ---

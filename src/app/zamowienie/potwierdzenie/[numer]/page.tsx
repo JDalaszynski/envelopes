@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { ItemThumb } from '@/components/ui/ItemThumb';
 import { PurchaseEvent } from '@/components/analytics/PurchaseEvent';
 import { getOrder } from '@/lib/store';
-import { formatDate, formatPrice } from '@/lib/pricing';
+import { designLabel } from '@/lib/individual/design';
+import { formatDate, formatPrice, formatPriceLines } from '@/lib/pricing';
 import {
   BANK_TRANSFER_DETAILS,
   isDeferredInvoice,
@@ -83,7 +84,10 @@ export default async function ConfirmationPage({
               </a>
             </div>
             <p className="notice" style={{ marginTop: 'var(--space-5)' }}>
-              Czekamy na zaksięgowanie wpłaty — druk ruszy dopiero po jej otrzymaniu (lub po ewentualnym zaakceptowaniu projektów przed drukiem).
+              Czekamy na zaksięgowanie wpłaty — druk ruszy dopiero po jej otrzymaniu
+              {order.requiresVisualization &&
+                ' (lub po ewentualnym zaakceptowaniu projektów przed drukiem)'}
+              .
             </p>
           </div>
         )}
@@ -123,21 +127,17 @@ export default async function ConfirmationPage({
               style={{ gap: 'var(--space-4)', alignItems: 'flex-start', marginBottom: 'var(--space-4)' }}
             >
               <div style={{ width: 96, flexShrink: 0 }}>
-                <EnvelopePlaceholder
-                  format={item.config.format}
-                  colorId={item.config.color}
-                  ratio="photo"
-                  size="sm"
-                  hideCaption
-                  hasPrint={item.config.print}
-                  hasPersonalization={item.config.personalization}
-                  hasFlapPrint={item.config.backPrint}
-                />
+                <ItemThumb item={item} />
               </div>
               <div style={{ flex: 1, minWidth: 200 }}>
                 <strong>{item.name}</strong>
+                {item.config.design && (
+                  <p className="small muted" style={{ margin: 0 }}>
+                    Wzór: {designLabel(item.config.design)}
+                  </p>
+                )}
                 <p className="mono-sm muted" style={{ margin: 0 }}>
-                  {item.price.quantity} szt. × {formatPrice(item.price.unitTotal)}
+                  {formatPriceLines(item.price)}
                 </p>
               </div>
               <span className="mono">{formatPrice(item.price.gross)}</span>

@@ -93,7 +93,7 @@ Nowa strona ma **co najmniej 3 linki przychodzące w dniu publikacji**, w tym li
 - Pierwszy ekran odpowiada na `potrzeba` językiem osoby z `odbiorca`.
 - TOFU: jeden przycisk w środku i jeden na końcu. MOFU: po tabeli i na końcu. BOFU: w pierwszym ekranie, po tabeli i na końcu.
 - Link do konfiguratora ustawia kolor i usługę z tematu. CTA na DL, C6 (`?format=C6`) i K4 (`?format=K4`). W C6 jest 15 kolorów, w K4 17: lista z `colorsInFormat('C6')` i `colorsInFormat('K4')`, nie z pamięci.
-- „Od 10 sztuk” pada przed przyciskiem. Gość z jednym prezentem dowiaduje się o minimum ze strony, nie z koszyka.
+- „Od 10 sztuk” pada przed przyciskiem. Gość z jednym prezentem dowiaduje się o minimum ze strony, nie z koszyka, i dostaje link do koperty indywidualnej od 1 sztuki (`/koperta-indywidualna`).
 - Strona nie odpowiada na intencję innej strony. Wspólny temat oddaje linkiem.
 
 **SEO**

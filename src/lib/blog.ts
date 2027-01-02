@@ -240,6 +240,19 @@ const PRINT_ORDER_BASE = {
 /** Rachunek dla jednej koperty DL z nadrukiem — stawka jednostkowa. */
 const PRINTED_UNIT = calculatePrice({ ...PRINT_ORDER_BASE, quantity: 1 });
 
+/**
+ * Koperta indywidualna, projektowana samodzielnie od 1 sztuki: cena pierwszej
+ * sztuki z nadrukiem po jednej stronie. Każda kolejna sztuka DL tego samego
+ * wzoru kosztuje tyle co koperta z serii (`PRINTED_UNIT`).
+ */
+const SINGLE_FIRST = DEFAULT_PRICING.individual.first;
+
+/** Do ilu sztuk DL koperta indywidualna wychodzi taniej niż najmniejsza seria. */
+const SMALLEST_PRINTED_SERIES = round2(PRINTED_UNIT.unitTotal * DEFAULT_PRICING.moqWithPrint);
+const SINGLE_CHEAPER_UP_TO = Math.floor(
+  (SMALLEST_PRINTED_SERIES - SINGLE_FIRST) / PRINTED_UNIT.unitTotal + 1
+);
+
 /** Koperta DL z nadrukiem na przodzie i na zamknięciu — jedna sztuka. */
 const PRINTED_BOTH_SIDES_UNIT = calculatePrice({
   ...PRINT_ORDER_BASE,
@@ -1393,7 +1406,8 @@ const POSTS: BlogPost[] = [
        na zamknięciu w pierwszej sekcji */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
     /* 22 grudnia 2026: ekspres 1,60 zł zamiast 1,50 zł */
-    updated: '2026-12-22',
+    /* 30 grudnia: akapit o kopercie indywidualnej od 1 sztuki */
+    updated: '2026-12-30',
     readingMinutes: 6,
     colorId: 'eko',
     format: 'DL',
@@ -1552,6 +1566,7 @@ const POSTS: BlogPost[] = [
              mniejszego nakładu należą do poz. 46, więc wpis kosztowy do niej
              odsyła zamiast powtarzać jej treść. */
           `Jeden próg trzeba sprawdzić przed liczeniem. Każda pozycja zamówienia zaczyna się od ${DEFAULT_PRICING.moqWithPrint} sztuk przy nadruku i od ${DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku. Skąd bierze się ten próg, tłumaczymy w poradniku [dlaczego koperty z nadrukiem są od ${DEFAULT_PRICING.moqWithPrint} sztuk](/blog/dlaczego-koperty-z-nadrukiem-od-10-sztuk).`,
+          `Osobno liczy się [kopertę indywidualną](/koperta-indywidualna), którą projektują Państwo sami od 1 sztuki. Pierwsza koperta DL z nadrukiem po jednej stronie kosztuje ${formatPrice(SINGLE_FIRST)} brutto, a każda kolejna z tym samym projektem ${formatPrice(PRINTED_UNIT.unitTotal)}. Dostawa także jest jedna.`,
           'Konfigurator na stronie głównej wykonuje to działanie na bieżąco. Po wpisaniu ilości i włączeniu nadruku podsumowanie pokazuje kwotę brutto, netto oraz koszt dostawy — zanim cokolwiek trafi do koszyka i zanim podadzą Państwo jakiekolwiek dane.',
         ],
       },
@@ -3204,7 +3219,8 @@ const POSTS: BlogPost[] = [
     date: '2026-09-14',
     /* Akapit o wydarzeniach kameralnych (poz. 25) i grupach szkoleniowych (poz. 27) */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    /* 30 grudnia: koperta indywidualna od 1 sztuki jako pierwsza droga przy małej liczbie */
+    updated: '2026-12-30',
     readingMinutes: 6,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -3302,15 +3318,22 @@ const POSTS: BlogPost[] = [
         id: 'mniej-niz-minimum',
         heading: `Co zrobić, gdy potrzebują Państwo mniej niż ${DEFAULT_PRICING.moqWithPrint} kopert`,
         paragraphs: [
-          `Mniejszej liczby nie da się zamówić w żadnym wariancie: koperty gładkie też zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze. Zostają trzy drogi. Pierwszą jest koperta gładka w tym samym papierze i kolorze co wersja z nadrukiem. Minimum jest takie samo, ale wysyłamy ją szybciej, bo nie przechodzi przez produkcję ani przez akceptację wizualizacji, a zapas bez nadruku przyda się do każdej korespondencji. Ten sam odcień wybiorą Państwo w [palecie kolorów kopert ozdobnych](/#kolory).`,
-          'Drugą drogą jest zamówienie pełnej serii i zostawienie zapasu. Logo firmowe nie zmienia się co miesiąc, więc nadrukowana koperta nie traci ważności — inaczej niż nadruk z datą wydarzenia, który zestarzeje się razem z nim.',
-          'Trzecia droga to połączenie potrzeb. Jeśli w tym samym miesiącu wychodzą pisma do klientów, jedno zaproszenie i komplet dokumentów, to jest to jedna seria kopert z logo, a nie trzy osobne zamówienia.',
+          `Kopertę z nadrukiem w liczbie od 1 sztuki projektują Państwo sami, w [konfiguratorze koperty indywidualnej](/koperta-indywidualna). Logo, tekst albo zdjęcie ustawia się na podglądzie, a projekt akceptuje, dodając kopertę do koszyka. Odpada więc wizualizacja od grafika, czyli jedna z czynności, z których bierze się próg.`,
+          `Pierwsza taka koperta DL z nadrukiem po jednej stronie kosztuje ${formatPrice(SINGLE_FIRST)} brutto, a każda kolejna z tym samym projektem ${formatPrice(PRINTED_UNIT.unitTotal)}. Do ${SINGLE_CHEAPER_UP_TO} sztuk wychodzi to taniej niż najmniejsza seria z nadrukiem za ${formatPrice(SMALLEST_PRINTED_SERIES)}. Przy większej liczbie lepiej zamówić od razu ${DEFAULT_PRICING.moqWithPrint} kopert.`,
+          `Drugą drogą jest koperta gładka w tym samym papierze i kolorze co wersja z nadrukiem. Zamawia się ją od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze i wysyłamy ją szybciej, bo nie przechodzi przez produkcję, a zapas bez nadruku przyda się do każdej korespondencji. Ten sam odcień wybiorą Państwo w [palecie kolorów kopert ozdobnych](/#kolory).`,
+          'Trzecią drogą jest zamówienie pełnej serii i zostawienie zapasu. Logo firmowe nie zmienia się co miesiąc, więc nadrukowana koperta nie traci ważności — inaczej niż nadruk z datą wydarzenia, który zestarzeje się razem z nim.',
+          'Czwarta droga to połączenie potrzeb. Jeśli w tym samym miesiącu wychodzą pisma do klientów, jedno zaproszenie i komplet dokumentów, to jest to jedna seria kopert z logo, a nie trzy osobne zamówienia.',
           'Wydarzenia kameralne mieszczą się w minimum najczęściej: kolacja branżowa, śniadanie prasowe i spotkanie zarządu mają listy gości krótsze niż nakłady przyjęte w drukarniach. Jak planuje się taką wysyłkę, pokazuje strona [koperty na zaproszenia firmowe](/koperty-dla-agencji-eventowych). Podobnie edycje kursów i szkoleń liczą często kilkunastu absolwentów — zasady zamawiania krótkich partii pod poszczególne grupy zebraliśmy na stronie [koperty na certyfikaty](/koperty-na-certyfikaty).',
         ],
         table: {
           caption: 'Rozwiązania, gdy potrzeba mniej kopert niż wynosi minimalny nakład',
           head: ['Sytuacja', 'Rozwiązanie', 'Na co zwrócić uwagę'],
           rows: [
+            [
+              'Jedna koperta albo kilka z tym samym projektem',
+              'Koperta indywidualna od 1 sztuki, projektowana samodzielnie',
+              'Projekt akceptują Państwo na podglądzie, więc pisownię i układ trzeba sprawdzić przed zamówieniem',
+            ],
             [
               'Kilka kopert do pojedynczych odbiorców',
               `Koperty gładkie od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, dane nadawcy dopisane odręcznie; reszta zostaje jako zapas`,
@@ -3383,7 +3406,8 @@ const POSTS: BlogPost[] = [
        - wobec poz. 16 (terminy): liczba dni pada raz, arytmetyka kalendarza
          zostaje w tamtym wpisie;
        - wobec poz. 44 (pieniądze na ślub) i klastra K7: gość weselny
-         z jedną kopertą dostaje jeden akapit bez doboru koloru, bony
+         z jedną kopertą dostaje jeden akapit bez doboru koloru (od
+         30 grudnia 2026 także kopertę indywidualną od 1 sztuki), bony
          i vouchery nie występują. Od 8 października 2026 ten akapit
          odsyła do wpisu poz. 44, który dobór koloru opisuje.
        `FAQPage` zostaje na filarach — wpis nie dostaje własnego. */
@@ -3394,12 +3418,13 @@ const POSTS: BlogPost[] = [
     title: 'Personalizowana koperta na pieniądze — kiedy warto',
     /* Lead zasila `description`. Jeden konkret — próg, od którego usługa
        w ogóle wchodzi w grę — i jedna odpowiedź dla pojedynczego prezentu. */
-    lead: `Personalizowana koperta na pieniądze opłaca się od ${DEFAULT_PRICING.moqWithPrint} kopert z różnymi imionami: premie, nagrody, prezenty rodzinne. Do jednego prezentu wystarczy gładka.`,
+    lead: `Personalizowana koperta na pieniądze: od ${DEFAULT_PRICING.moqWithPrint} sztuk z imionami z listy na premie i nagrody albo jedna z własnym projektem. Podpowiadamy, kiedy warto.`,
     category: 'Poradniki',
     date: '2026-09-24',
     /* Odnośnik do poz. 44 w sekcji o prezentach rodzinnych */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-10-12',
+    /* 30 grudnia: koperta indywidualna od 1 sztuki przy jednym prezencie */
+    updated: '2026-12-30',
     readingMinutes: 6,
     colorId: 'matcha',
     format: 'DL',
@@ -3423,13 +3448,13 @@ const POSTS: BlogPost[] = [
       'koperty na nagrody pieniężne',
     ],
     intro:
-      'Personalizowana koperta na pieniądze to koperta z imieniem obdarowanego wydrukowanym na przedniej ściance — innym na każdej sztuce z serii. Opłaca się wtedy, gdy wręczają Państwo naraz wiele kopert różnym osobom: premie, nagrody albo prezenty dla całej rodziny. Przy pojedynczym prezencie szybciej i taniej wychodzi koperta gładka podpisana odręcznie. Poniżej liczymy dopłatę dla typowych serii i pokazujemy, co zrobić, gdy obdarowanych jest mniej.',
+      'Personalizowana koperta na pieniądze to koperta z imieniem obdarowanego wydrukowanym na przedniej ściance — innym na każdej sztuce z serii. Opłaca się wtedy, gdy wręczają Państwo naraz wiele kopert różnym osobom: premie, nagrody albo prezenty dla całej rodziny. Przy pojedynczym prezencie imię i życzenia dodają Państwo sami, na kopercie indywidualnej od 1 sztuki, albo podpisują odręcznie kopertę gładką. Poniżej liczymy dopłatę dla typowych serii i pokazujemy, co zrobić, gdy obdarowanych jest mniej.',
     sections: [
       {
         id: 'kiedy-sie-oplaca',
         heading: 'Kiedy personalizowana koperta na pieniądze się opłaca',
         paragraphs: [
-          `Personalizowana koperta na pieniądze opłaca się, gdy spełnione są trzy warunki naraz: kopert jest co najmniej ${DEFAULT_PRICING.moqWithPrint}, każda trafia do innej osoby, a do dnia wręczenia zostało dość czasu na produkcję. Jeśli brakuje któregokolwiek z nich, lepszym wyborem jest koperta gładka — podpisana odręcznie albo bez napisu.`,
+          `Personalizowana koperta na pieniądze z imieniem z listy opłaca się, gdy spełnione są trzy warunki naraz: kopert jest co najmniej ${DEFAULT_PRICING.moqWithPrint}, każda trafia do innej osoby, a do dnia wręczenia zostało dość czasu na produkcję. Gdy osób jest mniej, zostaje [koperta indywidualna](/koperta-indywidualna) od 1 sztuki, a gdy brakuje czasu, koperta gładka podpisana odręcznie.`,
           'Personalizacja oznacza, że każda koperta z serii dostaje własny tekst: imię obdarowanego, imię z krótką dedykacją albo nazwę roli, np. „Dla Zespołu”. Wspólny napis na wszystkich kopertach to inna usługa — nadruk okolicznościowy. Wychodzi taniej za sztukę, ale wymaga pliku z grafiką napisu.',
           'Kopertę gładką — kolory, banknoty i cenę pojedynczej sztuki — opisujemy na stronie [koperty na pieniądze](/koperty-na-pieniadze). Ten poradnik rozstrzyga tylko jedną sprawę: czy na kopercie ma stanąć imię.',
         ],
@@ -3439,13 +3464,13 @@ const POSTS: BlogPost[] = [
           rows: [
             [
               'Jeden prezent dla jednej osoby',
-              'Koperta gładka, imię dopisane odręcznie',
-              'Personalizację drukujemy od minimalnego nakładu, więc reszta serii zostałaby bez zastosowania',
+              'Koperta indywidualna z imieniem i życzeniami albo gładka, podpisana odręcznie',
+              `Kopertę indywidualną zamawia się od 1 sztuki, a personalizację z listy od ${DEFAULT_PRICING.moqWithPrint}`,
             ],
             [
               'Kilka osób, ta sama okazja',
-              'Koperty gładkie albo seria dopełniona do minimum',
-              'Dopełnienie ma sens, gdy te same osoby dostaną koperty także przy kolejnej okazji',
+              'Koperty indywidualne, gładkie albo seria dopełniona do minimum',
+              'Każde imię na kopercie indywidualnej to osobny projekt. Dopełnienie serii ma sens, gdy te same osoby dostaną koperty także przy kolejnej okazji',
             ],
             [
               `${DEFAULT_PRICING.moqWithPrint} i więcej osób naraz`,
@@ -3494,9 +3519,10 @@ const POSTS: BlogPost[] = [
         id: 'mniej-niz-minimum',
         heading: `Co zrobić, gdy obdarowanych jest mniej niż ${DEFAULT_PRICING.moqWithPrint}`,
         paragraphs: [
-          `Przy kilku obdarowanych najprostsza jest koperta gładka z imieniem dopisanym odręcznie. Minimum jest takie samo — ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze — ale nie potrzeba listy imion, a koperty wysyłamy szybciej, bo nie przechodzą przez produkcję ani akceptację wizualizacji. Te, które zostaną, nie mają imienia ani daty, więc czekają na następną okazję. Do podpisu lepiej nadają się papiery matowe: na perłowym i metalicznym tusz schnie wolniej i łatwo go rozmazać. Gotowe formuły podaje poradnik [jak podpisać kopertę](/blog/jak-podpisac-koperte).`,
-          'Drugą drogą jest dopełnienie serii kopertami na kolejną okazję. Koperta z samym imieniem nie ma daty, więc ta sama osoba może dostać dwie — jedną na święta, drugą na urodziny. Na liście wystarczy wpisać to imię dwa razy, bo jeden wiersz to zawsze jedna koperta.',
-          `Progu nie da się obejść dopłatą. Wynika z pracy wykonywanej przed drukiem — sprawdzenia listy i wizualizacji do akceptacji — która wygląda tak samo przy pięciu i przy pięćdziesięciu kopertach. Uzasadnienie rozpisujemy w poradniku [dlaczego koperty z nadrukiem są od ${DEFAULT_PRICING.moqWithPrint} sztuk](/blog/dlaczego-koperty-z-nadrukiem-od-10-sztuk).`,
+          `Kopertę dla jednej osoby projektują Państwo sami w [konfiguratorze koperty indywidualnej](/koperta-indywidualna): imię, życzenia albo zdjęcie, od 1 sztuki. Koperta DL z nadrukiem po jednej stronie kosztuje ${formatPrice(SINGLE_FIRST)} brutto, a każdy następny projekt w tym samym zamówieniu, na przykład z innym imieniem, jest tańszy o ${formatPrice(DEFAULT_PRICING.individual.nextDesignDiscount)}. Projekt akceptuje się na podglądzie, więc produkcja nie czeka na wizualizację.`,
+          `Drugą drogą jest koperta gładka z imieniem dopisanym odręcznie. Zamawia się ją od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze i wysyłamy ją szybciej, bo nie przechodzi przez produkcję. Te, które zostaną, nie mają imienia ani daty, więc czekają na następną okazję. Do podpisu lepiej nadają się papiery matowe: na perłowym i metalicznym tusz schnie wolniej i łatwo go rozmazać. Gotowe formuły podaje poradnik [jak podpisać kopertę](/blog/jak-podpisac-koperte).`,
+          'Trzecią drogą jest dopełnienie serii kopertami na kolejną okazję. Koperta z samym imieniem nie ma daty, więc ta sama osoba może dostać dwie — jedną na święta, drugą na urodziny. Na liście wystarczy wpisać to imię dwa razy, bo jeden wiersz to zawsze jedna koperta.',
+          `Próg przy imionach z listy wynika z pracy wykonywanej przed drukiem — sprawdzenia listy i wizualizacji do akceptacji — która wygląda tak samo przy pięciu i przy pięćdziesięciu kopertach. Uzasadnienie rozpisujemy w poradniku [dlaczego koperty z nadrukiem są od ${DEFAULT_PRICING.moqWithPrint} sztuk](/blog/dlaczego-koperty-z-nadrukiem-od-10-sztuk).`,
         ],
       },
       {
@@ -3544,7 +3570,7 @@ const POSTS: BlogPost[] = [
           'W prezentach rodzinnych personalizacja ma sens po stronie osoby, która wręcza wiele kopert naraz — nie po stronie gościa z jednym prezentem. Typowe przypadki to dziadkowie z kopertami dla wszystkich wnuków na święta albo para młoda, która po weselu rozlicza się z usługodawcami.',
           'Wiersz listy nie musi być imieniem. Para młoda może wpisać role: „Dla Zespołu”, „Dla Pani Fotograf”, „Dla Obsługi Sali”. Drukujemy dokładnie to, co stoi w wierszu, więc zapis warto przejrzeć, zanim zaakceptują Państwo wizualizację.',
           'Dedykacja zaczynająca się od „Dla” wymaga dopełniacza: „Dla Zosi”, a nie „Dla Zosia”. Samo imię i nazwisko zostaje w mianowniku. Zasady zapisu imion i nazwisk zebraliśmy w poradniku [koperty z imieniem i nazwiskiem — lista do nadruku](/blog/koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste).',
-          'Gość weselny personalizacji nie potrzebuje. Koperta gładka w odcieniu dobranym do uroczystości wystarczy — jak ją dobrać do wesela, opisujemy w poradniku [koperty na pieniądze na ślub](/blog/koperty-na-pieniadze-na-slub-format-i-kolor). Imiona pary młodej można dopisać odręcznie albo zostawić kopertę bez napisu.',
+          'Gość weselny listy imion nie potrzebuje. Wystarczy koperta gładka w odcieniu dobranym do uroczystości — jak ją dobrać do wesela, opisujemy w poradniku [koperty na pieniądze na ślub](/blog/koperty-na-pieniadze-na-slub-format-i-kolor). Imiona pary młodej można dopisać odręcznie albo wydrukować na jednej kopercie, projektując ją samodzielnie.',
         ],
       },
       {
@@ -3561,7 +3587,7 @@ const POSTS: BlogPost[] = [
         heading: 'Zanim zamówią Państwo koperty na pieniądze z imionami',
         paragraphs: ['Sześć punktów do sprawdzenia, zanim lista trafi do konfiguratora.'],
         list: [
-          `Kopert z różnymi imionami jest co najmniej ${DEFAULT_PRICING.moqWithPrint} — jeśli mniej, wystarczy koperta gładka albo seria dopełniona o kolejną okazję`,
+          `Kopert z różnymi imionami jest co najmniej ${DEFAULT_PRICING.moqWithPrint} — jeśli mniej, wystarczy koperta indywidualna, koperta gładka albo seria dopełniona o kolejną okazję`,
           'Do dnia wręczenia zostało dość dni roboczych na akceptację wizualizacji, produkcję i dostawę',
           'Jeden wiersz listy to jedna koperta — imię wpisane dwa razy da dwie koperty',
           'Imiona w dedykacji są odmienione („Dla Zosi”), a samo imię i nazwisko zostaje w mianowniku',
@@ -3793,7 +3819,8 @@ const POSTS: BlogPost[] = [
     category: 'Poradniki',
     date: '2026-09-24',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-12-28',
+    /* 30 grudnia: koperta indywidualna od 1 sztuki przy krótkiej liście i dopisanym gościu */
+    updated: '2026-12-30',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -3877,7 +3904,7 @@ const POSTS: BlogPost[] = [
         heading: 'Pełny adres czy samo nazwisko gościa na kopercie',
         paragraphs: [
           'Pełny adres drukujemy na zaproszeniach wysyłanych pocztą albo kurierem, a samo imię i nazwisko — na zaproszeniach wręczanych gościom osobiście. Wybór zapada w konfiguratorze, zaraz po włączeniu personalizacji, i ustawia kolumny szablonu.',
-          `Często obie sytuacje występują naraz: bliscy dostają zaproszenie do ręki, goście z daleka — pocztą. Jedna pozycja zamówienia ma jeden wariant, więc taką listę składają Państwo jako dwie pozycje, a każda z nich ma minimum ${DEFAULT_PRICING.moqWithPrint} kopert. Grupa mniejsza niż to minimum zostaje przy kopercie gładkiej z nazwiskiem dopisanym odręcznie.`,
+          `Często obie sytuacje występują naraz: bliscy dostają zaproszenie do ręki, goście z daleka — pocztą. Jedna pozycja zamówienia ma jeden wariant, więc taką listę składają Państwo jako dwie pozycje, a każda z nich ma minimum ${DEFAULT_PRICING.moqWithPrint} kopert. Przy grupie mniejszej niż to minimum zostają koperty gładkie z nazwiskiem dopisanym odręcznie albo [koperty indywidualne](/koperta-indywidualna), projektowane pojedynczo od 1 sztuki.`,
           'Sposób przekazania danych — wpisanie w konfiguratorze albo arkusz — rozstrzyga poradnik [adresowanie kopert z arkusza czy ręcznie](/blog/adresowanie-kopert-z-arkusza-czy-recznie). Lista gości zwykle istnieje już w pliku, a wtedy ten poradnik wskazuje arkusz.',
         ],
         table: {
@@ -3976,7 +4003,7 @@ const POSTS: BlogPost[] = [
         heading: 'Kiedy wystarczy koperta gładka i podpis odręczny',
         paragraphs: [
           `Koperta gładka z podpisem odręcznym wystarcza, gdy lista gości dopiero się zmienia albo gdy zaproszenie ma wyglądać jak list od bliskiej osoby. Zamawiają ją Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, a wysyłamy w ${workingDaysLabel(DEFAULT_PRICING.leadDaysPlain)}, bo nie przechodzi przez produkcję ani akceptację wizualizacji.`,
-          'Zapasem kopert gładkich najłatwiej też domknąć listę. Gość dopisany po złożeniu zamówienia nie uzasadnia osobnej serii z personalizacją, bo obowiązuje ją minimum — jego kopertę podpisują Państwo sami. Dlatego do zamówienia z personalizacją warto od razu dodać pozycję kopert gładkich w tym samym odcieniu.',
+          'Zapasem kopert gładkich najłatwiej też domknąć listę. Gość dopisany po złożeniu zamówienia nie uzasadnia osobnej serii z personalizacją, bo obowiązuje ją minimum. Jego kopertę podpisują Państwo sami albo projektują pojedynczo, jako kopertę indywidualną. Dlatego do zamówienia z personalizacją warto od razu dodać pozycję kopert gładkich w tym samym odcieniu.',
         ],
       },
       {
@@ -4484,7 +4511,8 @@ const POSTS: BlogPost[] = [
     date: '2026-10-08',
     /* Złoty wrócił do sprzedaży — z tabeli kolorów zniknął status z katalogu */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
-    updated: '2026-12-28',
+    /* 30 grudnia: pytanie o jedną kopertę z nadrukiem, koperta indywidualna od 1 sztuki */
+    updated: '2026-12-30',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -4493,8 +4521,8 @@ const POSTS: BlogPost[] = [
        pieniężny na weselu. Jest też okładką poz. 43 — kadrów ślubnych nie ma
        więcej, a żaden inny nie pasuje do tematu. Do wymiany, gdy w katalogu
        pojawi się drugie zdjęcie. Sekcja `podpis` mówi, że napis na zdjęciu
-       jest przykładowym nadrukiem, którego gość z jedną kopertą nie zamówi
-       (nadruk wymaga minimum), więc zdjęcie nie obiecuje usługi. */
+       jest przykładowym nadrukiem, a jedną kopertę z takim napisem gość
+       projektuje sam (koperta indywidualna od 1 sztuki). */
     showcaseFile: 'biala-perlowa-koperta-dl-nadruk-w-dniu-slubu',
     imageVariant: 'nadruk',
     ogImageSlug: 'blog-koperty-na-pieniadze-na-slub',
@@ -4572,7 +4600,7 @@ const POSTS: BlogPost[] = [
           'Bezpieczniej podpisać kartkę z życzeniami w środku, a na kopercie zostawić najwyżej krótką formułę, na przykład „Dla Pary Młodej”. Zwyczaj nie jest jednolity: część poradników zaleca podpis na kopercie, część wyłącznie na kartce.',
           'Powód jest praktyczny. Koperta trafia do skrzynki razem z wieloma innymi, a para otwiera ją później, więc podpis musi zostać z prezentem. Kartka z podpisem zostaje z nim nawet wtedy, gdy koperta zostanie wyrzucona.',
           'Gdy chcą Państwo podpisać także kopertę, najlepszy jest odcień jasny i matowy. Pismo warto wypróbować najpierw na wewnętrznej stronie klapki. Formuły na inne uroczystości zebraliśmy w poradniku [jak podpisać kopertę](/blog/jak-podpisac-koperte).',
-          `Zdjęcie otwierające ten poradnik pokazuje kopertę DL ${WEDDING_COVER_COLOR.name} z przykładowym nadrukiem „W dniu Ślubu” pismem odręcznym. Nadruk zamawia się od ${DEFAULT_PRICING.moqWithPrint} sztuk z tym samym napisem i dopiero po akceptacji wizualizacji, więc gość z jednym prezentem zostaje przy kopertach gładkich, a własne słowa pisze na kartce. Kiedy imię na kopercie się opłaca, liczymy w poradniku [personalizowana koperta na pieniądze](/blog/personalizowana-koperta-na-pieniadze-kiedy-warto).`,
+          `Zdjęcie otwierające ten poradnik pokazuje kopertę DL ${WEDDING_COVER_COLOR.name} z przykładowym nadrukiem „W dniu Ślubu” pismem odręcznym. Jedną kopertę z takim napisem, z imionami pary albo ze zdjęciem zaprojektują Państwo sami w [konfiguratorze koperty indywidualnej](/koperta-indywidualna). Seria z tym samym napisem na każdej kopercie zaczyna się od ${DEFAULT_PRICING.moqWithPrint} sztuk. Kiedy imię na kopercie się opłaca, liczymy w poradniku [personalizowana koperta na pieniądze](/blog/personalizowana-koperta-na-pieniadze-kiedy-warto).`,
         ],
       },
       {
@@ -4581,6 +4609,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           `Koperta gładka na ślub kosztuje ${formatPrice(WEDDING_UNIT_PRICE)} brutto za sztukę, niezależnie od odcienia. Zamawia się ją od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, więc najmniejsze zamówienie to ${formatPrice(WEDDING_MONEY_ORDERS[0].envelopes)} brutto, a dostawę kurierem za ${formatPrice(DELIVERY_COST)} naliczamy raz na całe zamówienie. Tabela pokazuje trzy typowe zamówienia.`,
           `Jedno wesele nie zużyje ${DEFAULT_PRICING.moqWithoutPrint} kopert. Pozostałe przydają się na kolejne wesela, komunie i chrzciny, bo koperta gładka nie ma daty ani napisu, albo dzieli się je z rodziną, która idzie na tę samą uroczystość. Drugi odcień to osobna pozycja, również od ${DEFAULT_PRICING.moqWithoutPrint} sztuk; dostawa pozostaje jedna.`,
+          `Gość, który potrzebuje dokładnie jednej koperty, może ją zaprojektować. Koperta indywidualna DL z nadrukiem po jednej stronie kosztuje ${formatPrice(SINGLE_FIRST)} brutto bez dostawy.`,
         ],
         table: {
           caption:
@@ -4609,9 +4638,9 @@ const POSTS: BlogPost[] = [
           'Odcień pasuje do zaproszenia albo do stylu wesela i jest dostępny w katalogu',
           'Kartka z życzeniami ma format DL albo A6 — kartka kwadratowa i A5 nie wejdą do koperty DL',
           'Podpis stoi na kartce w środku; jeśli ma stanąć na kopercie, odcień jest jasny i matowy',
-          `Koperty zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze — reszta zostaje na kolejne uroczystości`,
+          `Koperty gładkie zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, a jedną kopertę z nadrukiem projektuje się samodzielnie`,
           'Do dnia wesela zostało dość dni roboczych na wysyłkę i dostawę, z zapasem na włożenie kartki',
-          'Zamawiają Państwo koperty gładkie — nadruk i personalizacja wydłużają realizację o akceptację wizualizacji',
+          'Przy krótkim terminie wybierają Państwo koperty gładkie, bo druk wydłuża realizację',
         ],
       },
     ],
@@ -4619,7 +4648,8 @@ const POSTS: BlogPost[] = [
        detaliczny szuka koperty „na już", więc liczba dni stoi przed CTA. */
     cta: `Konfigurator otworzy się z formatem DL i kolorem ${WEDDING_COVER_COLOR.name}. Koperty gładkie zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, a wysyłamy je w ${workingDaysLabel(DEFAULT_PRICING.leadDaysPlain)} od wpłaty.`,
     /* Preselekcja koloru zgodna z pillarem K8 i ze zdjęciem otwierającym.
-       Bez usługi: gość weselny zostaje przy gładkiej (sekcja `podpis`). */
+       Bez usługi: przycisk prowadzi do kopert gładkich, a jedną kopertę
+       z nadrukiem opisują sekcje `podpis` i `koszt`. */
     ctaConfigure: {
       label: 'Wybierz kopertę na pieniądze na ślub',
       format: 'DL',
@@ -4645,7 +4675,7 @@ const POSTS: BlogPost[] = [
         },
         {
           question: 'Czy można zamówić kopertę z napisem „W dniu Ślubu” dla jednego gościa?',
-          answer: `Jednej nie. Minimalna ilość to ${DEFAULT_PRICING.moqWithPrint} sztuk przy nadruku i ${DEFAULT_PRICING.moqWithoutPrint} sztuk przy kopertach gładkich. Gość z jednym prezentem zamawia zwykle koperty gładkie: wysyłamy je w ${workingDaysLabel(DEFAULT_PRICING.leadDaysPlain)}, bez pliku i bez akceptacji wizualizacji, a życzenia i podpis wpisuje się na kartce. Nadruk okolicznościowy ma sens przy serii kopert, które wręcza się razem.`,
+          answer: `Tak. Napis, imiona pary albo zdjęcie dodają Państwo sami w konfiguratorze koperty indywidualnej („Zaprojektuj własną” w menu). Jedna koperta DL z nadrukiem po jednej stronie kosztuje ${formatPrice(DEFAULT_PRICING.individual.first)} brutto bez dostawy. W serii, z tym samym napisem na każdej kopercie, nadruk zamawia się od ${DEFAULT_PRICING.moqWithPrint} sztuk. Koperty gładkie, do podpisania odręcznie, także od ${DEFAULT_PRICING.moqWithoutPrint} sztuk.`,
         },
         {
           question: 'Czy koperty na ślub są dostępne w formacie C6?',
@@ -4677,6 +4707,8 @@ const POSTS: BlogPost[] = [
     lead: 'Jak podpisać kopertę z prezentem: gotowe wzory na komunię, chrzest, urodziny i dla księdza, miejsce podpisu i to, czym pisać na ciemnym papierze.',
     category: 'Poradniki',
     date: '2026-12-22',
+    /* Odnośnik do konfiguratora jednej koperty z napisem */
+    updated: '2026-12-31',
     readingMinutes: 7,
     /* Bez `showcaseFile`: okładką jest zdjęcie katalogowe Ecru, czyli papieru,
        na którym da się pisać i z którym otwiera się konfigurator. Kadry
@@ -4805,6 +4837,7 @@ const POSTS: BlogPost[] = [
         paragraphs: [
           'Na jasnym, matowym papierze pisze zwykły długopis albo cienkopis. Na papierze perłowym i metalicznym tusz schnie wolniej i łatwo go rozmazać, a na ciemnym długopisu nie widać. Dlatego kopertę do podpisania najpierw wybiera się po kolorze, a dopiero potem szuka pisaka.',
           'Przed podpisaniem warto zrobić próbę na wewnętrznej stronie klapki: jedna kreska, minuta przerwy i przetarcie palcem. Tabela opisuje papiery z oferty Envelopes. Na kopercie innego producenta ten sam pisak może zachować się inaczej.',
+          'Napis nie musi być odręczny. Kto chce mieć imię i życzenia także na czarnej albo granatowej kopercie, może wydrukować je na jednej sztuce: [zaprojektuj kopertę z własnym napisem](/koperta-indywidualna) prowadzi do konfiguratora z podglądem 3D.',
           `Szczegóły podają strony kolorów: [Ecru](${colorPath('ecru')}), [Czarny](${colorPath('czarny')}) i [Srebrna Perłowa](${colorPath('srebrna-perlowa')}). Kopertę, na której da się pisać długopisem, [wybiorą Państwo w konfiguratorze](/?format=DL&kolor=ecru#konfigurator), od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
         ],
         table: {
@@ -4864,7 +4897,7 @@ const POSTS: BlogPost[] = [
     ],
     /* Minimum nad przyciskiem (decyzja nr 4 w pliku agenta): gość z jednym
        prezentem dowiaduje się o nim tutaj, a nie w koszyku. */
-    cta: `Koperta Ecru jest jasna i matowa, więc podpiszą ją Państwo zwykłym długopisem. Najmniejsze zamówienie to ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, czyli zapas na kilka uroczystości.`,
+    cta: `Koperta Ecru jest jasna i matowa, więc podpiszą ją Państwo zwykłym długopisem. Koperty gładkie zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, czyli z zapasem na kilka uroczystości.`,
     ctaConfigure: {
       label: 'Wybierz kopertę, na której da się pisać',
       format: 'DL',
@@ -5066,7 +5099,7 @@ const POSTS: BlogPost[] = [
       },
     ],
     /* Minimum nad przyciskiem (decyzja nr 4 w pliku agenta). */
-    cta: `Pismo A4 złożone na trzy, voucher albo podłużne zaproszenie wejdą do koperty DL, kartka A6 do koperty C6, a kartka kwadratowa do koperty K4. Najmniejsze zamówienie to ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
+    cta: `Pismo A4 złożone na trzy, voucher albo podłużne zaproszenie wejdą do koperty DL, kartka A6 do koperty C6, a kartka kwadratowa do koperty K4. Koperty gładkie i z logo zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.`,
     ctaConfigure: { label: `Zobacz koperty DL w ${DL_COLORS.length} kolorach`, format: 'DL' },
     pillar: { href: '/koperty-dl', anchor: 'koperty DL' },
     faq: {

@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { verifyRequest } from '@/lib/firebase/admin';
 import { getOrder, updateOrder } from '@/lib/store';
 import { sendEmail, visualizationEmail } from '@/lib/brevo';
-import { storeFile } from '@/lib/storage';
+import { storeFile, withFreshFileUrls } from '@/lib/storage';
 import type { VisualizationVersion } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -66,7 +66,11 @@ export async function POST(
 
   if (updated) {
     const result = await sendEmail(visualizationEmail(updated));
-    return NextResponse.json({ order: updated, emailSent: result.sent, emailNote: result.reason });
+    return NextResponse.json({
+      order: await withFreshFileUrls(updated),
+      emailSent: result.sent,
+      emailNote: result.reason,
+    });
   }
 
   return NextResponse.json({ error: 'Nie udało się zapisać wizualizacji.' }, { status: 500 });

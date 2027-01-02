@@ -113,9 +113,11 @@
   align-items: center;
   gap: var(--space-5);
   margin-left: var(--space-4);
+  flex: none;
 }
 
 .nav a {
+  white-space: nowrap;
   font-size: 15px;
   text-decoration: none;
   color: var(--color-ink);
@@ -135,6 +137,42 @@
   color: #fff;
   border-bottom-color: transparent;
   padding: 0 var(--space-4);
+}
+
+/* Koperta od 1 sztuki: zwykły odnośnik z etykietą, bo przycisk w pasku jest
+   jeden. Na wąskim pasku etykieta znika, sama nazwa wystarcza. */
+.nav-tag {
+  margin-left: var(--space-1);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-seal-wash);
+  color: var(--color-seal);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 1080px) {
+  .nav-tag {
+    display: none;
+  }
+
+  .nav {
+    gap: var(--space-4);
+    margin-left: 0;
+  }
+}
+
+/* Z odnośnikiem do panelu pasek ma pięć pozycji i na adres konta brakuje
+   miejsca. Zostaje ikona, pełny adres niesie jej podpowiedź. */
+@media (max-width: 1240px) {
+  .site-header:has(.nav-admin) .account-email {
+    display: none;
+  }
+
+  .site-header:has(.nav-admin) .account-btn {
+    width: 40px;
+    padding: 0;
+  }
 }
 
 /* Wejście do panelu — widoczne tylko dla zalogowanego admina */
@@ -242,6 +280,10 @@
   .header-contact {
     display: none;
   }
+
+  .account-email {
+    max-width: 130px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -305,7 +347,19 @@
   padding: var(--space-4) 0;
 }
 
-.mobile-nav a {
+.mobile-nav-shop {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+.mobile-nav-shop .btn-secondary {
+  background: var(--color-surface);
+}
+
+/* Bez `:not(.btn)` reguła nadpisywała też przyciski i ich tekst stał
+   przy lewej krawędzi. */
+.mobile-nav a:not(.btn) {
   display: block;
   padding: var(--space-3) 0;
   text-decoration: none;
@@ -699,8 +753,8 @@
 .home-hero-cta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
+  align-items: stretch;
+  gap: var(--space-3);
 }
 
 /* Cień w kolorze pieczęci — CTA ma odstawać od papieru, nie krzyczeć. */
@@ -717,9 +771,17 @@
   transform: translateY(-1px) scale(0.98);
 }
 
-.home-hero-note {
-  margin-top: var(--space-4);
-  max-width: 46ch;
+/* Druga droga jest biała i bez cienia: ma być widoczna, ale główny pozostaje
+   przycisk dla firm. Pełne tło, bo pod spodem leży mozaika kopert. */
+.home-hero .btn-secondary,
+.home-hero .btn-secondary:hover:not(:disabled) {
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+.home-hero .btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-seal);
+  color: var(--color-seal);
 }
 
 /* ── Scena z kopertami ──
@@ -868,6 +930,11 @@
 
 .home-fact-link:hover strong,
 .home-fact-link:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-fact-anchor {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1103,9 +1170,10 @@
   gap: var(--space-4);
 }
 
-@media (min-width: 820px) {
+@media (min-width: 721px) {
   .swatch-grid {
-    /* 15, 17 albo 19 kolorów -> 5 kolumn = 3 lub 4 rzędy na desktopie */
+    /* 15, 17 albo 19 kolorów -> 5 kolumn = 3 lub 4 rzędy na desktopie.
+       Dymek w ostatniej kolumnie liczy na tę piątkę (`.swatch:nth-child(5n)`). */
     grid-template-columns: repeat(5, 1fr);
   }
 }
@@ -1225,14 +1293,21 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Pas ma szerokość kafelka, więc dymek zawija się w jego obrębie. Dymek
+   w jednym wierszu wystawał za ostatnią kolumnę i rozpychał całą stronę
+   w poziomie, także gdy był niewidoczny. Na najechanie reaguje tylko „i". */
 .tooltip-wrap {
   position: absolute;
   bottom: 35px;
   left: 4px;
+  right: 4px;
   z-index: 10;
+  pointer-events: none;
 }
 
 .info-icon {
+  position: relative;
+  pointer-events: auto;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -1253,15 +1328,18 @@
 .tooltip-wrap .tooltip-content {
   position: absolute;
   bottom: 100%;
-  left: -2px;
+  left: 0;
+  width: max-content;
+  max-width: 100%;
   margin-bottom: 6px;
   background: var(--color-ink);
   color: #fff;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: var(--radius-md);
   font-size: 13px;
   font-family: var(--font-plex-sans), sans-serif;
-  white-space: nowrap;
+  line-height: 1.35;
+  text-align: left;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -1275,14 +1353,30 @@
   box-shadow: var(--shadow-md);
 }
 
-.tooltip-wrap .tooltip-content::after {
+/* Strzałka wisi przy „i", a nie przy dymku, bo dymek bywa przesunięty. */
+.tooltip-wrap:hover .info-icon::after {
   content: '';
   position: absolute;
-  top: 100%;
-  left: 7px;
+  bottom: calc(100% - 3px);
+  left: 50%;
+  translate: -50% 0;
   border-width: 5px;
   border-style: solid;
   border-color: var(--color-ink) transparent transparent transparent;
+}
+
+/* Na wąskim oknie kafelek ma ok. 115 px i dymek w jego szerokości zasłaniałby
+   całe zdjęcie. Tu wychodzi nad sąsiada, a w ostatniej kolumnie w lewo. */
+@media (max-width: 1000px) {
+  .tooltip-wrap .tooltip-content {
+    width: 194px;
+    max-width: none;
+  }
+
+  .swatch:nth-child(5n) .tooltip-content {
+    left: auto;
+    right: 0;
+  }
 }
 
 .tooltip-wrap .tooltip-content strong {
@@ -2535,6 +2629,7 @@
 }
 
 .file-name {
+  display: block;
   font-family: var(--font-plex-mono), monospace;
   font-size: 13px;
   overflow: hidden;
@@ -4078,4 +4173,51 @@ body:has(.cookie-banner) .sticky-cta {
 .print-spec {
   display: grid;
   gap: var(--space-2);
+}
+
+/* ── Projekt koperty indywidualnej: przód nad zamknięciem ── */
+.design-thumb {
+  display: block;
+  width: 100%;
+  /* Dwie kwadratowe K4 jedna nad drugą byłyby wyższe niż cała pozycja */
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+/* ── Rabat za kolejny wzór koperty indywidualnej ── */
+.design-discount {
+  margin: var(--space-3) 0;
+}
+.design-discount-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(42, 78, 126, 0.16);
+}
+.design-discount-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-success);
+  transition: width var(--duration-seal) var(--ease-standard);
+}
+.design-discount p {
+  margin: var(--space-2) 0 0;
+}
+
+/* ── Przejście z konfiguratora do koperty od 1 sztuki ── */
+.individual-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  max-width: none;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }

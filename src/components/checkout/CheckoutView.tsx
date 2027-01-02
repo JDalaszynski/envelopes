@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTrackView } from '@/components/analytics/useTrackView';
-import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { ItemThumb } from '@/components/ui/ItemThumb';
 import { useCart } from '@/components/providers/CartProvider';
 import { useAuth } from '@/components/providers/AuthProvider';
 import {
@@ -16,8 +16,16 @@ import {
   trackPaymentInfo,
   trackShippingInfo,
 } from '@/lib/analytics';
-import { DEFAULT_PRICING, DELIVERY_COST, formatPrice, needsProduction, round2 } from '@/lib/pricing';
-import { PAYMENT_METHOD_LABEL } from '@/lib/orders';
+import {
+  DEFAULT_PRICING,
+  DELIVERY_COST,
+  formatPrice,
+  formatPriceLines,
+  isIndividual,
+  round2,
+} from '@/lib/pricing';
+import { designLabel } from '@/lib/individual/design';
+import { PAYMENT_METHOD_LABEL, requiresVisualization } from '@/lib/orders';
 import type { CustomerData, PaymentMethod } from '@/lib/types';
 
 const EMPTY_CUSTOMER: CustomerData = {
@@ -195,7 +203,8 @@ export function CheckoutView() {
 
   const gross = round2(itemsGross + DELIVERY_COST);
   const net = round2(gross / (1 + DEFAULT_PRICING.vatRate));
-  const requiresApproval = items.some((i) => needsProduction(i.config));
+  const requiresApproval = requiresVisualization(items);
+  const hasIndividual = items.some((item) => isIndividual(item.config));
 
   /* ── Pomiar ──────────────────────────────────────────────────
      Formularz jest jednym ekranem, więc o tym, dokąd klient dotarł, mówi
@@ -351,7 +360,8 @@ export function CheckoutView() {
               <div>
                 <h2 id="sekcja-kontakt">Dane kontaktowe</h2>
                 <p className="small muted" style={{ margin: 0 }}>
-                  Na ten adres wyślemy potwierdzenie zamówienia i wizualizację do akceptacji.
+                  Na ten adres wyślemy potwierdzenie zamówienia
+                  {hasIndividual && !requiresApproval ? '.' : ' i wizualizację do akceptacji.'}
                 </p>
               </div>
             </header>
@@ -716,23 +726,19 @@ export function CheckoutView() {
             {items.map((item) => (
               <li key={item.id}>
                 <div className="checkout-item-thumb">
-                  <EnvelopePlaceholder
-                    format={item.config.format}
-                    colorId={item.config.color}
-                    ratio="photo"
-                    size="sm"
-                    hideCaption
-                    hasPrint={item.config.print}
-                    hasPersonalization={item.config.personalization}
-                    hasFlapPrint={item.config.backPrint}
-                  />
+                  <ItemThumb item={item} />
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <span className="small" style={{ fontWeight: 600 }}>
                     {item.name}
                   </span>
+                  {item.config.design && (
+                    <span className="small muted" style={{ display: 'block' }}>
+                      Wzór: {designLabel(item.config.design)}
+                    </span>
+                  )}
                   <span className="mono-sm muted" style={{ display: 'block' }}>
-                    {item.price.quantity} szt. × {formatPrice(item.price.unitTotal)}
+                    {formatPriceLines(item.price)}
                   </span>
                 </div>
                 <span className="mono-sm">{formatPrice(item.price.gross)}</span>
@@ -777,6 +783,13 @@ export function CheckoutView() {
                 Zamówienie zawiera nadruk lub personalizację. Po jego złożeniu grafik przygotuje
                 wizualizację i prześle ją e-mailem do akceptacji — produkcja ruszy po zatwierdzeniu
                 projektu.
+              </p>
+            )}
+            {hasIndividual && (
+              <p className="notice notice-seal">
+                Koperty indywidualne drukujemy dokładnie według projektów widocznych powyżej.
+                Składając zamówienie, akceptują Państwo ich wygląd. Osobnej wizualizacji nie
+                wysyłamy.
               </p>
             )}
 

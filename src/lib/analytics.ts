@@ -359,7 +359,12 @@ export function trackViewItem(
 
 /* ── Koszyk ─────────────────────────────────────────────────── */
 
-export type CartSource = 'konfigurator' | 'strona_koloru' | 'ponowne_zamowienie' | 'link_koszyka';
+export type CartSource =
+  | 'konfigurator'
+  | 'koperta_indywidualna'
+  | 'strona_koloru'
+  | 'ponowne_zamowienie'
+  | 'link_koszyka';
 
 const sumGross = (items: CartItem[]) =>
   Math.round(items.reduce((sum, item) => sum + item.price.gross, 0) * 100) / 100;

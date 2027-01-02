@@ -393,8 +393,9 @@ function bezBlokowLinkow(html: string): string {
   return wynik;
 }
 
-/** `/?format=DL&nadruk=1#konfigurator` i `/#konfigurator` to konfigurator; sam `/` to strona główna. */
-const doKonfiguratora = (href: string) => /^\/(?:\?[^#]*)?#konfigurator$/.test(href) || /^\/\?/.test(href);
+/** `/?format=DL&nadruk=1#konfigurator`, `/#konfigurator` i `/koperta-indywidualna` to konfigurator; sam `/` to strona główna. */
+const doKonfiguratora = (href: string) =>
+  /^\/(?:\?[^#]*)?#konfigurator$/.test(href) || /^\/\?/.test(href) || /^\/koperta-indywidualna(?:[?#]|$)/.test(href);
 
 export function czytajHtml(sciezka: string, html: string): StronaHtml {
   const title = tekstZ(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "");

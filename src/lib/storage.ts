@@ -4,7 +4,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
 import { getBucket, getDb } from './firebase/admin';
-import type { UploadedFile } from './types';
+import type { Order, UploadedFile } from './types';
 
 /**
  * Zapis plików: Firebase Storage w produkcji, katalog `.data/uploads`
@@ -56,6 +56,54 @@ async function logUpload(entry: {
   }
 }
 
+/** Podpisany adres pliku w Firebase Storage, ważny 7 dni — pliki nie są publiczne. */
+async function signedUrl(objectPath: string): Promise<string | null> {
+  const bucket = getBucket();
+  if (!bucket) return null;
+  const [url] = await bucket.file(objectPath).getSignedUrl({
+    action: 'read',
+    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
+  });
+  return url;
+}
+
+/**
+ * Zamówienie z nowymi adresami plików. Adres zapisany przy wgrywaniu wygasa po
+ * 7 dniach, a do plików z zamówienia wraca się znacznie później, więc panel
+ * klienta i panel Admina podpisują je przy każdym odczycie.
+ */
+export async function withFreshFileUrls(order: Order): Promise<Order> {
+  if (!getBucket()) return order;
+  const fresh = async <T extends UploadedFile | null | undefined>(file: T): Promise<T> => {
+    /* Adres względny ma plik zapisany awaryjnie poza Firebase — ten nie wygasa */
+    if (!file?.path || file.url?.startsWith('/')) return file;
+    try {
+      return { ...file, url: (await signedUrl(file.path)) ?? file.url };
+    } catch (error) {
+      console.warn('[storage] Nie udało się odświeżyć adresu pliku:', error);
+      return file;
+    }
+  };
+  const items = await Promise.all(
+    order.items.map(async (item) => {
+      const { config } = item;
+      return {
+        ...item,
+        config: {
+          ...config,
+          printFiles: await Promise.all((config.printFiles ?? []).map(fresh)),
+          backPrintFiles: await Promise.all((config.backPrintFiles ?? []).map(fresh)),
+          personalizationFile: await fresh(config.personalizationFile),
+          ...(config.design
+            ? { design: { ...config.design, preview: await fresh(config.design.preview) } }
+            : {}),
+        },
+      };
+    })
+  );
+  return { ...order, items };
+}
+
 export async function storeFile(
   file: File,
   purpose: FilePurpose,
@@ -71,13 +119,10 @@ export async function storeFile(
   const bucket = getBucket();
   if (bucket) {
     try {
-      const blob = bucket.file(objectPath);
-      await blob.save(buffer, { contentType: file.type || 'application/octet-stream' });
-      // Podpisany URL ważny 7 dni — pliki nie są publiczne
-      const [url] = await blob.getSignedUrl({
-        action: 'read',
-        expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
-      });
+      await bucket
+        .file(objectPath)
+        .save(buffer, { contentType: file.type || 'application/octet-stream' });
+      const url = (await signedUrl(objectPath)) ?? '';
       await logUpload({
         id,
         purpose,

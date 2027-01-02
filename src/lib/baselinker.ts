@@ -3,7 +3,15 @@ import 'server-only';
 import { COLOR_MAP, personalizationScope } from './catalog';
 import { orderPaidDay } from './dates';
 import { baseLinkerState } from './orders';
-import { DEFAULT_PRICING, leadTimeDays, needsProduction, plural } from './pricing';
+import {
+  DEFAULT_PRICING,
+  isIndividual,
+  leadTimeDays,
+  needsProduction,
+  plural,
+  priceLines,
+} from './pricing';
+import { designLabel } from './individual/design';
 import { printSides } from './print-sides';
 import { SITE_URL } from './seo';
 import { getOrder, mutateOrder } from './store';
@@ -180,6 +188,9 @@ function itemAttributes(item: CartItem): string {
   const sides = printSides(config).map((side) => (side.side === 'przod' ? 'przód' : 'zamknięcie'));
   return cut(
     [
+      ...(isIndividual(config)
+        ? [`Projekt klienta „${designLabel(config.design) ?? ''}”: drukować bez akceptacji`]
+        : []),
       `Format: ${config.format}`,
       `Kolor: ${COLOR_MAP[config.color]?.name ?? config.color}`,
       `Nadruk: ${sides.join(' i ') || 'brak'}`,
@@ -362,15 +373,19 @@ function buildOrderParameters(
     ...(account.deadlineField
       ? { custom_extra_fields: { [account.deadlineField]: deadline(order) } }
       : {}),
-    products: order.items.map((item) => ({
-      ...catalogLink(productIds.get(productSku(item.config))),
-      sku: productSku(item.config),
-      name: item.name,
-      attributes: itemAttributes(item),
-      price_brutto: item.price.unitTotal,
-      tax_rate: Math.round(DEFAULT_PRICING.vatRate * 100),
-      quantity: item.price.quantity,
-    })),
+    /* Koperta indywidualna ma dwie stawki, więc zajmuje dwa wiersze. Średnia
+       cena sztuki dałaby po pomnożeniu inną sumę niż zamówienie w sklepie. */
+    products: order.items.flatMap((item) =>
+      priceLines(item.price).map((line) => ({
+        ...catalogLink(productIds.get(productSku(item.config))),
+        sku: productSku(item.config),
+        name: line.label ? `${item.name}, ${line.label}` : item.name,
+        attributes: itemAttributes(item),
+        price_brutto: line.unit,
+        tax_rate: Math.round(DEFAULT_PRICING.vatRate * 100),
+        quantity: line.quantity,
+      }))
+    ),
   };
 }
 

@@ -1,4 +1,4 @@
-import { needsProduction } from './pricing';
+import { isIndividual, needsProduction } from './pricing';
 import type { Order, PaymentMethod, PaymentStatus, CartItem } from './types';
 
 /* ── Numer zamówienia (pkt 1.8) ─────────────────────────────── */
@@ -86,9 +86,12 @@ export function isDeferredInvoice(method: PaymentMethod): boolean {
   return method === 'faktura_odroczona';
 }
 
-/** Czy zamówienie w ogóle przechodzi przez krok akceptacji wizualizacji (pkt 1.11) */
-export function requiresVisualization(items: CartItem[]): boolean {
-  return items.some((item) => needsProduction(item.config));
+/**
+ * Czy zamówienie w ogóle przechodzi przez krok akceptacji wizualizacji (pkt 1.11).
+ * Koperta indywidualna go nie wymaga: klient zaakceptował projekt, dodając ją do koszyka.
+ */
+export function requiresVisualization(items: Pick<CartItem, 'config'>[]): boolean {
+  return items.some((item) => needsProduction(item.config) && !isIndividual(item.config));
 }
 
 /** Token do akceptacji wizualizacji z poziomu e-maila, bez logowania (pkt 1.11) */

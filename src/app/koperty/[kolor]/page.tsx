@@ -417,7 +417,9 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
                 <th scope="row">Minimalna ilość</th>
                 <td>
                   {DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku,{' '}
-                  {DEFAULT_PRICING.moqWithPrint} sztuk z nadrukiem lub personalizacją
+                  {DEFAULT_PRICING.moqWithPrint} sztuk z nadrukiem lub personalizacją,{' '}
+                  1 sztuka <Link href="/koperta-indywidualna">koperty indywidualnej</Link>,
+                  projektowanej samodzielnie
                 </td>
               </tr>
               <tr>

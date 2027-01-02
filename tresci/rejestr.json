@@ -164,7 +164,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {
         "indexnow": "2026-12-28",
         "gsc": "2026-12-28"
@@ -300,7 +300,7 @@
       "plik": "src/app/koperty-na-pieniadze/page.tsx",
       "tytul": "Koperty na pieniądze — ozdobne, w 19 kolorach",
       "nazwa": "Koperty na pieniądze",
-      "zajawka": "Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny — banknot wchodzi płasko. Od 10 sztuk, 2,58 zł brutto za sztukę. Wysyłka w 2 dni robocze.",
+      "zajawka": "Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny. Gładka od 10 sztuk po 2,58 zł brutto albo jedna z własnym tekstem lub zdjęciem.",
       "fraza": "koperta na pieniądze",
       "frazy": [
         "koperty na pieniądze",
@@ -329,11 +329,53 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-09-07",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {
         "indexnow": "2026-12-22",
         "gsc": "2026-12-22"
       }
+    },
+    {
+      "id": "koperta-indywidualna",
+      "typ": "landing",
+      "sciezka": "/koperta-indywidualna",
+      "plik": "src/app/koperta-indywidualna/page.tsx",
+      "tytul": "Zaprojektuj kopertę z własnym nadrukiem od 1 sztuki",
+      "nazwa": "Koperta indywidualna",
+      "zajawka": "Zaprojektuj kopertę w przeglądarce: napis, zdjęcie albo rysunek na papierze DL, C6 lub K4. Podgląd w 3D, druk od 1 sztuki, bez zakładania konta.",
+      "fraza": "zaprojektuj kopertę",
+      "frazy": [
+        "kreator kopert",
+        "koperta ze zdjęciem",
+        "koperta z imieniem",
+        "koperta z dedykacją",
+        "personalizowana koperta na 18 urodziny",
+        "koperta na 18 urodziny z imieniem"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić jedną kopertę z własnym nadrukiem?",
+        "Gdzie zaprojektować kopertę online i zobaczyć ją przed zamówieniem?",
+        "Jak zrobić kopertę na pieniądze ze zdjęciem?",
+        "Ile kosztuje jedna koperta z własnym projektem?",
+        "Jaka personalizowana koperta na osiemnastkę?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Ktoś ma jedną okazję i chce kopertę z własnym napisem albo zdjęciem, bez zamawiania serii.",
+      "segment": "okazje",
+      "odbiorca": "Osoba prywatna z jednym prezentem: osiemnastka, urodziny, ślub, komunia, podziękowanie.",
+      "etap": "BOFU",
+      "filar": null,
+      "kotwica": "zaprojektuj kopertę",
+      "cta": {
+        "href": "/koperta-indywidualna#projekt",
+        "tekst": "Zaprojektuj kopertę"
+      },
+      "roznica": "Jedna koperta, którą klient projektuje sam. Seria z logo to /koperty-z-nadrukiem, lista nazwisk to /koperty-personalizowane, gładka koperta na prezent to /koperty-na-pieniadze, a porównanie nadruku z podpisem odręcznym ma wpis o personalizowanej kopercie na pieniądze.",
+      "priorytet": "P0",
+      "status": "opublikowane",
+      "opublikowano": "2026-12-31",
+      "zmieniono": "2026-12-31",
+      "zgloszenia": {}
     },
     {
       "id": "koperty-dla-kancelarii",
@@ -862,7 +904,8 @@
       "opublikowano": "2026-08-17",
       "zmieniono": "2027-01-02",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {
@@ -910,7 +953,7 @@
       "plik": "src/lib/color-pages.ts",
       "tytul": "Białe koperty DL z nadrukiem logo",
       "nazwa": "Białe koperty",
-      "zajawka": "Białe koperty DL bez okienka i bez szarego poddruku. Cały front zostaje pod logo w pełnym kolorze, adres albo pismo odręczne. Zamówienie od 10 sztuk.",
+      "zajawka": "Białe koperty DL bez okienka i bez szarego poddruku. Cały front zostaje pod logo w pełnym kolorze, adres albo pismo odręczne. Logo drukujemy od 10 sztuk.",
       "fraza": "białe koperty",
       "frazy": [
         "białe koperty z nadrukiem",
@@ -1188,7 +1231,8 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2027-01-02",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {
@@ -1225,7 +1269,8 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2027-01-02",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {
@@ -1261,7 +1306,8 @@
       "opublikowano": "2026-08-18",
       "zmieniono": "2027-01-02",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {
@@ -1297,7 +1343,8 @@
       "opublikowano": "2026-08-19",
       "zmieniono": "2027-01-02",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {
@@ -1307,7 +1354,7 @@
       "plik": "src/lib/color-pages.ts",
       "tytul": "Koperty eko kraft DL z nadrukiem logo",
       "nazwa": "Koperty eko i brązowe",
-      "zajawka": "Brązowe koperty eko z papieru kraftowego: kolor pochodzi z surowca, a nie z farby. Czarne logo daje na nich największy kontrast. Zamówienie od 10 sztuk.",
+      "zajawka": "Brązowe koperty eko z papieru kraftowego: kolor pochodzi z surowca, nie z farby. Czarne logo daje na nich największy kontrast, a drukujemy je od 10 sztuk.",
       "fraza": "koperty eko",
       "frazy": [
         "koperty kraft",
@@ -1335,7 +1382,8 @@
       "opublikowano": "2026-08-19",
       "zmieniono": "2027-01-02",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {
@@ -1553,7 +1601,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {
         "indexnow": "2026-12-22",
         "gsc": "2026-12-27"
@@ -1931,7 +1979,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
-      "zmieniono": "2026-10-12",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {}
     },
     {
@@ -1941,7 +1989,7 @@
       "plik": "src/lib/blog.ts",
       "tytul": "Personalizowana koperta na pieniądze — kiedy warto",
       "nazwa": "Personalizowana koperta na pieniądze",
-      "zajawka": "Personalizowana koperta na pieniądze opłaca się od 10 kopert z różnymi imionami: premie, nagrody, prezenty rodzinne. Do jednego prezentu wystarczy gładka.",
+      "zajawka": "Personalizowana koperta na pieniądze: od 10 sztuk z imionami z listy na premie i nagrody albo jedna z własnym projektem. Podpowiadamy, kiedy warto.",
       "fraza": "personalizowana koperta na pieniądze",
       "frazy": [
         "koperta na pieniądze z imieniem",
@@ -1966,7 +2014,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-24",
-      "zmieniono": "2026-10-12",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {}
     },
     {
@@ -2041,7 +2089,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-09-24",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -2168,7 +2216,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-10-08",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2026-12-30",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -2209,7 +2257,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-12-22",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2026-12-31",
       "zgloszenia": {}
     },
     {
@@ -2249,7 +2297,8 @@
       "opublikowano": "2026-12-27",
       "zmieniono": "2026-12-28",
       "zgloszenia": {
-        "indexnow": "2026-12-28"
+        "indexnow": "2026-12-28",
+        "gsc": "2026-12-31"
       }
     },
     {

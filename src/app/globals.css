@@ -397,6 +397,22 @@ main {
   padding: 0 var(--space-4);
 }
 
+/* Przycisk z dopiskiem: pierwszy wiersz mówi, co się stanie, drugi podaje
+   warunek wyboru (np. od ilu sztuk). */
+.btn-stacked {
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  line-height: 1.3;
+  text-align: center;
+}
+.btn-stacked small {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.88;
+}
+
 /* 4.7 — widoczny focus na każdym interaktywnym elemencie */
 :focus-visible {
   outline: 2px solid var(--color-ink);

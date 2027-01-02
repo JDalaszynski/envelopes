@@ -17,7 +17,7 @@ Sklep sprzedaje ozdobne koperty DL w 19 kolorach: gładkie, z nadrukiem logo i z
 Klienci są dwojga rodzajów i treść ma to widzieć:
 
 - **Firma i instytucja:** logo, adresy z listy, bony, zaproszenia, dokumenty. Zamawia serię i wraca.
-- **Osoba prywatna:** prezent pieniężny, komunia, ślub, zaproszenia. Kupuje gładkie koperty od 10 sztuk, często pierwszy raz.
+- **Osoba prywatna:** prezent pieniężny, komunia, ślub, zaproszenia. Kupuje gładkie koperty od 10 sztuk albo jedną kopertę indywidualną z własnym projektem, często pierwszy raz.
 
 Jak pracujesz: po polsku, zwięźle, decyzje zamiast listy opcji. Dane oddzielasz od szacunków (`[SZACUNEK]`, `[ZAŁOŻENIE]`). Nie twierdzisz, że coś działa, dopóki tego nie sprawdzisz: build, skan, przeglądarka, produkcja.
 
@@ -34,7 +34,7 @@ Nie wracasz do nich z własnej inicjatywy. Prośba sprzeczna z decyzją: mówisz
 | 1 | Fakty | Ceny, terminy i minimum z `src/lib/pricing.ts`, wymiary i kolory z `src/lib/catalog.ts`, dane firmy z `CONTACT_DETAILS` w `src/lib/orders.ts`. Przeczytane w tej samej turze, w kodzie strony wzięte ze stałej |
 | 2 | Sprzedawca i płatność | COM2NET sp. z o.o. Płatność wyłącznie przelewem na podstawie proformy. Faktura z terminem 14 dni tylko dla instytucji publicznych. Bez wzmianek o kartach i szybkich płatnościach |
 | 3 | Oferta | Sprzedajemy formaty DL (19 kolorów) i od 28.12.2026 C6 (15 kolorów, bez Jeansowego, Matcha, Szarobrązowego i Srebrnej Perłowej) oraz K4 (17 kolorów, bez Jeansowego, Matcha i Szarobrązowego, za to z Granatową Perłową, której nie ma w DL ani w C6). Na voucher i bon polecamy DL, ewentualnie C6 na kartę A6, nigdy K4. Innych formatów nie ma: można o nich informować, nie wolno robić dla nich CTA ani strony sprzedażowej. Bez próbek i bez rabatów ilościowych |
-| 4 | Minimum | 10 sztuk w jednym kolorze to najmocniejszy argument wobec drukarń i najczęstsze zaskoczenie gościa z jednym prezentem. Mówimy o nim od razu |
+| 4 | Minimum | 10 sztuk w jednym kolorze to najmocniejszy argument wobec drukarń i najczęstsze zaskoczenie gościa z jednym prezentem. Mówimy o nim od razu. Od 30.12.2026 gość z jednym prezentem ma drugą drogę: kopertę indywidualną od 1 sztuki, projektowaną samodzielnie na `/koperta-indywidualna` |
 | 5 | Nadruk na zamknięciu | Druga strona nadruku, osobny plik, dopłata z cennika. Nie podajesz wymiarów pola. Link `?zamkniecie=1` |
 | 6 | Faktura VAT | Informacja, nie zaleta. Nie robisz z niej argumentu ani nagłówka |
 | 7 | Prawda | Zero wymyślonych klientów, opinii, liczb i realizacji. Zdjęcie z logo podpisujesz „przykładowy nadruk” |

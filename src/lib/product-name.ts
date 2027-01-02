@@ -4,7 +4,7 @@ import type { EnvelopeConfig } from './types';
 /**
  * Ustandaryzowana nazwa produktu (pkt 1.9).
  *
- *   Koperta [Format] [Kolor] [z nadrukiem …] [z personalizacją]
+ *   Koperta [indywidualna] [Format] [Kolor] [z nadrukiem …] [z personalizacją]
  *
  * Nadruk na samym przodzie zostaje „z nadrukiem" — tak brzmiała nazwa przed
  * wprowadzeniem nadruku na zamknięciu i tak nazywają go strony ofertowe.
@@ -20,7 +20,7 @@ import type { EnvelopeConfig } from './types';
  */
 export function buildProductName(config: EnvelopeConfig): string {
   const color = COLOR_MAP[config.color]?.name ?? config.color;
-  const parts = ['Koperta', config.format, color];
+  const parts = [config.design ? 'Koperta indywidualna' : 'Koperta', config.format, color];
   if (config.print && config.backPrint) parts.push('z nadrukiem na przodzie i zamknięciu');
   else if (config.print) parts.push('z nadrukiem');
   else if (config.backPrint) parts.push('z nadrukiem na zamknięciu');

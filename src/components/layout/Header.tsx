@@ -3,18 +3,24 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useCart } from '@/components/providers/CartProvider';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { isCheckoutRoute } from '@/lib/chrome';
+import { DEFAULT_PRICING } from '@/lib/pricing';
 
 /* Pasek celowo nie zawiera stron ofertowych (filarów K1, K2 i K4). Trzy pozycje
    zaczynające się od słowa „Koperty" konkurowały z przyciskiem „Zamów Koperty"
    i odciągały od konfiguratora, a linkowanie serwisowe do filarów zapewnia
    stopka (sekcja „Sklep") oraz treść strony głównej — sekcje „Formaty",
    „Usługi", „Realizacje" i „Więcej o kopertach". Nawigacja obsługuje tylko
-   zadania użytkownika: zakup, wiedzę i kontakt. */
+   zadania użytkownika: zakup, wiedzę i kontakt.
+
+   Koperta od 1 sztuki jest drugą drogą zakupu, więc ma własne wejście, ale
+   spokojniejsze od przycisku i nazwane czasownikiem, a nie słowem „Koperta". */
+const INDIVIDUAL_HREF = '/koperta-indywidualna';
+
 const NAV = [
   { href: '/blog', label: 'Blog' },
   { href: '/kontakt', label: 'Kontakt' },
@@ -27,6 +33,7 @@ export function Header() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -41,6 +48,19 @@ export function Header() {
     return () => {
       document.body.style.overflow = previous;
     };
+  }, [menuOpen]);
+
+  /* Arkusz zaczyna się pod nagłówkiem, a ten na górze strony stoi niżej
+     o pasek zaufania. Stała wartość zasłaniała wtedy dół logo i przycisk
+     zamykania, dlatego krawędź jest mierzona. */
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!menuOpen || !header) return;
+    const place = () =>
+      header.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`);
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
   }, [menuOpen]);
 
   useEffect(() => {
@@ -69,7 +89,7 @@ export function Header() {
   const isTransparent = pathname === '/' && !isScrolled && !menuOpen;
 
   return (
-    <header className={`site-header ${isTransparent ? 'site-header-transparent' : ''}`}>
+    <header ref={headerRef} className={`site-header ${isTransparent ? 'site-header-transparent' : ''}`}>
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="Envelopes — strona główna">
           <Image src="/images/logo-icon.png" alt="" width={90} height={24} style={{ width: 'auto', height: '24px', objectFit: 'contain' }} aria-hidden="true" priority />
@@ -81,6 +101,13 @@ export function Header() {
               z równorzędnych odnośników. */}
           <Link href="/#konfigurator" className="btn btn-sm nav-shop">
             Zamów Koperty
+          </Link>
+          <Link
+            href={INDIVIDUAL_HREF}
+            className="nav-individual"
+            aria-current={pathname === INDIVIDUAL_HREF ? 'page' : undefined}
+          >
+            Zaprojektuj własną <span className="nav-tag">od 1 szt.</span>
           </Link>
           {NAV.map((item) => (
             <Link
@@ -150,6 +177,26 @@ export function Header() {
                 <span className="mobile-account-email" title={user.email}>{user.email}</span>
               </p>
             )}
+            {/* Zakup przed resztą: obie drogi różnią się minimum, więc liczba
+                sztuk stoi w samym przycisku. */}
+            <div className="mobile-nav-shop">
+              <Link
+                href="/#konfigurator"
+                className="btn btn-block btn-stacked"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>Zamów Koperty</span>
+                <small>Od {DEFAULT_PRICING.moqWithoutPrint} sztuk, gładkie lub z logo</small>
+              </Link>
+              <Link
+                href={INDIVIDUAL_HREF}
+                className="btn btn-secondary btn-block btn-stacked"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>Zaprojektuj własną kopertę</span>
+                <small>Od 1 sztuki, z podglądem 3D</small>
+              </Link>
+            </div>
             {NAV.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
@@ -174,11 +221,6 @@ export function Header() {
             ) : (
               <Link href="/logowanie">Zaloguj się</Link>
             )}
-            <div style={{ paddingTop: 'var(--space-4)' }}>
-              <Link href="/#konfigurator" className="btn btn-block">
-                Przejdź do sklepu
-              </Link>
-            </div>
           </div>
         </div>
       )}

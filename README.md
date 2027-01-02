@@ -221,7 +221,7 @@ GA4 — ten jest w usłudze wyłączony i ma taki zostać, inaczej odsłony poli
 | `view_item` | wybrany kolor w konfiguratorze; strona koloru | `items`, `value` |
 | `file_upload` | przesłanie grafiki lub arkusza, także nieudane | `file_purpose`, `upload_status`, `error_reason` |
 | `configurator_error` | „Dodaj do koszyka" zatrzymane przez brak | `error_reason` |
-| ★ `add_to_cart` | konfigurator, strona koloru, ponowne zamówienie, link do koszyka | `cart_source`, `items`, `value` |
+| ★ `add_to_cart` | konfigurator, koperta indywidualna, strona koloru, ponowne zamówienie, link do koszyka | `cart_source`, `items`, `value` |
 | `view_cart`, `remove_from_cart`, `cart_edit`, `share` | działania w koszyku | `items`, `value` |
 | `select_shipping_speed` | wybór standardu lub ekspresu | `shipping_tier` |
 | ★ `begin_checkout` | strona zamówienia z pełnym koszykiem | `items`, `value` |

@@ -264,7 +264,8 @@
      wysokość, w którą da się trafić. */
   .mobile-nav {
     position: fixed;
-    inset: var(--m-header-h) 0 0;
+    /* `--menu-top` mierzy nagłówek: na górze strony stoi pod paskiem zaufania. */
+    inset: var(--menu-top, var(--m-header-h)) 0 0;
     z-index: 55;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -341,7 +342,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    padding-top: calc(var(--m-header-h) + var(--space-4));
+    padding-top: calc(var(--m-header-h) + var(--space-3));
     padding-bottom: var(--space-6);
   }
 
@@ -356,8 +357,11 @@
   .home-hero .hero-stage {
     order: 2;
     width: 100%;
-    max-width: 300px;
-    margin: 0 auto;
+    /* Rozmiar zależy od wysokości ekranu, żeby pod kadrem zmieściły się
+       oba przyciski. `svh` liczy ekran z rozwiniętym paskiem przeglądarki. */
+    max-width: clamp(150px, calc(50svh - 182px), 300px);
+    /* Kadr ma u góry pusty margines, więc podchodzi pod nagłówek. */
+    margin: calc(-1 * var(--space-3)) auto 0;
   }
 
   .home-hero-tail {
@@ -373,22 +377,19 @@
   .home-hero .hero-lead {
     font-size: 16px;
     max-width: none;
-    margin: var(--space-3) 0 var(--space-4);
+    margin: 0 0 var(--space-3);
   }
 
   /* Główne CTA na całą szerokość — na dotyku przycisk ma być celem, nie
      linkiem, w który trzeba wymierzyć. */
   .home-hero-cta {
-    display: block;
+    display: grid;
+    gap: var(--space-2);
   }
 
   .home-hero-cta .btn {
     width: 100%;
-  }
-
-  /* Pusty akapit rezerwowy z desktopu zabierał 16 px światła. */
-  .home-hero-note:empty {
-    display: none;
+    padding-block: 9px;
   }
 
   /* ═══ Pasek faktów handlowych ═══

@@ -4,6 +4,7 @@ import { claimSend, isBaseLinkerConfigured, sendClaimedOrder, syncPayment } from
 import { verifyRequest } from '@/lib/firebase/admin';
 import { baseLinkerState } from '@/lib/orders';
 import { getOrder } from '@/lib/store';
+import { withFreshFileUrls } from '@/lib/storage';
 
 export const runtime = 'nodejs';
 export const maxDuration = 90;
@@ -34,7 +35,7 @@ export async function POST(
   }
 
   const state = baseLinkerState(order);
-  if (state === 'wyslane') return NextResponse.json({ order });
+  if (state === 'wyslane') return NextResponse.json({ order: await withFreshFileUrls(order) });
 
   if (state !== 'wplata' && !(await claimSend(numer))) {
     return NextResponse.json(
@@ -53,7 +54,7 @@ export async function POST(
 
   const error = updated.baselinker?.error;
   return NextResponse.json(
-    { order: updated, ...(error ? { error } : {}) },
+    { order: await withFreshFileUrls(updated), ...(error ? { error } : {}) },
     { status: error ? 502 : 200 }
   );
 }

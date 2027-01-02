@@ -25,7 +25,13 @@ import { StepPrint } from '@/components/configurator/steps/StepPrint';
 import { StepPersonalization } from '@/components/configurator/steps/StepPersonalization';
 import { useCart, EDIT_KEY } from '@/components/providers/CartProvider';
 
-import { calculatePrice, minimumQuantity, needsProduction } from '@/lib/pricing';
+import {
+  calculatePrice,
+  DEFAULT_PRICING,
+  formatPrice,
+  minimumQuantity,
+  needsProduction,
+} from '@/lib/pricing';
 import { buildProductName } from '@/lib/product-name';
 import {
   COLOR_MAP,
@@ -516,6 +522,14 @@ export function Configurator() {
           </div>
         </div>
       )}
+
+      <p className="individual-entry">
+        <span>
+          <strong>Potrzebna jedna albo kilka kopert z własnym projektem?</strong> Od{' '}
+          {formatPrice(DEFAULT_PRICING.individual.first)}, bez minimum 10 sztuk.
+        </span>
+        <Link href="/koperta-indywidualna">Zaprojektuj kopertę i zobacz ją w 3D</Link>
+      </p>
 
       {hasFormat && hasColor && (
         <SummaryBar

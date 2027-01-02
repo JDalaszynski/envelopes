@@ -27,6 +27,66 @@ export interface UploadedFile {
   error?: string;
 }
 
+/* ── Koperta indywidualna (`/koperta-indywidualna`) ─────────── */
+
+/** Strona koperty w edytorze: przód albo zamknięcie (klapka z tyłu) */
+export type DesignSide = 'front' | 'flap';
+
+interface DesignElementBase {
+  id: string;
+  /** Środek elementu w mm od lewego górnego rogu koperty widzianej z tej strony */
+  x: number;
+  y: number;
+  /** Obrót w stopniach, zgodnie z ruchem wskazówek zegara */
+  rotation: number;
+}
+
+export interface DesignText extends DesignElementBase {
+  kind: 'text';
+  text: string;
+  /** id z `DESIGN_FONTS` */
+  font: string;
+  /** Stopień pisma w punktach */
+  size: number;
+  bold: boolean;
+  italic: boolean;
+  color: string;
+  align: 'left' | 'center' | 'right';
+}
+
+export interface DesignImage extends DesignElementBase {
+  kind: 'image';
+  /** Klucz obrazu w pamięci przeglądarki (`image-store.ts`) */
+  imageId: string;
+  name: string;
+  /** Rozmiar nadruku w mm */
+  width: number;
+  height: number;
+  /** Rozmiar obrazu w pikselach — z niego liczy się jakość druku */
+  pxWidth: number;
+  pxHeight: number;
+}
+
+export type DesignElement = DesignText | DesignImage;
+
+/**
+ * Projekt klienta. Pliki do druku trafiają do zwykłych pól `printFiles`
+ * i `backPrintFiles`, więc panel, e-mail i BaseLinker widzą je bez osobnej
+ * obsługi. Tutaj zostaje układ, żeby projekt dało się otworzyć ponownie.
+ */
+export interface EnvelopeDesign {
+  front: DesignElement[];
+  flap: DesignElement[];
+  /** Obraz, który klient zaakceptował, dodając kopertę do koszyka */
+  preview?: UploadedFile | null;
+  /**
+   * Ten sam obraz w miniaturze (data URL, kilka KB). Podpisany adres pliku
+   * wygasa po 7 dniach, a koszyk i historia zamówień żyją dłużej.
+   */
+  thumb?: string;
+  acceptedAt?: string;
+}
+
 /** Konfiguracja jednej pozycji — wynik pracy konfiguratora */
 export interface EnvelopeConfig {
   format: FormatId;
@@ -59,6 +119,12 @@ export interface EnvelopeConfig {
   personalizationText?: string;
   personalizationFile?: UploadedFile | null;
   shippingSpeed: ShippingSpeed;
+  /**
+   * Projekt z konfiguratora koperty indywidualnej. Obecność pola zmienia
+   * zasady: cena za wzór, minimum 1 sztuka i brak akceptacji wizualizacji,
+   * bo klient zaakceptował projekt przy zamówieniu.
+   */
+  design?: EnvelopeDesign;
 }
 
 export interface PriceBreakdown {
@@ -68,11 +134,22 @@ export interface PriceBreakdown {
   unitBackPrint?: number;
   unitPersonalization: number;
   unitExpress: number;
+  /** Przy kopercie indywidualnej to średnia — dokładne kwoty daje `priceLines()` */
   unitTotal: number;
   quantity: number;
   gross: number;
   net: number;
   vat: number;
+  /**
+   * Tylko koperta indywidualna: pierwsza sztuka wzoru kosztuje inaczej niż
+   * kolejne. Obie stawki mają już w sobie dopłatę ekspresową.
+   */
+  individual?: {
+    first: number;
+    next: number;
+    /** Rabat za kolejny wzór w zamówieniu, odjęty od pierwszej sztuki */
+    discount: number;
+  };
 }
 
 export interface CartItem {

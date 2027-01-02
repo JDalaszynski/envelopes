@@ -16,6 +16,7 @@ import {
   type FormatId,
 } from './catalog';
 import { colorPagePath, hasColorPage } from './color-pages';
+import { DESIGN_IDEAS, FLAP_EXAMPLE, IDEA_SIZE, ideaSrc } from './individual/ideas';
 import { LOGO_SHOT_SIZE, logoShotSrc, type LogoShot } from './logo-shots';
 import { pageUpdated } from './page-updated';
 import { INDUSTRY_SHOTS, PERSONALIZATION_SHOTS, shotByFile, showcaseSrc } from './showcase';
@@ -977,6 +978,57 @@ export function moneyEnvelopeProductJsonLd() {
         min: DEFAULT_PRICING.leadDaysPlain,
         max: DEFAULT_PRICING.leadDaysStandard,
       }),
+      seller: organizationRef,
+    },
+  };
+}
+
+/**
+ * Product + Offer dla koperty indywidualnej (`/koperta-indywidualna`). Cena to
+ * pierwsza sztuka wzoru z nadrukiem po jednej stronie, czyli kwota, od której
+ * zaczyna konfigurator na tej stronie. `minValue: 1` odróżnia ją od serii.
+ */
+export function individualEnvelopeProductJsonLd() {
+  const url = `${SITE_URL}/koperta-indywidualna`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: 'Koperta indywidualna z własnym projektem',
+    description: `Koperta ozdobna z własnym napisem, zdjęciem albo rysunkiem, projektowana w przeglądarce i drukowana od 1 sztuki. Formaty: ${AVAILABLE_FORMATS.map((format) => `${format.id} ${format.dimensions}`).join(', ')}. Nadruk na przodzie, na zamknięciu albo po obu stronach, z podglądem 3D przed zamówieniem.`,
+    brand: brandRef,
+    category: 'Koperty z własnym nadrukiem',
+    material: 'Papier ozdobny 115–140 g/m²',
+    /* Nazwa i opis przy każdym zdjęciu mówią Grafice Google, co na nim jest,
+       a `creator` i `creditText` podpisują je w podglądzie nazwą sklepu. */
+    image: [...DESIGN_IDEAS, FLAP_EXAMPLE].map((idea) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${SITE_URL}${ideaSrc(idea.file)}`,
+      url: `${SITE_URL}${ideaSrc(idea.file)}`,
+      name: idea.name,
+      caption: idea.alt,
+      ...IDEA_SIZE,
+      creator: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Envelopes' },
+      creditText: 'Envelopes',
+      copyrightNotice: '© Envelopes',
+    })),
+    url,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'PLN',
+      price: DEFAULT_PRICING.individual.first.toFixed(2),
+      priceValidUntil: PRICE_VALID_UNTIL,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      url,
+      areaServed: 'PL',
+      eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 1, unitCode: 'C62' },
+      shippingDetails: shippingDetails({
+        min: DEFAULT_PRICING.leadDaysStandard,
+        max: DEFAULT_PRICING.leadDaysStandard,
+      }),
+      hasMerchantReturnPolicy: customReturnPolicy(),
       seller: organizationRef,
     },
   };

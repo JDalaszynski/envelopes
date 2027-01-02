@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { getAllPosts, type BlogPost } from '@/lib/blog';
 import { DL_COLORS, COLOR_MAP } from '@/lib/catalog';
+import { DESIGN_IDEAS, FLAP_EXAMPLE, ideaSrc } from '@/lib/individual/ideas';
 import { TERMS, PRIVACY, COOKIES } from '@/lib/legal';
 import { colorPagePath, colorPages } from '@/lib/color-pages';
 import {
@@ -81,6 +82,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
     ),
     ...shotUrls(PERSONALIZATION_SHOTS),
   ],
+  '/koperta-indywidualna': [...DESIGN_IDEAS, FLAP_EXAMPLE].map((idea) => abs(ideaSrc(idea.file))),
   '/koperty-dl': [
     ...BESTSELLERS.filter((color) => color.images?.DL).map((color) => abs(color.images!.DL!)),
     /* Kadr koperty gładkiej w sekcji o budowie formatu — jedyne zdjęcie
@@ -317,6 +319,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/koperty-na-certyfikaty', 'monthly', 0.8),
     /* Pillar K8 — koperty na pieniądze (content-plan.md poz. 39) */
     page('/koperty-na-pieniadze', 'monthly', 0.9),
+    /* Konfigurator jednej koperty z własnym projektem, od 1 sztuki */
+    page('/koperta-indywidualna', 'monthly', 0.9),
     page('/blog', 'weekly', 0.8),
     page('/kontakt', 'monthly', 0.7),
     /* Strona podmiotu — encja firmy dla wyszukiwarki i modeli (AboutPage) */

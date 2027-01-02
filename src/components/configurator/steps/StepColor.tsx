@@ -96,7 +96,7 @@ export function StepColor({
                   <span className="info-icon">i</span>
                   <span className="tooltip-content">
                     <strong>Gramatura {color.weight}</strong>
-                    <span>Gruby, Wysokiej jakości papier barwiony w masie</span>
+                    <span>Gruby, wysokiej jakości papier barwiony w masie</span>
                   </span>
                 </span>
               )}

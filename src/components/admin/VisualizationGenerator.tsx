@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { formatBytes } from '@/components/ui/FileDropzone';
 import { useAuth } from '@/components/providers/AuthProvider';
-import { formatDate, needsProduction, plural } from '@/lib/pricing';
+import { formatDate, isIndividual, needsProduction, plural } from '@/lib/pricing';
 import type { Order } from '@/lib/types';
 import { buildVisualizationEmail, mailtoLink } from '@/lib/visualization-email';
 import {
@@ -108,9 +108,14 @@ function loadFonts(): Promise<FontData> {
   return fontsRequest;
 }
 
-/** Domyślnie wizualizacja dotyczy pozycji z nadrukiem lub personalizacją. */
+/**
+ * Domyślnie wizualizacja dotyczy pozycji z nadrukiem lub personalizacją. Koperty
+ * indywidualne klient zaakceptował przy zamówieniu.
+ */
 function defaultItemIds(order: Order): Set<string> {
-  const produced = order.items.filter((item) => needsProduction(item.config));
+  const produced = order.items.filter(
+    (item) => needsProduction(item.config) && !isIndividual(item.config)
+  );
   return new Set((produced.length ? produced : order.items).map((item) => item.id));
 }
 

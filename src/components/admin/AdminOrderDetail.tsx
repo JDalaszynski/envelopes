@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { ItemThumb } from '@/components/ui/ItemThumb';
 import { PrintSidesDetail } from '@/components/ui/PrintSidesDetail';
 import { PaymentPill } from '@/components/ui/StatusPill';
 import { formatBytes } from '@/components/ui/FileDropzone';
@@ -12,7 +12,7 @@ import { useAuth } from '@/components/providers/AuthProvider';
 import { formatDay, orderPaidDay, warsawDay } from '@/lib/dates';
 import { personalizationScope } from '@/lib/catalog';
 import { PAYMENT_METHOD_LABEL, baseLinkerState, isGatewayPayment } from '@/lib/orders';
-import { formatDate, formatDateTime, formatPrice } from '@/lib/pricing';
+import { formatDate, formatDateTime, formatPrice, formatPriceLines } from '@/lib/pricing';
 import type { CustomerData, Order } from '@/lib/types';
 
 /** Szczegóły zamówienia w panelu Admina (pkt 6.12). */
@@ -366,21 +366,12 @@ export function AdminOrderDetail({ number }: { number: string }) {
               <div key={item.id} style={{ marginBottom: 'var(--space-4)' }}>
                 <div className="row" style={{ alignItems: 'flex-start', gap: 'var(--space-3)' }}>
                   <div style={{ width: 90, flexShrink: 0 }}>
-                    <EnvelopePlaceholder
-                      format={item.config.format}
-                      colorId={item.config.color}
-                      ratio="photo"
-                      size="sm"
-                      hideCaption
-                      hasPrint={item.config.print}
-                      hasPersonalization={item.config.personalization}
-                      hasFlapPrint={item.config.backPrint}
-                    />
+                    <ItemThumb item={item} />
                   </div>
                   <div style={{ flex: 1, minWidth: 160 }}>
                     <strong className="small">{item.name}</strong>
                     <p className="mono-sm muted" style={{ margin: 0 }}>
-                      {item.price.quantity} szt. × {formatPrice(item.price.unitTotal)}
+                      {formatPriceLines(item.price)}
                     </p>
                     <p className="small muted" style={{ margin: 'var(--space-1) 0 0' }}>
                       Czas realizacji: {item.config.shippingSpeed === 'ekspres' ? 'Tryb ekspresowy' : 'Tryb standardowy'}

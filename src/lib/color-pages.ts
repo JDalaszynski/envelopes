@@ -533,7 +533,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   bialy: {
     title: 'Białe koperty DL z nadrukiem logo',
     description:
-      'Białe koperty DL bez okienka i bez szarego poddruku. Cały front zostaje pod logo w pełnym kolorze, adres albo pismo odręczne. Zamówienie od 10 sztuk.',
+      'Białe koperty DL bez okienka i bez szarego poddruku. Cały front zostaje pod logo w pełnym kolorze, adres albo pismo odręczne. Logo drukujemy od 10 sztuk.',
     phrase: 'białe koperty DL',
     phraseShort: 'białe koperty',
     eyebrow: 'Kolor · Biały',
@@ -1524,7 +1524,7 @@ export const COLOR_PAGES: Record<string, ColorPageContent> = {
   eko: {
     title: 'Koperty eko kraft DL z nadrukiem logo',
     description:
-      'Brązowe koperty eko z papieru kraftowego: kolor pochodzi z surowca, a nie z farby. Czarne logo daje na nich największy kontrast. Zamówienie od 10 sztuk.',
+      'Brązowe koperty eko z papieru kraftowego: kolor pochodzi z surowca, nie z farby. Czarne logo daje na nich największy kontrast, a drukujemy je od 10 sztuk.',
     phrase: 'koperty eko DL',
     phraseShort: 'koperty eko',
     eyebrow: 'Kolor · Eko',

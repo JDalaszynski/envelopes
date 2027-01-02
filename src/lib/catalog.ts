@@ -353,6 +353,17 @@ export const COLOR_MAP: Record<string, EnvelopeColor> = COLORS.reduce(
 /** Plakietka odcienia, którego chwilowo nie ma w magazynie. */
 export const OUT_OF_STOCK_LABEL = 'Tymczasowy brak w magazynie';
 
+/**
+ * Papiery na tyle jasne, że farba drukuje się na nich wprost. Każdy inny kolor
+ * dostaje pod nadruk białą warstwę, przez co barwy wychodzą jaśniejsze i mniej
+ * nasycone (zasada właściciela z 30 grudnia 2026).
+ */
+const NO_UNDERPRINT_COLORS = ['bialy', 'ecru', 'biala-perlowa'];
+
+export function needsWhiteUnderprint(colorId: string): boolean {
+  return !NO_UNDERPRINT_COLORS.includes(colorId);
+}
+
 /** Czy odcienia chwilowo nie ma w magazynie w danym formacie — patrz `outOfStock`. */
 export function isColorOutOfStock(colorId: string, format: string): boolean {
   return COLOR_MAP[colorId]?.outOfStock?.includes(format as FormatId) ?? false;
@@ -453,6 +464,10 @@ export const PRINT_FILE_EXTENSIONS_LABEL = PRINT_FILE_EXTENSIONS.filter((ext) =>
   .join(', ');
 export const PRINT_FILE_MAX_BYTES = 10 * 1024 * 1024;
 export const PRINT_FILE_MAX_COUNT = 3;
+
+/** Zdjęcia i grafiki dodawane w konfiguratorze koperty indywidualnej */
+export const DESIGN_IMAGE_FORMATS_LABEL = 'PNG, JPG, WEBP albo SVG';
+export const DESIGN_IMAGE_MAX_MB = 25;
 
 /**
  * Wymagania techniczne nadruku, powtarzane w treści na czterech stronach

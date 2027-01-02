@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { ItemThumb } from '@/components/ui/ItemThumb';
 import { PrintSidesDetail } from '@/components/ui/PrintSidesDetail';
 import { PaymentPill } from '@/components/ui/StatusPill';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -16,7 +16,7 @@ import {
   PAYMENT_METHOD_LABEL,
   isDeferredInvoice,
 } from '@/lib/orders';
-import { formatDate, formatDateTime, formatPrice } from '@/lib/pricing';
+import { formatDate, formatDateTime, formatPrice, formatPriceLines } from '@/lib/pricing';
 import type { Order } from '@/lib/types';
 
 export function OrderDetail({ number }: { number: string }) {
@@ -144,21 +144,12 @@ export function OrderDetail({ number }: { number: string }) {
             <div key={item.id} style={{ marginBottom: 'var(--space-5)' }}>
               <div className="row" style={{ alignItems: 'flex-start', gap: 'var(--space-4)' }}>
                 <div style={{ width: 110, flexShrink: 0 }}>
-                  <EnvelopePlaceholder
-                    format={item.config.format}
-                    colorId={item.config.color}
-                    ratio="photo"
-                    size="sm"
-                    hideCaption
-                    hasPrint={item.config.print}
-                    hasPersonalization={item.config.personalization}
-                    hasFlapPrint={item.config.backPrint}
-                  />
+                  <ItemThumb item={item} />
                 </div>
                 <div style={{ flex: 1, minWidth: 180 }}>
                   <strong>{item.name}</strong>
                   <p className="mono-sm muted" style={{ margin: '2px 0 var(--space-2)' }}>
-                    {item.price.quantity} szt. × {formatPrice(item.price.unitTotal)} ={' '}
+                    {formatPriceLines(item.price)} ={' '}
                     {formatPrice(item.price.gross)}
                   </p>
                   <p className="small muted" style={{ margin: '0 0 var(--space-2) 0' }}>

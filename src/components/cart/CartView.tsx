@@ -5,8 +5,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 
 import { useTrackView } from '@/components/analytics/useTrackView';
-import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
-import { useCart, EDIT_KEY } from '@/components/providers/CartProvider';
+import { ItemThumb } from '@/components/ui/ItemThumb';
+import { DesignDiscount } from '@/components/ui/DesignDiscount';
+import { useCart, DESIGN_KEY, EDIT_KEY } from '@/components/providers/CartProvider';
 import {
   trackAddToCart,
   trackCartEdit,
@@ -20,11 +21,16 @@ import {
   DEFAULT_PRICING,
   DELIVERY_COST,
   formatPrice,
+  isIndividual,
   leadTimeDays,
-  minimumQuantity,
+  minimumFor,
   needsProduction,
+  plural,
+  priceLines,
   round2,
 } from '@/lib/pricing';
+import { designLabel } from '@/lib/individual/design';
+import { requiresVisualization } from '@/lib/orders';
 import { printSides } from '@/lib/print-sides';
 import type { EnvelopeConfig, ShippingSpeed } from '@/lib/types';
 
@@ -80,9 +86,29 @@ function CartInner() {
     router.push('/#konfigurator');
   }
 
+  /** Bez `itemId` projekt otwiera się jako kopia, czyli nowy wzór. */
+  function openDesign(config: EnvelopeConfig, itemId: string | null) {
+    window.sessionStorage.setItem(DESIGN_KEY, JSON.stringify({ itemId, config }));
+    if (itemId) trackCartEdit();
+    router.push('/koperta-indywidualna');
+  }
+
   function shareCart() {
     const packed = window
-      .btoa(unescape(encodeURIComponent(JSON.stringify(items.map((i) => i.config)))))
+      .btoa(
+        unescape(
+          encodeURIComponent(
+            JSON.stringify(
+              items.map(({ config }) =>
+                /* Miniatura projektu to kilka KB, za dużo na adres strony */
+                config.design
+                  ? { ...config, design: { ...config.design, thumb: undefined } }
+                  : config
+              )
+            )
+          )
+        )
+      )
       .replace(/\+/g, '-')
       .replace(/\//g, '_')
       .replace(/=+$/, '');
@@ -115,7 +141,11 @@ function CartInner() {
      podniesieniem minimum albo wczytana z linku może mieć mniej sztuk, niż
      dziś przyjmujemy. Serwer i tak ją odrzuci — tu mówimy to, zanim klient
      wypełni formularz zamówienia. */
-  const itemMinimum = (config: EnvelopeConfig) => minimumQuantity(needsProduction(config));
+  const itemMinimum = (config: EnvelopeConfig) => minimumFor(config);
+  const designs = items.filter((item) => isIndividual(item.config));
+  const nextDesign = round2(
+    DEFAULT_PRICING.individual.first - DEFAULT_PRICING.individual.nextDesignDiscount
+  );
   const hasBelowMinimum = items.some((item) => item.price.quantity < itemMinimum(item.config));
 
   return (
@@ -132,6 +162,8 @@ function CartInner() {
             const color = COLOR_MAP[item.config.color];
             const minimum = itemMinimum(item.config);
             const belowMinimum = item.price.quantity < minimum;
+            const individual = item.price.individual;
+            const label = designLabel(item.config.design);
             return (
               <article className="card" key={item.id}>
                 <div className="cart-item" style={{ position: 'relative' }}>
@@ -161,17 +193,7 @@ function CartInner() {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                   </button>
                   <div className="cart-item-thumb">
-                    <EnvelopePlaceholder
-                      format={item.config.format}
-                      colorId={item.config.color}
-                      ratio="photo"
-                      size="md"
-                      hideCaption
-                      hasPrint={item.config.print}
-                      hasPersonalization={item.config.personalization}
-                      hasFlapPrint={item.config.backPrint}
-                      sizes="(max-width: 620px) 240px, 220px"
-                    />
+                    <ItemThumb item={item} size="md" sizes="(max-width: 620px) 240px, 220px" />
                   </div>
                   <div>
                     <h2 className="label" style={{ fontFamily: 'inherit', fontSize: 18, marginBottom: 4, paddingRight: '24px' }}>
@@ -182,12 +204,22 @@ function CartInner() {
                     </p>
 
                     <ul className="small muted" style={{ paddingLeft: 'var(--space-5)', margin: '0 0 var(--space-3)' }}>
+                      {label && <li>Wzór: {label}</li>}
                       <li>Ilość: {item.price.quantity} szt.</li>
-                      {printSides(item.config).map((spec) => (
-                        <li key={spec.side}>
-                          {spec.label}: {spec.summary}
-                        </li>
-                      ))}
+                      {individual ? (
+                        /* Miniatura pokazuje obie strony, więc opis mówi też,
+                           która z nich zostaje pusta */
+                        <>
+                          <li>Przód: {item.config.print ? 'z nadrukiem' : 'bez nadruku'}</li>
+                          <li>Zamknięcie: {item.config.backPrint ? 'z nadrukiem' : 'bez nadruku'}</li>
+                        </>
+                      ) : (
+                        printSides(item.config).map((spec) => (
+                          <li key={spec.side}>
+                            {spec.label}: {spec.summary}
+                          </li>
+                        ))
+                      )}
                       {item.config.personalization && (
                         <li>
                           Personalizacja —{' '}
@@ -222,18 +254,86 @@ function CartInner() {
 
                     <div className="row-between">
                       <div className="row">
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          onClick={() => editItem(item.id, item.config)}
-                        >
-                          Edytuj konfigurację
-                        </button>
+                        {individual ? (
+                          <>
+                            <div className="qty-block-control">
+                              <button
+                                type="button"
+                                className="qty-block-btn"
+                                aria-label="Mniej sztuk"
+                                disabled={item.price.quantity <= 1}
+                                onClick={() =>
+                                  updateItem(item.id, {
+                                    ...item.config,
+                                    quantity: item.price.quantity - 1,
+                                  })
+                                }
+                              >
+                                −
+                              </button>
+                              <span className="mono" style={{ minWidth: 34, textAlign: 'center' }}>
+                                {item.price.quantity}
+                              </span>
+                              <button
+                                type="button"
+                                className="qty-block-btn"
+                                aria-label="Więcej sztuk"
+                                onClick={() =>
+                                  updateItem(item.id, {
+                                    ...item.config,
+                                    quantity: item.price.quantity + 1,
+                                  })
+                                }
+                              >
+                                +
+                              </button>
+                            </div>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => openDesign(item.config, item.id)}
+                            >
+                              Edytuj projekt
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => openDesign(item.config, null)}
+                            >
+                              Powiel i zmień
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => editItem(item.id, item.config)}
+                          >
+                            Edytuj konfigurację
+                          </button>
+                        )}
                       </div>
                       <div style={{ textAlign: 'right' }}>
                         <span className="mono-sm muted" style={{ display: 'block' }}>
-                          {formatPrice(item.price.unitTotal)} / szt.
+                          {individual
+                            ? priceLines(item.price).map((line) => (
+                                <span
+                                  key={line.unit}
+                                  style={{ display: 'block', whiteSpace: 'nowrap' }}
+                                >
+                                  {line.quantity} szt. × {formatPrice(line.unit)}
+                                </span>
+                              ))
+                            : `${formatPrice(item.price.unitTotal)} / szt.`}
                         </span>
+                        {individual && individual.discount > 0 && (
+                          <span
+                            className="small"
+                            style={{ display: 'block', color: 'var(--color-success)' }}
+                          >
+                            w tym rabat {formatPrice(individual.discount)} za kolejny wzór
+                          </span>
+                        )}
                         <strong className="mono">{formatPrice(item.price.gross)}</strong>
                       </div>
                     </div>
@@ -246,6 +346,18 @@ function CartInner() {
           {/* Czas realizacji dotyczy całej przesyłki, więc wybiera się go raz,
               tutaj — a nie osobno przy każdej pozycji. Pytamy o niego wyłącznie
               wtedy, gdy zamówienie faktycznie idzie do produkcji. */}
+          {designs.length > 0 && (
+            <section className="card" aria-labelledby="kolejny-wzor">
+              <h2 id="kolejny-wzor" style={{ fontSize: 20 }}>
+                Kolejny wzór od {formatPrice(nextDesign)}, dostawa bez zmian
+              </h2>
+              <DesignDiscount designs={designs.length} />
+              <Link href="/koperta-indywidualna" className="btn btn-secondary btn-sm">
+                Zaprojektuj kolejną kopertę
+              </Link>
+            </section>
+          )}
+
           {requiresProduction ? (
             <section className="card speed-card" aria-labelledby="czas-realizacji">
               <div>
@@ -261,6 +373,7 @@ function CartInner() {
               <div className="grid grid-2" role="radiogroup" aria-label="Czas realizacji">
                 {(['standard', 'ekspres'] as ShippingSpeed[]).map((speed) => {
                   const selected = shippingSpeed === speed;
+                  const days = leadTimeDays({ speed, requiresProduction });
                   const surcharge = speed === 'ekspres' ? round2(DEFAULT_PRICING.express * count) : 0;
                   return (
                     <button
@@ -280,10 +393,7 @@ function CartInner() {
                       <span>
                         <strong>
                           {speed === 'standard' ? 'Standard' : 'Ekspres'} —{' '}
-                          {speed === 'standard'
-                            ? DEFAULT_PRICING.leadDaysStandard
-                            : DEFAULT_PRICING.leadDaysExpress}{' '}
-                          dni robocze
+                          {days} {plural(days, 'dzień roboczy', 'dni robocze', 'dni roboczych')}
                         </strong>
                         <small className="mono-sm" style={{ marginTop: 'var(--space-2)' }}>
                           {speed === 'standard'
@@ -373,10 +483,17 @@ function CartInner() {
             </Link>
           )}
 
-          {requiresProduction && (
+          {requiresVisualization(items) && (
             <p className="small muted" style={{ marginTop: 'var(--space-4)' }}>
-              Zamówienie zawiera nadruk lub personalizację — po jego złożeniu prześlemy wizualizację
-              projektu do akceptacji.
+              {designs.length > 0
+                ? 'Do pozostałych kopert z nadrukiem lub personalizacją prześlemy wizualizację do akceptacji. Koperty indywidualne drukujemy według zapisanego projektu.'
+                : 'Zamówienie zawiera nadruk lub personalizację — po jego złożeniu prześlemy wizualizację projektu do akceptacji.'}
+            </p>
+          )}
+          {designs.length > 0 && !requiresVisualization(items) && (
+            <p className="small muted" style={{ marginTop: 'var(--space-4)' }}>
+              Koperty indywidualne drukujemy według projektu widocznego w koszyku, bez osobnej
+              akceptacji.
             </p>
           )}
 

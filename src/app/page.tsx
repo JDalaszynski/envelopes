@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Great_Vibes } from 'next/font/google';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { Configurator } from '@/components/configurator/Configurator';
 import { ConfiguratorAmbience } from '@/components/configurator/ConfiguratorAmbience';
@@ -277,10 +278,10 @@ const SHOWCASE: { colorId: string; variant: 'nadruk' | 'personalizacja'; note: s
 ];
 
 /* Opis pod wynikiem wyszukiwania — pkt 5.3 briefu SEO: dwa konkrety i wezwanie,
-   forma „Państwo”. Liczbę odcieni niesie tytuł, więc opis dokłada próg zamówienia
-   i termin kopert gładkich; kwota zostaje w cenniku i w pasku faktów. Przy
-   dzisiejszym cenniku 151 znaków. */
-const homeDescription = `Koperty ozdobne DL, C6 i K4 bez dopłaty za kolor, także perłowy. Zamówią je Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, a koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze od wpłaty.`;
+   forma „Państwo”. Liczbę odcieni niesie tytuł, więc opis dokłada oba progi
+   zamówienia i termin kopert gładkich; kwota zostaje w cenniku i w pasku faktów.
+   Przy dzisiejszym cenniku 151 znaków. */
+const homeDescription = `Koperty ozdobne DL, C6 i K4 bez dopłaty za kolor. Gładkie i z logo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, własny projekt od 1 sztuki. Gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze od wpłaty.`;
 
 export const metadata: Metadata = {
   /* Szablon `%s | Envelopes` z `layout.tsx` obejmuje wyłącznie segmenty
@@ -373,12 +374,18 @@ export default function HomePage() {
               </p>
 
               <div className="home-hero-cta">
-                <Link href="#konfigurator" className="btn btn-lg">
-                  Zamów Koperty Ozdobne
+                <Link href="#konfigurator" className="btn btn-lg btn-stacked">
+                  <span>Zamów Koperty Ozdobne</span>
+                  <small>Od {DEFAULT_PRICING.moqWithoutPrint} sztuk, gładkie lub z logo</small>
+                </Link>
+                <Link
+                  href="/koperta-indywidualna"
+                  className="btn btn-secondary btn-lg btn-stacked"
+                >
+                  <span>Zaprojektuj własną kopertę</span>
+                  <small>Od 1 sztuki, z podglądem 3D</small>
                 </Link>
               </div>
-              <p className="small muted home-hero-note">
-              </p>
             </div>
           </div>
 
@@ -405,15 +412,21 @@ export default function HomePage() {
               },
               {
                 icon: 'ilosc.svg',
-                title: `Zamawiaj od ${DEFAULT_PRICING.moqWithoutPrint} sztuk`,
-                note: `Gładkie i z nadrukiem — to samo minimum. Powyżej niego dowolna liczba sztuk`,
+                title: `Zamawiaj od 1 sztuki`,
+                note: (
+                  <>
+                    <span className="home-fact-anchor">Koperta z własnym projektem</span> od 1
+                    sztuki, gładkie i z logo od {DEFAULT_PRICING.moqWithoutPrint} sztuk
+                  </>
+                ),
+                href: '/koperta-indywidualna',
               },
               {
                 icon: 'wysylka.svg',
                 title: `Ekspresowa dostawa`,
                 note: `Zamówienia wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze`,
               },
-            ] as { icon: string; title: string; note: string; href?: string }[]).map((usp) => {
+            ] as { icon: string; title: string; note: ReactNode; href?: string }[]).map((usp) => {
               const inner = (
                 <>
                   <img src={`/images/icons/${usp.icon}`} alt="" width={32} height={32} aria-hidden="true" className="home-fact-icon" />
@@ -424,7 +437,8 @@ export default function HomePage() {
 
               /* Kafel nadruku jest jawnym linkiem do filaru /koperty-z-nadrukiem:
                  strzałka i podkreślenie na hover dają afordancję, a fraza siedzi
-                 w tekście kotwicy (nocie), nie w haśle tytułu. */
+                 w tekście kotwicy (nocie), nie w haśle tytułu. Kafel z minimum
+                 prowadzi do konfiguratora koperty od 1 sztuki. */
               return usp.href ? (
                 <Link className="home-fact home-fact-link" href={usp.href} key={usp.title}>
                   {inner}
@@ -676,7 +690,7 @@ export default function HomePage() {
                     </li>
                     <li>
                       <span className="figure">{DEFAULT_PRICING.moqWithoutPrint} szt.</span>
-                      <span>minimum zamówienia</span>
+                      <span>minimum kopert gładkich i z logo</span>
                     </li>
                     <li>
                       <span className="figure">{formatPrice(DELIVERY_COST)}</span>
@@ -1127,7 +1141,9 @@ export default function HomePage() {
 
               <p>
                 Każdy kolor zamawia się od {DEFAULT_PRICING.moqWithoutPrint} sztuk, bez opakowań
-                zbiorczych — powyżej minimum liczba kopert jest dowolna. Kliknięcie w kolor
+                zbiorczych — powyżej minimum liczba kopert jest dowolna. Jedną kopertę z własnym
+                tekstem albo zdjęciem{' '}
+                <Link href="/koperta-indywidualna">zaprojektują Państwo sami</Link>. Kliknięcie w kolor
                 otwiera konfigurator z zaznaczonym odcieniem — a odcienie z własną kartą prowadzą
                 na stronę, która opisuje ich papier i zastosowania.
               </p>

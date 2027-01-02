@@ -18,6 +18,8 @@
 
 import {
   BULK_QUOTE_THRESHOLD,
+  DESIGN_IMAGE_FORMATS_LABEL,
+  DESIGN_IMAGE_MAX_MB,
   PRINT_FILE_EXTENSIONS,
   PRINT_FILE_MAX_COUNT,
 } from './catalog';
@@ -90,8 +92,11 @@ const UPDATED = '2026-12-22';
  * którą §1 wyłącza) i wymaga podbicia tej daty. 12 października 2026:
  * minimum dla kopert gładkich 1 → 10 sztuk. 18 grudnia 2026: Sprzedawcą jest
  * COM2NET sp. z o.o., płatności wyłącznie przelewem (bez Przelewy24 i BLIK).
+ * 30 grudnia 2026: koperta indywidualna od 1 sztuki (§2, §5, §7, §8, §12, §13).
+ * Przy publikacji wpisać dzień wejścia w życie: ostatni ustęp podaje tę datę,
+ * a §18 ust. 2 wymaga powiadomienia posiadaczy Kont co najmniej 14 dni wcześniej.
  */
-const TERMS_UPDATED = '2026-12-18';
+const TERMS_UPDATED = '2026-12-30';
 
 /* ── Regulamin ──────────────────────────────────────────────── */
 
@@ -144,15 +149,17 @@ export const TERMS: LegalDocument = {
         'Przedsiębiorca na prawach konsumenta (PNPK) — osoba fizyczna zawierająca umowę bezpośrednio związaną z jej działalnością gospodarczą, gdy z treści tej umowy wynika, że nie ma ona dla niej charakteru zawodowego, wynikającego w szczególności z przedmiotu wykonywanej działalności ujawnionego w CEIDG. PNPK przysługują uprawnienia opisane w §12 i §13 na równi z Konsumentem.',
         'Przedsiębiorca — Klient niebędący Konsumentem ani PNPK.',
         'Produkt — koperta ozdobna oferowana w Sklepie, w wybranym formacie i kolorze, opcjonalnie z Nadrukiem lub Personalizacją.',
-        'Nadruk — naniesienie na kopertę grafiki przekazanej przez Klienta (najczęściej logotypu lub projektu firmowego).',
+        'Nadruk — naniesienie na kopertę grafiki przekazanej przez Klienta (najczęściej logotypu lub projektu firmowego) albo projektu przygotowanego przez Klienta w konfiguratorze koperty indywidualnej.',
         'Personalizacja — naniesienie na poszczególne koperty indywidualnych treści wskazanych przez Klienta: imion i nazwisk, dedykacji albo pełnych danych adresowych.',
-        'Konfigurator — narzędzie w Sklepie służące do ustalenia parametrów Produktu, ilości i ceny.',
+        'Koperta indywidualna — Produkt z Nadrukiem na przodzie, na zamknięciu albo po obu stronach, zaprojektowany samodzielnie przez Klienta w konfiguratorze koperty indywidualnej i zamawiany od 1 sztuki.',
+        'Konfigurator — narzędzie w Sklepie służące do ustalenia parametrów Produktu, ilości i ceny, w tym konfigurator koperty indywidualnej.',
         'Koszyk — usługa elektroniczna umożliwiająca zebranie skonfigurowanych Produktów przed złożeniem Zamówienia.',
         'Zamówienie — oświadczenie woli Klienta zmierzające bezpośrednio do zawarcia Umowy sprzedaży, składane przyciskiem „Zamawiam i płacę”.',
         'Umowa sprzedaży — umowa zawierana między Klientem a Sprzedawcą za pośrednictwem Sklepu.',
         'Konto — usługa elektroniczna oznaczona indywidualnym adresem e-mail i hasłem, w której gromadzone są dane Klienta oraz historia jego Zamówień.',
-        'Pliki Klienta — pliki graficzne przekazane przez Klienta do Nadruku oraz arkusze z danymi do Personalizacji.',
+        'Pliki Klienta — pliki graficzne przekazane przez Klienta do Nadruku, pliki do druku powstałe z projektu Koperty indywidualnej oraz arkusze z danymi do Personalizacji.',
         'Wizualizacja — przygotowany przez Sprzedawcę podgląd projektu Nadruku lub Personalizacji, przesyłany Klientowi do akceptacji przed skierowaniem Zamówienia do produkcji.',
+        'Podgląd projektu — obraz Koperty indywidualnej wyświetlany Klientowi w konfiguratorze, na płasko i w 3D, na podstawie projektu przygotowanego przez Klienta. Podgląd projektu nie jest Wizualizacją.',
         'MOQ — minimalna ilość Zamówienia dla danej konfiguracji, określona w §5.',
         'Dzień roboczy — dzień od poniedziałku do piątku, z wyłączeniem dni ustawowo wolnych od pracy w Rzeczypospolitej Polskiej.',
         'Cennik — ceny Produktów oraz opłaty za usługi dodatkowe i dostawę, prezentowane w Konfiguratorze i w podsumowaniu Koszyka. Cennik jest jedynym źródłem informacji o wysokości opłat; Regulamin nie powtarza kwot, a zmiana Cennika nie stanowi zmiany Regulaminu i nie wpływa na Zamówienia już złożone.',
@@ -232,7 +239,7 @@ export const TERMS: LegalDocument = {
           text: 'Przedmiotem sprzedaży są koperty ozdobne. Aktualnie dostępne formaty, kolory, gramatury i ceny prezentuje Konfigurator; formaty oznaczone jako „Dostępne wkrótce” nie są jeszcze przedmiotem sprzedaży.',
         },
         {
-          text: 'Cena jednostkowa Produktu zależy wyłącznie od formatu koperty i jest identyczna dla wszystkich dostępnych kolorów. Wykończenia perłowe, metaliczne i eko nie podlegają dopłacie.',
+          text: 'Cena jednostkowa Produktu zależy wyłącznie od formatu koperty i jest identyczna dla wszystkich dostępnych kolorów. Wykończenia perłowe, metaliczne i eko nie podlegają dopłacie. Cenę Koperty indywidualnej, również niezależną od koloru, określa ust. 11.',
         },
         {
           text: 'Wszystkie ceny podane w Sklepie są cenami brutto wyrażonymi w złotych polskich i zawierają podatek VAT w obowiązującej stawce. Stawka i kwota podatku widoczne są w podsumowaniu Koszyka, w podsumowaniu Zamówienia oraz na dokumencie sprzedaży.',
@@ -240,23 +247,24 @@ export const TERMS: LegalDocument = {
         {
           text: 'Regulamin nie zawiera kwot — aktualne stawki określa wyłącznie Cennik prezentowany w Konfiguratorze i w podsumowaniu Koszyka. Poza ceną jednostkową Produktu na wartość Zamówienia mogą składać się następujące opłaty:',
           points: [
-            'opłata za Nadruk — naliczana za każdą sztukę,',
+            'opłata za Nadruk — naliczana za każdą sztukę; w cenie Koperty indywidualnej Nadruk jest już zawarty,',
             'opłata za Personalizację — naliczana za każdą sztukę,',
             'dopłata za realizację ekspresową — naliczana za każdą sztukę, wyłącznie w Zamówieniach obejmujących Nadruk lub Personalizację,',
             'koszt dostawy — naliczany do każdego Zamówienia.',
           ],
         },
         {
-          text: 'Każda z opłat wymienionych w ustępie poprzedzającym jest prezentowana wraz z jej wysokością w Konfiguratorze w chwili wyboru danej usługi oraz w podsumowaniu Zamówienia — przed jego złożeniem i przed jakimkolwiek zobowiązaniem do zapłaty.',
+          text: 'Każda z opłat wymienionych w ustępie poprzedzającym jest prezentowana wraz z jej wysokością w Konfiguratorze albo w Koszyku, w chwili wyboru danej usługi, oraz w podsumowaniu Zamówienia — przed jego złożeniem i przed jakimkolwiek zobowiązaniem do zapłaty.',
         },
         {
-          text: 'Sprzedawca nie stosuje rabatów ilościowych — cena jednostkowa nie zmienia się wraz z wielkością Zamówienia. Sprzedawca nie prowadzi programu kodów rabatowych; w Sklepie nie ma pola do wpisania kodu i żadne kody nie są honorowane.',
+          text: 'Sprzedawca nie stosuje rabatów ilościowych — cena jednostkowa nie zmienia się wraz z wielkością Zamówienia. Odrębne zasady ustalania ceny Kopert indywidualnych określają ust. 11 i 12. Sprzedawca nie prowadzi programu kodów rabatowych; w Sklepie nie ma pola do wpisania kodu i żadne kody nie są honorowane.',
         },
         {
           text: 'Minimalna ilość Zamówienia (MOQ) wynosi:',
           points: [
-            `${DEFAULT_PRICING.moqWithPrint} sztuk dla Produktów z Nadrukiem lub Personalizacją,`,
-            `${DEFAULT_PRICING.moqWithoutPrint} sztuk dla kopert gładkich.`,
+            `${DEFAULT_PRICING.moqWithPrint} sztuk dla Produktów z Nadrukiem lub Personalizacją, z wyjątkiem Kopert indywidualnych,`,
+            `${DEFAULT_PRICING.moqWithoutPrint} sztuk dla kopert gładkich,`,
+            '1 sztuka każdego wzoru dla Kopert indywidualnych.',
           ],
         },
         {
@@ -267,6 +275,12 @@ export const TERMS: LegalDocument = {
         },
         {
           text: 'Informacje o Produktach prezentowane w Sklepie stanowią zaproszenie do zawarcia umowy w rozumieniu art. 71 Kodeksu cywilnego, a nie ofertę.',
+        },
+        {
+          text: 'Cena Koperty indywidualnej obejmuje kopertę wraz z Nadrukiem. Cennik określa osobno cenę pierwszej sztuki danego wzoru i cenę każdej kolejnej sztuki tego samego wzoru. Obie zależą od tego, czy Nadruk znajduje się po jednej, czy po obu stronach koperty, a cena kolejnych sztuk także od formatu. Za jeden wzór uważa się koperty o tym samym formacie, kolorze i projekcie.',
+        },
+        {
+          text: 'Jeżeli Zamówienie obejmuje więcej niż jeden wzór Koperty indywidualnej, cena pierwszej sztuki drugiego i każdego następnego wzoru jest obniżona o kwotę określoną w Cenniku. Obniżka naliczana jest automatycznie i widoczna w Koszyku przed złożeniem Zamówienia.',
         },
       ],
     },
@@ -307,7 +321,7 @@ export const TERMS: LegalDocument = {
       heading: '§7. Pliki Klienta, Nadruk i Personalizacja',
       clauses: [
         {
-          text: `Pliki do Nadruku przyjmowane są w formatach ${PRINT_EXT_LABEL}, o wielkości do 10 MB każdy, w liczbie do ${PRINT_FILE_MAX_COUNT} plików na Zamówienie. Sprzedawca rekomenduje pliki wektorowe z czcionkami zamienionymi na krzywe.`,
+          text: `Pliki do Nadruku przyjmowane są w formatach ${PRINT_EXT_LABEL}, o wielkości do 10 MB każdy, w liczbie do ${PRINT_FILE_MAX_COUNT} plików na Zamówienie. Sprzedawca rekomenduje pliki wektorowe z czcionkami zamienionymi na krzywe. Zdjęcia i grafiki do Koperty indywidualnej Klient dodaje bezpośrednio w konfiguratorze, jako pliki ${DESIGN_IMAGE_FORMATS_LABEL} o wielkości do ${DESIGN_IMAGE_MAX_MB} MB.`,
         },
         {
           text: 'Dane do Personalizacji Klient przekazuje w jeden z dwóch sposobów:',
@@ -344,7 +358,7 @@ export const TERMS: LegalDocument = {
       heading: '§8. Wizualizacja i akceptacja projektu',
       clauses: [
         {
-          text: 'Zamówienia obejmujące Nadruk lub Personalizację przechodzą przez etap akceptacji Wizualizacji. Zamówienia obejmujące wyłącznie koperty gładkie pomijają ten etap w całości.',
+          text: 'Zamówienia obejmujące Nadruk lub Personalizację przechodzą przez etap akceptacji Wizualizacji. Etap ten nie obejmuje kopert gładkich ani Kopert indywidualnych; Zamówienia złożone wyłącznie z takich Produktów pomijają go w całości.',
         },
         {
           text: 'Sprzedawca przygotowuje Wizualizację niezależnie od statusu płatności i przesyła ją na adres e-mail wskazany w Zamówieniu. Zamówienie otrzymuje wówczas status „Czeka na akceptację”.',
@@ -363,6 +377,9 @@ export const TERMS: LegalDocument = {
         },
         {
           text: 'Jeżeli Klient nie zaakceptuje Wizualizacji ani nie zgłosi uwag, Sprzedawca wysyła przypomnienie po 3 Dniach roboczych. Brak reakcji w terminie 14 dni od przesłania Wizualizacji uprawnia Sprzedawcę do anulowania Zamówienia; otrzymana płatność podlega wówczas zwrotowi w całości, ponieważ produkcja nie została rozpoczęta.',
+        },
+        {
+          text: 'Kopertę indywidualną Klient projektuje samodzielnie i akceptuje na Podglądzie projektu, dodając ją do Koszyka. Do chwili złożenia Zamówienia projekt można zmienić. Sprzedawca nie przesyła do niego Wizualizacji i drukuje projekt w postaci zapisanej w Zamówieniu. Do tej akceptacji stosuje się odpowiednio ust. 6.',
         },
       ],
     },
@@ -493,7 +510,7 @@ export const TERMS: LegalDocument = {
           text: `Oświadczenie o odstąpieniu można złożyć w dowolnej formie, w szczególności wysyłając je na adres ${CONTACT_DETAILS.email} albo pocztą na adres ${CONTACT_DETAILS.company}, ${CONTACT_DETAILS.returnAddress}. Można skorzystać z formularza stanowiącego Załącznik nr 1 do Regulaminu, dostępnego również w formacie PDF — nie jest to jednak obowiązkowe.`,
         },
         {
-          text: 'PRAWO ODSTĄPIENIA NIE PRZYSŁUGUJE w odniesieniu do umów, w których przedmiotem świadczenia jest rzecz nieprefabrykowana, wyprodukowana według specyfikacji Konsumenta lub służąca zaspokojeniu jego zindywidualizowanych potrzeb (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta). Dotyczy to wszystkich kopert z Nadrukiem oraz kopert z Personalizacją: są one wykonywane na indywidualne zamówienie, według projektu zaakceptowanego przez Klienta, i nie podlegają zwrotowi ani wymianie z tytułu odstąpienia od Umowy.',
+          text: 'PRAWO ODSTĄPIENIA NIE PRZYSŁUGUJE w odniesieniu do umów, w których przedmiotem świadczenia jest rzecz nieprefabrykowana, wyprodukowana według specyfikacji Konsumenta lub służąca zaspokojeniu jego zindywidualizowanych potrzeb (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta). Dotyczy to wszystkich kopert z Nadrukiem, w tym Kopert indywidualnych, oraz kopert z Personalizacją: są one wykonywane na indywidualne zamówienie, według projektu zaakceptowanego przez Klienta, i nie podlegają zwrotowi ani wymianie z tytułu odstąpienia od Umowy.',
         },
         {
           text: 'Koperty gładkie — bez Nadruku i bez Personalizacji — podlegają prawu odstąpienia na zasadach ogólnych.',
@@ -538,7 +555,7 @@ export const TERMS: LegalDocument = {
           text: 'Koszty naprawy lub wymiany, w tym koszty odesłania Produktu do Sprzedawcy, ponosi Sprzedawca.',
         },
         {
-          text: 'Zgodnie z §8 ust. 6 reklamacja nie obejmuje elementów projektu zaakceptowanych przez Klienta na etapie Wizualizacji, a zgodnie z §9 ust. 7 — odchyleń mieszczących się w opisanych tam tolerancjach.',
+          text: 'Zgodnie z §8 ust. 6 i 8 reklamacja nie obejmuje elementów projektu zaakceptowanych przez Klienta na Wizualizacji albo na Podglądzie projektu, a zgodnie z §9 ust. 7 — odchyleń mieszczących się w opisanych tam tolerancjach.',
         },
         {
           text: 'Sprzedawca nie udziela na Produkty gwarancji w rozumieniu art. 577 Kodeksu cywilnego. Nie ogranicza to w żaden sposób ustawowej odpowiedzialności Sprzedawcy opisanej w niniejszym paragrafie.',

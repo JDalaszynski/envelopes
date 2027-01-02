@@ -5,12 +5,14 @@ import { verifyRequest } from '@/lib/firebase/admin';
 import { AVAILABLE_FORMATS, COLOR_MAP, isColorOrderable } from '@/lib/catalog';
 import { getPricing, listOrders, nextOrderNumber, saveOrder } from '@/lib/store';
 import {
-  calculatePrice,
   estimatedDeliveryDate,
-  minimumQuantity,
+  isIndividual,
+  minimumFor,
   needsProduction,
+  priceItems,
   round2,
 } from '@/lib/pricing';
+import { isCompleteDesign, MAX_ORDER_THUMBS_LENGTH, safeThumb } from '@/lib/individual/design';
 import { buildProductName } from '@/lib/product-name';
 import {
   customerView,
@@ -20,6 +22,7 @@ import {
   requiresVisualization,
 } from '@/lib/orders';
 import { adminNewOrderEmail, orderConfirmationEmail, sendEmail } from '@/lib/brevo';
+import { withFreshFileUrls } from '@/lib/storage';
 import type { CartItem, EnvelopeConfig, Order, PaymentMethod } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -138,6 +141,19 @@ async function createOrder(request: Request) {
     );
   }
 
+  /* Koperta indywidualna idzie do druku bez akceptacji, więc musi przyjść
+     z gotowym plikiem. Bez tego pole `design` pozwalałoby też ominąć minimum
+     10 sztuk zwykłej koperty. */
+  if (body.items.some(({ config }) => isIndividual(config) && !isCompleteDesign(config))) {
+    return NextResponse.json(
+      {
+        error:
+          'Jeden z projektów koperty indywidualnej jest niekompletny. Prosimy otworzyć go z koszyka i zapisać jeszcze raz.',
+      },
+      { status: 400 }
+    );
+  }
+
   const pricing = await getPricing();
 
   /* Tryb wysyłki normalizujemy dla całego zamówienia:
@@ -152,17 +168,26 @@ async function createOrder(request: Request) {
 
   // Ceny liczymy zawsze po stronie serwera — wartości przysłane przez
   // klienta są ignorowane.
-  const items: CartItem[] = body.items.map((entry, index) => {
-    const config = { ...entry.config, shippingSpeed: orderSpeed } as EnvelopeConfig;
-    const price = calculatePrice(config, pricing);
-    return {
-      id: `it-${Date.now().toString(36)}-${index}`,
-      config,
-      name: buildProductName(config),
-      price,
-      addedAt: new Date().toISOString(),
-    };
+  let thumbsLength = 0;
+  const configs = body.items.map(({ config }) => {
+    const next = { ...config, shippingSpeed: orderSpeed } as EnvelopeConfig;
+    if (next.design) {
+      const { thumb, ...design } = next.design;
+      const safe = safeThumb(thumb);
+      thumbsLength += safe?.length ?? 0;
+      next.design =
+        safe && thumbsLength <= MAX_ORDER_THUMBS_LENGTH ? { ...design, thumb: safe } : design;
+    }
+    return next;
   });
+  const prices = priceItems(configs, pricing);
+  const items: CartItem[] = configs.map((config, index) => ({
+    id: `it-${Date.now().toString(36)}-${index}`,
+    config,
+    name: buildProductName(config),
+    price: prices[index],
+    addedAt: new Date().toISOString(),
+  }));
 
   /* Próg obejmuje każdą pozycję: idącą do produkcji (także samą
      personalizację i sam nadruk na zamknięciu) oraz gładką. Wcześniej
@@ -172,12 +197,14 @@ async function createOrder(request: Request) {
      pozycję poniżej minimum — `CartView` zatrzymuje ją wcześniej, a tu stoi
      ostatnia zapora. */
   const minimumViolation = items.find(
-    (item) => item.price.quantity < minimumQuantity(needsProduction(item.config), pricing)
+    (item) => item.price.quantity < minimumFor(item.config, pricing)
   );
   if (minimumViolation) {
     return NextResponse.json(
       {
-        error: needsProduction(minimumViolation.config)
+        error: isIndividual(minimumViolation.config)
+          ? 'Koperta indywidualna musi mieć co najmniej 1 sztukę.'
+          : needsProduction(minimumViolation.config)
           ? `Minimalna ilość dla koperty z nadrukiem lub personalizacją to ${pricing.moqWithPrint} szt.`
           : `Minimalna ilość dla koperty bez nadruku to ${pricing.moqWithoutPrint} szt.`,
       },
@@ -193,13 +220,15 @@ async function createOrder(request: Request) {
   const now = new Date();
   const number = await nextOrderNumber(now);
   const needsVisualization = requiresVisualization(items);
-  // Bez nadruku i personalizacji zamówienie nie idzie do produkcji — termin
-  // liczymy wtedy wg trybu magazynowego, niezależnie od przysłanej wartości.
+  // Termin zależy od produkcji, nie od akceptacji: koperta indywidualna nie ma
+  // wizualizacji do zatwierdzenia, a i tak przechodzi przez drukarnię.
 
   const dueDate = new Date(now);
   dueDate.setDate(dueDate.getDate() + 14);
 
-  const order: Order = {
+  /* Koszyk żyje w przeglądarce dłużej niż adresy plików, a e-mail do sklepu
+     pobiera z nich załączniki, więc podpisujemy je na nowo. */
+  const order: Order = await withFreshFileUrls({
     number,
     createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
@@ -222,7 +251,7 @@ async function createOrder(request: Request) {
     visualizations: [],
     approvalToken: generateApprovalToken(),
     estimatedDelivery: estimatedDeliveryDate(
-      { speed: orderSpeed, requiresProduction: needsVisualization },
+      { speed: orderSpeed, requiresProduction: orderNeedsProduction },
       pricing,
       now
     ).toISOString(),
@@ -232,7 +261,7 @@ async function createOrder(request: Request) {
     // Blokada wysyłki od pierwszego zapisu, żeby przycisk w panelu nie wysłał
     // zamówienia drugi raz, zanim skończy to `after()`
     ...(isBaseLinkerConfigured ? { baselinker: startedSync() } : {}),
-  };
+  });
 
   await saveOrder(order);
 

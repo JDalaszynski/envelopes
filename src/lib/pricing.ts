@@ -36,6 +36,15 @@ export interface PricingConfig {
    * pytania klienta o czas realizacji.
    */
   leadDaysPlain: number;
+  /** Koperta indywidualna od 1 sztuki (`/koperta-indywidualna`) */
+  individual: {
+    /** Pierwsza sztuka wzoru z nadrukiem po jednej stronie */
+    first: number;
+    /** Pierwsza sztuka wzoru z nadrukiem na przodzie i na zamknięciu */
+    firstBothSides: number;
+    /** Rabat na każdy kolejny wzór w tym samym zamówieniu */
+    nextDesignDiscount: number;
+  };
 }
 
 export const DEFAULT_PRICING: PricingConfig = {
@@ -54,6 +63,9 @@ export const DEFAULT_PRICING: PricingConfig = {
   leadDaysStandard: 5,
   leadDaysExpress: 2,
   leadDaysPlain: 2,
+  // Kolejna sztuka tego samego wzoru kosztuje tyle co koperta z nadrukiem
+  // w serii (`base` + `print`), więc nie ma tu osobnej stawki
+  individual: { first: 24.99, firstBothSides: 34.99, nextDesignDiscount: 10 },
 };
 
 /** Stały koszt dostawy brutto — jedna stawka dla kuriera i paczkomatu. */
@@ -130,11 +142,107 @@ export function round2(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+/** Koperta z konfiguratora `/koperta-indywidualna` — własne zasady ceny i minimum. */
+export function isIndividual(config: Pick<EnvelopeConfig, 'design'>): boolean {
+  return Boolean(config.design);
+}
+
+/**
+ * Cena koperty indywidualnej: pierwsza sztuka wzoru, a potem stawka seryjna.
+ * `nextDesign` mówi, że w zamówieniu jest już wcześniejszy wzór.
+ */
+function calculateIndividualPrice(
+  config: EnvelopeConfig,
+  pricing: PricingConfig,
+  nextDesign: boolean
+): PriceBreakdown {
+  const bothSides = Boolean(config.print && config.backPrint);
+  const unitExpress = config.shippingSpeed === 'ekspres' ? pricing.express : 0;
+  const first = round2(
+    (bothSides ? pricing.individual.firstBothSides : pricing.individual.first) + unitExpress
+  );
+  const unitBase = pricing.base[config.format] ?? 0;
+  const unitPrint = config.print || !config.backPrint ? pricing.print : 0;
+  const unitBackPrint = config.backPrint ? pricing.backPrint : 0;
+  const next = round2(unitBase + unitPrint + unitBackPrint + unitExpress);
+  const discount = nextDesign ? pricing.individual.nextDesignDiscount : 0;
+  const quantity = Math.max(0, Math.floor(config.quantity || 0));
+  const gross = quantity > 0 ? round2(first - discount + next * (quantity - 1)) : 0;
+  const net = round2(gross / (1 + pricing.vatRate));
+
+  return {
+    unitBase,
+    unitPrint,
+    unitBackPrint,
+    unitPersonalization: 0,
+    unitExpress,
+    unitTotal: quantity > 0 ? round2(gross / quantity) : first,
+    quantity,
+    gross,
+    net,
+    vat: round2(gross - net),
+    individual: { first, next, discount },
+  };
+}
+
+/**
+ * Ceny wszystkich pozycji zamówienia. Rabat za kolejny wzór zależy od tego, co
+ * jeszcze jest w koszyku, więc koszyk i serwer liczą pozycje razem, tą funkcją.
+ * Pełną cenę ma pierwszy wzór, każdy następny jest tańszy.
+ */
+export function priceItems(
+  configs: EnvelopeConfig[],
+  pricing: PricingConfig = DEFAULT_PRICING
+): PriceBreakdown[] {
+  let designs = 0;
+  return configs.map((config) => {
+    if (!isIndividual(config)) return calculatePrice(config, pricing);
+    designs += 1;
+    return calculateIndividualPrice(config, pricing, designs > 1);
+  });
+}
+
+export interface PriceLine {
+  quantity: number;
+  unit: number;
+  gross: number;
+  /** Czego dotyczy stawka; puste, gdy cała pozycja ma jedną */
+  label: string;
+}
+
+/** Pozycja rozpisana na stawki — dokumenty i BaseLinker mnożą ilość przez cenę sztuki. */
+export function priceLines(price: PriceBreakdown): PriceLine[] {
+  const { individual, quantity } = price;
+  if (!individual || quantity < 1) {
+    return [{ quantity, unit: price.unitTotal, gross: price.gross, label: '' }];
+  }
+  const first = round2(individual.first - individual.discount);
+  const lines: PriceLine[] = [{ quantity: 1, unit: first, gross: first, label: 'pierwsza sztuka' }];
+  if (quantity > 1) {
+    lines.push({
+      quantity: quantity - 1,
+      unit: individual.next,
+      gross: round2(individual.next * (quantity - 1)),
+      label: 'kolejne sztuki',
+    });
+  }
+  return lines;
+}
+
+/** „100 szt. × 4,57 zł”, a przy kopercie indywidualnej „1 szt. × 24,99 zł + 4 szt. × 4,57 zł”. */
+export function formatPriceLines(price: PriceBreakdown): string {
+  return priceLines(price)
+    .map((line) => `${line.quantity} szt. × ${formatPrice(line.unit)}`)
+    .join(' + ');
+}
+
 /** Wylicza pełne rozbicie ceny dla jednej konfiguracji koperty. */
 export function calculatePrice(
   config: EnvelopeConfig,
   pricing: PricingConfig = DEFAULT_PRICING
 ): PriceBreakdown {
+  if (isIndividual(config)) return calculateIndividualPrice(config, pricing, false);
+
   const unitBase = pricing.base[config.format] ?? 0;
   const unitPrint = config.print ? pricing.print : 0;
   const unitBackPrint = config.backPrint ? pricing.backPrint : 0;
@@ -180,6 +288,14 @@ export function minimumQuantity(
   pricing: PricingConfig = DEFAULT_PRICING
 ): number {
   return requiresProduction ? pricing.moqWithPrint : pricing.moqWithoutPrint;
+}
+
+/** Minimum pozycji: koperta indywidualna od 1 sztuki, pozostałe według `minimumQuantity()`. */
+export function minimumFor(
+  config: EnvelopeConfig,
+  pricing: PricingConfig = DEFAULT_PRICING
+): number {
+  return isIndividual(config) ? 1 : minimumQuantity(needsProduction(config), pricing);
 }
 
 export function formatPrice(value: number): string {

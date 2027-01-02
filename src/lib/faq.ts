@@ -28,6 +28,12 @@ function net(gross: number): number {
 
 const PLAIN_DL = DEFAULT_PRICING.base.DL;
 
+/** Koperta indywidualna DL: pierwsza sztuka wzoru i każda kolejna, nadruk po jednej stronie */
+const INDIVIDUAL_FIRST = DEFAULT_PRICING.individual.first;
+const INDIVIDUAL_NEXT_DL = round2(PLAIN_DL + DEFAULT_PRICING.print);
+/** Nazwa z menu, żeby odpowiedź mówiła, gdzie zacząć. FAQ nie obsługuje odnośników. */
+const INDIVIDUAL_CONFIGURATOR = 'w konfiguratorze koperty indywidualnej („Zaprojektuj własną” w menu)';
+
 /** Liczba kolorów w C6 i K4 — paleta zależy od formatu (`unavailableIn` w katalogu). */
 const C6_COLOR_COUNT = colorsInFormat('C6').length;
 const K4_COLOR_COUNT = colorsInFormat('K4').length;
@@ -57,7 +63,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Od ilu sztuk można zamówić koperty?',
-    answer: `Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze. Tyle wynosi minimalna ilość dla kopert gładkich, bez nadruku i personalizacji; przy nadruku logo lub personalizacji jest to ${DEFAULT_PRICING.moqWithPrint} sztuk. Pojedynczych kopert nie sprzedajemy, a każdy kolor jest osobną pozycją zamówienia.`,
+    answer: `Od 1 sztuki, jeśli projektują Państwo kopertę samodzielnie ${INDIVIDUAL_CONFIGURATOR}. Pierwsza koperta DL z własnym tekstem lub zdjęciem po jednej stronie kosztuje ${formatPrice(INDIVIDUAL_FIRST)} brutto, a każda kolejna z tym samym projektem ${formatPrice(INDIVIDUAL_NEXT_DL)}. Koperty gładkie zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze, a koperty z nadrukiem logo z przesłanego pliku lub z personalizacją od ${DEFAULT_PRICING.moqWithPrint} sztuk. Każdy kolor jest osobną pozycją zamówienia.`,
   },
   {
     question: 'Jakie formaty kopert są dostępne w Envelopes?',
@@ -65,12 +71,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Ile trwa realizacja zamówienia?',
-    answer: `Koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze — nie przechodzą przez produkcję, więc nie ma za co dopłacać. Zamówienia z nadrukiem lub personalizacją realizujemy w ${DEFAULT_PRICING.leadDaysStandard} dni roboczych, a w trybie ekspresowym w ${DEFAULT_PRICING.leadDaysExpress} dni robocze za dopłatą ${formatPrice(DEFAULT_PRICING.express)} brutto od sztuki. Termin liczymy od zaksięgowania wpłaty, a przy nadruku dodatkowo od akceptacji wizualizacji.`,
+    answer: `Koperty gładkie wysyłamy w ${DEFAULT_PRICING.leadDaysPlain} dni robocze — nie przechodzą przez produkcję, więc nie ma za co dopłacać. Zamówienia z nadrukiem lub personalizacją realizujemy w ${DEFAULT_PRICING.leadDaysStandard} dni roboczych, a w trybie ekspresowym w ${DEFAULT_PRICING.leadDaysExpress} dni robocze za dopłatą ${formatPrice(DEFAULT_PRICING.express)} brutto od sztuki. Termin liczymy od zaksięgowania wpłaty, a przy nadruku dodatkowo od akceptacji wizualizacji. Koperta indywidualna, zaprojektowana samodzielnie, nie czeka na akceptację.`,
   },
   {
     question: 'Jak wygląda akceptacja projektu z nadrukiem?',
     answer:
-      'Po złożeniu zamówienia z nadrukiem lub personalizacją nasz grafik przygotowuje wizualizację produktu i przesyła ją e-mailem. Zamówienie otrzymuje status „Czeka na akceptację". Po zatwierdzeniu projektu kierujemy zamówienie do druku; jeśli mają Państwo uwagi, grafik przygotuje kolejną wersję. Zamówienia bez nadruku i personalizacji pomijają ten krok całkowicie.',
+      'Po złożeniu zamówienia z nadrukiem lub personalizacją nasz grafik przygotowuje wizualizację produktu i przesyła ją e-mailem. Zamówienie otrzymuje status „Czeka na akceptację". Po zatwierdzeniu projektu kierujemy zamówienie do druku; jeśli mają Państwo uwagi, grafik przygotuje kolejną wersję. Zamówienia bez nadruku i personalizacji pomijają ten krok całkowicie. Kopertę indywidualną, zamawianą od 1 sztuki, akceptują Państwo sami na podglądzie, dodając ją do koszyka, więc osobnej wizualizacji nie wysyłamy.',
   },
   {
     question: 'Ile kosztuje dostawa kopert?',
@@ -142,11 +148,11 @@ export const PRINT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Czy można nadrukować logo na zamknięciu koperty?',
-    answer: `Tak. Nadruk na zamknięciu, czyli na klapce z tyłu koperty, kosztuje ${formatPrice(DEFAULT_PRICING.backPrint)} brutto za sztukę — tyle samo, co nadruk na przodzie — i wybiera się go w konfiguratorze niezależnie od przodu. Koperta DL z nadrukiem na przodzie i na zamknięciu kosztuje ${formatPrice(PRINTED_BOTH_SIDES_DL.unitTotal)} brutto za sztukę, a z dodatkowym adresowaniem odbiorcy ${formatPrice(PRINTED_BOTH_SIDES_PERSONALIZED_DL.unitTotal)}. Grafikę na klapkę — logo, sygnet, monogram albo adres zwrotny — przesyłają Państwo w konfiguratorze osobnym plikiem, tak samo jak grafikę na przód. Minimalna ilość to ${DEFAULT_PRICING.moqWithPrint} sztuk, a projekt obu stron zatwierdzają Państwo na jednej wizualizacji przed drukiem.`,
+    answer: `Tak. Nadruk na zamknięciu, czyli na klapce z tyłu koperty, kosztuje ${formatPrice(DEFAULT_PRICING.backPrint)} brutto za sztukę — tyle samo, co nadruk na przodzie — i wybiera się go w konfiguratorze niezależnie od przodu. Koperta DL z nadrukiem na przodzie i na zamknięciu kosztuje ${formatPrice(PRINTED_BOTH_SIDES_DL.unitTotal)} brutto za sztukę, a z dodatkowym adresowaniem odbiorcy ${formatPrice(PRINTED_BOTH_SIDES_PERSONALIZED_DL.unitTotal)}. Grafikę na klapkę — logo, sygnet, monogram albo adres zwrotny — przesyłają Państwo w konfiguratorze osobnym plikiem, tak samo jak grafikę na przód. Minimalna ilość to ${DEFAULT_PRICING.moqWithPrint} sztuk, a projekt obu stron zatwierdzają Państwo na jednej wizualizacji przed drukiem. Pojedynczą kopertę z nadrukiem na zamknięciu zaprojektują Państwo ${INDIVIDUAL_CONFIGURATOR}.`,
   },
   {
     question: 'Ile kopert z nadrukiem trzeba zamówić minimalnie?',
-    answer: `Minimalna ilość przy nadruku to ${DEFAULT_PRICING.moqWithPrint} sztuk. Próg wynika z kosztu przygotowania druku, który jest taki sam dla 5 i dla 500 kopert. Koperty gładkie, bez nadruku, zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk.`,
+    answer: `Minimalna ilość przy nadruku to ${DEFAULT_PRICING.moqWithPrint} sztuk. Próg wynika z kosztu przygotowania druku, który jest taki sam dla 5 i dla 500 kopert. Koperty gładkie, bez nadruku, zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Wyjątkiem jest koperta indywidualna od 1 sztuki, którą projektują Państwo samodzielnie ${INDIVIDUAL_CONFIGURATOR}: pierwsza kosztuje ${formatPrice(INDIVIDUAL_FIRST)} brutto, a każda kolejna DL z tym samym projektem ${formatPrice(INDIVIDUAL_NEXT_DL)}.`,
   },
   {
     question: 'Ile trwa druk kopert z logo?',
@@ -159,11 +165,11 @@ export const PRINT_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Czy zobaczę projekt przed drukiem kopert?',
     answer:
-      'Tak. Po złożeniu zamówienia z nadrukiem nasz grafik przygotowuje wizualizację koperty i przesyła ją e-mailem. Zamówienie czeka w statusie „Czeka na akceptację" do momentu, aż zatwierdzą Państwo projekt. Uwagi zgłaszają Państwo w tym samym widoku, a grafik przygotowuje kolejną wersję — do druku trafia wyłącznie wersja zaakceptowana.',
+      'Tak. Po złożeniu zamówienia z nadrukiem nasz grafik przygotowuje wizualizację koperty i przesyła ją e-mailem. Zamówienie czeka w statusie „Czeka na akceptację" do momentu, aż zatwierdzą Państwo projekt. Uwagi zgłaszają Państwo w tym samym widoku, a grafik przygotowuje kolejną wersję — do druku trafia wyłącznie wersja zaakceptowana. Kopertę indywidualną od 1 sztuki widzą Państwo w 3D już podczas projektowania i akceptują, dodając ją do koszyka.',
   },
   {
     question: 'Czy nadruk jest dostępny na formatach C6 i K4?',
-    answer: `Tak. Nadruk na przodzie, nadruk na zamknięciu i adresowanie wykonujemy na kopertach DL ${FORMAT_MAP.DL.dimensions}, C6 ${FORMAT_MAP.C6.dimensions} i K4 ${FORMAT_MAP.K4.dimensions}. Dopłata za każdą z tych usług jest w trzech formatach taka sama, a minimalna ilość to ${DEFAULT_PRICING.moqWithPrint} sztuk.`,
+    answer: `Tak. Nadruk na przodzie, nadruk na zamknięciu i adresowanie wykonujemy na kopertach DL ${FORMAT_MAP.DL.dimensions}, C6 ${FORMAT_MAP.C6.dimensions} i K4 ${FORMAT_MAP.K4.dimensions}. Dopłata za każdą z tych usług jest w trzech formatach taka sama, a minimalna ilość to ${DEFAULT_PRICING.moqWithPrint} sztuk. Kopertę indywidualną od 1 sztuki także projektuje się w każdym z tych formatów.`,
   },
 ];
 
@@ -282,7 +288,7 @@ export const PERSONALIZATION_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Ile kopert z personalizacją trzeba zamówić minimalnie?',
-    answer: `Minimalna ilość przy personalizacji to ${DEFAULT_PRICING.moqWithPrint} sztuk — tyle samo, co przy nadruku logo. Próg wynika z kosztu przygotowania produkcji, który jest taki sam dla 5 i dla 500 kopert. Koperty gładkie, bez nadruku i bez adresowania, zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk.`,
+    answer: `Minimalna ilość przy personalizacji to ${DEFAULT_PRICING.moqWithPrint} sztuk — tyle samo, co przy nadruku logo. Próg wynika z kosztu przygotowania produkcji, który jest taki sam dla 5 i dla 500 kopert. Koperty gładkie, bez nadruku i bez adresowania, zamawiają Państwo od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Pojedynczą kopertę z imieniem albo dedykacją zaprojektują Państwo ${INDIVIDUAL_CONFIGURATOR}.`,
   },
   {
     question: 'W jaki sposób przekazać listę adresów do zadrukowania?',
@@ -396,7 +402,7 @@ export const PREMIUM_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Od ilu sztuk można zamówić koperty premium z własnym nadrukiem logo?',
-    answer: `Koperty premium z nadrukiem logo realizujemy już od ${DEFAULT_PRICING.moqWithPrint} sztuk. Przygotowujemy bezpłatną cyfrową wizualizację na wybranym papierze, a produkcję uruchamiamy dopiero po Państwa akceptacji. Koperty gładkie, bez nadruku, dostępne są już od ${DEFAULT_PRICING.moqWithoutPrint} sztuk.`,
+    answer: `Koperty premium z nadrukiem logo realizujemy już od ${DEFAULT_PRICING.moqWithPrint} sztuk. Przygotowujemy bezpłatną cyfrową wizualizację na wybranym papierze, a produkcję uruchamiamy dopiero po Państwa akceptacji. Koperty gładkie, bez nadruku, dostępne są już od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Pojedynczą kopertę z własnym nadrukiem, w każdym z odcieni, zaprojektują Państwo ${INDIVIDUAL_CONFIGURATOR}.`,
   },
   {
     question: 'Jakie kolory nadruku stosuje się na ciemnych i metalicznych kopertach premium?',
@@ -415,8 +421,9 @@ const MONEY_MAX_INSERT = maxInsertSize(FORMAT_MAP.DL);
 
 /**
  * Pytania klienta detalicznego kupującego koperty na prezent — klaster K8
- * (keywords.md). Od 12 października 2026 minimum dla koperty gładkiej to
- * `moqWithoutPrint` sztuk, więc pytanie o jedną kopertę ma odpowiedź „nie".
+ * (keywords.md). Minimum dla koperty gładkiej to `moqWithoutPrint` sztuk,
+ * ale jedną kopertę z własnym projektem sprzedaje `/koperta-indywidualna`,
+ * więc od 30 grudnia 2026 pytanie o jedną kopertę ma odpowiedź „tak”.
  * Zakres rozdzielony od sąsiadów:
  * - `DL_FAQ_ITEMS` (F3) ma już pytanie „Czy w kopercie DL zmieści się
  *   banknot?" z wymiarami trzech nominałów — tu **nie powtarzamy** tego
@@ -432,19 +439,19 @@ const MONEY_MAX_INSERT = maxInsertSize(FORMAT_MAP.DL);
 export const MONEY_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Czy mogę zamówić tylko jedną kopertę na pieniądze?',
-    answer: `Nie. Koperty gładkie, bez nadruku i personalizacji, zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze. Jedna kosztuje ${formatPrice(PLAIN_DL)} brutto, więc najmniejsze zamówienie to ${formatPrice(round2(PLAIN_DL * DEFAULT_PRICING.moqWithoutPrint))} brutto bez dostawy. Koperty, które zostaną, przydają się na kolejne uroczystości: gładka nie ma daty ani napisu, więc pasuje do każdej okazji.`,
+    answer: `Tak, z własnym projektem. Życzenia, imię albo zdjęcie dodają Państwo sami ${INDIVIDUAL_CONFIGURATOR}, a jedna koperta z nadrukiem po jednej stronie kosztuje ${formatPrice(INDIVIDUAL_FIRST)} brutto bez dostawy. Koperty gładkie zamawia się od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze. Jedna kosztuje ${formatPrice(PLAIN_DL)} brutto, więc najmniejsze zamówienie to ${formatPrice(round2(PLAIN_DL * DEFAULT_PRICING.moqWithoutPrint))} brutto bez dostawy. Koperty gładkie, które zostaną, przydają się na kolejne uroczystości: gładka nie ma daty ani napisu, więc pasuje do każdej okazji.`,
   },
   {
     question: 'Ile trwa realizacja koperty na pieniądze?',
-    answer: `Koperta gładka wysyłana jest w ${DEFAULT_PRICING.leadDaysPlain} dni robocze — to najszybsza opcja, ale nie jest to wysyłka tego samego dnia. Koperta z nadrukiem okolicznościowym lub personalizacją trwa ${DEFAULT_PRICING.leadDaysStandard} dni robocze w trybie standardowym albo ${DEFAULT_PRICING.leadDaysExpress} dni robocze w trybie ekspresowym za dopłatą ${formatPrice(DEFAULT_PRICING.express)} brutto od sztuki. Przy uroczystości za kilka dni prosimy liczyć czas z zapasem na dostawę kurierem.`,
+    answer: `Koperta gładka wysyłana jest w ${DEFAULT_PRICING.leadDaysPlain} dni robocze — to najszybsza opcja, ale nie jest to wysyłka tego samego dnia. Koperta z nadrukiem okolicznościowym lub personalizacją trwa ${DEFAULT_PRICING.leadDaysStandard} dni roboczych w trybie standardowym albo ${DEFAULT_PRICING.leadDaysExpress} dni robocze w trybie ekspresowym za dopłatą ${formatPrice(DEFAULT_PRICING.express)} brutto od sztuki. Przy uroczystości za kilka dni prosimy liczyć czas z zapasem na dostawę kurierem.`,
   },
   {
     question: 'Czy koperta na pieniądze musi mieć nadruk okolicznościowy?',
-    answer: `Nie. Koperta gładka w wybranym kolorze wystarczy — to najszybsza i najtańsza opcja, dostępna od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Nadruk okolicznościowy (np. „Wszystkiego najlepszego" albo „W dniu Ślubu") to opcja dodatkowa, dostępna od ${DEFAULT_PRICING.moqWithPrint} sztuk, bo tyle wynosi minimalny nakład przy każdym nadruku w naszej produkcji.`,
+    answer: `Nie. Koperta gładka w wybranym kolorze wystarczy — to najszybsza opcja, a w przeliczeniu na sztukę także najtańsza, dostępna od ${DEFAULT_PRICING.moqWithoutPrint} sztuk. Nadruk okolicznościowy (np. „Wszystkiego najlepszego" albo „W dniu Ślubu") to opcja dodatkowa: w serii z tym samym napisem od ${DEFAULT_PRICING.moqWithPrint} sztuk, a na pojedynczej kopercie ${INDIVIDUAL_CONFIGURATOR}.`,
   },
   {
     question: 'Czy da się dodać imię obdarowanego na kopercie z pieniędzmi?',
-    answer: `Tak, usługą personalizacji — drukujemy wtedy inne imię lub dedykację na każdej kopercie z serii, od ${DEFAULT_PRICING.moqWithPrint} sztuk. Przy prezencie dla jednej osoby prościej wychodzi koperta gładka podpisana odręcznie: nie wymaga listy imion ani akceptacji wizualizacji i wysyłamy ją w ${DEFAULT_PRICING.leadDaysPlain} dni robocze. Personalizacja sprawdza się przy większej liczbie obdarowanych naraz: nagrodach firmowych, kopertach dla wielu gości weselnych albo całej rodziny na święta.`,
+    answer: `Tak. Przy prezencie dla jednej osoby imię i życzenia dodają Państwo sami ${INDIVIDUAL_CONFIGURATOR}, od 1 sztuki i bez czekania na akceptację wizualizacji. Można też podpisać odręcznie kopertę gładką. Przy większej liczbie obdarowanych służy do tego personalizacja: od ${DEFAULT_PRICING.moqWithPrint} sztuk drukujemy na każdej kopercie z serii inne imię lub dedykację. Sprawdza się przy nagrodach firmowych, kopertach dla wielu gości weselnych albo całej rodziny na święta.`,
   },
   {
     question: 'Czy w jednej kopercie zmieszczą się dwa banknoty?',
@@ -457,3 +464,52 @@ export const MONEY_FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+/* ── FAQ konfiguratora koperty indywidualnej (/koperta-indywidualna) ──── */
+
+/**
+ * Pytania osoby, która projektuje jedną kopertę sama. Zakres rozdzielony od
+ * sąsiadów: o jedną kopertę na pieniądze i o imię obdarowanego pytają
+ * `MONEY_FAQ_ITEMS`, o wizualizację serii z logo `PRINT_FAQ_ITEMS`, a o listę
+ * nazwisk `PERSONALIZATION_FAQ_ITEMS`. Cenę, wybór pliku i kolor papieru
+ * tłumaczą sekcje strony, więc tutaj ich nie powtarzamy.
+ */
+export const INDIVIDUAL_FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Czy do zaprojektowania koperty potrzebny jest program graficzny?',
+    answer:
+      'Nie. Kopertę projektuje się w przeglądarce, na stronie Envelopes, bez instalowania czegokolwiek i bez zakładania konta. Napis wpisuje się z klawiatury, a zdjęcie wgrywa z dysku albo z galerii. Oba elementy można przesunąć, obrócić i powiększyć. Kto nie chce zaczynać od pustej koperty, wybiera gotowy układ i zmienia w nim tekst.',
+  },
+  {
+    question: 'Czy mogę zaprojektować kopertę na telefonie?',
+    answer:
+      'Tak. Konfigurator działa w przeglądarce telefonu, a zdjęcie dodaje się prosto z galerii. Projekt zapisuje się na tym urządzeniu, na którym powstał. Koperta zaczęta na telefonie nie pojawi się więc sama na komputerze i najlepiej dokończyć ją tam, gdzie została rozpoczęta.',
+  },
+  {
+    question: 'Kto sprawdza projekt koperty indywidualnej przed drukiem?',
+    answer:
+      'Projekt zatwierdza osoba, która go przygotowała. Dodanie koperty do koszyka oznacza akceptację podglądu i Envelopes nie wysyła osobnej wizualizacji. Konfigurator ostrzega o tekście uciętym na krawędzi, zbyt małych literach i nieostrym zdjęciu. Pisowni imion i dat nie sprawdza, dlatego warto przeczytać je na głos przed zamówieniem.',
+  },
+  {
+    question: 'Po ilu dniach wysyłają Państwo kopertę z własnym projektem?',
+    answer: `Kopertę z własnym projektem wysyłamy standardowo w ${DEFAULT_PRICING.leadDaysStandard} dni roboczych od zaksięgowania wpłaty. Do tego dochodzi czas dostawy kurierem albo do paczkomatu. Nie wysyłamy tego samego dnia, więc przy dacie ślubu, komunii albo urodzin najlepiej zamówić kopertę co najmniej dwa tygodnie wcześniej.`,
+  },
+  {
+    question: 'Czy mogę zamówić kilka kopert, każdą z innym napisem?',
+    answer: `Tak. Każda koperta z innym napisem, zdjęciem, kolorem albo formatem to osobny wzór. Pierwszy wzór ma pełną cenę, a pierwsza sztuka każdego następnego w tym samym zamówieniu jest tańsza o ${formatPrice(DEFAULT_PRICING.individual.nextDesignDiscount)}. Rabat nalicza się sam w koszyku. Gotową kopertę można tam skopiować i zmienić tylko imię.`,
+  },
+  {
+    question: 'Czy mogę wydrukować na kopercie obrazek z internetu?',
+    answer:
+      'Tylko wtedy, gdy mają Państwo prawo go użyć: własne zdjęcie, grafikę z odpowiednią licencją albo zgodę autora. Postacie z filmów, logo znanych marek i zdjęcia innych osób są zwykle chronione. Obrazki z wyników wyszukiwania bywają też małe i po wydruku wychodzą nieostre, o czym konfigurator uprzedza.',
+  },
+  {
+    question: 'Czy zaprojektowaną kopertę można zwrócić?',
+    answer:
+      'Nie, jeżeli jest zgodna z zamówionym projektem. Koperta powstaje na indywidualne zamówienie, więc nie obejmuje jej czternastodniowe prawo odstąpienia od umowy. Reklamacja przysługuje na zasadach ogólnych: gdy druk różni się od zatwierdzonego projektu albo koperta dotarła uszkodzona, prosimy o wiadomość ze zdjęciem.',
+  },
+  {
+    question: 'Czy asystent AI przygotuje mi projekt koperty?',
+    answer:
+      'Może przygotować początek. Asystent, który czyta strony internetowe, na przykład ChatGPT, Claude, Gemini albo Perplexity, poda link otwierający konfigurator Envelopes z wybranym formatem, kolorem, układem i napisem. Zdjęcie, poprawki, sprawdzenie w 3D i zamówienie zostają po Państwa stronie, bo asystent nie składa zamówień w sklepie.',
+  },
+];

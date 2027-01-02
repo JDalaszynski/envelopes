@@ -514,7 +514,9 @@ export default function DlEnvelopesPage() {
                   <th scope="row">Minimalna ilość</th>
                   <td>
                     {DEFAULT_PRICING.moqWithoutPrint} sztuk bez nadruku,{' '}
-                    {DEFAULT_PRICING.moqWithPrint} sztuk z nadrukiem lub personalizacją
+                    {DEFAULT_PRICING.moqWithPrint} sztuk z nadrukiem lub personalizacją,{' '}
+                    1 sztuka <Link href="/koperta-indywidualna">koperty indywidualnej</Link>,
+                    projektowanej samodzielnie
                   </td>
                 </tr>
                 <tr>
@@ -886,9 +888,10 @@ export default function DlEnvelopesPage() {
             <h2>Nadruk i adresowanie na kopercie DL</h2>
             <p>
               Brak okienka adresowego oznacza, że cała przednia ścianka koperty DL{' '}
-              {DL.dimensions} jest dostępna pod druk. Obie usługi wymagają zamówienia minimum{' '}
-              {DEFAULT_PRICING.moqWithPrint} sztuk i kończą się wizualizacją, którą akceptują
-              Państwo przed skierowaniem zamówienia do druku.
+              {DL.dimensions} jest dostępna pod druk. Obie usługi zamawia się od{' '}
+              {DEFAULT_PRICING.moqWithPrint} sztuk, a przed drukiem akceptują Państwo wizualizację.
+              Jedną kopertę DL z własnym tekstem albo zdjęciem zaprojektują Państwo sami w{' '}
+              <Link href="/koperta-indywidualna">konfiguratorze koperty indywidualnej</Link>.
             </p>
           </div>
 

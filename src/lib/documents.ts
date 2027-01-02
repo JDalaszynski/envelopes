@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { buildPdf, type PdfLine } from './pdf';
-import { formatDate, formatPrice, round2 } from './pricing';
+import { formatDate, formatPrice, formatPriceLines, round2 } from './pricing';
 import { BANK_TRANSFER_DETAILS, CONTACT_DETAILS, isDeferredInvoice } from './orders';
 import type { Order } from './types';
 
@@ -49,7 +49,7 @@ export function buildProformaPdf(order: Order): Buffer {
       right: formatPrice(item.price.gross),
     });
     lines.push({
-      text: `   ${item.price.quantity} szt. × ${formatPrice(item.price.unitTotal)} brutto`,
+      text: `   ${formatPriceLines(item.price)} brutto`,
       size: 9,
     });
   }

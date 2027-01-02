@@ -23,6 +23,52 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Ocena:** Grafika Google po 60-90 dniach.
 
+## 2026-12-31 - `/koperta-indywidualna` jako strona dla wyszukiwarki i asystentów AI
+
+**Zlecenie właściciela:** przygotować stronę pod SEO, GEO i AEO, żeby konfigurator pojawiał się w odpowiedziach na pytania zadawane asystentom AI.
+
+**Fraza główna:** „zaprojektuj kopertę”. Żadna strona jej nie miała, a opisuje dokładnie to, co robi konfigurator. Frazy o serii (koperty z własnym nadrukiem, druk kopert), o personalizacji z listy i o kopertach na pieniądze zostają u swoich właścicieli. Wolumenów z Planera nie odczytano, źródłem są podpowiedzi Google.
+
+**Strona:** konfigurator zostaje na górze. Pod nim odpowiedzi na pytania, 8 pomysłów na okazje, wymagania dla zdjęć, cennik, porównanie z serią i 8 pytań. Bez `noindex`, w sitemapie z 9 obrazami, z danymi `Product`, `HowTo`, `FAQPage`, `BreadcrumbList`. Ekspresu strona nie wspomina (decyzja właściciela).
+
+**Linki z gotowym układem:** `?format=DL&kolor=czarny&uklad=osiemnastka&tekst=…`. Używają ich karty z pomysłami i `llms.txt`, gdzie jest opis dla asystentów AI. Doszły 4 układy startowe: osiemnastka, komunia lub chrzest, podziękowanie, voucher.
+
+**Obrazy:** 9 renderów w `public/images/projekty/`, każdy pokazuje przód koperty i tył z zamknięciem (wybór właściciela: kaskada, wachlarz i skos na zmianę, cienie delikatne, na jasnym papierze najsłabsze). Cel to Grafika Google, dlatego:
+- nazwa pliku mówi, co to za koperta i na jaką okazję, a tekst alternatywny opisuje obie strony,
+- w `src`, w mapie witryny i w danych strukturalnych stoi ten sam plik 1600 px, telefon pobiera mniejszy,
+- `Product.image` ma dla każdego zdjęcia nazwę, opis, wymiary i autora, a główne zdjęcie strony to błękitna koperta „Sto lat!”,
+- strona ma `max-image-preview:large`, czyli zgodę na duży podgląd w wynikach.
+
+Po zmianie układu w `starters.ts` zdjęcia trzeba zrobić od nowa: `scripts/koperty-projekty/`.
+
+**Linki do strony:** nowy w `/blog/jak-podpisac-koperte`, pozostałe z 30.12.2026.
+
+**Stan:** niewdrożone. Daty 30.12.2026 i 31.12.2026 podmienić na dzień wdrożenia. Po promocji: IndexNow i prośba w Search Console dla `/koperta-indywidualna` przed pozostałymi stronami z listy. Ocena po 90 dniach od wdrożenia.
+
+## 2026-12-31 - Prośby o zindeksowanie w Search Console
+
+**Zlecenie właściciela:** zgłosić strony, których brakuje w indeksie i które mają największy potencjał. Wybór: strony nieobecne na liście zindeksowanych (raport z 28.12.2026), według popytu na frazy z Planera i wcześniejszej widoczności. Treści bez zmian.
+
+**Prośby przyjęte 31.12.2026 (7 z 7):** `/blog/wymiary-kopert`, `/koperty/zloty`, `/koperty/jasnozielony`, `/koperty/rozowa`, `/koperty/czerwony`, `/koperty/eko`, `/koperty/ciemnozielony`. Wpis o wymiarach miał status „wykryta, niezindeksowana”, `/koperty/eko` było Google nieznane, a pozostałe pięć stron miało „Błąd serwera (5xx)” z czasu przerwy. Przed zgłoszeniem wszystkie adresy z sitemapy odpowiadały kodem 200.
+
+**Stan:** „Sprawdź poprawkę” dla błędów 5xx z 22.12.2026 nadal trwa.
+
+**GSC do zgłoszenia od 1.01.2027** (zastępuje listy z 28.12.2026):
+
+1. Brakujące w indeksie: `/koperty/ecru`, `/koperty/biala-perlowa`, `/koperty-dla-agencji-eventowych`, `/blog/adresowanie-kopert-z-arkusza-czy-recznie`, `/blog/personalizowane-koperty-slubne-adresy-gosci`, `/koperty/jasnoniebieska`, `/koperty/zolta`. Przed prośbą sprawdzić, czy strona nie weszła już sama.
+2. Od 3.01.2027, jeśli nadal jej nie ma: `/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia` (poprzednia prośba 27.12.2026).
+3. Dopiero po promocji zmian z 30.12.2026, bo te strony są już w indeksie: `/koperty-z-nadrukiem`, `/koperty-na-vouchery`, `/koperty-na-pieniadze`.
+
+## 2026-12-30 - Koperta indywidualna od 1 sztuki w treściach
+
+**Decyzja właściciela z 30.12.2026:** pojedynczą kopertę z własnym projektem sprzedaje `/koperta-indywidualna`. Minimum kopert gładkich, serii z logo i personalizacji z listy zostaje: 10 sztuk. Zasada nr 4 w pliku agenta uzupełniona.
+
+**Zmienione:** `/koperty-na-pieniadze` (lead, pasek faktów, sekcja o nadruku, cennik, opis), wiersz „Minimalna ilość” na `/koperty-dl`, `/koperty-z-nadrukiem`, `/koperty-personalizowane` i 20 stronach kolorów, strona główna (opis, cennik, paleta), `llms.txt`. Wpisy: `dlaczego-koperty-z-nadrukiem-od-10-sztuk`, `personalizowana-koperta-na-pieniadze-kiedy-warto`, `personalizowane-koperty-slubne-adresy-gosci`, `koperty-na-pieniadze-na-slub-format-i-kolor`, `cena-kopert-z-nadrukiem-i-koszt-zamowienia`.
+
+**Bez zmian:** „od 10 sztuk” przy serii z logo na stronach branżowych i w tytułach. To nadal prawda i najmocniejszy argument wobec drukarń.
+
+**Stan:** niewdrożone. Daty 30.12.2026 podmienić na dzień wdrożenia. Tego dnia `/koperta-indywidualna` miała jeszcze `noindex`. Zmiana jest we wpisie z 31.12.2026.
+
 ## 2026-12-28 - Nowe zdjęcia kopert DL
 
 **Decyzja właściciela z 28.12.2026:** koperty DL mają wyglądać tak samo jak C6 i K4. Zmieniły się tylko zdjęcia. Kolory (19) i cena bez zmian.

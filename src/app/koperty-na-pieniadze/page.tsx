@@ -37,7 +37,9 @@ import type { EnvelopeConfig } from '@/lib/types';
  * (wesele, komunia, chrzciny), nie serię pod jedno zamówienie firmowe. Do
  * 12 października 2026 głównym argumentem strony było MOQ 1 sztuka; od tego
  * dnia koperta gładka ma minimum `moqWithoutPrint` sztuk, więc strona mówi
- * o komplecie na kilka okazji i nigdzie nie obiecuje pojedynczej koperty.
+ * o komplecie na kilka okazji. Od 30 grudnia 2026 gość z jednym prezentem ma
+ * drugą drogę: kopertę indywidualną od 1 sztuki (`/koperta-indywidualna`).
+ * Stoi w leadzie, w pasku faktów, w sekcji `#nadruk` i w tabeli cen.
  *
  * **Termin realizacji podany nad CTA — decyzja z content-plan.md, nie
  * stylistyczna.** Klient detaliczny szuka koperty „na już". Koperta gładka
@@ -79,6 +81,8 @@ const BASE_CONFIG: EnvelopeConfig = {
 const plain = calculatePrice({ ...BASE_CONFIG });
 const printed = calculatePrice({ ...BASE_CONFIG, print: true });
 const personalized = calculatePrice({ ...BASE_CONFIG, personalization: true });
+/** Koperta indywidualna: pierwsza sztuka wzoru z nadrukiem po jednej stronie */
+const singleFirst = DEFAULT_PRICING.individual.first;
 
 const WEDDING_SHOT = shotByFile('biala-perlowa-koperta-dl-nadruk-w-dniu-slubu');
 
@@ -122,7 +126,7 @@ const OCCASIONS: { name: string; text: string }[] = [
  * (ten sam wzorzec co `filesPost` na F4):
  * - dobór odcienia → sekcja koloru pokazuje 3 z 19 odcieni,
  * - próg 10 sztuk → najostrzejsze tarcie tej strony: klient detaliczny
- *   potrzebuje jednej lub kilku kopert, a minimum wynosi 10 (pytanie stoi już
+ *   potrzebuje jednej lub kilku kopert, a minimum serii wynosi 10 (pytanie stoi już
  *   w `MONEY_FAQ_ITEMS`, ale odpowiedź „bo tyle wynosi minimalny nakład" nie
  *   tłumaczy, skąd ten nakład się bierze),
  * - imię na kopercie → karta personalizacji; od 24 września 2026 prowadzi do
@@ -165,7 +169,7 @@ const GUIDES = [
 ].filter((post) => post !== undefined);
 
 const moneyTitle = `Koperty na pieniądze — ozdobne, w ${DL_COLORS.length} kolorach`;
-const moneyDescription = `Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny — banknot wchodzi płasko. Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk, ${formatPrice(plain.unitTotal)} brutto za sztukę. Wysyłka w ${DEFAULT_PRICING.leadDaysPlain} dni robocze.`;
+const moneyDescription = `Ozdobna koperta na pieniądze na wesele, komunię lub chrzciny. Gładka od ${DEFAULT_PRICING.moqWithoutPrint} sztuk po ${formatPrice(plain.unitTotal)} brutto albo jedna z własnym tekstem lub zdjęciem.`;
 
 export const metadata: Metadata = {
   title: moneyTitle,
@@ -238,9 +242,11 @@ export default function MoneyEnvelopesPage() {
               Koperta na pieniądze w formacie DL {DL.dimensions}: na wesele, komunię, chrzciny,
               urodziny albo jako nagroda w firmie. Banknot wchodzi płasko, bez składania. Koperta
               gładka kosztuje {formatPrice(plain.unitTotal)} brutto za sztukę, a zamawia się ją od{' '}
-              {DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze.{' '}
+              {DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze. Jedną kopertę, z własnym
+              tekstem albo zdjęciem, za {formatPrice(singleFirst)} brutto{' '}
+              <Link href="/koperta-indywidualna">zaprojektują Państwo sami</Link>.{' '}
               <strong>
-                Wysyłamy ją w {DEFAULT_PRICING.leadDaysPlain} dni robocze — to najszybsza opcja
+                Kopertę gładką wysyłamy w {DEFAULT_PRICING.leadDaysPlain} dni robocze — to najszybsza opcja
                 w naszej ofercie, ale nie jest to wysyłka tego samego dnia.
               </strong>
             </p>
@@ -265,12 +271,12 @@ export default function MoneyEnvelopesPage() {
             <div className="usp-bar" style={{ flexWrap: 'wrap' }}>
               {[
                 {
-                  title: `Od ${DEFAULT_PRICING.moqWithoutPrint} sztuk`,
-                  note: 'W jednym kolorze — zapas na kolejne uroczystości w roku',
+                  title: 'Od 1 sztuki',
+                  note: `Z własnym projektem, a gładkie od ${DEFAULT_PRICING.moqWithoutPrint} sztuk w jednym kolorze`,
                 },
                 {
                   title: `${formatPrice(plain.unitTotal)} brutto/szt.`,
-                  note: 'Cena stała niezależnie od koloru i ilości',
+                  note: 'Koperta gładka, cena niezależna od koloru i ilości',
                 },
                 {
                   title: `${DEFAULT_PRICING.leadDaysPlain} dni robocze`,
@@ -488,8 +494,10 @@ export default function MoneyEnvelopesPage() {
             <span className="eyebrow">Opcje dodatkowe</span>
             <h2>Nadruk okolicznościowy i personalizacja imienia</h2>
             <p>
-              Koperta gładka wystarczy w większości przypadków. Dwie usługi dodatkowe mają sens
-              przy większej liczbie obdarowanych naraz, nie przy pojedynczym prezencie.
+              Koperta gładka wystarczy w większości przypadków. Dwie usługi poniżej mają sens
+              przy większej liczbie obdarowanych naraz. Przy pojedynczym prezencie imię, życzenia
+              albo zdjęcie dodają Państwo sami w{' '}
+              <Link href="/koperta-indywidualna">konfiguratorze koperty indywidualnej</Link>.
             </p>
           </div>
 
@@ -562,7 +570,7 @@ export default function MoneyEnvelopesPage() {
           <div className="table-wrap" style={{ marginTop: 'var(--space-4)' }}>
             <table className="data">
               <caption className="sr-only">
-                Cena i czas realizacji koperty na pieniądze w trzech wariantach
+                Cena, minimalna ilość i czas realizacji koperty na pieniądze w czterech wariantach
               </caption>
               <thead>
                 <tr>
@@ -597,6 +605,17 @@ export default function MoneyEnvelopesPage() {
                     {DEFAULT_PRICING.leadDaysExpress})
                   </td>
                 </tr>
+                <tr>
+                  <td>
+                    <Link href="/koperta-indywidualna">Koperta indywidualna</Link>, z własnym
+                    projektem
+                  </td>
+                  <td className="mono-sm">
+                    {formatPrice(singleFirst)}, kolejne {formatPrice(printed.unitTotal)}
+                  </td>
+                  <td>1 sztuka</td>
+                  <td>{DEFAULT_PRICING.leadDaysStandard} dni roboczych</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -615,7 +634,8 @@ export default function MoneyEnvelopesPage() {
           {leadTimeGuide && (
             <p className="small muted" style={{ marginTop: 'var(--space-3)', maxWidth: '68ch' }}>
               Przy wariancie z nadrukiem lub personalizacją licznik rusza po późniejszym z dwóch
-              zdarzeń — wpłacie i akceptacji wizualizacji. Jak policzyć datę wysyłki wstecz od dnia
+              zdarzeń — wpłacie i akceptacji wizualizacji. Koperta indywidualna czeka tylko na
+              wpłatę. Jak policzyć datę wysyłki wstecz od dnia
               uroczystości i kiedy dopłata za ekspres coś realnie kupuje, pokazujemy w poradniku{' '}
               <Link href={`/blog/${leadTimeGuide.slug}`}>
                 szybka realizacja kopert — terminy i ekspres
@@ -667,7 +687,7 @@ export default function MoneyEnvelopesPage() {
               <span className="eyebrow">Poradniki</span>
               <h2>Zanim zamówią Państwo kopertę na prezent pieniężny</h2>
               <p>
-                Przy jednej kopercie gładkiej wystarczy wybrać kolor. Poniższe poradniki
+                Przy kopertach gładkich wystarczy wybrać kolor. Poniższe poradniki
                 przydają się wtedy, gdy kopertę dobiera się do wesela, gdy kopert jest więcej
                 albo gdy uroczystość ma twardą datę.
               </p>
