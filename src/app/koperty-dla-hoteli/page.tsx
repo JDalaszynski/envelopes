@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -49,7 +50,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  * z tymi samymi pytaniami konkurowałby o ten sam wynik rozszerzony, więc
  * `mainEntityId` wskazuje na węzeł `Product` filara.
  *
- * **Zdjęcia.** Kadru aranżacyjnego z logo hotelu w repozytorium nie ma —
+ * **Zdjęcia.** Od 2.01.2027 pod nagłówkiem stoi `LogoShotSection`: sześć
+ * kopert z logo wymyślonej firmy z tej branży. Wcześniejsza decyzja: kadru aranżacyjnego z logo hotelu w repozytorium nie ma —
  * trójkę kadrów branżowych (kancelaria, SPA, restauracja) zamknęła poz. 17.
  * Jedyny realny kadr pasujący do treści to personalizacja imienna w kroju
  * odręcznym (`niebieska-koperta-dl-personalizacja-odreczna`) i stoi dokładnie
@@ -319,6 +321,16 @@ export default function HotelEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-hoteli"
+        heading="Koperty z logo hotelu: przykłady na sześciu kolorach"
+      >
+        Logo hotelu może stanąć na środku przodu albo w lewym górnym rogu, gdy na kopercie ma być
+        jeszcze nazwisko gościa. Sam znak trafia też na zamknięcie, czyli na klapkę z tyłu. Poniżej
+        ta sama przykładowa marka na kopertach DL na vouchery i pisma, C6 na karty powitalne
+        i kwadratowej K4 na zaproszenia.
+      </LogoShotSection>
 
       {/* ── Typologia sytuacji w obiekcie — kąt, którego filar F4 nie ma ── */}
       <section className="section section-surface" id="zastosowania">

@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -232,6 +233,16 @@ export default function SpaEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-salonow-spa"
+        heading="Koperty z logo salonu SPA: przykłady na spokojnych odcieniach"
+      >
+        Logo z cienkich linii drukujemy w bieli na Szarobrązowej i Matcha, a w czerni na Różowej
+        i Złotej. Kolorowy znak wygląda najwierniej na Białej Perłowej. Na Różowej wychodzi o ton
+        jaśniejszy, bo pod grafiką leży biała warstwa. Koperta C6 i kwadratowa K4 na zdjęciach mają
+        logo salonu także na zamknięciu.
+      </LogoShotSection>
 
       {/* ── Dlaczego bon na zabieg wymaga koperty — kąt specyficzny dla SPA ── */}
       <section className="section section-surface" id="dlaczego">

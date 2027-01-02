@@ -16,6 +16,7 @@ import {
   type FormatId,
 } from './catalog';
 import { colorPagePath, hasColorPage } from './color-pages';
+import { LOGO_SHOT_SIZE, logoShotSrc, type LogoShot } from './logo-shots';
 import { pageUpdated } from './page-updated';
 import { INDUSTRY_SHOTS, PERSONALIZATION_SHOTS, shotByFile, showcaseSrc } from './showcase';
 import type { BlogPost } from './blog';
@@ -1183,6 +1184,31 @@ export function webPageJsonLd(input: {
       : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(modified ? { dateModified: modified } : {}),
+  };
+}
+
+/**
+ * Zdjęcia kopert z logo jako `ImageObject`: opis, wymiary i autor dla Grafiki
+ * Google. `@id` to adres pliku, więc to samo zdjęcie na dwóch stronach jest
+ * jednym węzłem.
+ */
+export function logoShotsJsonLd(shots: LogoShot[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': shots.map((shot) => {
+      const url = `${SITE_URL}${logoShotSrc(shot)}`;
+      return {
+        '@type': 'ImageObject',
+        '@id': url,
+        contentUrl: url,
+        description: shot.alt,
+        ...LOGO_SHOT_SIZE,
+        encodingFormat: 'image/webp',
+        creator: organizationRefNamed,
+        creditText: 'Envelopes',
+        copyrightNotice: 'Envelopes',
+      };
+    }),
   };
 }
 

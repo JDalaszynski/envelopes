@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotGrid } from '@/components/ui/LogoShotGrid';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -19,6 +20,7 @@ import {
 } from '@/lib/catalog';
 import { colorPagePath, hasColorPage } from '@/lib/color-pages';
 import { PREMIUM_FAQ_ITEMS } from '@/lib/faq';
+import { LOGO_SHOTS_BY_PAGE } from '@/lib/logo-shots';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice, round2 } from '@/lib/pricing';
 import {
   SITE_URL,
@@ -447,6 +449,16 @@ export default function KopertyPremiumPage() {
             columns={3}
             spec="full"
           />
+
+          <h3 style={{ marginTop: 'var(--space-7)' }}>
+            Logo na papierze czarnym, metalicznym i perłowym
+          </h3>
+          <p style={{ maxWidth: '68ch' }}>
+            Na czarnej kopercie złote logo drukujemy farbami CMYK, więc jest matowe i nie błyszczy jak
+            folia. Na Złotej i Srebrnej Perłowej połysk daje sam papier, a znak w ciemnym kolorze
+            zostaje na nim wyraźny. Na Granatowej Perłowej sprawdza się logo w bieli.
+          </p>
+          <LogoShotGrid shots={LOGO_SHOTS_BY_PAGE['/koperty-premium']} />
         </div>
       </section>
 

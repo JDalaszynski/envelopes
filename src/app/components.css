@@ -1460,6 +1460,21 @@
   margin-top: 2px;
 }
 
+/* Zdjęcia kopert z logo są w proporcji 3:2 i mają białe tło */
+.paper-shot-photo img {
+  aspect-ratio: 3 / 2;
+  background: #fff;
+}
+
+.logo-shots {
+  margin-top: var(--space-4);
+}
+
+.logo-shots-note {
+  margin: var(--space-5) 0 0;
+  max-width: 68ch;
+}
+
 /* Sekcja na białym tle - rytm strony, przekładka między pasami treści */
 .section-surface {
   border-top: 1px solid var(--color-line);

@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -281,6 +282,15 @@ export default function HairSalonEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-salonow-fryzjerskich"
+        heading="Koperty z logo salonu fryzjerskiego: przykłady na sześciu kolorach"
+      >
+        Kolorowe logo salonu fryzjerskiego wygląda najwierniej na Ecru i Białej. Na Szarej
+        i Butelkowej Zieleni nazwę drukujemy w bieli, a na Eko cały znak w jednym ciemnym kolorze. Znak
+        na zamknięciu, czyli na klapce z tyłu, osoba obdarowana widzi w chwili otwierania bonu.
+      </LogoShotSection>
 
       {/* ── Bon imienny — oś strony: imię na kopercie i ograniczenie, które z niego wynika ── */}
       <section className="section section-surface" id="bon-imienny">

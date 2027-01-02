@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -204,6 +205,16 @@ export default function KancelarieEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-kancelarii"
+        heading="Koperty z logo kancelarii: przykłady w trzech formatach"
+      >
+        Na granatowej, szarej i czarnej kopercie logo kancelarii drukujemy w bieli, a na białej
+        i w odcieniu Ecru może zostać w kolorach z papieru firmowego. Znak w lewym górnym rogu
+        zostawia środek koperty na adres. Koperta DL mieści pismo A4 złożone na trzy, a C6 kartkę A5
+        złożoną na pół.
+      </LogoShotSection>
 
       {/* ── Jakie pisma trafiają do koperty — typologia specyficzna dla kancelarii ── */}
       <section className="section section-surface" id="pisma">

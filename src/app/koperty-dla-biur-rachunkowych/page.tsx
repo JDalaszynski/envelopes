@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -54,7 +55,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  * na F1 pokrywa już pytania o cenę, minimum nakładu, pliki i terminy.
  * `mainEntityId` wskazuje na węzeł `Product` filara zamiast tworzyć drugi.
  *
- * **Zdjęcia.** Kadru aranżacyjnego z logo biura rachunkowego w repozytorium
+ * **Zdjęcia.** Od 2.01.2027 pod nagłówkiem stoi `LogoShotSection`: sześć
+ * kopert z logo wymyślonej firmy z tej branży. Wcześniejsza decyzja: kadru aranżacyjnego z logo biura rachunkowego w repozytorium
  * nie ma — trójkę kadrów branżowych (kancelaria, SPA, restauracja) zamknęła
  * poz. 17. Zamiast podstawiać cudzy kadr strona pokazuje `PLAIN_ENVELOPE_SHOT`
  * dokładnie tam, gdzie akapit mówi o jednolitej przedniej ściance, a dwa
@@ -272,6 +274,16 @@ export default function AccountingEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-biur-rachunkowych"
+        heading="Koperty z logo biura rachunkowego: przykłady na sześciu kolorach"
+      >
+        Na Białej i Ecru kolorowe logo biura rachunkowego zachowuje barwy z papieru firmowego. Na
+        Granatowej nazwę drukujemy w bieli, a kolorowe elementy znaku w jaśniejszych odcieniach. Logo
+        w rogu koperty DL zostawia środek na adres klienta. Znak na zamknięciu mówi, od kogo jest
+        przesyłka, gdy koperta leży tyłem do góry.
+      </LogoShotSection>
 
       {/* ── Po co koperta — kąt retencyjny, nie wizerunkowy ── */}
       <section className="section section-surface" id="dlaczego">

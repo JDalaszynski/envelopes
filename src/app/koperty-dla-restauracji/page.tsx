@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -220,6 +221,16 @@ export default function RestaurantEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-restauracji"
+        heading="Koperty z logo restauracji: przykłady na ciemnym i naturalnym papierze"
+      >
+        Na czarnej i czerwonej kopercie logo restauracji jest najczytelniejsze w bieli, na Eko
+        w ciemnym kolorze, a na Ecru może zostać w pełnych barwach. Voucher na kolację wkłada się do
+        koperty DL, kartę A6 do C6, a kwadratowe zaproszenie do K4. Znak na zamknięciu widać w chwili
+        otwierania prezentu.
+      </LogoShotSection>
 
       {/* ── Dlaczego voucher na kolację wymaga koperty — kąt specyficzny dla gastronomii ── */}
       <section className="section section-surface" id="dlaczego">

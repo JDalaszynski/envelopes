@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotGrid } from '@/components/ui/LogoShotGrid';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { StickyCta } from '@/components/ui/StickyCta';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -25,6 +26,7 @@ import type { EnvelopeFormat } from '@/lib/catalog';
 import { getPost } from '@/lib/blog';
 import { colorPagePath, colorPages } from '@/lib/color-pages';
 import { DL_FAQ_ITEMS } from '@/lib/faq';
+import { LOGO_SHOTS_BY_PAGE } from '@/lib/logo-shots';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice } from '@/lib/pricing';
 import {
   breadcrumbJsonLd,
@@ -927,6 +929,13 @@ export default function DlEnvelopesPage() {
               </div>
             </div>
           </div>
+
+          <h3 style={{ marginTop: 'var(--space-7)' }}>Koperta DL z logo na środku i w rogu</h3>
+          <p style={{ maxWidth: '68ch' }}>
+            Logo w lewym górnym rogu zostawia miejsce na adres odbiorcy. Na środku sprawdza się
+            wtedy, gdy kopertę wręczają Państwo do ręki.
+          </p>
+          <LogoShotGrid shots={LOGO_SHOTS_BY_PAGE['/koperty-dl']} />
         </div>
       </section>
 

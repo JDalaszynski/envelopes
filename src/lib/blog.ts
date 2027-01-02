@@ -74,6 +74,8 @@ export interface BlogSection {
   paragraphs: string[];
   table?: BlogTable;
   list?: string[];
+  /** Zdjęcia kopert z logo pod tekstem sekcji: nazwy plików z `logo-shots.ts` */
+  logoShotFiles?: string[];
 }
 
 /**
@@ -1823,7 +1825,7 @@ const POSTS: BlogPost[] = [
     date: '2026-06-28',
     /* 23 września: akapit o grafice na zamknięcie w sekcji o marginesach */
     /* 22 grudnia 2026: nowy opis */
-    updated: '2026-12-22',
+    updated: '2027-01-02',
     readingMinutes: 6,
     colorId: 'bialy',
     format: 'DL',
@@ -1871,6 +1873,11 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'przestrzen-barw',
+        logoShotFiles: [
+          'biala-koperta-c6-z-logo-kancelarii',
+          'blekitna-koperta-c6-z-logo-kliniki',
+          'niebieska-koperta-c6-z-logo-biura-rachunkowego',
+        ],
         heading: 'Przestrzeń barw: CMYK albo numer Pantone',
         paragraphs: [
           'Plik do druku zapisują Państwo w CMYK albo podają numer koloru Pantone. Logotypy przygotowane pod ekran są zapisane w RGB i przed drukiem trzeba je przeliczyć na CMYK. Część barw RGB nie ma odpowiednika w druku, więc najbardziej nasycone błękity, fiolety i zielenie wychodzą ciemniejsze niż na monitorze.',
@@ -1960,7 +1967,7 @@ const POSTS: BlogPost[] = [
     date: '2026-08-20',
     /* Odnośnik do poz. 20 w sekcji o odcieniach jasnych */
     /* 22 grudnia 2026: nowy tytuł i opis, sekcja o kolorach mocnych i ziemistych, linki do ośmiu odcieni */
-    updated: '2026-12-22',
+    updated: '2027-01-02',
     readingMinutes: 5,
     colorId: 'czarny',
     format: 'DL',
@@ -1998,24 +2005,39 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'ciemne-kolory',
+        logoShotFiles: [
+          'granatowa-koperta-dl-z-logo-kancelarii',
+          'ciemnozielona-koperta-dl-z-logo-fotografa',
+          'czarna-koperta-dl-ze-zlotym-logo-agencji-eventowej',
+        ],
         heading: 'Ciemne koperty z jasnym nadrukiem',
         paragraphs: [
           'Wybór ciemnej koperty — takiej jak [Czarny](/koperty/czarny), [Granatowy](/koperty/granatowy) czy [Butelkowa Zieleń](/koperty/ciemnozielony) — dobrze znosi transport, bo nie widać na niej drobnych zabrudzeń, i odróżnia się od białej poczty na biurku odbiorcy.',
-          'Decyzja o ciemnej kopercie wymusza jednak określoną technikę znakowania. Na ciemnym papierze barwionym w masie tradycyjny nadruk CMYK znika. Wyraźny efekt uzyskujemy stosując jasny nadruk — najczęściej całkowicie biały lub metalicznie złoty/srebrny.',
+          'Decyzja o ciemnej kopercie wymusza jednak określoną technikę znakowania. Farby CMYK położone wprost na ciemnym papierze znikają, dlatego pod grafiką drukujemy białą warstwę. Logo może być wtedy białe, złote albo kolorowe, tylko o ton jaśniejsze niż na białej kopercie. Złoty kolor powstaje z farb CMYK i jest matowy.',
           'To rozwiązanie idealne dla marek z ustabilizowaną, minimalistyczną identyfikacją wizualną, dla których wyrazisty kontrast bieli na ciemnym tle jest przedłużeniem logotypu.',
         ],
       },
       {
         id: 'jasne-kolory',
+        logoShotFiles: [
+          'biala-koperta-dl-z-logo-biura-rachunkowego',
+          'ecru-koperta-c6-z-logo-hotelu',
+          'rozowa-koperta-c6-z-logo-salonu-spa',
+        ],
         heading: 'Jasne i pastelowe koperty ozdobne — kiedy liczy się wielobarwność',
         paragraphs: [
-          'Jeśli logotyp Państwa firmy składa się z kilku kolorów, które muszą zostać precyzyjnie odwzorowane na wydruku, najbezpieczniejszym wyborem są odcienie jasne. [Biały](/koperty/bialy), [Ecru](/koperty/ecru), [Błękitna](/koperty/jasnoniebieska) czy [Biała Perłowa](/koperty/biala-perlowa) przyjmują nadruk w pełnym kolorze bez wpływu na odcień pigmentu.',
-          'Papiery pastelowe — takie jak [Różowa](/koperty/rozowa), [Matcha](/koperty/matcha), czy [Jasnozielony](/koperty/jasnozielony) — stanowią kompromis. Dodają do przesyłki unikalny kolor marki, a jednocześnie pozostają na tyle jasne, że czarny lub bardzo ciemny nadruk firmowy jest na nich doskonale czytelny.',
+          'Jeśli logotyp Państwa firmy składa się z kilku kolorów, które muszą zostać precyzyjnie odwzorowane na wydruku, najbezpieczniejszym wyborem są odcienie jasne. [Biały](/koperty/bialy), [Ecru](/koperty/ecru) czy [Biała Perłowa](/koperty/biala-perlowa) przyjmują nadruk w pełnym kolorze bez wpływu na odcień pigmentu.',
+          'Papiery pastelowe — takie jak [Błękitna](/koperty/jasnoniebieska), [Różowa](/koperty/rozowa), [Matcha](/koperty/matcha) czy [Jasnozielony](/koperty/jasnozielony) — stanowią kompromis. Dodają do przesyłki unikalny kolor marki, a jednocześnie pozostają na tyle jasne, że czarny lub bardzo ciemny nadruk firmowy jest na nich doskonale czytelny.',
           'Taka paleta sprawdza się znakomicie w branży medycznej, edukacyjnej, w salonach kosmetycznych oraz przy wysyłce zaproszeń i bonów podarunkowych. Dobór odcienia pod konkretny bon — do branży i do okazji — rozpisujemy w poradniku [koperta ozdobna na voucher](/blog/koperta-ozdobna-na-voucher-jaki-format-i-kolor).',
         ],
       },
       {
         id: 'mocne-i-ziemiste',
+        logoShotFiles: [
+          'zolta-koperta-dl-z-logo-biura-nieruchomosci',
+          'eko-koperta-dl-z-logo-salonu-fryzjerskiego',
+          'czerwona-koperta-dl-z-logo-restauracji',
+        ],
         heading: 'Kolory mocne i ziemiste: czerwień, żółć, szarość, brąz',
         paragraphs: [
           'Kolory nasycone wybiera się dla okazji. [Czerwone koperty](/koperty/czerwony) pasują do życzeń świątecznych i voucherów do restauracji, [żółte](/koperty/zolta) do wysyłek, które mają wyjść na wierzch stosu, a [niebieskie](/koperty/niebieski) do firm, które mają ten kolor w znaku.',
@@ -2025,6 +2047,11 @@ const POSTS: BlogPost[] = [
       },
       {
         id: 'kolory-perlowe',
+        logoShotFiles: [
+          'zlota-koperta-c6-z-logo-salonu-spa',
+          'srebrna-perlowa-koperta-dl-z-logo-biura-nieruchomosci',
+          'biala-perlowa-koperta-k4-z-logo-salonu-spa',
+        ],
         heading: 'Wykończenie perłowe a matowe barwienie w masie',
         paragraphs: [
           'Trzy z naszych 19 odcieni — [Złoty](/koperty/zloty), [Srebrna Perłowa](/koperty/srebrna-perlowa) i Biała Perłowa — posiadają wykończenie powierzchniowe, które odbija światło. To papiery, które „pracują" pod kątem i dodają projektowi trójwymiarowości.',

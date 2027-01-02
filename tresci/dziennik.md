@@ -2,6 +2,25 @@
 
 Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, co się zmieniło (adresy), dlaczego, zgłoszenia, kiedy ocenić. Bez liczb z GSC i GA4 według strony: repozytorium jest publiczne. Starsza historia: `content-plan.md`, „Dziennik wdrożeń”.
 
+## 2027-01-02 - Zdjęcia kopert z logo
+
+**Zlecenie właściciela:** wstawić na strony 72 nowe zdjęcia kopert z przykładowym logo (DL, C6 i K4) i przygotować je pod Grafikę Google.
+
+**Gdzie:**
+- 9 stron branżowych: nowa sekcja pod nagłówkiem, sześć zdjęć z logo wymyślonej firmy z tej branży,
+- `/koperty-z-nadrukiem`: nowa sekcja o tym, jak kolorowe logo wygląda na białej, kolorowej i czarnej kopercie (15 zdjęć),
+- `/koperty-premium` i `/koperty-na-vouchery` po 6 zdjęć, `/koperty-dl` 3 zdjęcia,
+- 20 stron kolorów: od 1 do 9 zdjęć w danym odcieniu,
+- wpisy `paleta-19-kolorow-jak-wybrac-odcien` (12 zdjęć) i `jak-przygotowac-pliki-do-druku-na-kopertach` (3 zdjęcia).
+
+**Zasady zdjęć:** logo zawsze na przodzie, na zamknięciu w połowie ujęć. Podpis „przykładowy nadruk”, firmy są wymyślone. Każde zdjęcie otwiera konfigurator z tym formatem, kolorem i stroną nadruku. Lista i opisy: `src/lib/logo-shots.ts`. Ta sama lista zasila stronę, mapę witryny i dane `ImageObject`.
+
+**Poprawiony fakt:** wpis o palecie mówił o nadruku „metalicznie złotym/srebrnym”. Złoty kolor powstaje z farb CMYK i jest matowy, folii nie ma w ofercie. Pod grafiką na kolorowym i ciemnym papierze drukujemy białą warstwę, więc kolory są o ton jaśniejsze (informacja od właściciela).
+
+**Bez zmian:** strona główna.
+
+**Ocena:** Grafika Google po 60-90 dniach.
+
 ## 2026-12-28 - Nowe zdjęcia kopert DL
 
 **Decyzja właściciela z 28.12.2026:** koperty DL mają wyglądać tak samo jak C6 i K4. Zmieniły się tylko zdjęcia. Kolory (19) i cena bez zmian.

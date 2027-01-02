@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -42,7 +43,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  * zamówieniu. Drugi blok z tymi samymi pytaniami konkurowałby o ten sam wynik
  * rozszerzony, więc `mainEntityId` wskazuje na węzeł `Product` filara.
  *
- * **Zdjęcia.** Kadru aranżacyjnego z logo kliniki w repozytorium nie ma —
+ * **Zdjęcia.** Od 2.01.2027 pod nagłówkiem stoi `LogoShotSection`: sześć
+ * kopert z logo wymyślonej firmy z tej branży. Wcześniejsza decyzja: kadru aranżacyjnego z logo kliniki w repozytorium nie ma —
  * trójkę kadrów branżowych (kancelaria, SPA, restauracja) zamknęła poz. 17.
  * Zamiast podstawiać cudzy kadr strona pokazuje `PLAIN_ENVELOPE_SHOT`
  * (Biała Perłowa, przód i klapka) dokładnie tam, gdzie jest mowa o braku
@@ -271,6 +273,16 @@ export default function ClinicEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-klinik"
+        heading="Koperty z logo kliniki: przykłady na białym i niebieskim papierze"
+      >
+        Kolorowe logo kliniki wygląda najwierniej na Białej i Białej Perłowej, bo jasny papier nie
+        zmienia odcienia farby. Na Błękitnej pod grafiką leży biała warstwa, więc kolory wychodzą
+        o ton jaśniejsze, a znak w jednym ciemnym kolorze jest tam wyraźniejszy. Na Niebieskiej
+        czytelne jest logo w jasnych barwach.
+      </LogoShotSection>
 
       {/* ── Dlaczego bon z kliniki wymaga koperty — kąt zakupowy, nie prezentowy ── */}
       <section className="section section-surface" id="dlaczego">

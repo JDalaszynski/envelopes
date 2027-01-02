@@ -7,6 +7,7 @@ import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { StickyCta } from '@/components/ui/StickyCta';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotGrid } from '@/components/ui/LogoShotGrid';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import {
   DL_COLORS,
@@ -20,6 +21,7 @@ import {
   type FormatId,
 } from '@/lib/catalog';
 import { COLOR_PAGES, COLOR_PAGE_IDS, capitalize, colorPagePath } from '@/lib/color-pages';
+import { logoShotsForColor } from '@/lib/logo-shots';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice } from '@/lib/pricing';
 import {
   SITE_URL,
@@ -140,6 +142,7 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
 
   const { content, color } = page;
   const shots = content.shotFiles.map(shotByFile);
+  const logoShots = logoShotsForColor(color.id);
   const weight = color.weight ? weightLabel(color.weight) : undefined;
 
   /* Cena tego wariantu. Liczona z `DEFAULT_PRICING`, czyli z tego samego
@@ -539,6 +542,13 @@ export default async function ColorPage({ params }: { params: Promise<{ kolor: s
               </div>
             </div>
           </div>
+
+          {logoShots.length > 0 && (
+            <div style={{ marginTop: 'var(--space-7)' }}>
+              <h3>{capitalize(content.phraseShort)} z logo: przykłady</h3>
+              <LogoShotGrid shots={logoShots} />
+            </div>
+          )}
         </div>
       </section>
 

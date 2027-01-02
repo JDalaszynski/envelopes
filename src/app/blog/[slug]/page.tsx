@@ -5,9 +5,11 @@ import { notFound } from 'next/navigation';
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { BlogCoverImage } from '@/components/blog/BlogCoverImage';
 import { ShareButtons } from '@/components/blog/ShareButtons';
+import { LogoShotGrid } from '@/components/ui/LogoShotGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getAllPosts, getPost, getRelatedPosts } from '@/lib/blog';
+import { logoShotByFile } from '@/lib/logo-shots';
 import { formatDate } from '@/lib/pricing';
 import {
   articleId,
@@ -91,6 +93,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const related = getRelatedPosts(post);
   const showToc = post.sections.length >= 3;
+  /* Zdanie o przykładowym nadruku stoi raz, pod ostatnią galerią wpisu */
+  const lastShotSection = post.sections.findLast((section) => section.logoShotFiles)?.id;
   /* Pytania wpisu — opcjonalne. Wpisy bez `faq` zostawiają `FAQPage` filarowi. */
   const faq = post.faq && post.faq.items.length > 0 ? post.faq : undefined;
 
@@ -232,6 +236,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       <li key={index}>{entry}</li>
                     ))}
                   </ul>
+                )}
+                {section.logoShotFiles && (
+                  <div style={{ margin: 'var(--space-5) 0' }}>
+                    <LogoShotGrid
+                      shots={section.logoShotFiles.map(logoShotByFile)}
+                      note={section.id === lastShotSection}
+                    />
+                  </div>
                 )}
               </section>
             ))}

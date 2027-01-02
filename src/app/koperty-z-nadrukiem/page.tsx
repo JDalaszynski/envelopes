@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { BlogCoverImage } from '@/components/blog/BlogCoverImage';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotGrid } from '@/components/ui/LogoShotGrid';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -30,6 +31,7 @@ import {
 } from '@/lib/catalog';
 import { colorPagePath, colorPages } from '@/lib/color-pages';
 import { PRINT_FAQ_ITEMS } from '@/lib/faq';
+import { PRINT_PILLAR_LOGO_SHOTS } from '@/lib/logo-shots';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice, round2 } from '@/lib/pricing';
 import {
   breadcrumbJsonLd,
@@ -853,6 +855,37 @@ export default function PrintedEnvelopesPage() {
               Wizualizację zobaczą Państwo przed drukiem — dopiero po akceptacji ruszamy z maszyną.
             </span>
           </div>
+        </div>
+      </section>
+
+      {/* ── To samo logo na jasnym, kolorowym i czarnym papierze ── */}
+      <section className="section section-surface" id="kolorowe-logo">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Kolor logo</span>
+            <h2>Jak wygląda kolorowe logo na białej, kolorowej i czarnej kopercie</h2>
+            <p>
+              Na Białej, Białej Perłowej i Ecru logo zachowuje swoje kolory, bo farba trafia wprost
+              na jasny papier. Na papierze kolorowym i czarnym drukujemy pod grafiką białą warstwę,
+              więc barwy są czytelne, ale o ton jaśniejsze niż na ekranie. Ostateczny efekt pokazuje
+              wizualizacja przed drukiem.
+            </p>
+          </div>
+
+          <h3>Biała, Biała Perłowa i Ecru: pełne kolory logo</h3>
+          <LogoShotGrid shots={PRINT_PILLAR_LOGO_SHOTS.light} note={false} />
+
+          <h3 style={{ marginTop: 'var(--space-7)' }}>
+            Kolorowy papier: barwy o ton jaśniejsze albo znak w bieli
+          </h3>
+          <LogoShotGrid shots={PRINT_PILLAR_LOGO_SHOTS.coloured} note={false} />
+
+          <h3 style={{ marginTop: 'var(--space-7)' }}>Czarna koperta: złote i kolorowe logo</h3>
+          <p style={{ maxWidth: '68ch' }}>
+            Złoty kolor powstaje z farb CMYK i jest matowy. To nie jest złocenie folią, którego nie
+            wykonujemy.
+          </p>
+          <LogoShotGrid shots={PRINT_PILLAR_LOGO_SHOTS.black} />
         </div>
       </section>
 

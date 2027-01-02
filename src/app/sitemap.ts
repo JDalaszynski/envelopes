@@ -5,6 +5,12 @@ import { DL_COLORS, COLOR_MAP } from '@/lib/catalog';
 import { TERMS, PRIVACY, COOKIES } from '@/lib/legal';
 import { colorPagePath, colorPages } from '@/lib/color-pages';
 import {
+  LOGO_SHOTS_BY_PAGE,
+  logoShotByFile,
+  logoShotSrc,
+  logoShotsForColor,
+} from '@/lib/logo-shots';
+import {
   ABOUT_SHOTS,
   INDUSTRY_SHOTS,
   OCCASION_SHOTS,
@@ -135,7 +141,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
       .map((color) => abs(color.printImages!.DL!)),
   ],
   /* Supporting LP poz. 18 — kadr personalizacji imiennej przy karcie powitalnej
-     (kadru z logo hotelu w repozytorium nie ma) plus próbki katalogowe pięciu
+     plus próbki katalogowe pięciu
      odcieni z trzech kierunków kolorystycznych tej strony. */
   '/koperty-dla-hoteli': [
     ...shotUrls([shotByFile('niebieska-koperta-dl-personalizacja-odreczna')]),
@@ -145,7 +151,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
       .map((color) => abs(color.images!.DL!)),
   ],
   /* Supporting LP poz. 22 — kadr koperty gładkiej przy sekcji o braku okienka
-     (kadru z logo kliniki w repozytorium nie ma) plus próbki katalogowe
+     plus próbki katalogowe
      czterech odcieni z dwóch rodzin jasnych tej strony. */
   '/koperty-dla-klinik': [
     ...shotUrls([PLAIN_ENVELOPE_SHOT]),
@@ -155,7 +161,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
       .map((color) => abs(color.images!.DL!)),
   ],
   /* Supporting LP poz. 21 — kadr koperty gładkiej przy sekcji o budowie
-     koperty (kadru z logo biura rachunkowego w repozytorium nie ma) plus dwa
+     koperty plus dwa
      kadry katalogowe z zaznaczonym polem nadruku: Biały i Ecru. Strona
      renderuje je przez `EnvelopePlaceholder` z `hasPrint`, więc do sitemapy
      idą `printImages`, a nie zdjęcia kopert gładkich. */
@@ -183,7 +189,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
       .map((color) => abs(color.printImages!.DL!)),
   ],
   /* Supporting LP poz. 26 — kadr personalizacji imiennej przy sekcji
-     o nazwisku nabywcy (kadru z logo biura nieruchomości w repozytorium nie ma)
+     o nazwisku nabywcy
      plus trzy kadry katalogowe z zaznaczonym polem nadruku. Strona renderuje je
      przez `EnvelopePlaceholder` z `hasPrint`, więc do sitemapy idą `printImages`,
      a nie zdjęcia kopert gładkich. */
@@ -228,6 +234,14 @@ const PAGE_IMAGES: Record<string, string[]> = {
   ],
 };
 
+/** Kadry strony i zdjęcia kopert z logo (`LOGO_SHOTS_BY_PAGE` czyta też sama strona). */
+function pageImages(path: string): string[] {
+  return [
+    ...(PAGE_IMAGES[path] ?? []),
+    ...(LOGO_SHOTS_BY_PAGE[path] ?? []).map((shot) => abs(logoShotSrc(shot))),
+  ];
+}
+
 /**
  * Kadr nagłówkowy wpisu — zdjęcie aranżacyjne z `public/images/zastosowania/`
  * lub kadr produktowy `EnvelopePlaceholder`. Do tego obraz wyróżniający
@@ -249,6 +263,9 @@ function postImages(post: BlogPost): string[] {
   return [
     ...(showcaseImage ? [showcaseImage] : header ? [abs(header)] : []),
     abs(ogImage(post.ogImageSlug ?? 'blog', post.title).url),
+    ...post.sections
+      .flatMap((section) => section.logoShotFiles ?? [])
+      .map((file) => abs(logoShotSrc(logoShotByFile(file)))),
   ];
 }
 
@@ -263,7 +280,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastModified ?? PAGE_UPDATED[path],
     changeFrequency,
     priority,
-    ...(PAGE_IMAGES[path]?.length ? { images: PAGE_IMAGES[path] } : {}),
+    ...(pageImages(path).length ? { images: pageImages(path) } : {}),
   });
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -338,6 +355,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         color.flapPrintImages?.K4,
         color.personalizedImages?.K4,
         ...content.shotFiles.map((file) => showcaseSrc(shotByFile(file))),
+        ...logoShotsForColor(color.id).map(logoShotSrc),
       ]
         .filter((image): image is string => Boolean(image))
         .map(abs),

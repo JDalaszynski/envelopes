@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -54,7 +55,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  * `PRINT_FAQ_ITEMS` na F1 pokrywa pytania o cenę, minimum nakładu, pliki
  * i terminy; `mainEntityId` wskazuje na węzeł `Product` filara.
  *
- * **Zdjęcia.** Kadru aranżacyjnego z logo biura nieruchomości w repozytorium
+ * **Zdjęcia.** Od 2.01.2027 pod nagłówkiem stoi `LogoShotSection`: sześć
+ * kopert z logo wymyślonej firmy z tej branży. Wcześniejsza decyzja: kadru aranżacyjnego z logo biura nieruchomości w repozytorium
  * nie ma i nie podstawiamy pod branżę cudzego znaku (reguła od poz. 18).
  * Trzy rekomendowane odcienie stoją jako kadry katalogowe z zaznaczonym polem
  * nadruku, a przy sekcji o nazwisku nabywcy — realny kadr personalizacji
@@ -286,6 +288,16 @@ export default function RealEstateEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-nieruchomosci"
+        heading="Koperty z logo biura nieruchomości: przykłady na sześciu papierach"
+      >
+        Prosty, geometryczny znak biura nieruchomości jest czytelny nawet na nasyconym papierze:
+        czarny na Żółtej i Złotej, biały na Butelkowej Zieleni. Logo w dwóch kolorach pokazujemy na
+        Ecru, Szarej i Srebrnej Perłowej. W lewym górnym rogu koperty DL zostawia ono miejsce na
+        nazwisko nabywcy.
+      </LogoShotSection>
 
       {/* ── Po co koperta — kąt „ostatnia scena transakcji", nie wizerunkowy ── */}
       <section className="section section-surface" id="przekazanie">

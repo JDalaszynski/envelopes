@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { BlogCoverImage } from '@/components/blog/BlogCoverImage';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotGrid } from '@/components/ui/LogoShotGrid';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -14,6 +15,7 @@ import { getPost } from '@/lib/blog';
 import type { BlogPost } from '@/lib/blog';
 import { BULK_QUOTE_THRESHOLD, DL_COLORS, COLOR_MAP, FORMAT_MAP } from '@/lib/catalog';
 import { VOUCHER_FAQ_ITEMS } from '@/lib/faq';
+import { LOGO_SHOTS_BY_PAGE } from '@/lib/logo-shots';
 import { DEFAULT_PRICING, DELIVERY_COST, calculatePrice, formatPrice, round2 } from '@/lib/pricing';
 import {
   breadcrumbJsonLd,
@@ -708,6 +710,13 @@ export default function VoucherEnvelopesPage() {
               Wyceń koperty z imieniem i logo na zamknięciu →
             </Link>
           </p>
+
+          <h3 style={{ marginTop: 'var(--space-7)' }}>Koperty na bon z logo na zamknięciu</h3>
+          <p style={{ maxWidth: '68ch' }}>
+            Na każdym zdjęciu znak stoi na przodzie i na klapce. Podłużny bon wkłada się do koperty
+            DL, kartę A6 do C6, a kwadratową do K4.
+          </p>
+          <LogoShotGrid shots={LOGO_SHOTS_BY_PAGE['/koperty-na-vouchery']} />
         </div>
       </section>
 

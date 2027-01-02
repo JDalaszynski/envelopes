@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ConfigureLink } from '@/components/home/ConfigureLink';
 import { EnvelopePlaceholder } from '@/components/ui/EnvelopePlaceholder';
+import { LogoShotSection } from '@/components/ui/LogoShotSection';
 import { ParallaxBackground } from '@/components/ui/ParallaxBackground';
 import { ShowcaseGrid } from '@/components/ui/ShowcaseGrid';
 import { StickyCta } from '@/components/ui/StickyCta';
@@ -62,7 +63,8 @@ import type { EnvelopeConfig } from '@/lib/types';
  * w `PRINT_FAQ_ITEMS` na F1, a „Czym różni się koperta DL od C6?"
  * w `DL_FAQ_ITEMS` na F3. `mainEntityId` wskazuje na węzeł `Product` filara.
  *
- * **Zdjęcia.** Kadru z logo agencji eventowej w repozytorium nie ma — tak jak
+ * **Zdjęcia.** Od 2.01.2027 pod nagłówkiem stoi `LogoShotSection`: sześć
+ * kopert z logo wymyślonej firmy z tej branży. Wcześniejsza decyzja: kadru z logo agencji eventowej w repozytorium nie ma — tak jak
  * przy poz. 18, 21 i 22 nie podstawiamy pod branżę cudzego znaku. Strona
  * pokazuje trzy kadry, które przedstawiają dokładnie to, o czym mówi tekst:
  * nadruk słowa „Zaproszenie" na czerni, zaproszenie instytucji kultury na
@@ -332,6 +334,16 @@ export default function EventAgencyEnvelopesPage() {
           </div>
         </div>
       </section>
+
+      <LogoShotSection
+        path="/koperty-dla-agencji-eventowych"
+        heading="Koperty z logo agencji eventowej: przykłady pod zaproszenia"
+      >
+        Wielobarwne logo agencji eventowej wygląda najwierniej na Białej i Białej Perłowej, a na
+        czarnej kopercie mocno odcina się od tła. Na Żółtej i Czerwonej czytelniejszy jest znak
+        w jednym kolorze. Podłużne zaproszenie wkłada się do DL, kartkę A6 do C6, a kwadratową do K4,
+        na zdjęciu w odcieniu Granatowa Perłowa.
+      </LogoShotSection>
 
       {/* ── Co wysyła agencja — język branży, nie język poligrafii ── */}
       <section className="section section-surface" id="materialy">

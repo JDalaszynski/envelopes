@@ -1,6 +1,6 @@
 {
   "projekt": "envelopes",
-  "zaktualizowano": "2026-12-28",
+  "zaktualizowano": "2027-01-02",
   "opis": "Rejestr treści Envelopes: strony i wpisy opublikowane, kolejka nowych tematów i zadania poprawy. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -112,7 +112,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-08-13",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28",
         "gsc": "2026-12-22"
@@ -206,7 +206,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28",
         "gsc": "2026-12-28"
@@ -248,7 +248,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-08-14",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28",
         "gsc": "2026-12-22"
@@ -287,7 +287,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-22",
         "gsc": "2026-12-27"
@@ -367,7 +367,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-07",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       },
@@ -414,7 +414,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
@@ -451,7 +451,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-15",
-      "zmieniono": "2026-10-12",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {}
     },
     {
@@ -488,7 +488,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-09-15",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -564,7 +564,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
-      "zmieniono": "2026-12-23",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-27"
       }
@@ -601,7 +601,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-14",
-      "zmieniono": "2026-12-23",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-27"
       }
@@ -638,7 +638,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-09-05",
-      "zmieniono": "2026-12-23",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-27",
         "gsc": "2026-12-27"
@@ -677,7 +677,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-09-06",
-      "zmieniono": "2026-12-23",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-27"
       }
@@ -714,7 +714,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-10-08",
-      "zmieniono": "2026-10-12",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {}
     },
     {
@@ -749,7 +749,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28",
         "gsc": "2026-12-27"
@@ -786,7 +786,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -822,7 +822,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-12-28",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28",
         "gsc": "2026-12-28"
@@ -860,7 +860,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -898,7 +898,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-17",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -934,7 +934,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -970,7 +970,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1006,7 +1006,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1042,7 +1042,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1078,7 +1078,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1114,7 +1114,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1150,7 +1150,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1186,7 +1186,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1223,7 +1223,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1259,7 +1259,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-18",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1295,7 +1295,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1333,7 +1333,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1369,7 +1369,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1405,7 +1405,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1441,7 +1441,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-19",
-      "zmieniono": "2026-12-28",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-28"
       }
@@ -1630,7 +1630,7 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-06-28",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
@@ -1668,7 +1668,7 @@
       "priorytet": "P1",
       "status": "opublikowane",
       "opublikowano": "2026-08-20",
-      "zmieniono": "2026-12-22",
+      "zmieniono": "2027-01-02",
       "zgloszenia": {
         "indexnow": "2026-12-22"
       }
