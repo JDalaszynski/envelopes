@@ -1407,7 +1407,7 @@ const POSTS: BlogPost[] = [
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
     /* 22 grudnia 2026: ekspres 1,60 zł zamiast 1,50 zł */
     /* 30 grudnia: akapit o kopercie indywidualnej od 1 sztuki */
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     readingMinutes: 6,
     colorId: 'eko',
     format: 'DL',
@@ -3220,7 +3220,7 @@ const POSTS: BlogPost[] = [
     /* Akapit o wydarzeniach kameralnych (poz. 25) i grupach szkoleniowych (poz. 27) */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
     /* 30 grudnia: koperta indywidualna od 1 sztuki jako pierwsza droga przy małej liczbie */
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     readingMinutes: 6,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -3424,7 +3424,7 @@ const POSTS: BlogPost[] = [
     /* Odnośnik do poz. 44 w sekcji o prezentach rodzinnych */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
     /* 30 grudnia: koperta indywidualna od 1 sztuki przy jednym prezencie */
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     readingMinutes: 6,
     colorId: 'matcha',
     format: 'DL',
@@ -3820,7 +3820,7 @@ const POSTS: BlogPost[] = [
     date: '2026-09-24',
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
     /* 30 grudnia: koperta indywidualna od 1 sztuki przy krótkiej liście i dopisanym gościu */
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -4512,7 +4512,7 @@ const POSTS: BlogPost[] = [
     /* Złoty wrócił do sprzedaży — z tabeli kolorów zniknął status z katalogu */
     /* Minimum kopert gładkich: 10 sztuk zamiast 1 (12 października) */
     /* 30 grudnia: pytanie o jedną kopertę z nadrukiem, koperta indywidualna od 1 sztuki */
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     readingMinutes: 7,
     colorId: 'biala-perlowa',
     format: 'DL',
@@ -4708,7 +4708,7 @@ const POSTS: BlogPost[] = [
     category: 'Poradniki',
     date: '2026-12-22',
     /* Odnośnik do konfiguratora jednej koperty z napisem */
-    updated: '2026-12-31',
+    updated: '2027-01-02',
     readingMinutes: 7,
     /* Bez `showcaseFile`: okładką jest zdjęcie katalogowe Ecru, czyli papieru,
        na którym da się pisać i z którym otwiera się konfigurator. Kadry

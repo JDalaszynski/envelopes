@@ -62,7 +62,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu; dziesiąta pozycja rejestru branż
      (poz. 50 — salony fryzjerskie) */
-  '/': '2026-12-30',
+  '/': '2027-01-02',
   /* Karta „Hotele, resorty i pensjonaty" w sekcji „Dla kogo" dostała odnośnik
      do poz. 18; czwarta karta w sekcji „Poradniki" i odnośnik pod tabelą
      specyfikacji prowadzą do poz. 46; karta „Kliniki medycyny estetycznej
@@ -86,7 +86,7 @@ export const PAGE_UPDATED: Record<string, string> = {
      sekcji i odnośnik w karcie „Wedding plannerzy i pary młode" — poz. 43.
      8 października: `description` i opis węzła `HowTo`
      przepisane według pkt 5.3 briefu */
-  '/koperty-personalizowane': '2026-12-30',
+  '/koperty-personalizowane': '2027-01-02',
   /* Sekcja „Poradniki" i odnośnik pod tabelą dopasowań — treść wspierająca
      z poz. 11 planu. 14 września karta „Biura rachunkowe i doradztwo
      podatkowe" w sekcji „Dla kogo" dostała odnośnik do poz. 21. 15 września
@@ -184,7 +184,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/blog/koperty-z-imieniem-i-nazwiskiem-jak-przygotowac-liste': '2026-08-25',
   /* Wpisy wspierające filar K1 — poz. 9 i 16 planu. Poz. 9 dostała przy
      publikacji poz. 16 akapit odsyłający do poradnika o terminach. */
-  '/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia': '2026-12-30',
+  '/blog/cena-kopert-z-nadrukiem-i-koszt-zamowienia': '2027-01-02',
   '/blog/szybka-realizacja-kopert-terminy-i-ekspres': '2026-12-22',
   /* Poz. 19 planu — pierwsza LP branżowa Fazy 2, filar F4 */
   /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
@@ -201,9 +201,9 @@ export const PAGE_UPDATED: Record<string, string> = {
      personalizacji i „Poradniki" prowadzą do poz. 40 zamiast do poz. 15.
      8 października: poz. 44 — pierwsza karta w „Poradnikach" (siatka 3 + 2),
      odnośnik w karcie „Wesele" i w sekcji koloru */
-  '/koperty-na-pieniadze': '2026-12-30',
+  '/koperty-na-pieniadze': '2027-01-02',
   /* Konfigurator jednej koperty: opis, FAQ i wejście do wyszukiwarki */
-  '/koperta-indywidualna': '2026-12-31',
+  '/koperta-indywidualna': '2027-01-02',
   /* Poz. 18 planu — czwarta LP branżowa Fazy 2, filar F4 */
   /* 23 grudnia 2026: imię obdarowanego na przodzie, logo na zamknięciu */
   '/koperty-dla-hoteli': '2027-01-02',

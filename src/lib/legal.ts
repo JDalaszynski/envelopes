@@ -92,11 +92,11 @@ const UPDATED = '2026-12-22';
  * którą §1 wyłącza) i wymaga podbicia tej daty. 12 października 2026:
  * minimum dla kopert gładkich 1 → 10 sztuk. 18 grudnia 2026: Sprzedawcą jest
  * COM2NET sp. z o.o., płatności wyłącznie przelewem (bez Przelewy24 i BLIK).
- * 30 grudnia 2026: koperta indywidualna od 1 sztuki (§2, §5, §7, §8, §12, §13).
+ * 2 stycznia 2027: koperta indywidualna od 1 sztuki (§2, §5, §7, §8, §12, §13).
  * Przy publikacji wpisać dzień wejścia w życie: ostatni ustęp podaje tę datę,
  * a §18 ust. 2 wymaga powiadomienia posiadaczy Kont co najmniej 14 dni wcześniej.
  */
-const TERMS_UPDATED = '2026-12-30';
+const TERMS_UPDATED = '2027-01-02';
 
 /* ── Regulamin ──────────────────────────────────────────────── */
 
